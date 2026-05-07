@@ -1,0 +1,70 @@
+{
+  "timestamp": "2025-10-26T21:09:50.542019",
+  "algorithm": "K-means",
+  "k": 5,
+  "random_seed": 42,
+  "n_samples": 63551,
+  "n_features_original": 50,
+  "pca_components": 30,
+  "pca_variance_retained": 0.9111325578896394,
+  "metrics": {
+    "silhouette": 0.18132413872078185,
+    "davies_bouldin": 1.8222007369688178,
+    "calinski_harabasz": 4862.377900775253,
+    "inertia": 2083701.2545506968,
+    "stability_ari": 0.9343677245338217,
+    "stability_interpretation": "alta"
+  },
+  "segment_profiles": [
+    {
+      "cluster_id": 0,
+      "n_clients": 8149,
+      "pct_clients": 12.822772261648126,
+      "dominant": "GASTRO",
+      "score_CR": 0.07899368335461958,
+      "score_NS": 0.2579630499326813,
+      "score_GASTRO": 0.37015925210677747,
+      "score_OUT": 0.21610957977449405
+    },
+    {
+      "cluster_id": 1,
+      "n_clients": 35038,
+      "pct_clients": 55.133672168809305,
+      "dominant": "GASTRO",
+      "score_CR": 0.14134413874622132,
+      "score_NS": 0.21945899273794775,
+      "score_GASTRO": 0.5311458663867076,
+      "score_OUT": 0.11997375607882654
+    },
+    {
+      "cluster_id": 2,
+      "n_clients": 12445,
+      "pct_clients": 19.58269736117449,
+      "dominant": "GASTRO",
+      "score_CR": 0.052476472534914165,
+      "score_NS": 0.21956680572463702,
+      "score_GASTRO": 0.22844124402417215,
+      "score_OUT": 0.1862376637996601
+    },
+    {
+      "cluster_id": 3,
+      "n_clients": 598,
+      "pct_clients": 0.9409765385281113,
+      "dominant": "CR",
+      "score_CR": 0.4368989766563474,
+      "score_NS": 0.19611685987544109,
+      "score_GASTRO": 0.43566904683469715,
+      "score_OUT": 0.42078423692980804
+    },
+    {
+      "cluster_id": 4,
+      "n_clients": 7321,
+      "pct_clients": 11.519881669839972,
+      "dominant": "NS",
+      "score_CR": 0.08952098956438694,
+      "score_NS": 0.31742802773678264,
+      "score_GASTRO": 0.3106829967371555,
+      "score_OUT": 0.28952447974872786
+    }
+  ]
+}

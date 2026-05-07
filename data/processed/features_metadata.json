@@ -1,0 +1,88 @@
+{
+  "timestamp": "2025-10-25T04:39:12.776729",
+  "input_file": "/Users/user/Documents/Master/TFM/data/processed/hotel_cleaned.csv",
+  "output_file_raw": "/Users/user/Documents/Master/TFM/data/processed/hotel_features.csv",
+  "output_file_scaled": "/Users/user/Documents/Master/TFM/data/processed/hotel_features_scaled.csv",
+  "random_seed": 42,
+  "n_samples": 63551,
+  "n_features": 50,
+  "feature_blocks": {
+    "RFM": 4,
+    "Temporal": 4,
+    "Composition": 5,
+    "Special_Requests": 13,
+    "Channel": 4,
+    "Segment": 7,
+    "Region": 9,
+    "Proxy_Scores": 4
+  },
+  "proxy_weights": {
+    "Culture_Relax": {
+      "SRQuietRoom": 1.0,
+      "SRHighFloor": 0.6,
+      "lead_time_score": 0.5,
+      "los_medium": 0.4,
+      "is_couple": 0.4,
+      "low_cancellation": 0.3
+    },
+    "Nightlife_Social": {
+      "los_short": 1.0,
+      "lead_lastminute": 0.8,
+      "SRTwinBed": 0.7,
+      "is_group": 0.6,
+      "adr_below_median": 0.4,
+      "no_children": 0.5
+    },
+    "Gastronomy": {
+      "adr_score": 1.0,
+      "is_couple": 0.8,
+      "SRKingSizeBed": 0.7,
+      "los_medium": 0.6,
+      "lead_time_score": 0.5,
+      "frequency_score": 0.4
+    },
+    "Outdoor_Adventure": {
+      "has_children": 1.0,
+      "is_group": 0.7,
+      "los_long": 0.8,
+      "persons_per_room_score": 0.6,
+      "frequency_score": 0.4
+    }
+  },
+  "score_statistics": {
+    "score_CR": {
+      "mean": 0.24189330989529406,
+      "median": 0.21799602611410726,
+      "std": 0.16344355746043268,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "score_NS": {
+      "mean": 0.35155308335037994,
+      "median": 0.325,
+      "std": 0.1738479766118742,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "score_GASTRO": {
+      "mean": 0.4249297131890337,
+      "median": 0.4577358393669215,
+      "std": 0.19342530701278343,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "score_OUT": {
+      "mean": 0.08385966694404853,
+      "median": 0.02321790248480956,
+      "std": 0.13419890545392688,
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "dominant_category_distribution": {
+    "GASTRO": 34727,
+    "NS": 23293,
+    "CR": 3223,
+    "OUT": 2308
+  }
+}
