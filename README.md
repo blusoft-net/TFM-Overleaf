@@ -120,22 +120,25 @@ channel and geography breakdowns in
 
 ## 6. Reproducing
 
-The notebooks install their own dependencies via `%pip install` in the first
-cell, but the core stack is:
+Dependencies are declared in [requirements.txt](requirements.txt) at the
+repository root. Install once:
 
-```
-pandas  numpy  scikit-learn  matplotlib  seaborn  openpyxl
+```bash
+pip install -r requirements.txt
 ```
 
-Run order:
+Then run the notebooks in order:
 
 ```bash
 jupyter lab notebook/01_data_loading_and_cleaning.ipynb
-# → 02 → 03 → 04
+# then 02, 03, 04
 ```
 
 Outputs land in `data/processed/`, `models/`, and `reports/` (figures
 and tables).
+
+> Notebooks 02-04 still keep their original `%pip install` line at the top.
+> They will be migrated to `requirements.txt` in their own cleanup pass.
 
 ---
 
