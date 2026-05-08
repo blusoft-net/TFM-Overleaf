@@ -137,7 +137,7 @@ jupyter lab notebook/01_data_loading_and_cleaning.ipynb
 Outputs land in `data/processed/`, `models/`, and `reports/` (figures
 and tables).
 
-> Notebooks 02-04 still keep their original `%pip install` line at the top.
+> Notebooks 03-04 still keep their original `%pip install` line at the top.
 > They will be migrated to `requirements.txt` in their own cleanup pass.
 
 ---
