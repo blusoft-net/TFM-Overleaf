@@ -64,13 +64,13 @@ Se aplica la siguiente secuencia de transformaciones.
 
 df\_clean = df{[}df{[}`BookingsCanceled'{]} == 0{]}
 
-\chapter{Resultado: 83.590 → 63.553 registros (20.037 eliminados, 24\%)}\label{resultado-83.590-63.553-registros-20.037-eliminados-24}
+\textit{Resultado: 83.590 \(\rightarrow\) 63.553 registros (20.037 eliminados, 24\,\%).}
 
 \textbf{Paso 2. Eliminación de estancias con cero noches.}
 
 df\_clean = df\_clean{[}(df\_clean{[}`PersonsNights'{]} \textgreater{} 0) \& (df\_clean{[}`RoomNights'{]} \textgreater{} 0){]}
 
-\chapter{Resultado: 63.553 → 63.551 registros (2 eliminados)}\label{resultado-63.553-63.551-registros-2-eliminados}
+\textit{Resultado: 63.553 \(\rightarrow\) 63.551 registros (2 eliminados).}
 
 \textbf{Paso 3. Eliminación de revenues negativos.}
 
@@ -258,7 +258,7 @@ SRNearElevator. SRAwayFromElevator. SRBathtub. SRShower.
 
 SRAccessibleRoom. SRLowFloor. SRMediumFloor. SRNoAlcoholInMiniBar
 
-\chapter{Cada una: 0/1 binaria}\label{cada-una-01-binaria}
+\textit{(Cada una de estas variables es binaria 0/1.)}
 
 Interpretación de solicitudes como proxies:
 
