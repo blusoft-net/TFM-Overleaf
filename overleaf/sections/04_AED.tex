@@ -2,7 +2,7 @@
 
 \section{Introducción y objetivos}
 
-El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 50 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento \cite{tukey1977}.
+El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 50 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento \cite{tukey1977,james2013}.
 
 Este capítulo aborda tres cuestiones operativas:
 
@@ -219,6 +219,13 @@ Se ejecuta PCA sobre los 50 valores normalizados los cuales retienen componentes
 
 Justificación: Retienen el 91,1\% de la varianza total; a partir de la componente 31 cada una aporta menos del 1\%.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{03_pca_variance}
+    \caption{Varianza explicada acumulada en función del número de componentes principales. La línea horizontal marca el umbral del 91\% retenido con 30 componentes; la pendiente se aplana visiblemente más allá de ese punto.}
+    \label{fig:pca_variance}
+\end{figure}
+
 \subsection{Gráfico de sedimentación e interpretabilidad}
 
 El gráfico de varianza explicada acumulada muestra el ``codo'' típico alrededor de PC15-20. Después de PC30, la curva se aplana casi horizontalmente, confirmando que los componentes posteriores aportan poco.
@@ -232,6 +239,15 @@ El gráfico de varianza explicada acumulada muestra el ``codo'' típico alrededo
 \textbf{PC3 (6.8\% varianza adicional):} Cargas altas en frequency\_score, y recency\_score. Interpretación: ``Eje de lealtad/recencia''.
 
 Esta estructura es interpretable y coherente con el dominio (monetaria, temporal, y lealtad). Sugiere que PCA no ha destruido la semántica.
+
+Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_clustering_projection} muestra la proyección 2D del dataset completo antes de aplicar cualquier algoritmo de \emph{clustering}, tanto vía PCA (componentes principales lineales) como vía UMAP (manifold no lineal \cite{vandermaaten2008}, en su variante para visualización exploratoria). En ambas proyecciones se observan zonas de alta densidad y regiones de menor concentración, lo que sugiere la existencia de estructura interna no aleatoria que el algoritmo de \emph{clustering} podrá capturar en el Capítulo~\ref{cap:metodologia}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{03_pre_clustering_projection}
+    \caption{Proyección 2D del dataset completo (n = 63.551) sin asignación de \emph{cluster}: PCA en el panel izquierdo, UMAP (\emph{n\_neighbors}=15, \emph{min\_dist}=0,1) en el derecho. Ambas proyecciones revelan estructura interna que justifica el uso posterior de \emph{clustering} no supervisado.}
+    \label{fig:pre_clustering_projection}
+\end{figure}
 
 \section{Validación de supuestos de K-means}
 

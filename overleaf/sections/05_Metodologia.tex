@@ -12,9 +12,9 @@ Se evalúan valores de k en el rango {[}3, 8{]} usando cuatro métricas compleme
 
 \textbf{Silhouette Score (Rousseeuw \cite{rousseeuw1987}).} Compacidad interna vs.~separación externa. Rango {[}-1, +1{]}, valores \textgreater{} 0.5 indican buena estructura.
 
-\textbf{Davies-Bouldin Index (Davies \&}** Bouldin, 1979).** Ratio intra-cluster vs.~inter-cluster. Rango {[}0, ∞), valores bajos mejores. DBI \textless{} 1.5 sugiere separación clara.
+\textbf{Davies-Bouldin Index} \cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Rango {[}0, ∞), valores bajos mejores. DBI \textless{} 1.5 sugiere separación clara.
 
-\textbf{Calinski-Harabasz Index (Caliński \&}** Harabasz, 1974).** Varianza \emph{between-cluster} / \emph{within-cluster}. Rango {[}0, ∞), valores altos son preferibles.
+\textbf{Calinski-Harabasz Index} \cite{calinski1974}. Varianza \emph{between-cluster} / \emph{within-cluster}. Rango {[}0, ∞), valores altos son preferibles.
 
 \textbf{Método del Codo (Elbow Method).} Plotear inercia (suma distancias cuadradas) vs.~k, buscar punto donde decrecimiento se ralentiza.
 
@@ -59,6 +59,15 @@ Se ejecutó K-means para k ∈ {[}3, 8{]} con configuración fija (random\_state
 
 \textbf{Tabla 5.1.} Métricas de \emph{clustering} para k ∈ {[}3, 8{]}. Valores en negrita indican resultado óptimo. ↑ = mayor es mejor, ↓ = menor es mejor.
 
+La Figura~\ref{fig:kmeans_selection} representa gráficamente las cuatro métricas de la Tabla~5.1 frente a $k$. La inflexión clara en el método del codo (Inercia), el mínimo de Davies-Bouldin y la combinación con un Calinski-Harabasz aún competitivo y un Silhouette muy próximo al máximo configuran visualmente el argumento de la sección anterior: $k=5$ es el punto que mejor balancea los cuatro criterios.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{03_kmeans_selection}
+    \caption{Selección del número óptimo de clusters mediante análisis multi-métrica de K-means para $k \in [3, 8]$. (a) Método del codo (Inercia), (b) Coeficiente de Silhouette, (c) Índice Davies-Bouldin, (d) Índice Calinski-Harabasz. El valor $k=5$ ofrece el mejor balance entre las cuatro métricas.}
+    \label{fig:kmeans_selection}
+\end{figure}
+
 \subsection{Justificación de k=5}
 
 La selección de k=5 se basa en consenso multi-objetivo.
@@ -76,6 +85,8 @@ La selección de k=5 se basa en consenso multi-objetivo.
 \textbf{Conclusión.} k=5 es punto de equilibrio óptimo entre calidad estadística, interpretabilidad, y practicidad operacional.
 
 \section{Algoritmo de \emph{clustering} seleccionado: K-means}\label{algoritmo-de-clustering-seleccionado-k-means}
+
+K-means \cite{macqueen1967} es el algoritmo de \emph{clustering} particional más utilizado en la práctica, tanto por su sencillez conceptual como por su eficiencia computacional sobre datasets de decenas de miles de muestras. La inicialización se realiza con la heurística \emph{k-means++} \cite{arthur2007}, que selecciona los centroides iniciales maximizando la distancia entre ellos para acelerar la convergencia y reducir la varianza entre ejecuciones con distintas semillas.
 
 \subsection{Configuración}
 
@@ -236,13 +247,23 @@ La solución de \emph{clustering} produjo los siguientes tamaños de segmento:
 
 \textbf{Tabla 5.2.} Distribución de clientes por segmento. La etiqueta corta refleja la dimensión más discriminante (canal o composición demográfica), mientras que el perfil descriptivo recoge la actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0.9\%) es típico en el turismo urbano.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{03_distribution_k5}
+    \caption{Distribución de clientes por segmento (k=5). Sobre cada barra se indica el conteo absoluto y el porcentaje sobre los 63.551 clientes del dataset.}
+    \label{fig:distribution_k5}
+\end{figure}
+
 \subsection{Visualización \emph{t-SNE} 2D}
 
 Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton \cite{vandermaaten2008}) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos de 50 dimensiones a 2D preservando la estructura local de similitudes.
 
-\textbf{{[}FIGURA 5.1: Insertar aquí 04\_tsne\_2d\_clusters.png{]}}
-
-\emph{Figura 5.1: Proyección t-SNE 2D de los clusters identificados (n=10.000 submuestra). Cada punto representa un cliente, coloreado según su cluster asignado. La visualización muestra (i) dominancia del Cluster 1 (verde, 55.1\% del dataset), (ii) compacidad del Cluster 2 (marrón, solo travelers), y (iii) dispersión del Cluster 4 (cian, large groups).}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{04_tsne_2d_clusters}
+    \caption{Proyección t-SNE 2D de los clusters identificados (n=10.000 submuestra). Cada punto representa un cliente, coloreado según su cluster asignado. La visualización muestra (i) dominancia del Cluster 1 (verde, 55,1\% del dataset), (ii) compacidad del Cluster 2 (marrón, \emph{solo travelers}), y (iii) dispersión del Cluster 4 (cian, \emph{large groups}).}
+    \label{fig:tsne_clusters}
+\end{figure}
 
 La Figura 5.1 revela varios patrones importantes:
 
@@ -260,6 +281,15 @@ La Figura 5.1 revela varios patrones importantes:
 \end{itemize}
 
 El solapamiento parcial observado es consistente con el valor moderado del Silhouette (0.181), reflejando que los clientes hoteleros no se segregan en categorías perfectamente aisladas, sino que forman distribuciones con cierta continuidad en el espacio comportamental.
+
+A modo complementario, la Figura~\ref{fig:clusters_k5_projection} muestra la misma asignación de \emph{cluster} proyectada sobre PCA y UMAP. La proyección lineal (PCA) y la no lineal (UMAP) se interpretan en conjunto: si un grupo es coherente en ambas, la estructura es robusta; si solo aparece en UMAP, puede estar alimentada por relaciones no lineales captadas por la reducción de variedad.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{03_clusters_k5_projection}
+    \caption{Proyección de los 63.551 clientes en PCA (izquierda) y UMAP (derecha) coloreados por su asignación de \emph{cluster} (k=5). Complementa la visualización t-SNE de la Figura~\ref{fig:tsne_clusters} mostrando la misma estructura desde dos enfoques de reducción dimensional.}
+    \label{fig:clusters_k5_projection}
+\end{figure}
 
 \subsection{Perfiles detallados por \emph{cluster}}\label{perfiles-detallados-por-cluster}
 
@@ -342,9 +372,12 @@ El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados con 
 
 Para visualizar los perfiles diferenciados de cada segmento, se construyó un mapa de calor con las características más discriminantes normalizadas (Figura 5.2). La intensidad de color revela patrones claros en tres categorías de variables: (i) scores de actividades proxy (CR, NS, GASTRO, OUT), (ii) tipo de viajero (solo, pareja, grupo, con niños), y (iii) \emph{special requests}.
 
-\textbf{{[}FIGURA 5.2: Insertar aquí 04\_cluster\_profiles\_heatmap.png{]}}
-
-\emph{Figura 5.2: Mapa de calor de perfiles normalizados por cluster. Los valores representan desviaciones estándar de la media (z-scores). Rojo indica valores por encima de la media, azul por debajo. Se observa clara separación por tipo de viajero y diferenciación moderada en scores de actividades.}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{04_cluster_profiles_heatmap}
+    \caption{Mapa de calor de perfiles normalizados por cluster. Los valores representan desviaciones estándar de la media (z-scores). Rojo indica valores por encima de la media, azul por debajo. Se observa clara separación por tipo de viajero y diferenciación moderada en scores de actividades.}
+    \label{fig:cluster_profiles_heatmap}
+\end{figure}
 
 \textbf{Hallazgos clave del análisis de perfiles:}
 
@@ -397,9 +430,12 @@ Ciertos \emph{special requests} actúan como indicadores efectivos:
 
 El análisis de prevalencia de \emph{special requests} (Figura 5.3) proporciona \emph{insights} adicionales sobre las preferencias latentes de cada segmento.
 
-\textbf{{[}FIGURA 5.3: Insertar aquí 04\_special\_requests\_heatmap.png{]}}
-
-\emph{Figura 5.3: Prevalencia (\%) de special requests por cluster. Los valores representan el porcentaje de clientes en cada cluster que solicitaron cada amenity. SRCrib destaca con 100\% en Cluster 3, actuando como identificador perfecto del segmento familiar.}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{04_special_requests_heatmap}
+    \caption{Prevalencia (\%) de \emph{special requests} por cluster. Los valores representan el porcentaje de clientes en cada cluster que solicitaron cada \emph{amenity}. SRCrib destaca con 100\% en el Cluster 3, actuando como identificador perfecto del segmento familiar.}
+    \label{fig:special_requests_heatmap}
+\end{figure}
 
 \textbf{Top findings:}
 
@@ -539,6 +575,15 @@ C4 - Large Groups & 0.165 & \textbf{0.428} & 0.311 & 0.333 & Group Social \\
 }
 
 \textbf{Tabla 5.3}: Scores medios de actividades proxy por \emph{cluster}. Valores en negrita indican el máximo por \emph{cluster}.
+
+La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~5.3 como gráficos radar, una vista que facilita identificar visualmente la actividad dominante y la diferenciación entre segmentos. Cada eje corresponde a una de las cuatro categorías proxy (CR, NS, GASTRO, OUT), y el área del polígono refleja el balance multidimensional del perfil.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{03_profiles_radar_k5}
+    \caption{Perfiles de actividad por segmento (k=5) representados como gráficos radar sobre las cuatro categorías proxy (CR, NS, GASTRO, OUT). Cada panel corresponde a un \emph{cluster}, con su tamaño absoluto y porcentaje sobre el dataset.}
+    \label{fig:profiles_radar_k5}
+\end{figure}
 
 \textbf{Interpretación:}
 

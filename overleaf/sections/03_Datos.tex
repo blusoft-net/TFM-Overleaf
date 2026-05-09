@@ -148,6 +148,15 @@ df\_clean{[}`TotalRevenue'{]} = df\_clean{[}`LodgingRevenue'{]} + df\_clean{[}`O
 
 \textbf{Conjunto de datos final validado:} 63.551 clientes, 34 variables (31 originales + 3 derivadas), y 0 datos faltantes \emph{(missings)} en características críticas.
 
+La Figura~\ref{fig:dist_post_cleaning} muestra las distribuciones univariadas de las variables principales tras aplicar el \emph{pipeline} de limpieza. Las variables monetarias y temporales presentan ahora distribuciones acotadas, sin colas extremas, y la composición de grupo (\emph{persons per room}) queda dentro del rango razonable para una habitación de hotel urbano.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{01_distributions_post_cleaning}
+    \caption{Distribuciones univariadas del conjunto de datos limpio: ADR, \emph{lead time}, \emph{room nights}, edad, \emph{persons per room}, \emph{lodging revenue} y composición por canal/segmento. La línea roja punteada en cada panel indica la mediana.}
+    \label{fig:dist_post_cleaning}
+\end{figure}
+
 \section{\emph{Feature Engineering.} Construcción de bloques interpretativos}
 
 Se transforman las 34 variables del conjunto datos limpio en \textbf{50 características} específicamente diseñadas para agrupamiento de preferencias de actividades. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación.
@@ -363,6 +372,15 @@ Interpretación: familias con niños o grupos en estancias largas, perfil orient
 \textbf{Variables auxiliares.} Algunas se derivan en el propio notebook 02 antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 − cancellation\_rate, no\_children = 1 − has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
 
 \textbf{Distribución de la categoría dominante} (post-cómputo, k=5): GASTRO 34.727 clientes (54,6\%), NS 23.293 (36,7\%), CR 3.223 (5,1\%), OUT 2.308 (3,6\%).
+
+La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro scores proxy sobre el conjunto completo de 63.551 clientes. Se observa que GASTRO tiene la mediana más alta (concentración en el rango 0,4--0,6), seguido de NS, mientras que CR y especialmente OUT presentan distribuciones muy sesgadas hacia cero, coherentes con la baja prevalencia de los perfiles cultural/relax y \emph{outdoor} en el contexto de un hotel urbano.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{02_proxy_scores_distribution}
+    \caption{Distribución de los cuatro scores del sistema proxy-actividad sobre los 63.551 clientes. Cada panel es un histograma con la mediana marcada en rojo: \emph{score\_CR} (Cultura/Relax), \emph{score\_NS} (Nightlife/Social), \emph{score\_GASTRO} (Gastronomía) y \emph{score\_OUT} (Outdoor/Aventura).}
+    \label{fig:proxy_scores}
+\end{figure}
 
 \section{Normalización y escalamiento (\emph{scaling})}
 
