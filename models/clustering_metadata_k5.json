@@ -1,70 +1,122 @@
 {
-  "timestamp": "2025-10-26T21:09:50.542019",
-  "algorithm": "K-means",
+  "timestamp": "2026-05-09T17:31:00.699163",
+  "selected_model": "KMeans",
   "k": 5,
   "random_seed": 42,
+  "pca_components": 30,
+  "pca_variance_retained": 0.9111325578896396,
   "n_samples": 63551,
   "n_features_original": 50,
-  "pca_components": 30,
-  "pca_variance_retained": 0.9111325578896394,
   "metrics": {
-    "silhouette": 0.18132413872078185,
-    "davies_bouldin": 1.8222007369688178,
-    "calinski_harabasz": 4862.377900775253,
-    "inertia": 2083701.2545506968,
-    "stability_ari": 0.9343677245338217,
-    "stability_interpretation": "alta"
+    "silhouette": 0.18125400733224514,
+    "davies_bouldin": 1.8221606019070393,
+    "calinski_harabasz": 4862.380309912655,
+    "stability_ari": 0.00010502801113515398
+  },
+  "segment_sizes": {
+    "0": 8149,
+    "1": 35038,
+    "2": 12445,
+    "3": 598,
+    "4": 7321
   },
   "segment_profiles": [
     {
       "cluster_id": 0,
       "n_clients": 8149,
       "pct_clients": 12.822772261648126,
-      "dominant": "GASTRO",
-      "score_CR": 0.07899368335461958,
-      "score_NS": 0.2579630499326813,
+      "score_CR": 0.1982032859210191,
+      "score_NS": 0.3923548901705731,
       "score_GASTRO": 0.37015925210677747,
-      "score_OUT": 0.21610957977449405
+      "score_OUT": 0.08591900002023772,
+      "dominant_activity": "NS"
     },
     {
       "cluster_id": 1,
       "n_clients": 35038,
       "pct_clients": 55.133672168809305,
-      "dominant": "GASTRO",
-      "score_CR": 0.14134413874622132,
-      "score_NS": 0.21945899273794775,
+      "score_CR": 0.31617808665364205,
+      "score_NS": 0.3166854557908556,
       "score_GASTRO": 0.5311458663867076,
-      "score_OUT": 0.11997375607882654
+      "score_OUT": 0.045558563016564115,
+      "dominant_activity": "GASTRO"
     },
     {
       "cluster_id": 2,
       "n_clients": 12445,
       "pct_clients": 19.58269736117449,
-      "dominant": "GASTRO",
-      "score_CR": 0.052476472534914165,
-      "score_NS": 0.21956680572463702,
+      "score_CR": 0.10744950599365369,
+      "score_NS": 0.38327842507030935,
       "score_GASTRO": 0.22844124402417215,
-      "score_OUT": 0.1862376637996601
+      "score_OUT": 0.022615946321640424,
+      "dominant_activity": "NS"
     },
     {
       "cluster_id": 3,
       "n_clients": 598,
       "pct_clients": 0.9409765385281113,
-      "dominant": "CR",
-      "score_CR": 0.4368989766563474,
-      "score_NS": 0.19611685987544109,
+      "score_CR": 0.22374040822991195,
+      "score_NS": 0.23670568561872912,
       "score_GASTRO": 0.43566904683469715,
-      "score_OUT": 0.42078423692980804
+      "score_OUT": 0.5188259989432269,
+      "dominant_activity": "OUT"
     },
     {
       "cluster_id": 4,
       "n_clients": 7321,
       "pct_clients": 11.519881669839972,
-      "dominant": "NS",
-      "score_CR": 0.08952098956438694,
-      "score_NS": 0.31742802773678264,
+      "score_CR": 0.16502520062868872,
+      "score_NS": 0.4284626417156127,
       "score_GASTRO": 0.3106829967371555,
-      "score_OUT": 0.28952447974872786
+      "score_OUT": 0.33345409540787724,
+      "dominant_activity": "NS"
+    }
+  ],
+  "recommendations": [
+    {
+      "cluster_id": 0,
+      "top1_category": "NS",
+      "top1_score": 0.3923548901705731,
+      "top2_category": "GASTRO",
+      "top2_score": 0.37015925210677747,
+      "top3_category": "CR",
+      "top3_score": 0.1982032859210191
+    },
+    {
+      "cluster_id": 1,
+      "top1_category": "GASTRO",
+      "top1_score": 0.5311458663867076,
+      "top2_category": "NS",
+      "top2_score": 0.3166854557908556,
+      "top3_category": "CR",
+      "top3_score": 0.31617808665364205
+    },
+    {
+      "cluster_id": 2,
+      "top1_category": "NS",
+      "top1_score": 0.38327842507030935,
+      "top2_category": "GASTRO",
+      "top2_score": 0.22844124402417215,
+      "top3_category": "CR",
+      "top3_score": 0.10744950599365369
+    },
+    {
+      "cluster_id": 3,
+      "top1_category": "OUT",
+      "top1_score": 0.5188259989432269,
+      "top2_category": "GASTRO",
+      "top2_score": 0.43566904683469715,
+      "top3_category": "NS",
+      "top3_score": 0.23670568561872912
+    },
+    {
+      "cluster_id": 4,
+      "top1_category": "NS",
+      "top1_score": 0.4284626417156127,
+      "top2_category": "OUT",
+      "top2_score": 0.33345409540787724,
+      "top3_category": "GASTRO",
+      "top3_score": 0.3106829967371555
     }
   ]
 }
