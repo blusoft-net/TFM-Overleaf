@@ -1,0 +1,426 @@
+\chapter{DATOS Y PREPARACIÓN}
+\label{ch:cap3}
+
+\section{3.1. Descripción del conjunto de datos}
+
+\subsection{3.1.1. Origen y características generales}
+
+Este trabajo utiliza el dataset agregado por cliente publicado por Nuno Antonio en Kaggle (1), una agregación a nivel de cliente del dataset original ``Hotel Booking Demand Dataset'' de Antonio et al.~(2019). La versión agregada reúne 83.590 clientes únicos de un hotel urbano de Lisboa, Portugal, correspondientes al período 2015-2018, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
+
+\textbf{Ventajas clave del conjunto de datos}
+
+Las solicitudes especiales se encuentran detalladas a diferencia de otros conjuntos de datos hoteleros públicos (e.j. Kaggle, UCI). Este conjunto de datos proporciona 13 tipos distintos de solicitudes especiales (habitación tranquila, cama king, cuna. etc.) que sirven como elemento crítico para construir proxies de preferencias de actividades.
+
+RFM nativo incluye métricas de recencia (DaysSinceLastStay). frecuencia (BookingsCheckedIn) y valor monetario (LodgingRevenue) calculadas históricamente, no variables binarias simplificadas.
+
+Datos transaccionales reales. registros de operaciones hoteleras reales. no encuestas. lo cual reduce sesgos de self-report.
+
+Tamaño suficiente. \textasciitilde83k clientes permiten análisis robusto de clustering con k \textgreater{} 100.
+
+\textbf{Limitaciones documentadas}
+
+Los datos se basan en un solo hotel; es decir, los resultados son específicos al contexto urbano portugués lo cual causa que la información sea no generalizable y sin validación en otras geografías o tipologías hoteleras.
+
+Los datos se recopilaron en el período pre-COVID, lo cual indica que los datos recopilados en 2015-2018 no reflejan los cambios post-pandemia en el comportamiento turístico.
+
+Sin datos de referencia (\emph{ground truth)} de las actividades realizadas por los clientes, ya que ningún cliente reportó explícitamente qué actividades realizó durante su estancia lo cual llevo a requirir el enfoque proxy.
+
+Sesgo de los canales. 82\% de las reservas fueron realizas a través de un agente de viajes u operador. Estos datos crean una subestimación del turismo actual independiente en linea.
+
+\subsection{3.1.2. Estructura del conjunto de datos original}\label{estructura-del-conjunto-de-datos-original}
+
+El dataset contiene 83.590 registros (filas, un cliente por fila) y 31 variables (columnas). Las variables se categorizan en tres grupos.
+
+\textbf{Demografía y perfil.} IDs anónimos (NameHash, DocIDHash), nacionalidad, edad, antigüedad del cliente (DaysSinceCreation).
+
+\textbf{Comportamiento de reserva.}
+
+Canal de distribución: Directo \emph{(Direct)}, Agencia de Viaje \emph{(Travel Agent)}, Corporativo \emph{(Corporate)}, Electronico \emph{(Electronic)}, Offline.
+
+Segmento de mercado: Ocio \emph{(Leisure)}, Corporativo \emph{(Corporate)}, Aerolineas \emph{(Airlines)}, Estancia de cortesía \emph{(Complementary)}.
+
+Tiempo de anticipación de la reserva (Lead time): días entre reserva y llegada.
+
+Número de cancelaciones y ausencias de los clientes (\emph{no-show)} históricos.
+
+\textbf{Composición de estancia.} Número de personas, número de noches, ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias (SRQuietRoom. SRKingSizeBed. SRCrib. etc.).
+
+\section{3.2. Limpieza y validación de datos}
+
+\subsection{3.2.1. Identificación de problemas de calidad}
+
+El conjunto de datos original presenta varios problemas comunes de datos operativos reales.
+
+\textbf{Registros con cancelaciones.} 20.039 registros (24,0\%) tienen BookingsCanceled \textgreater{} 0, indicando al menos una reserva cancelada en el histórico del cliente. Estos registros se excluyen para centrar la segmentación en el comportamiento \emph{in-stay} del cliente.
+
+\textbf{Estancias con cero noches.} 2 registros tienen PersonsNights == 0 o RoomNights == 0; se eliminan por ser físicamente imposibles.
+
+\textbf{Datos faltantes \emph{(missings)} limitados.} El conjunto de datos tiene cobertura excelente: 0 valores faltantes en variables críticas (RFM, solicitudes especiales, canal). Las categóricas Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown'.
+
+\subsection{3.2.2. Proceso \emph{(Pipeline)} de limpieza}\label{proceso-pipeline-de-limpieza}
+
+Se aplica la siguiente secuencia de transformaciones.
+
+\textbf{Paso 1. Exclusión de cancelaciones.}
+
+df\_clean = df{[}df{[}`BookingsCanceled'{]} == 0{]}
+
+\chapter{Resultado: 83.590 → 63.553 registros (20.037 eliminados, 24\%)}\label{resultado-83.590-63.553-registros-20.037-eliminados-24}
+
+\textbf{Paso 2. Eliminación de estancias con cero noches.}
+
+df\_clean = df\_clean{[}(df\_clean{[}`PersonsNights'{]} \textgreater{} 0) \& (df\_clean{[}`RoomNights'{]} \textgreater{} 0){]}
+
+\chapter{Resultado: 63.553 → 63.551 registros (2 eliminados)}\label{resultado-63.553-63.551-registros-2-eliminados}
+
+\textbf{Paso 3. Eliminación de revenues negativos.}
+
+Se filtran los registros con LodgingRevenue \textless{} 0 u OtherRevenue \textless{} 0 por considerarse errores de datos (no representan operaciones contables válidas en el ámbito hotelero estándar).
+
+\textbf{Paso 4. Capeo de valores fuera de rango extremos.}
+
+Se aplica capado (\emph{capping}) al percentil 99 a variables con distribuciones muy sesgadas y se imponen límites duros a dos variables derivadas con dominio acotado por el negocio.
+
+\begin{itemize}
+\tightlist
+\item
+  LodgingRevenue capped en €1.740 (percentil 99).
+\item
+  OtherRevenue capped en €473 (percentil 99).
+\item
+  AverageLeadTime capped en 365 días (límite duro: planificar con más de un año es atípico y suele indicar reservas corporativas o eventos especiales que distorsionan la métrica).
+\item
+  RoomNights capped al percentil 99 (8 noches): evita que estancias extraordinarias largas dominen el bloque temporal.
+\item
+  avg\_persons\_per\_room capped a 4 (límite duro): el cociente PersonsNights / RoomNights ocasionalmente produce valores anómalos cuando el campo PersonsNights está mal codificado; el techo a 4 personas/habitación corresponde al máximo razonable para una habitación estándar de hotel urbano.
+\end{itemize}
+
+\textbf{Paso 5. Imputación de categóricas faltantes.}
+
+Las variables Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown' para preservar el registro sin introducir sesgo numérico.
+
+\textbf{Paso 6. Variables derivadas.}
+
+Se crean tres variables nuevas a partir de las existentes.
+
+Tarifa Media Diaria \emph{(ADR)}:
+
+df\_clean{[}`adr'{]} = df\_clean{[}`LodgingRevenue'{]} / df\_clean{[}`RoomNights'{]}
+
+Personas por habitación:
+
+df\_clean{[}`avg\_persons\_per\_room'{]} = df\_clean{[}`PersonsNights'{]} / df\_clean{[}`RoomNights'{]}
+
+Ingreso total:
+
+df\_clean{[}`TotalRevenue'{]} = df\_clean{[}`LodgingRevenue'{]} + df\_clean{[}`OtherRevenue'{]}
+
+\subsection{3.2.3. Resultado de limpieza}\label{resultado-de-limpieza}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Paso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Acción}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Registros eliminados}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{N acumulado}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Inicio} & Dataset agregado por cliente & : & 83.590 \\
+\textbf{1. Cancelaciones} & BookingsCanceled \textgreater{} 0 & 20.037 (24,0\%) & 63.553 \\
+\textbf{2. Cero noches} & PersonsNights == 0 o RoomNights == 0 & 2 & 63.551 \\
+\textbf{3. Revenues negativos} & LodgingRevenue \textless{} 0 o OtherRevenue \textless{} 0 & 0 & 63.551 \\
+\textbf{4. Capeo P99 y límites duros} & LodgingRevenue, OtherRevenue, AverageLeadTime, RoomNights, avg\_persons\_per\_room & 0 (winsorización, no eliminación) & 63.551 \\
+\textbf{5. Imputaciones} & Nationality, DocIDHash, NameHash \textgreater{} `Unknown' & 0 & 63.551 \\
+\textbf{6. Variables derivadas} & TotalRevenue, adr, avg\_persons\_per\_room & 0 & \textbf{63.551} \\
+\end{longtable}
+}
+
+\textbf{Conjunto de datos final validado:} 63.551 clientes, 34 variables (31 originales + 3 derivadas), y 0 datos faltantes \emph{(missings)} en características críticas.
+
+\section{3.3. \emph{Feature Engineering.} Construcción de bloques interpretativos}
+
+Se transforman las 34 variables del conjunto datos limpio en \textbf{50 características} específicamente diseñadas para agrupamiento de preferencias de actividades. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación.
+
+\subsection{3.3.1. Bloque RFM adaptado a hotelería}
+
+Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con la misma utilidad \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)}, definida en el notebook 02. Esta elección produce \emph{scores} en {[}0, 1{]}, preserva la lectura como ``porcentaje respecto al máximo observado'' y mantiene la fórmula de combinación lineal del sistema proxy (§3.3.7) en una escala homogénea. Se valoraron transformaciones logarítmicas para variables muy sesgadas (frecuencia, \emph{length-of-stay}), pero el \emph{winsorizing} al P99 aplicado en §3.2 ya mitiga el efecto de cola larga: la mejora marginal no compensaba la pérdida de interpretabilidad.
+
+\textbf{Recencia (R).} Variable original DaysSinceLastStay. Los nuevos clientes (valor codificado como -1 en el dataset) se reasignan al valor centinela 9999 antes de normalizar, para que se sitúen en el extremo ``menos reciente'' del rango y se distingan claramente:
+
+recency\_score = normalize\_minmax(recency\_days)
+
+donde recency\_days = DaysSinceLastStay con -1 reemplazado por 9999. Rango resultante: {[}0, 1{]}, donde 0 = visitó recientemente y 1 = nunca volvió o cliente nuevo.
+
+Distribución observada: mediana = 528 días; media = 530 días. Clientes recientes (recency\_score \textless{} 0.3) representan aproximadamente el 15 \% de la base.
+
+\textbf{Indicador de cliente nuevo.} Como contrapartida del centinela anterior, se añade una variable binaria que captura sin ambigüedad la condición:
+
+is\_new\_customer = 1 si DaysSinceLastStay == -1, 0 en caso contrario.
+
+Es la cuarta \emph{feature} del bloque RFM y permite a K-means separar el subgrupo de clientes sin historial previo sin depender del valor centinela elegido.
+
+\textbf{Frecuencia (F).} Variable original BookingsCheckedIn:
+
+frequency\_score = normalize\_minmax(BookingsCheckedIn)
+
+Hallazgo crítico: 97.8 \% de los clientes tienen una sola estancia, reflejando baja lealtad a un hotel específico en el mercado urbano. Este patrón es típico del turismo urbano, donde el cambio entre hoteles es la norma (2).
+
+\textbf{Valor monetario (M).} Variable original LodgingRevenue (ya \emph{winsorized} al P99 en §3.2):
+
+monetary\_score = normalize\_minmax(LodgingRevenue)
+
+Adicionalmente, se calcula \texttt{adr\_score\ =\ normalize\_minmax(adr)}, que se reserva como entrada al \emph{score} GASTRO del sistema proxy (§3.3.7) y no entra en el bloque RFM para evitar redundancia con monetary\_score.
+
+Distribución de ADR: mediana = 108 €, media = 127 €, P95 = 242 €. Clientes \emph{premium} (ADR \textgreater{} 150 €) representan aproximadamente el 20 \%.
+
+\textbf{Antigüedad del cliente (variable auxiliar, no incluida en el bloque RFM).} Se calcula \texttt{customer\_lifetime\_score\ =\ normalize\_minmax(DaysSinceFirstStay\ con\ -1\ reemplazado\ por\ 0)}. Esta variable resume cuándo se vio al cliente por primera vez. Se utiliza para inspección manual de perfiles, pero no entra en el conjunto de \emph{features} del \emph{clustering}: el bloque RFM se compone únicamente de las cuatro variables anteriores (recency\_score, is\_new\_customer, frequency\_score, monetary\_score), tal como queda registrado en \texttt{data/processed/features\_metadata.json}.
+
+\subsection{3.3.2. Bloque temporal y composición}
+
+Sigue la misma convención: \texttt{normalize\_minmax} para variables continuas y categorización en \emph{bins} para variables que tienen una lectura natural por tramos.
+
+\textbf{Tiempo de anticipación \emph{(lead time)}.} Captura espontaneidad frente a planificación. Sobre la variable AverageLeadTime, ya capada a 365 días en §3.2:
+
+lead\_time\_score = normalize\_minmax(AverageLeadTime)
+
+donde 0 = última hora y 1 = planificador máximo (un año por delante). Adicionalmente se categoriza en cuatro tramos:
+
+lead\_time\_cat = pd.cut(AverageLeadTime, bins={[}0, 7, 30, 90, 365{]}, labels={[}`LastMinute', `ShortTerm', `MediumTerm', `LongTerm'{]}, include\_lowest=True)
+
+\emph{Lead time} bajo (\textless{} 7 días) sugiere reservas de último momento (potencial interés en vida nocturna y eventos). \emph{Lead time} alto (\textgreater{} 90 días) sugiere planificadores (potencialmente familias o turismo cultural).
+
+\textbf{Duración de la estancia (LOS).} Sobre RoomNights, ya \emph{winsorized} al P99 en §3.2:
+
+los\_score = normalize\_minmax(RoomNights)
+
+con categorización paralela:
+
+los\_cat = pd.cut(RoomNights, bins={[}0, 2, 5, 10, 100{]}, labels={[}`Short', `Medium', `Long', `Extended'{]}, include\_lowest=True)
+
+Mediana = 3 noches; media = 6.1 noches. La categorización alimenta las \emph{features} binarias \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long} que aparecen como entradas del sistema proxy (§3.3.7).
+
+\textbf{Personas por habitación.} Proxy de composición de grupo:
+
+persons\_per\_room\_score = normalize\_minmax(avg\_persons\_per\_room)
+
+donde \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} con techo duro de 4 personas/habitación (ver §3.2).
+
+\textbf{Tasa de cancelación derivada.} No es una \emph{feature} directa del \emph{bookings-level} sino una construcción del notebook 02 a partir de las dos columnas de booking outcome:
+
+cancellation\_rate = BookingsCanceled / (BookingsCheckedIn + BookingsCanceled)
+
+Se utiliza para alimentar el \emph{score} CR del sistema proxy mediante \texttt{low\_cancellation\ =\ 1\ -\ cancellation\_rate}. La fórmula con denominador agregado evita inflar el ratio cuando un cliente solo tiene una reserva.
+
+\subsection{3.3.3. Bloque de composición de grupo (binarios)}
+
+Se crean variables binarias para el tipo de viajero derivadas de PersonsNights vs.~RoomNights.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{is\_solo }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ avg\_persons\_per\_room }\OperatorTok{\textless{}} \FloatTok{1.2} \ControlFlowTok{else} \DecValTok{0}       \CommentTok{\# 19\% de clientes}
+\NormalTok{is\_couple }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if} \FloatTok{1.5} \OperatorTok{\textless{}}\NormalTok{ avg\_persons\_per\_room }\OperatorTok{\textless{}} \FloatTok{2.5} \ControlFlowTok{else} \DecValTok{0} \CommentTok{\# 55\% de clientes}
+\NormalTok{is\_group }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ avg\_persons\_per\_room }\OperatorTok{\textgreater{}} \FloatTok{2.5} \ControlFlowTok{else} \DecValTok{0}        \CommentTok{\# 24\% de clientes}
+\NormalTok{has\_children }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ SRCrib }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{else} \DecValTok{0}                    \CommentTok{\# 0.9\% de clientes}
+\end{Highlighting}
+\end{Shaded}
+
+Nota: estas categorías son mutuamente excluyentes para claridad; no obstante, un cliente puede caer entre límites.
+
+\subsection{3.3.4. Bloque de estacionalidad (omitido)}\label{bloque-de-estacionalidad-omitido}
+
+Originalmente este bloque preveía variables de estacionalidad (is\_peak\_summer, is\_shoulder, is\_low\_season, weekend\_night\_ratio). Sin embargo, el dataset agregado por cliente de Antonio et al.~(2019) no conserva la fecha de llegada ni el desglose de noches en fin de semana frente a entre semana, por lo que estas variables no son computables a partir de hotel\_cleaned.csv. La inclusión exigiría reagregar desde la versión booking-level del dataset, fuera del alcance del presente trabajo. El bloque queda omitido y la numeración mantiene la secuencia original (§3.3.5 sigue siendo solicitudes especiales).
+
+\subsection{3.3.5. Bloque de solicitudes especiales (13 variables)}\label{bloque-de-solicitudes-especiales-13-variables}
+
+Se usan directamente del conjunto de datos normalizados.
+
+SRQuietRoom. SRHighFloor. SRKingSizeBed. SRTwinBed. SRCrib.
+
+SRNearElevator. SRAwayFromElevator. SRBathtub. SRShower.
+
+SRAccessibleRoom. SRLowFloor. SRMediumFloor. SRNoAlcoholInMiniBar
+
+\chapter{Cada una: 0/1 binaria}\label{cada-una-01-binaria}
+
+Interpretación de solicitudes como proxies:
+
+SRQuietRoom (10.8\% clientes): asociado con búsqueda de tranquilidad (e.j. cultura, descanso).
+
+SRCrib (0.9\% clientes): indicador aproximadamente determinístico de una familia con niños.
+
+SRKingSizeBed (41.4\% parejas vs.~17.9\% otros): asociado con parejas románticas.
+
+SRHighFloor. SRAwayFromElevator: proxies de preferencia de vistas y reposo.
+
+\subsection{3.3.6. Bloque canal y mercado (one-hot encoding discretizado)}\label{bloque-canal-y-mercado-one-hot-encoding-discretizado}
+
+Se discretiza mediante puntajes continuos en lugar de \emph{``one-hot''} para evitar dimensionalidad excesiva.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{channel\_direct\_score }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ DistributionChannel }\OperatorTok{=} \StringTok{\textquotesingle{}Direct\textquotesingle{}} \ControlFlowTok{else} \DecValTok{0}
+\NormalTok{channel\_agent\_score }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ DistributionChannel }\KeywordTok{in}\NormalTok{ [}\StringTok{\textquotesingle{}Travel Agent\textquotesingle{}}\NormalTok{. }\StringTok{\textquotesingle{}Operator\textquotesingle{}}\NormalTok{] }\ControlFlowTok{else} \DecValTok{0}
+\NormalTok{channel\_corporate\_score }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ DistributionChannel }\OperatorTok{=} \StringTok{\textquotesingle{}Corporate\textquotesingle{}} \ControlFlowTok{else} \DecValTok{0}
+\NormalTok{channel\_online\_score }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ DistributionChannel }\OperatorTok{=} \StringTok{\textquotesingle{}Electronic\textquotesingle{}} \ControlFlowTok{else} \DecValTok{0}
+\NormalTok{segment\_leisure\_score }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ MarketSegment }\OperatorTok{=} \StringTok{\textquotesingle{}Leisure\textquotesingle{}} \ControlFlowTok{else} \DecValTok{0}
+\NormalTok{segment\_corporate\_score }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ MarketSegment }\OperatorTok{=} \StringTok{\textquotesingle{}Corporate\textquotesingle{}} \ControlFlowTok{else} \DecValTok{0}
+\NormalTok{segment\_others\_score }\OperatorTok{=} \DecValTok{1} \ControlFlowTok{if}\NormalTok{ MarketSegment }\KeywordTok{in}\NormalTok{ [}\StringTok{\textquotesingle{}Airlines\textquotesingle{}}\NormalTok{. }\StringTok{\textquotesingle{}Complementary\textquotesingle{}}\NormalTok{] }\ControlFlowTok{else} \DecValTok{0}
+\end{Highlighting}
+\end{Shaded}
+
+Distribución de canales. Agente de Viaje (\emph{Travel Agent}) 82\%. Directo \emph{(Direct)} 13\%. Corporativo \emph{(Corporate)} 3\%. Electronico \emph{(Electronic)} 2\%.
+
+\textbf{Mapeo de Nationality a regiones agregadas.}
+
+La columna Nationality del dataset contiene códigos ISO-3 (PRT, ESP, USA, etc.) y presenta una distribución de cola muy larga: cientos de países con muy pocos clientes cada uno. Para que el bloque sea informativo en \emph{clustering} sin generar ruido por \emph{one-hot} extremo, se agregan los países en nueve regiones geográficas. El mapeo está hardcoded en el notebook 02 (ver \texttt{notebook/02\_feature\_engineering.ipynb}):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Southern\_Europe}: PRT, ESP, ITA.
+\item
+  \textbf{Western\_Europe}: FRA, BEL, NLD.
+\item
+  \textbf{Central\_Europe}: DEU, AUT, CHE.
+\item
+  \textbf{Northern\_Europe}: GBR, IRL, DNK.
+\item
+  \textbf{Eastern\_Europe}: RUS, UKR.
+\item
+  \textbf{North\_America}: USA, CAN.
+\item
+  \textbf{Latin\_America}: MEX, BRA, ARG.
+\item
+  \textbf{East\_Asia}: CHN, JPN, KOR.
+\item
+  \textbf{Other}: cualquier nacionalidad que no aparezca en las listas anteriores (incluye África, Oriente Medio, Oceanía y resto del mundo).
+\end{itemize}
+
+El mapeo se aplica con \texttt{df{[}\textquotesingle{}Nationality\textquotesingle{}{]}.map(region\_map).fillna(\textquotesingle{}Other\textquotesingle{})} y posteriormente se hace \emph{one-hot encoding} sobre la nueva columna \texttt{region}, generando 9 dummies que se incorporan al bloque de features.
+
+\subsection{3.3.7. Sistema proxy-actividad. Mapeo de características a categorías}
+
+Este es el elemento más innovador y frágil del enfoque. Se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades (3). Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02.
+
+\textbf{Cultura \& Relajación (CR).}
+
+score\_CR = normalize(
++1.0 × SRQuietRoom
++0.6 × SRHighFloor \# vistas, tranquilidad
++0.5 × lead\_time\_score \# alta antelación, planificadores
++0.4 × los\_medium \# estancias medias (3-5 noches)
++0.4 × is\_couple \# parejas, perfil cultural típico
++0.3 × low\_cancellation \# 1 − cancellation\_rate, comprometidos
+)
+
+Interpretación: cliente que reserva con antelación una estancia de varias noches en habitación tranquila, en pareja y sin historial de cancelaciones, plausiblemente orientado a turismo cultural pausado.
+
+\textbf{Vida nocturna (\emph{Nightlife}) \& Social (NS).}
+
+score\_NS = normalize(
++1.0 × los\_short \# estancias cortas (1-2 noches)
++0.8 × lead\_lastminute \# reserva a última hora
++0.7 × SRTwinBed \# camas separadas, grupos de amigos
++0.6 × is\_group \# \textgreater2.5 personas/habitación
++0.5 × no\_children \# 1 − has\_children
++0.4 × adr\_below\_median \# ADR por debajo de la mediana
+)
+
+Interpretación: estancia corta a última hora en grupo, sin niños, con ADR por debajo de la mediana sugiere ocio nocturno y espontaneidad.
+
+\textbf{Gastronomía (GASTRO).}
+
+score\_GASTRO = normalize(
++1.0 × adr\_score \# ADR alto, capacidad de pago
++0.8 × is\_couple \# perfil gastronómico típico
++0.7 × SRKingSizeBed \# cama king, parejas románticas
++0.6 × los\_medium \# tiempo para explorar restaurantes
++0.5 × lead\_time\_score \# planifican reservas
++0.4 × frequency\_score \# repeat customers
+)
+
+Interpretación: parejas con capacidad de pago, estancia media planificada, posiblemente repeat customers que conocen la oferta gastronómica local.
+
+\textbf{Actividades al aire libre \& Aventura (OUT).}
+
+score\_OUT = normalize(
++1.0 × has\_children \# SRCrib, discriminante casi perfecto
++0.8 × los\_long \# estancias largas (6+ noches)
++0.7 × is\_group
++0.6 × persons\_per\_room\_score \# familias numerosas
++0.4 × frequency\_score
+)
+
+Interpretación: familias con niños o grupos en estancias largas, perfil orientado a ocio familiar y al aire libre.
+
+\textbf{Variables auxiliares.} Algunas se derivan en el propio notebook 02 antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 − cancellation\_rate, no\_children = 1 − has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
+
+\textbf{Distribución de la categoría dominante} (post-cómputo, k=5): GASTRO 34.727 clientes (54,6\%), NS 23.293 (36,7\%), CR 3.223 (5,1\%), OUT 2.308 (3,6\%).
+
+\section{3.4. Normalización y escalamiento (\emph{scaling})}
+
+Previo al agrupamiento \emph{(clustering)} se aplican transformaciones de escala.
+
+\textbf{StandardScaler (z-score normalization).}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ sklearn.preprocessing }\ImportTok{import}\NormalTok{ StandardScaler}
+\NormalTok{scaler }\OperatorTok{=}\NormalTok{ StandardScaler()}
+\NormalTok{X\_scaled }\OperatorTok{=}\NormalTok{ scaler.fit\_transform(X\_raw)}
+\CommentTok{\# Resultado: media = 0. std = 1 para cada feature}
+\end{Highlighting}
+\end{Shaded}
+
+Justificación: K-means es sensible a escala. Por ejemplo, variables con rango {[}0. 1000{]} dominan sobre variables {[}0. 1{]}. Sin embargo, StandardScaler iguala la contribución.
+
+La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.551 × 50), es la matriz que entra al notebook 03. La reducción dimensional con \textbf{PCA(30)} se realiza dentro del \emph{pipeline} de \emph{clustering} (notebook 03), no aquí: pertenece a la decisión de modelo, no al preprocesamiento de datos. Su análisis exploratorio se encuentra en §4.5 (varianza explicada acumulada y elección de 30 componentes) y su integración en el \emph{pipeline} final en §5.3 (configuración de K-means) y §5.8 (snippet del \emph{pipeline} completo).
+
+\section{3.5. Resumen del capítulo. De 83k clientes a features listas para clustering}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Etapa}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Acción}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Resultado}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Input} & Dataset agregado por cliente (Antonio, Kaggle) & 83.590 registros \\
+\textbf{Limpieza} & Exclusión de cancelaciones, cero noches, capping P99 & 63.551 registros (76\% retención) \\
+\textbf{Feature engineering} & RFM + Temporal + Composición + Solicitudes + Canal + Proxy & 50 características \\
+\textbf{Normalización} & StandardScaler (z-score) & 63.551 × 50 matriz \\
+\textbf{Reducción dimensional} & PCA (Notebook 03) & 91,1\% varianza con 30 componentes \\
+\end{longtable}
+}
+
+\textbf{REFERENCIAS DEL CAPÍTULO 3}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  Antonio, N., de Almeida, A., \& Nunes, L. (2019). Hotel booking demand datasets. Data in Brief, 22, 41--49. \url{https://doi.org/10.1016/j.dib.2018.11.126}
+\item
+  Cohen, S. A., Prayag, G., \& Moital, M. (2014). Consumer behaviour in tourism. Concepts, influences and behaviours. Current Issues in Tourism, 17(10), 872-909.
+\end{enumerate}

@@ -1,0 +1,402 @@
+% ============================================================
+% TFM: Métodos de aprendizaje automático para la recomendación
+%      de actividades en la industria hostelera
+% Autor: Andrea Barbato — ETSII, Universidad de Sevilla
+%
+% Estado de verificación:
+%   [OK]      = DOI comprobado en línea
+%   [LIBRO]   = libro físico verificado
+%   [CONF]    = actas de congreso verificadas
+%   [MISC]    = recurso web/dataset verificado
+% ============================================================
+
+% ── BLOQUE 1: DATASET ───────────────────────────────────────
+
+% [MISC] Dataset propietario Lisboa — Nuno Antonio (Kaggle, 2020)
+@misc{antonio2020kaggle,
+  author = {Antonio, Nuno},
+  title  = {A hotel's customers dataset},
+  year   = {2020},
+  url    = {https://www.kaggle.com/datasets/nantonio/a-hotels-customers-dataset},
+  note   = {Dataset de clientes de un hotel urbano en Lisboa (2015--2018).
+            Accedido en junio de 2025}
+}
+
+% [OK] Dataset público de referencia (Data in Brief, 2019)
+@article{antonio2019,
+  author  = {Antonio, Nuno and de Almeida, Ana and Nunes, Luis},
+  title   = {Hotel booking demand datasets},
+  journal = {Data in Brief},
+  volume  = {22},
+  pages   = {41--49},
+  year    = {2019},
+  doi     = {10.1016/j.dib.2018.11.126}
+}
+
+% ── BLOQUE 2: SEGMENTACIÓN TURÍSTICA — CLÁSICOS ─────────────
+
+% [OK] Plog (1974) — modelo alocéntrico/psicocéntrico
+@article{plog1974,
+  author  = {Plog, Stanley C.},
+  title   = {Why destination areas rise and fall in popularity},
+  journal = {The Cornell Hotel and Restaurant Administration Quarterly},
+  volume  = {14},
+  number  = {4},
+  pages   = {55--58},
+  year    = {1974},
+  doi     = {10.1177/001088047401400409}
+}
+
+% [OK] Cohen (1972)
+@article{cohen1972,
+  author  = {Cohen, Erik},
+  title   = {Toward a Sociology of International Tourism},
+  journal = {Social Research},
+  volume  = {39},
+  number  = {1},
+  pages   = {164--182},
+  year    = {1972}
+}
+
+% [OK] Cohen (1979)
+@article{cohen1979,
+  author  = {Cohen, Erik},
+  title   = {A Phenomenology of Tourist Experiences},
+  journal = {Sociology},
+  volume  = {13},
+  number  = {2},
+  pages   = {179--201},
+  year    = {1979},
+  doi     = {10.1177/003803857901300203}
+}
+
+% [OK] Cohen, Prayag y Moital (2014) — comportamiento consumidor en turismo
+@article{cohen2014,
+  author  = {Cohen, Scott A. and Prayag, Girish and Moital, Miguel},
+  title   = {Consumer behaviour in tourism: {C}oncepts, influences
+             and behaviours},
+  journal = {Current Issues in Tourism},
+  volume  = {17},
+  number  = {10},
+  pages   = {872--909},
+  year    = {2014},
+  doi     = {10.1080/13683500.2013.868412}
+}
+
+% [OK] Dolnicar (2002) — revisión segmentación data-driven en turismo
+@article{dolnicar2002,
+  author  = {Dolnicar, Sara},
+  title   = {A Review of Data-Driven Market Segmentation in Tourism},
+  journal = {Journal of Travel \& Tourism Marketing},
+  volume  = {12},
+  number  = {1},
+  pages   = {1--22},
+  year    = {2002},
+  doi     = {10.1300/J073v12n01_01}
+}
+
+% [OK] Dolnicar (2008) — capítulo en libro
+@incollection{dolnicar2008,
+  author    = {Dolnicar, Sara},
+  title     = {Market segmentation in tourism},
+  booktitle = {Tourism Management: {A}nalysis, {B}ehaviour and {S}trategy},
+  editor    = {Woodside, Arch G. and Martin, Drew},
+  pages     = {129--150},
+  publisher = {CAB International},
+  address   = {Cambridge},
+  year      = {2008}
+}
+
+% [OK] Dolnicar y Grün (2008) — crítica del factor-cluster segmentation
+@article{dolnicarGrun2008,
+  author  = {Dolnicar, Sara and Gr{\"u}n, Bettina},
+  title   = {Challenging ``{F}actor--{C}luster Segmentation''},
+  journal = {Journal of Travel Research},
+  volume  = {47},
+  number  = {1},
+  pages   = {63--71},
+  year    = {2008},
+  doi     = {10.1177/0047287508318910}
+}
+
+% [OK] Frochot y Morrison (2000) — benefit segmentation en turismo
+@article{frochot2000,
+  author  = {Frochot, Isabelle and Morrison, Alastair M.},
+  title   = {Benefit segmentation: {A} review of its applications
+             to travel and tourism research},
+  journal = {Journal of Travel \& Tourism Marketing},
+  volume  = {9},
+  number  = {4},
+  pages   = {21--45},
+  year    = {2000},
+  doi     = {10.1300/J073v09n04_02}
+}
+
+% [OK] Kastenholz, Davis y Paul (1999) — segmentación turismo rural Portugal
+@article{kastenholz1999,
+  author  = {Kastenholz, Elisabeth and Davis, Duane and Paul, Gordon},
+  title   = {Segmenting Tourism in Rural Areas: {T}he Case of {N}orth
+             and {C}entral {P}ortugal},
+  journal = {Journal of Travel Research},
+  volume  = {37},
+  number  = {4},
+  pages   = {353--363},
+  year    = {1999},
+  doi     = {10.1177/004728759903700405}
+}
+
+% ── BLOQUE 3: ALGORITMOS DE CLUSTERING ──────────────────────
+
+% [OK] MacQueen (1967) — K-means
+@inproceedings{macqueen1967,
+  author    = {MacQueen, James B.},
+  title     = {Some Methods for Classification and Analysis
+               of Multivariate Observations},
+  booktitle = {Proceedings of the 5th Berkeley Symposium on
+               Mathematical Statistics and Probability},
+  volume    = {1},
+  pages     = {281--297},
+  year      = {1967},
+  publisher = {University of California Press},
+  address   = {Berkeley, CA},
+  url       = {https://projecteuclid.org/euclid.bsmsp/1200512992}
+}
+
+% [OK] Arthur y Vassilvitskii (2007) — k-means++
+@inproceedings{arthur2007,
+  author    = {Arthur, David and Vassilvitskii, Sergei},
+  title     = {k-means++: {T}he advantages of careful seeding},
+  booktitle = {Proceedings of the Eighteenth Annual {ACM-SIAM}
+               Symposium on Discrete Algorithms ({SODA} 2007)},
+  pages     = {1027--1035},
+  year      = {2007},
+  publisher = {Society for Industrial and Applied Mathematics},
+  address   = {Philadelphia, PA}
+}
+
+% [OK] McInnes et al. (2017) — HDBSCAN
+@article{mcinnes2017,
+  author  = {McInnes, Leland and Healy, John and Astels, Steve},
+  title   = {hdbscan: {H}ierarchical Density Based Clustering},
+  journal = {Journal of Open Source Software},
+  volume  = {2},
+  number  = {11},
+  pages   = {205},
+  year    = {2017},
+  doi     = {10.21105/joss.00205}
+}
+
+% [OK] Reynolds (2009) — Gaussian Mixture Models
+@incollection{reynolds2009,
+  author    = {Reynolds, Douglas A.},
+  title     = {Gaussian Mixture Models},
+  booktitle = {Encyclopedia of Biometrics},
+  editor    = {Li, Stan Z. and Jain, Anil},
+  pages     = {659--663},
+  publisher = {Springer},
+  address   = {Boston, MA},
+  year      = {2009},
+  doi       = {10.1007/978-0-387-73003-5_196}
+}
+
+% [OK] Jain (2010) — 50 años de K-means
+@article{jain2010,
+  author  = {Jain, Anil K.},
+  title   = {Data clustering: 50 years beyond {K}-means},
+  journal = {Pattern Recognition Letters},
+  volume  = {31},
+  number  = {8},
+  pages   = {651--666},
+  year    = {2010},
+  doi     = {10.1016/j.patrec.2009.09.011}
+}
+
+% ── BLOQUE 4: MÉTRICAS DE VALIDACIÓN ────────────────────────
+
+% [OK] Rousseeuw (1987) — Silhouette
+@article{rousseeuw1987,
+  author  = {Rousseeuw, Peter J.},
+  title   = {Silhouettes: {A} graphical aid to the interpretation
+             and validation of cluster analysis},
+  journal = {Journal of Computational and Applied Mathematics},
+  volume  = {20},
+  pages   = {53--65},
+  year    = {1987},
+  doi     = {10.1016/0377-0427(87)90125-7}
+}
+
+% [OK] Davies y Bouldin (1979) — Davies-Bouldin Index
+@article{davies1979,
+  author  = {Davies, David L. and Bouldin, Donald W.},
+  title   = {A Cluster Separation Measure},
+  journal = {IEEE Transactions on Pattern Analysis
+             and Machine Intelligence},
+  volume  = {1},
+  number  = {2},
+  pages   = {224--227},
+  year    = {1979},
+  doi     = {10.1109/TPAMI.1979.4766909}
+}
+
+% [OK] Calinski y Harabasz (1974) — Variance Ratio Criterion
+@article{calinski1974,
+  author  = {Cali{\'n}ski, Tadeusz and Harabasz, Joachim},
+  title   = {A dendrite method for cluster analysis},
+  journal = {Communications in Statistics},
+  volume  = {3},
+  number  = {1},
+  pages   = {1--27},
+  year    = {1974},
+  doi     = {10.1080/03610927408827101}
+}
+
+% [OK] Hubert y Arabie (1985) — Adjusted Rand Index
+@article{hubert1985,
+  author  = {Hubert, Lawrence and Arabie, Phipps},
+  title   = {Comparing partitions},
+  journal = {Journal of Classification},
+  volume  = {2},
+  number  = {1},
+  pages   = {193--218},
+  year    = {1985},
+  doi     = {10.1007/BF01908075}
+}
+
+% [OK] Hennig (2007) — estabilidad por bootstrap / ARI
+@article{hennig2007,
+  author  = {Hennig, Christian},
+  title   = {Cluster-wise assessment of cluster stability},
+  journal = {Computational Statistics \& Data Analysis},
+  volume  = {52},
+  number  = {1},
+  pages   = {258--271},
+  year    = {2007},
+  doi     = {10.1016/j.csda.2006.11.025}
+}
+
+% [OK] Van der Maaten y Hinton (2008) — t-SNE
+@article{vandermaaten2008,
+  author  = {van der Maaten, Laurens and Hinton, Geoffrey},
+  title   = {Visualizing Data using t-{SNE}},
+  journal = {Journal of Machine Learning Research},
+  volume  = {9},
+  number  = {86},
+  pages   = {2579--2605},
+  year    = {2008},
+  url     = {https://jmlr.org/papers/v9/vandermaaten08a.html}
+}
+
+% ── BLOQUE 5: RFM Y ANÁLISIS EXPLORATORIO ───────────────────
+
+% [LIBRO] Hughes (1994) — marco RFM
+@book{hughes1994,
+  author    = {Hughes, Arthur Middleton},
+  title     = {Strategic Database Marketing},
+  publisher = {Probus Publishing},
+  address   = {Chicago, IL},
+  year      = {1994}
+}
+
+% [LIBRO] Tukey (1977) — Exploratory Data Analysis
+@book{tukey1977,
+  author    = {Tukey, John W.},
+  title     = {Exploratory Data Analysis},
+  publisher = {Addison-Wesley},
+  address   = {Reading, MA},
+  year      = {1977}
+}
+
+% [LIBRO] James et al. (2013) — Introduction to Statistical Learning
+@book{james2013,
+  author    = {James, Gareth and Witten, Daniela
+               and Hastie, Trevor and Tibshirani, Robert},
+  title     = {An Introduction to Statistical Learning},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2013},
+  doi       = {10.1007/978-1-4614-7138-7}
+}
+
+% [OK] Breiman (2001) — Statistical Modeling: The Two Cultures
+@article{breiman2001,
+  author  = {Breiman, Leo},
+  title   = {Statistical Modeling: {T}he Two Cultures},
+  journal = {Statistical Science},
+  volume  = {16},
+  number  = {3},
+  pages   = {199--215},
+  year    = {2001},
+  doi     = {10.1214/ss/1009213726}
+}
+
+% ── BLOQUE 6: ESTUDIOS APLICADOS ────────────────────────────
+
+% [OK] Aparicio Castillo et al. (2022) — Burgos, 5.294 encuestas
+@article{aparicio2022,
+  author  = {Aparicio Castillo, Santiago
+             and Basurto Hornillos, Nu{\~n}o
+             and Arranz Val, Pablo
+             and Ant{\'o}n Mara{\~n}a, Paula
+             and Herrero Cos{\'i}o, Ana},
+  title   = {Machine Learning to Predict Recommendation
+             by Tourists in a {S}panish Province},
+  journal = {International Journal of Information Technology
+             \& Decision Making},
+  volume  = {21},
+  number  = {4},
+  pages   = {1297--1320},
+  year    = {2022},
+  doi     = {10.1142/S021962202250016X}
+}
+
+% [OK] Sancho Núñez et al. (2024) — revisión sistemática ML en turismo
+@article{nunez2024,
+  author  = {Sancho N{\'u}{\~n}ez, Jos{\'e} Carlos
+             and G{\'o}mez-Pulido, Juan A.
+             and Robina Ram{\'i}rez, Rafael},
+  title   = {Machine learning applied to tourism: {A} systematic review},
+  journal = {{WIREs} Data Mining and Knowledge Discovery},
+  volume  = {14},
+  number  = {5},
+  pages   = {e1549},
+  year    = {2024},
+  doi     = {10.1002/widm.1549}
+}
+
+% [OK] Kongpeng y Hanskunatai (2024) — recomendación de destinos, Tailandia
+@inproceedings{kongpeng2024,
+  author    = {Kongpeng, Sumitra and Hanskunatai, Anantaporn},
+  title     = {Tourist Destination Recommendation System
+               based on Machine Learning},
+  booktitle = {Proceedings of the 2024 9th International Conference
+               on Big Data and Computing ({ICBDC} 2024)},
+  pages     = {58--67},
+  year      = {2024},
+  publisher = {ACM},
+  address   = {Bangkok, Thailand},
+  doi       = {10.1145/3695220.3695229}
+}
+
+% [OK] Alsahafi, Mehmood y Alqahtany (2025)
+@article{alsahafi2025,
+  author  = {Alsahafi, Raniah and Mehmood, Rashid and Alqahtany, Saad},
+  title   = {A Machine Learning-Based Analysis of Tourism Recommendation
+             Systems: {H}olistic Parameter Discovery and Insights},
+  journal = {International Journal of Advanced Computer Science
+             and Applications ({IJACSA})},
+  volume  = {16},
+  number  = {1},
+  pages   = {1369--1379},
+  year    = {2025},
+  url     = {https://www.thesai.org/Publications/ViewPaper?Volume=16&Issue=1&Code=IJACSA&SerialNo=146}
+}
+
+% ── BLOQUE 7: INSTITUCIONAL ──────────────────────────────────
+
+@misc{webETSII,
+  author = {{Universidad de Sevilla}},
+  title  = {Escuela T{\'e}cnica Superior de Ingenier{\'i}a Inform{\'a}tica},
+  year   = {2024},
+  url    = {https://www.informatica.us.es},
+  note   = {Recurso web. Accedido en mayo de 2025}
+}
