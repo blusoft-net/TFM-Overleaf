@@ -4,7 +4,7 @@
 
 \subsection{Origen y características generales}
 
-Este trabajo utiliza el dataset agregado por cliente publicado por Nuno Antonio en Kaggle (1), una agregación a nivel de cliente del dataset original ``Hotel Booking Demand Dataset'' de Antonio et al.~(2019). La versión agregada reúne 83.590 clientes únicos de un hotel urbano de Lisboa, Portugal, correspondientes al período 2015-2018, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
+Este trabajo utiliza el dataset agregado por cliente publicado por Nuno Antonio en Kaggle \cite{antonio2019}, una agregación a nivel de cliente del dataset original ``Hotel Booking Demand Dataset'' de Antonio et al.~(2019). La versión agregada reúne 83.590 clientes únicos de un hotel urbano de Lisboa, Portugal, correspondientes al período 2015-2018, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
 
 \textbf{Ventajas clave del conjunto de datos}
 
@@ -174,7 +174,7 @@ Es la cuarta \emph{feature} del bloque RFM y permite a K-means separar el subgru
 
 frequency\_score = normalize\_minmax(BookingsCheckedIn)
 
-Hallazgo crítico: 97.8 \% de los clientes tienen una sola estancia, reflejando baja lealtad a un hotel específico en el mercado urbano. Este patrón es típico del turismo urbano, donde el cambio entre hoteles es la norma (2).
+Hallazgo crítico: 97.8 \% de los clientes tienen una sola estancia, reflejando baja lealtad a un hotel específico en el mercado urbano. Este patrón es típico del turismo urbano, donde el cambio entre hoteles es la norma \cite{antonio2019}.
 
 \textbf{Valor monetario (M).} Variable original LodgingRevenue (ya \emph{winsorized} al P99 en §3.2):
 
@@ -307,7 +307,7 @@ El mapeo se aplica con \texttt{df{[}\textquotesingle{}Nationality\textquotesingl
 
 \subsection{Sistema proxy-actividad. Mapeo de características a categorías}
 
-Este es el elemento más innovador y frágil del enfoque. Se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades (3). Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02.
+Este es el elemento más innovador y frágil del enfoque. Se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades \cite{cohen2014}. Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02.
 
 \textbf{Cultura \& Relajación (CR).}
 
@@ -407,13 +407,3 @@ La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.
 \textbf{Reducción dimensional} & PCA (Notebook 03) & 91,1\% varianza con 30 componentes \\
 \end{longtable}
 }
-
-\textbf{REFERENCIAS DEL CAPÍTULO 3}
-
-\begin{enumerate}
-\def\labelenumi{(\arabic{enumi})}
-\item
-  Antonio, N., de Almeida, A., \& Nunes, L. (2019). Hotel booking demand datasets. Data in Brief, 22, 41--49. \url{https://doi.org/10.1016/j.dib.2018.11.126}
-\item
-  Cohen, S. A., Prayag, G., \& Moital, M. (2014). Consumer behaviour in tourism. Concepts, influences and behaviours. Current Issues in Tourism, 17(10), 872-909.
-\end{enumerate}

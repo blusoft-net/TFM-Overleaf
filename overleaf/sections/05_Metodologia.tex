@@ -2,7 +2,7 @@
 
 \section{Introducción}
 
-Este capítulo documenta el proceso de selección del algoritmo de \emph{clustering}, determinación del número óptimo de clusters (k), y validación de la robustez de la solución. El objetivo es identificar segmentos naturales en los datos que sean interpretables, estables y accionables para decisiones de marketing hotelero (1).
+Este capítulo documenta el proceso de selección del algoritmo de \emph{clustering}, determinación del número óptimo de clusters (k), y validación de la robustez de la solución. El objetivo es identificar segmentos naturales en los datos que sean interpretables, estables y accionables para decisiones de marketing hotelero \cite{dolnicarGrun2008}.
 
 \section{Selección de k mediante análisis multi-objetivo}
 
@@ -10,7 +10,7 @@ Este capítulo documenta el proceso de selección del algoritmo de \emph{cluster
 
 Se evalúan valores de k en el rango {[}3, 8{]} usando cuatro métricas complementarias. Cada métrica captura un aspecto distinto de calidad de \emph{clustering}.
 
-\textbf{Silhouette Score (Rousseeuw, 1987).} Compacidad interna vs.~separación externa. Rango {[}-1, +1{]}, valores \textgreater{} 0.5 indican buena estructura.
+\textbf{Silhouette Score (Rousseeuw \cite{rousseeuw1987}).} Compacidad interna vs.~separación externa. Rango {[}-1, +1{]}, valores \textgreater{} 0.5 indican buena estructura.
 
 \textbf{Davies-Bouldin Index (Davies \&}** Bouldin, 1979).** Ratio intra-cluster vs.~inter-cluster. Rango {[}0, ∞), valores bajos mejores. DBI \textless{} 1.5 sugiere separación clara.
 
@@ -97,9 +97,9 @@ kmeans_final.fit(X_pca)
 labels = kmeans_final.predict(X_pca)
 \end{lstlisting}
 
-\textbf{Justificación de hiperparámetros (2).}
+\textbf{Justificación de hiperparámetros \cite{arthur2007}.}
 
-\textbf{init=`k-means++':} Inicialización inteligente que distribuye centroides iniciales maximizando distancia. Mejora la convergencia significativamente vs.~inicialización aleatoria (Arthur \& Vassilvitskii, 2007).
+\textbf{init=`k-means++':} Inicialización inteligente que distribuye centroides iniciales maximizando distancia. Mejora la convergencia significativamente vs.~inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
 
 \textbf{n\_init=20:} Ejecuta K-means 20 veces con semillas diferentes, y se selecciona la mejor. Mitigamos la dependencia de la inicialización aleatoria. Produce una solución robusta.
 
@@ -188,9 +188,9 @@ Máx & 1.000 & 1.000 \\
 
 Para validar que k=5 es consistente con prácticas de la industria, los resultados se contrastan con estudios similares.
 
-\textbf{Aparicio et al.~(2022).} Segmentan 5.294 turistas culturales en Burgos (España) usando encuestas + K-means. Encontraron 4-5 perfiles interpretables. El resultado anterior k=5 de este trabajo está en el rango esperado.
+\textbf{Aparicio et al. \cite{aparicio2022}.} Segmentan 5.294 turistas culturales en Burgos (España) usando encuestas + K-means. Encontraron 4-5 perfiles interpretables. El resultado anterior k=5 de este trabajo está en el rango esperado.
 
-\textbf{Aparicio et al.~(2022).} Segmentan 5.294 turistas en Burgos y encuentran 4-5 perfiles interpretables. El resultado k=5 de este trabajo está en el rango esperado. El ARI=0.998 obtenido es coherente con los estándares de estabilidad documentados en la literatura de clustering aplicada a turismo.
+\textbf{Aparicio et al. \cite{aparicio2022}.} Segmentan 5.294 turistas en Burgos y encuentran 4-5 perfiles interpretables. El resultado k=5 de este trabajo está en el rango esperado. El ARI=0.998 obtenido es coherente con los estándares de estabilidad documentados en la literatura de clustering aplicada a turismo.
 
 \textbf{Antonio et al.~(2019).} Publicaron análisis del conjunto de datos de Hotel Lisboa (el mismo que se utilizó en esta investigación), sugiriendo k=4 como un resultado óptimo. El resultado k=5 anteriormente visto en este trabajo difiere, sin embargo esto es esperado porque se utilizaron características distintas (se incluyeron sistemas proxy-actividad que ellos no tenían).
 
@@ -238,7 +238,7 @@ La solución de \emph{clustering} produjo los siguientes tamaños de segmento:
 
 \subsection{Visualización \emph{t-SNE} 2D}
 
-Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton, 2008) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos de 50 dimensiones a 2D preservando la estructura local de similitudes.
+Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton \cite{vandermaaten2008}) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos de 50 dimensiones a 2D preservando la estructura local de similitudes.
 
 \textbf{{[}FIGURA 5.1: Insertar aquí 04\_tsne\_2d\_clusters.png{]}}
 
@@ -716,23 +716,3 @@ Este capítulo presentó el análisis de segmentación de 63.551 clientes del Ho
 \item
   \textbf{Oportunidad de expansión geográfica}: mercado asiático subrepresentado sugiere potencial de crecimiento.
 \end{itemize}
-
-\textbf{REFERENCIAS DEL CAPÍTULO 5}
-
-\begin{enumerate}
-\def\labelenumi{(\arabic{enumi})}
-\item
-  Dolnicar, S., \& Grün, B. (2008). Challenging ``Factor--Cluster Segmentation''. Journal of Travel Research, 47(1), 63--71. https://doi.org/10.1177/0047287508318910
-\item
-  Arthur, D., \& Vassilvitskii, S. (2007). k-means++: The advantages of careful seeding. In Proceedings of the Eighteenth Annual ACM-SIAM Symposium on Discrete Algorithms (pp.~1027-1035). Society for Industrial and Applied Mathematics.
-\item
-  Hubert, L., \& Arabie, P. (1985). Comparing partitions. Journal of Classification, 2(1), 193-218.
-\item
-  Caliński, T., \& Harabasz, J. (1974). A dendrite method for cluster analysis. Communications in Statistics, 3(1), 1-27.
-\item
-  Davies, D. L., \& Bouldin, D. W. (1979). A cluster separation measure. IEEE Transactions on Pattern Analysis and Machine Intelligence, (2), 224-227.
-\item
-  Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. Journal of Computational and Applied Mathematics, 20, 53-65.
-\item
-  Van der Maaten, L., \& Hinton, G. (2008). Visualizing data using t-SNE. Journal of Machine Learning Research, 9(86), 2579--2605.
-\end{enumerate}

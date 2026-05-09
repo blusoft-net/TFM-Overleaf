@@ -2,7 +2,7 @@
 
 \section{Introducción y objetivos}
 
-El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 50 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento (1).
+El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 50 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento \cite{tukey1977}.
 
 Este capítulo aborda tres cuestiones operativas:
 
@@ -272,13 +272,3 @@ Umbral de valores atípicos: percentil 99 (distancia \textgreater{} Q99 identifi
 Resultado: 636 clientes identificados como valores atípicos multivariados (1\% del conjunto de datos).
 
 \textbf{Decisión:} Se mantienen los valores fuera de rango en el análisis (no se eliminan), ya que representan clientes reales con patrones válidos (aunque inusuales). K-means es robusto a valores atípicas moderados.
-
-\textbf{REFERENCIAS DEL CAPÍTULO 4}
-
-\begin{enumerate}
-\def\labelenumi{(\arabic{enumi})}
-\item
-  Tukey, J. W. (1977). Exploratory data analysis. Addison-Wesley.
-\item
-  James, G., Witten, D., Hastie, T., \& Tibshirani, R. (2013). An introduction to statistical learning. Springer.
-\end{enumerate}

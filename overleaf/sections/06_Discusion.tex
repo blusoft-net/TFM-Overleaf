@@ -14,7 +14,7 @@ Este cluster representa más de la mitad del dataset y muestra un perfil coheren
 
 \begin{itemize}
 \item
-  Aparicio et al.~(2022), en su estudio de Burgos con 5,294 encuestas, también identifican las parejas como el segmento mayoritario en turismo urbano europeo, con una prevalencia del 58\% (similar a nuestro 55.1\%).
+  Aparicio et al. \cite{aparicio2022}, en su estudio de Burgos con 5,294 encuestas, también identifican las parejas como el segmento mayoritario en turismo urbano europeo, con una prevalencia del 58\% (similar a nuestro 55.1\%).
 \item
   La asociación parejas → gastronomía premium es coherente con la literatura de segmentación turística urbana, que identifica sistemáticamente a las parejas como el segmento con mayor disposición al gasto en restauración y experiencias culinarias.
 \end{itemize}
@@ -36,7 +36,7 @@ El hallazgo más notable de este estudio es que SRCrib actúa como discriminante
   \textbf{Limitación del tamaño muestral}: Con solo 598 clientes (0.9\%), este segmento es \textbf{estadísticamente frágil}. En un test set independiente, podríamos encontrar familias que no solicitan cuna (porque traen su propia, o viajan con niños mayores). El discriminante ``perfecto'' puede ser artefacto del dataset específico.
 \end{itemize}
 
-\textbf{Comparación con literatura:} Aparicio et al.~(2022), en su estudio de 5.294 encuestas en Burgos, también identifican un segmento familiar (4\% de su muestra), diferenciado por variables de motivación y composición del grupo. La baja prevalencia del C3 en este trabajo (0,9\%) puede deberse al perfil urbano del Hotel Lisboa, orientado principalmente a parejas y viajeros adultos.
+\textbf{Comparación con literatura:} Aparicio et al. \cite{aparicio2022}, en su estudio de 5.294 encuestas en Burgos, también identifican un segmento familiar (4\% de su muestra), diferenciado por variables de motivación y composición del grupo. La baja prevalencia del C3 en este trabajo (0,9\%) puede deberse al perfil urbano del Hotel Lisboa, orientado principalmente a parejas y viajeros adultos.
 
 \textbf{Pregunta abierta}: ¿Nuestro C3 pequeño (0.9\%) refleja que el Hotel Lisboa atrae pocas familias, o que pocas familias \textbf{solicitan} cuna en el sistema de reserva? Esta distinción es crucial y no podemos resolverla con estos datos.
 
@@ -72,13 +72,13 @@ Este cluster se define casi exclusivamente por comportamiento de compra (99.8\% 
 
 \textbf{Dos interpretaciones posibles:}
 
-\textbf{Interpretación 1 (optimista)}: Direct bookers son un grupo \textbf{intencionalmente heterogéneo}. Son clientes que eligieron no usar intermediarios, independientemente de su perfil. El canal es su característica común, no sus preferencias. Esto sería consistente con literatura de e-commerce que muestra que ``direct purchasers'' cruzan todos los segmentos demográficos (Dolnicar, 2008).
+\textbf{Interpretación 1 (optimista)}: Direct bookers son un grupo \textbf{intencionalmente heterogéneo}. Son clientes que eligieron no usar intermediarios, independientemente de su perfil. El canal es su característica común, no sus preferencias. Esto sería consistente con literatura de e-commerce que muestra que ``direct purchasers'' cruzan todos los segmentos demográficos (Dolnicar \cite{dolnicar2008}).
 
 \textbf{Interpretación 2 (crítica)}: C0 es un \textbf{artefacto algorítmico}. K-means forzó la separación porque el canal (feature fuertemente binario: 0 o 1) tiene alto peso en PCA/normalización. Si hubiéramos excluido ``channel'' del feature set, ¿C0 desaparecería y sus miembros se reasignarían a C1, C2, C4?
 
 \textbf{Test no realizado}: Re-clustering sin canal como feature. Esto habría respondido la pregunta.
 
-\textbf{Comparación con literatura}: Dolnicar \& Grün (2008) advierten que el canal de distribución \textbf{no debería usarse} como feature de segmentación sino como variable de outcome, precisamente porque puede crear ``pseudo-clusters'' basados en mecanismo de compra en lugar de preferencias subyacentes.
+\textbf{Comparación con literatura}: Dolnicar \& Grün \cite{dolnicarGrun2008} advierten que el canal de distribución \textbf{no debería usarse} como feature de segmentación sino como variable de outcome, precisamente porque puede crear ``pseudo-clusters'' basados en mecanismo de compra en lugar de preferencias subyacentes.
 
 \textbf{Implicación práctica}: Para revenue management, C0 sigue siendo útil (podemos ofrecer incentivos específicos a direct bookers). Para inferencia de actividades, es problemático.
 
@@ -101,7 +101,7 @@ No tenemos features para distinguirlos. La heterogeneidad interna de C4 (visible
 
 \subsection{El Silhouette Moderado: ¿Problema o Realidad?}\label{el-silhouette-moderado-problema-o-realidad}
 
-El coeficiente de Silhouette obtenido (0.181) está en el rango ``moderado'' según los criterios de Rousseeuw (1987). En contextos académicos puros, valores \textgreater0.5 son deseables. ¿Por qué el nuestro es más bajo?
+El coeficiente de Silhouette obtenido (0.181) está en el rango ``moderado'' según los criterios de Rousseeuw \cite{rousseeuw1987}. En contextos académicos puros, valores \textgreater0.5 son deseables. ¿Por qué el nuestro es más bajo?
 
 \textbf{Razón 1: Naturaleza del Comportamiento Humano}
 
@@ -116,7 +116,7 @@ Los clientes hoteleros no son categorías discretas como ``especies biológicas'
   Un backpacker puede gastar como premium traveler en una ocasión especial
 \end{itemize}
 
-Dolnicar \& Grün (2008), en su crítico paper ``Challenging `Factor-Cluster Segmentation'\,'', argumentan que Silhouette \textless0.3 es \textbf{esperado y aceptable} en segmentación turística porque ``los límites entre segmentos son inherentemente borrosos en comportamiento humano''.
+Dolnicar \& Grün \cite{dolnicarGrun2008}, en su crítico paper ``Challenging `Factor-Cluster Segmentation'\,'', argumentan que Silhouette \textless0.3 es \textbf{esperado y aceptable} en segmentación turística porque ``los límites entre segmentos son inherentemente borrosos en comportamiento humano''.
 
 \textbf{Razón 2: Limitaciones de las Features Proxy}
 
@@ -131,7 +131,7 @@ Nuestros scores de actividades (CR, NS, GASTRO, OUT) son inferencias indirectas,
   Dos clientes con mismo special request pueden tener motivaciones distintas
 \end{itemize}
 
-Aparicio et al.~(2022), con encuestas directas de preferencias, obtienen Silhouette \textasciitilde0.35. Nuestro 0.181 refleja que estamos infiriendo, no midiendo.
+Aparicio et al. \cite{aparicio2022}, con encuestas directas de preferencias, obtienen Silhouette \textasciitilde0.35. Nuestro 0.181 refleja que estamos infiriendo, no midiendo.
 
 \textbf{Razón 3: Desbalanceo de Clusters}
 
@@ -139,7 +139,7 @@ C1 tiene 55.1\% de los datos. Cuando un cluster es dominante, el Silhouette prom
 
 \textbf{Contraste con Estabilidad (ARI=0.998)}
 
-El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide reproducibilidad}. Nuestro ARI=0.998 es excelente (\textgreater0.9 según Hubert \& Arabie, 1985). Esto significa:
+El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide reproducibilidad}. Nuestro ARI=0.998 es excelente (\textgreater0.9 según Hubert \& Arabie \cite{hubert1985}). Esto significa:
 
 \begin{itemize}
 \item
@@ -244,9 +244,9 @@ Nuestros cinco segmentos se comparan favorablemente con estudios previos en cuan
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Nuestro Estudio}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Aparicio et al.~(2022) - Burgos}
+\textbf{Aparicio et al. \cite{aparicio2022} - Burgos}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Arquetipos clásicos (Dolnicar, 2002)}
+\textbf{Arquetipos clásicos (Dolnicar \cite{dolnicar2002})}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Alineación}
 \end{minipage} \\
@@ -281,12 +281,12 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
 
 \subsection{Comparación de Métodos}
 
-\subsubsection{Nuestro Enfoque vs Aparicio et al.~(2022)}\label{nuestro-enfoque-vs-aparicio-et-al.-2022}
+\subsubsection{Nuestro Enfoque vs Aparicio et al. \cite{aparicio2022}}\label{nuestro-enfoque-vs-aparicio-et-al.-2022}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lll@{}}
 \toprule\noalign{}
-\textbf{Aspecto} & \textbf{Nuestro Estudio} & \textbf{Aparicio et al.~(2022)} \\
+\textbf{Aspecto} & \textbf{Nuestro Estudio} & \textbf{Aparicio et al. \cite{aparicio2022}} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -321,7 +321,7 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Nuestro Valor}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Aparicio et al.~(2022)}
+\textbf{Aparicio et al. \cite{aparicio2022}}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Evaluación}
 \end{minipage} \\
@@ -374,7 +374,7 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
 
 \textbf{Validación necesaria}: Aplicar el mismo pipeline a datos de otro hotel y comparar perfiles. Si C1, C2, C3, C4 se reproducen, tenemos evidencia de patrones universales. Si divergen significativamente, nuestros resultados son específicos del contexto.
 
-\textbf{Precedente en literatura}: Aparicio et al.~(2022) enfrentaron la misma limitación (datos de encuestas específicas de Burgos) y reconocen honestamente que su segmentación es ``contextual'' no ``universal''.
+\textbf{Precedente en literatura}: Aparicio et al. \cite{aparicio2022} enfrentaron la misma limitación (datos de encuestas específicas de Burgos) y reconocen honestamente que su segmentación es ``contextual'' no ``universal''.
 
 \subsubsection{L2: Ausencia de Data de Actividades Reales}\label{l2-ausencia-de-data-de-actividades-reales}
 
@@ -545,7 +545,7 @@ n=63,551 es \textbf{significativamente mayor} que la mayoría de estudios de seg
 
 \begin{itemize}
 \item
-  Aparicio (2022): 5,294
+  Aparicio \cite{aparicio2022}: 5,294
 \item
   Típicos estudios con encuestas: \textless2,000
 \end{itemize}
@@ -602,7 +602,7 @@ Todo el código está en notebooks documentados (01-04). Cualquiera con el datas
 
 \textbf{Implicación}: La brecha entre investigación académica (que usa encuestas) e implementación industrial (que usa PMS data) puede reducirse. No necesitamos esperar a tener ``datos perfectos'' para hacer segmentación útil.
 
-\textbf{Pero con matiz}: Los segmentos son \textbf{demográficos} (parejas, solos, familias, grupos) no \textbf{motivacionales} (aventureros, culturales, gastronómicos). Esto valida la advertencia de Dolnicar (2002): ``datos transaccionales capturan quién viaja, no por qué viaja''.
+\textbf{Pero con matiz}: Los segmentos son \textbf{demográficos} (parejas, solos, familias, grupos) no \textbf{motivacionales} (aventureros, culturales, gastronómicos). Esto valida la advertencia de Dolnicar \cite{dolnicar2002}: ``datos transaccionales capturan quién viaja, no por qué viaja''.
 
 \subsubsection{Para el Debate Proxy Features}\label{para-el-debate-proxy-features}
 

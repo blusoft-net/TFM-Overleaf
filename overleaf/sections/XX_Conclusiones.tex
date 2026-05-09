@@ -18,7 +18,7 @@ El estudio siguió un pipeline reproducible de cuatro etapas:
 \item
   \textbf{Preprocesamiento de Datos}: Limpieza de \textbf{83.590 registros agregados por cliente}, excluyendo clientes con cancelaciones, estancias con cero noches y aplicando \emph{capping} al percentil 99 en variables monetarias y de lead time. El conjunto de datos final incluyó \textbf{63.551 clientes únicos} con \textbf{50 características generadas} mediante ingeniería de variables.
 \item
-  \textbf{Ingeniería de características}: Construcción de \textbf{variables proxy} a partir de peticiones especiales (p.~ej., SRCrib para identificar el segmento familiar) y composición de grupos (persons\_per\_room\_score como indicador de socialización). Asimismo, se integraron métricas de comportamiento de reserva (\textbf{ADR}, \textbf{lead time}, recurrencia) y rasgos demográficos. El enfoque de \textbf{ingeniería de características} se fundamentó en hipótesis teóricas de segmentación turística (Dolnicar, 2008; Aparicio et al., 2022).
+  \textbf{Ingeniería de características}: Construcción de \textbf{variables proxy} a partir de peticiones especiales (p.~ej., SRCrib para identificar el segmento familiar) y composición de grupos (persons\_per\_room\_score como indicador de socialización). Asimismo, se integraron métricas de comportamiento de reserva (\textbf{ADR}, \textbf{lead time}, recurrencia) y rasgos demográficos. El enfoque de \textbf{ingeniería de características} se fundamentó en hipótesis teóricas de segmentación turística (Dolnicar, 2008; Aparicio et al. \cite{aparicio2022}).
 \item
   \textbf{\emph{Cluster}ing}: Aplicación del algoritmo \textbf{K-means} con reducción de dimensionalidad mediante \textbf{PCA} (30 componentes, 91,1\% de varianza retenida). La selección de \textbf{k=5} se realizó mediante un análisis multi-métrico (índices de \textbf{Silhouette}, \textbf{Davies-Bouldin} y \textbf{Calinski-Harabasz}) y se validó su estabilidad mediante \emph{bootstrap} con remuestreo (50 iteraciones, \emph{out-of-bag indexing}) y el Índice de Rand Ajustado (\textbf{ARI}).
 \item
@@ -150,7 +150,7 @@ Este estudio realiza tres tipos de contribuciones: teóricas (avance del conocim
 
 \textbf{CT1. Marco de referencia (\emph{benchmark}) cuantificado sobre la efectividad de variables \emph{proxy}}
 
-Este trabajo constituye, según nuestro conocimiento, el primer estudio en la literatura de segmentación turística española que cuantifica de manera explícita la \textbf{capacidad discriminante} de características \emph{proxy} específicas. Si bien investigaciones previas como Aparicio et al.~(2022) emplean indicadores similares, no reportan métricas de precisión individualizadas.
+Este trabajo constituye, según nuestro conocimiento, el primer estudio en la literatura de segmentación turística española que cuantifica de manera explícita la \textbf{capacidad discriminante} de características \emph{proxy} específicas. Si bien investigaciones previas como Aparicio et al. \cite{aparicio2022} emplean indicadores similares, no reportan métricas de precisión individualizadas.
 
 \textbf{Hallazgos cuantificados}:
 
@@ -632,7 +632,7 @@ Más allá de los resultados técnicos específicos, este estudio invita a tres 
 
 En la comunidad académica y profesional de la ciencia de datos, existe una tendencia a celebrar exclusivamente aquellas investigaciones que presentan métricas perfectas: precisiones superiores al 95\% o coeficientes de \emph{Silhouette} por encima de 0,7. Este estudio, de manera deliberada, reporta métricas moderadas junto con un análisis exhaustivo de sus limitaciones.
 
-Esta honestidad no debe interpretarse como una debilidad, sino como una \textbf{fortaleza epistemológica}. Los modelos más robustos no son necesariamente aquellos con las métricas más altas en un conjunto de datos aislado, sino aquellos cuyas incertidumbres están cuantificadas y sus límites bien caracterizados. Como señaló Breiman (2001), el objetivo no es siempre interpretar el mecanismo físico subyacente, sino producir predicciones que resulten útiles en la práctica.
+Esta honestidad no debe interpretarse como una debilidad, sino como una \textbf{fortaleza epistemológica}. Los modelos más robustos no son necesariamente aquellos con las métricas más altas en un conjunto de datos aislado, sino aquellos cuyas incertidumbres están cuantificadas y sus límites bien caracterizados. Como señaló Breiman \cite{breiman2001}, el objetivo no es siempre interpretar el mecanismo físico subyacente, sino producir predicciones que resulten útiles en la práctica.
 
 En contextos operativos, un modelo con una precisión del 80\% cuyas fuentes de error son conocidas es preferible a uno con un 95\% que colapsa ante un sesgo de datos (\emph{data drift}) no anticipado. La imperfección reconocida es, en última instancia, la base de la mejora continua.
 
