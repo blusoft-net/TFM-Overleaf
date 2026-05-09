@@ -34,6 +34,12 @@
 \providecommand{\real}[1]{#1}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
+% Pandoc emite '\def\LTcaptype{none}' para suprimir la numeración
+% automática del entorno longtable. Esto requiere que exista un
+% contador "none" (y una versión hyperref-compatible).
+\newcounter{none}
+\providecommand{\theHnone}{none.\arabic{none}}
+
 % --- Soporte para bloques de código emitidos por pandoc (Shaded + Highlighting) ---
 % Pandoc emite los bloques Python con tokens \ImportTok, \NormalTok, etc. La
 % plantilla original utiliza lstlisting; para mantener compatibilidad sin
