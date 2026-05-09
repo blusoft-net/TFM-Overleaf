@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-05-09T17:31:00.699163",
+  "timestamp": "2026-05-09T18:19:55.068784",
   "selected_model": "KMeans",
   "k": 5,
   "random_seed": 42,
@@ -11,7 +11,7 @@
     "silhouette": 0.18125400733224514,
     "davies_bouldin": 1.8221606019070393,
     "calinski_harabasz": 4862.380309912655,
-    "stability_ari": 0.00010502801113515398
+    "stability_ari": 0.9724500088891922
   },
   "segment_sizes": {
     "0": 8149,
