@@ -23,6 +23,17 @@
 \usepackage{csquotes}
 \usepackage{tocbasic}  % Estilos de la TOC
 
+% --- Paquetes adicionales requeridos por las tablas emitidas por pandoc ---
+\usepackage{longtable}    % Entornos longtable que cruzan páginas
+\usepackage{booktabs}     % \toprule, \midrule, \bottomrule
+\usepackage{array}        % \arraybackslash en columnas
+\usepackage{calc}         % Cálculo de anchos en columnas
+
+% \real{...} es una macro que pandoc emite en widths como
+% p{(\linewidth - N\tabcolsep) * \real{0.2000}} y requiere definición.
+\providecommand{\real}[1]{#1}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
 % --- Soporte para bloques de código emitidos por pandoc (Shaded + Highlighting) ---
 % Pandoc emite los bloques Python con tokens \ImportTok, \NormalTok, etc. La
 % plantilla original utiliza lstlisting; para mantener compatibilidad sin
