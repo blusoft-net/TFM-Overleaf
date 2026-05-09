@@ -1,7 +1,6 @@
-\chapter{ANÁLISIS EXPLORATORIO DE DATOS (AED)}
-\label{ch:cap4}
+\chapter{Análisis exploratorio de datos}\label{cap:aed}
 
-\section{4.1. Introducción y objetivos}
+\section{Introducción y objetivos}
 
 El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 50 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento (1).
 
@@ -13,9 +12,9 @@ Este capítulo aborda tres cuestiones operativas:
 
 \textbf{¿Son los datos compatibles con K-means?} K-means asume distribuciones aproximadamente esféricas. Se valida si los datos violan este supuesto de forma extrema.
 
-\section{4.2. Distribuciones univariadas post-limpieza}\label{distribuciones-univariadas-post-limpieza}
+\section{Distribuciones univariadas post-limpieza}\label{distribuciones-univariadas-post-limpieza}
 
-\subsection{4.2.1. Variables monetarias y temporales}\label{variables-monetarias-y-temporales}
+\subsection{Variables monetarias y temporales}\label{variables-monetarias-y-temporales}
 
 Se analizan las distribuciones de las tres variables RFM principales, así como el tiempo de anticipación de la reserva ``\emph{lead time''} y la duración de la estancia \emph{``length of stay''}.
 
@@ -51,7 +50,7 @@ Distribución: cercana a la normal (ligeramente sesgada: concentrada 35-55).
 
 Interpretación: La clientela es fundamentalmente adulta. Los valores extremadamente bajos probablemente reflejan errores no depurados. Su capacidad discriminante entre actividades es limitada.
 
-\subsection{4.2.2. Distribuciones de puntuaciones proxy}\label{distribuciones-de-puntuaciones-proxy}
+\subsection{Distribuciones de puntuaciones proxy}\label{distribuciones-de-puntuaciones-proxy}
 
 Se evalúan las distribuciones de las cuatro puntuaciones de actividades (CR, NS, GASTRO, OUT).
 
@@ -87,9 +86,9 @@ Distribución: Sesgo hacia izquierda con pico en 0 (0.9\% con niños son mayorí
 
 Interpretación: Se trata de un indicador débil, condicionado por la baja presencia de familias con niños. La mayoría presenta OUT \textless{} 0,3.
 
-\section{4.3. Correlaciones y colinealidad}\label{correlaciones-y-colinealidad}
+\section{Correlaciones y colinealidad}\label{correlaciones-y-colinealidad}
 
-\subsection{4.3.1. Matriz de correlaciones entre puntuaciones}\label{matriz-de-correlaciones-entre-puntuaciones}
+\subsection{Matriz de correlaciones entre puntuaciones}\label{matriz-de-correlaciones-entre-puntuaciones}
 
 Se calcula la matriz de Pearson correlations entre los cuatro puntajes principales.
 
@@ -124,7 +123,7 @@ NS & OUT & -0.08 & Casi independientes, vida nocturna no implica actividades al 
 
 \textbf{Hallazgo clave:} Las correlaciones son moderadas, sugiriendo que los valores capturan dimensiones distintas (no redundancia). Sin embargo, CR-GASTRO (+0.67) indica cierto solapamiento, lo cual es aceptable y esperado (ambos capturan ``turismo planificado'' vs.~espontáneo).
 
-\subsection{4.3.2. Colinealidad en variables RFM}\label{colinealidad-en-variables-rfm}
+\subsection{Colinealidad en variables RFM}\label{colinealidad-en-variables-rfm}
 
 Se evalúan correlaciones entre recency\_score. frequency\_score. monetary\_score.
 
@@ -146,13 +145,13 @@ Frecuencia - Valor Monetario & +0.43 & Moderada (lealtad-gasto) \\
 
 \textbf{Conclusión:} No hay colinealidad excesiva. RFM mantiene tres dimensiones independientes suficientemente. La correlación Frecuencia-Valor Monetario (+0.43) es natural en venta minorista y turismo.
 
-\subsection{4.3.3. Implicaciones para PCA}\label{implicaciones-para-pca}
+\subsection{Implicaciones para PCA}\label{implicaciones-para-pca}
 
 La ausencia de colinealidad extrema significa que PCA no colapsará las primeras componentes. Se espera que PC1 capture varianza de tamaño (monetaria), PC2 de temporalidad (lead time), y PC3 de lealtad (frecuencia). Esto es favorable para interpretabilidad.
 
-\section{4.4. Estacionalidad y patrones temporales}\label{estacionalidad-y-patrones-temporales}
+\section{Estacionalidad y patrones temporales}\label{estacionalidad-y-patrones-temporales}
 
-\subsection{4.4.1. Distribución por mes de llegada}
+\subsection{Distribución por mes de llegada}
 
 Se analiza cómo los clientes se distribuyen a lo largo del año.
 
@@ -176,7 +175,7 @@ Se analiza cómo los clientes se distribuyen a lo largo del año.
 
 \textbf{Hallazgo:} Patrón estacional marcado. Verano (junio-agosto) concentra 1/3 de todas las reservas. Esto afecta directamente los valores (peak\_summer influye en NS y OUT). Se documenta este sesgo.
 
-\subsection{4.4.2. Distribución por día de semana}
+\subsection{Distribución por día de semana}
 
 Se analiza qué porcentaje de noches son fin de semana vs.~entre semana.
 
@@ -190,9 +189,9 @@ Patrones esperados: - Perfiles culturales: \textgreater0,80 entre semana. - Perf
 
 Este patrón es coherente con la hipótesis de proxies.
 
-\section{4.5. Análisis de componentes principales (PCA)}
+\section{Análisis de componentes principales (PCA)}
 
-\subsection{4.5.1. Varianza explicada acumulada}\label{varianza-explicada-acumulada}
+\subsection{Varianza explicada acumulada}\label{varianza-explicada-acumulada}
 
 Se ejecuta PCA sobre los 50 valores normalizados los cuales retienen componentes progresivamente.
 
@@ -220,7 +219,7 @@ Se ejecuta PCA sobre los 50 valores normalizados los cuales retienen componentes
 
 Justificación: Retienen el 91,1\% de la varianza total; a partir de la componente 31 cada una aporta menos del 1\%.
 
-\subsection{4.5.2. Gráfico de sedimentación e interpretabilidad}
+\subsection{Gráfico de sedimentación e interpretabilidad}
 
 El gráfico de varianza explicada acumulada muestra el ``codo'' típico alrededor de PC15-20. Después de PC30, la curva se aplana casi horizontalmente, confirmando que los componentes posteriores aportan poco.
 
@@ -234,9 +233,9 @@ El gráfico de varianza explicada acumulada muestra el ``codo'' típico alrededo
 
 Esta estructura es interpretable y coherente con el dominio (monetaria, temporal, y lealtad). Sugiere que PCA no ha destruido la semántica.
 
-\section{4.6. Validación de supuestos de K-means}
+\section{Validación de supuestos de K-means}
 
-\subsection{4.6.1. Esfericidad y separabilidad}\label{esfericidad-y-separabilidad}
+\subsection{Esfericidad y separabilidad}\label{esfericidad-y-separabilidad}
 
 K-means asume agrupamientos esféricos, aunque los datos probablemente no son perfectamente esféricos, se evalua el grado de violación.
 
@@ -250,7 +249,7 @@ Con datos reales hoteleros, típicamente la proporción ≈ 1.5-2.5.
 
 Conclusión. Violación moderada del supuesto de esfericidad, pero tolerable. GMM podría capturar agrupamientos elípticos mejor; sin embargo, K-means es aceptable dada su velocidad y estándar industrial.
 
-\subsection{4.6.2. Número de dimensiones efectivas}
+\subsection{Número de dimensiones efectivas}
 
 Se calcula ``intrinsic dimensionality'' del conjunto de datos usando PCA.
 
@@ -260,9 +259,9 @@ Resultado: 22 componentes (vs.~50 originales) explican 95\% varianza.
 
 Interpretación: Los datos están comprimibles, no están en ``posición general'' de alta dimensionalidad. Esto es favorable para el agrupamiento (maldición de dimensionalidad mitigada).
 
-\section{4.7. Identificación de valores fuera de rango multivariados}
+\section{Identificación de valores fuera de rango multivariados}
 
-\subsection{4.7.1. Detección basada en distancia de Mahalanobis}
+\subsection{Detección basada en distancia de Mahalanobis}
 
 Se calcula la distancia de Mahalanobis de cada observación al centroide global (en espacio PCA 30D).
 

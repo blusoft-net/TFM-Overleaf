@@ -1,9 +1,8 @@
-\chapter{DISCUSIÓN}
-\label{ch:cap6}
+\chapter{Discusión}\label{cap:discusion}
 
-\section{6.1. Interpretación de Resultados en Contexto}
+\section{Interpretación de Resultados en Contexto}
 
-\subsection{6.1.1. Los Cinco Segmentos: Más Allá de los Números}
+\subsection{Los Cinco Segmentos: Más Allá de los Números}
 
 Los resultados presentados en el Capítulo 5 identificaron cinco segmentos con perfiles diferenciados. Sin embargo, la verdadera contribución no está en haber encontrado ``cinco clusters'' sino en lo que estos clusters revelan sobre el comportamiento de reserva hotelera y las limitaciones de inferir preferencias desde datos transaccionales.
 
@@ -100,7 +99,7 @@ Groups que usan agencias (97.8\%), con el score NS más alto (0.428). Coherente 
 
 No tenemos features para distinguirlos. La heterogeneidad interna de C4 (visible en la dispersión del TSNE, Fig. 5.1) sugiere que es realmente una mezcla.
 
-\subsection{6.1.2. El Silhouette Moderado: ¿Problema o Realidad?}\label{el-silhouette-moderado-problema-o-realidad}
+\subsection{El Silhouette Moderado: ¿Problema o Realidad?}\label{el-silhouette-moderado-problema-o-realidad}
 
 El coeficiente de Silhouette obtenido (0.181) está en el rango ``moderado'' según los criterios de Rousseeuw (1987). En contextos académicos puros, valores \textgreater0.5 son deseables. ¿Por qué el nuestro es más bajo?
 
@@ -153,7 +152,7 @@ El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide repr
 
 \textbf{Conclusión}: Overlap moderado + estabilidad alta = \textbf{Segmentos válidos pero con fronteras difusas}, exactamente lo que esperamos en segmentación comportamental.
 
-\subsection{6.1.3. Los Scores Proxy: Qué Funcionó y Qué No}
+\subsection{Los Scores Proxy: Qué Funcionó y Qué No}
 
 Recordemos la hipótesis central del §2.3.3 del Cap. 2: ``Las solicitudes especiales contienen señales sobre prioridades y estilo de viaje''.
 
@@ -229,9 +228,9 @@ Componentes: Temporada media, lead time medio, distribución balanceada weekday/
 
 \textbf{Conclusión}: Este score debería eliminarse o rediseñarse con features más específicas (e.g., temporada de museos abiertos, proximidad a atracciones culturales).
 
-\section{6.2. Comparación con Estado del Arte}
+\section{Comparación con Estado del Arte}
 
-\subsection{6.2.1. Alineación con Taxonomías Establecidas}
+\subsection{Alineación con Taxonomías Establecidas}
 
 Nuestros cinco segmentos se comparan favorablemente con estudios previos en cuanto a \textbf{tipología demográfica}:
 
@@ -280,7 +279,7 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
   \textbf{Cluster 0 (Direct Bookers) no tiene equivalente}: Ningún estudio de referencia segmenta por canal de distribución. Esto refuerza la sospecha de §6.1.1: C0 puede ser artefacto metodológico.
 \end{itemize}
 
-\subsection{6.2.2. Comparación de Métodos}
+\subsection{Comparación de Métodos}
 
 \subsubsection{Nuestro Enfoque vs Aparicio et al.~(2022)}\label{nuestro-enfoque-vs-aparicio-et-al.-2022}
 
@@ -308,7 +307,7 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
 
 \textbf{Trade-off fundamental}: Nuestro enfoque es más práctico pero menos preciso. Es el trade-off pragmático mencionado en §2.1.1: ``segmentación conductual es menos rica que psicográfica, pero factible con datos existentes''.
 
-\subsection{6.2.3. Métricas de Clustering: Benchmarking}
+\subsection{Métricas de Clustering: Benchmarking}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -350,9 +349,9 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
 
 \textbf{Conclusión}: Estamos en el rango esperado para segmentación conductual en turismo. No somos outliers.
 
-\section{6.3. Limitaciones del Estudio}\label{limitaciones-del-estudio}
+\section{Limitaciones del Estudio}\label{limitaciones-del-estudio}
 
-\subsection{6.3.1. Limitaciones de Datos}\label{limitaciones-de-datos}
+\subsection{Limitaciones de Datos}\label{limitaciones-de-datos}
 
 \subsubsection{L1: Dataset de un Solo Hotel}\label{l1-dataset-de-un-solo-hotel}
 
@@ -435,7 +434,7 @@ C1 (55\%) domina, C3 (0.9\%) es marginal. Esto afecta:
 
 \textbf{Solución técnica no implementada}: Stratified sampling o class weighting. Deberíamos haber dado peso 10x a C3 en el cálculo de métricas.
 
-\subsection{6.3.2. Limitaciones Metodológicas}
+\subsection{Limitaciones Metodológicas}
 
 \subsubsection{L5: Solo K-means Implementado}\label{l5-solo-k-means-implementado}
 
@@ -502,7 +501,7 @@ Como discutimos en §6.1.1, C0 puede ser artefacto de usar ``channel'' como feat
 
 \textbf{Si hubiéramos hecho esto}: Posiblemente encontraríamos k=4 óptimo en lugar de k=5, con mejor Silhouette.
 
-\subsection{6.3.3. Limitaciones de Interpretabilidad}\label{limitaciones-de-interpretabilidad}
+\subsection{Limitaciones de Interpretabilidad}\label{limitaciones-de-interpretabilidad}
 
 \subsubsection{L9: Nombres de Clusters Son Post-hoc}\label{l9-nombres-de-clusters-son-post-hoc}
 
@@ -536,7 +535,7 @@ Pero \textbf{no podemos afirmar causalidad}:
 
 Sin experimentos controlados (imposibles en este contexto), nuestras afirmaciones son descriptivas, no explicativas.
 
-\section{6.4. Fortalezas del Estudio}\label{fortalezas-del-estudio}
+\section{Fortalezas del Estudio}\label{fortalezas-del-estudio}
 
 Después de listar 10 limitaciones, es justo destacar las fortalezas:
 
@@ -593,9 +592,9 @@ Un hotel puede implementar segmentación básica \textbf{mañana} sin Machine Le
 
 Todo el código está en notebooks documentados (01-04). Cualquiera con el dataset de Antonio et al.~(2019) puede reproducir nuestros resultados exactos. Pocos estudios turísticos son reproducibles.
 
-\section{6.5. Implicaciones}\label{implicaciones}
+\section{Implicaciones}\label{implicaciones}
 
-\subsection{6.5.1. Implicaciones Teóricas}
+\subsection{Implicaciones Teóricas}
 
 \subsubsection{Para la Investigación en Segmentación Turística}
 
@@ -632,7 +631,7 @@ Todo el código está en notebooks documentados (01-04). Cualquiera con el datas
 
 \textbf{Recomendación para futuros trabajos}: Reportar siempre ambas métricas. El estándar actual (solo reportar Silhouette) da imagen incompleta.
 
-\subsection{6.5.2. Implicaciones Prácticas}
+\subsection{Implicaciones Prácticas}
 
 \subsubsection{Para Revenue Management}\label{para-revenue-management}
 
@@ -779,7 +778,7 @@ OUTPUT: Email/app notification pre-arrival
 
 \textbf{Advertencia}: Esto es A/B testing territory. Necesitamos medir si la personalización aumenta conversión, no asumirlo.
 
-\subsection{6.5.3. Implicaciones Metodológicas}
+\subsection{Implicaciones Metodológicas}
 
 \subsubsection{Para Diseño de Features en Clustering}
 
@@ -836,9 +835,9 @@ OUTPUT: Email/app notification pre-arrival
 
 \textbf{Todos son necesarios}. Ninguno es suficiente solo.
 
-\section{6.6. Trabajo Futuro}\label{trabajo-futuro}
+\section{Trabajo Futuro}\label{trabajo-futuro}
 
-\subsection{6.6.1. Extensiones Inmediatas (Factibles en 1-2 meses)}\label{extensiones-inmediatas-factibles-en-1-2-meses}
+\subsection{Extensiones Inmediatas (Factibles en 1-2 meses)}\label{extensiones-inmediatas-factibles-en-1-2-meses}
 
 \subsubsection{F1: Implementar GMM y HDBSCAN}\label{f1-implementar-gmm-y-hdbscan}
 
@@ -897,7 +896,7 @@ OUTPUT: Email/app notification pre-arrival
 
 \textbf{Esfuerzo}: \textasciitilde30 horas + costos de survey (\textasciitilde200€).
 
-\subsection{6.6.2. Extensiones de Medio Plazo (Factibles en 3-6 meses)}\label{extensiones-de-medio-plazo-factibles-en-3-6-meses}
+\subsection{Extensiones de Medio Plazo (Factibles en 3-6 meses)}\label{extensiones-de-medio-plazo-factibles-en-3-6-meses}
 
 \subsubsection{F4: Multi-Hotel Validation}\label{f4-multi-hotel-validation}
 
@@ -954,7 +953,7 @@ OUTPUT: Email/app notification pre-arrival
 
 \textbf{Dataset requerido}: Mismo hotel, ventana temporal más larga (5+ años).
 
-\subsection{6.6.3. Extensiones de Largo Plazo (Factibles en 1-2 años)}
+\subsection{Extensiones de Largo Plazo (Factibles en 1-2 años)}
 
 \subsubsection{F7: Integración con Datos de Actividades Reales}
 
@@ -1014,9 +1013,9 @@ satisfaction \textasciitilde{} cluster + ADR + LOS + lead\_time + seasonality + 
 
 \textbf{Aplicación}: Priorizar inversiones (¿mejorar gastronomía o añadir playground?).
 
-\section{6.7. Reflexiones Finales}\label{reflexiones-finales}
+\section{Reflexiones Finales}\label{reflexiones-finales}
 
-\subsection{6.7.1. El Trade-off Inevitable: Precisión vs Escalabilidad}
+\subsection{El Trade-off Inevitable: Precisión vs Escalabilidad}
 
 Este estudio ejemplifica un dilema fundamental en ciencia de datos aplicada:
 
@@ -1037,7 +1036,7 @@ Elegimos Opción B conscientemente. Como resultado:
 
 \textbf{Conclusión}: Para aplicaciones prácticas, Opción B es superior. Para investigación académica pura, Opción A es ideal. Este es un TFM orientado a aplicación, por lo que Opción B es apropiada.
 
-\subsection{6.7.2. La Importancia de la Interpretabilidad}\label{la-importancia-de-la-interpretabilidad}
+\subsection{La Importancia de la Interpretabilidad}\label{la-importancia-de-la-interpretabilidad}
 
 Un hallazgo meta del estudio: \textbf{Los mejores clusters son los más interpretables}.
 
@@ -1054,7 +1053,7 @@ Un hallazgo meta del estudio: \textbf{Los mejores clusters son los más interpre
 
 \textbf{Implicación para ML}: Modelos complejos (deep learning) pueden tener mejor performance numérica, pero peor adoptación práctica. La interpretabilidad no es lujo, es requisito.
 
-\subsection{6.7.3. Lo Que Este Estudio No Es}\label{lo-que-este-estudio-no-es}
+\subsection{Lo Que Este Estudio No Es}\label{lo-que-este-estudio-no-es}
 
 Honestidad final: Este TFM \textbf{no resuelve} el problema de inferir preferencias de actividades desde datos transaccionales. Lo que hace es:
 
@@ -1071,7 +1070,7 @@ Honestidad final: Este TFM \textbf{no resuelve} el problema de inferir preferenc
 
 \textbf{Lo que sigue necesitándose}: Validación empírica con datos de actividades reales.
 
-\section{6.8. Síntesis del Capítulo}
+\section{Síntesis del Capítulo}
 
 Este capítulo analizó críticamente los resultados del Capítulo 5, comparándolos con literatura existente y reconociendo honestamente las limitaciones metodológicas.
 

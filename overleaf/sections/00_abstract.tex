@@ -1,0 +1,11 @@
+\chapter*{Abstract}
+
+This Master's Thesis addresses the problem of customer segmentation and activity preference inference in the hospitality industry when the available dataset contains no declared labels. Working on the public dataset of an urban hotel in Lisbon with 83,590 customers \cite{antonio2019,antonio2020kaggle}, a reproducible four-stage pipeline (cleaning, feature engineering, clustering and profiling) is applied, yielding a five-cluster solution validated via bootstrap resampling (median ARI = 0.998).
+
+The main contribution is a \emph{proxy-activity} system: four weighted scores in $[0, 1]$ (Culture/Relax, Nightlife/Social, Gastronomy and Outdoor) that map observable booking behaviour (special requests, lead time, length of stay, group composition) to interpretable activity categories. The system rests on hypotheses grounded in tourism segmentation literature \cite{dolnicar2002,cohen2014} and is validated indirectly through the internal consistency of the identified segments.
+
+Results reveal five differentiated profiles (Direct Bookers, Romantic Couples, Solo Travelers, Families with Kids, Large Groups) with consistent quality metrics (Silhouette = 0.181, Davies-Bouldin = 1.82, Calinski-Harabasz = 4,862). The Families with Kids segment is identified with 100\% precision by the crib request (SRCrib), and Direct Bookers and Romantic Couples are discriminable with over 99\% precision by distribution channel alone, evidencing that behavioural variables hold sufficient signal to feed an operational recommendation system without need of additional surveys.
+
+\vspace{.5cm}
+
+\textbf{Keywords:} customer segmentation, K-means, RFM, recommendation system, urban tourism, hospitality, proxy scores, unsupervised clustering.

@@ -1,13 +1,12 @@
-\chapter{METODOLOGÍA DE CLUSTERING}
-\label{ch:cap5}
+\chapter{Metodología de clustering}\label{cap:metodologia}
 
-\section{5.1. Introducción}
+\section{Introducción}
 
 Este capítulo documenta el proceso de selección del algoritmo de \emph{clustering}, determinación del número óptimo de clusters (k), y validación de la robustez de la solución. El objetivo es identificar segmentos naturales en los datos que sean interpretables, estables y accionables para decisiones de marketing hotelero (1).
 
-\section{5.2. Selección de k mediante análisis multi-objetivo}
+\section{Selección de k mediante análisis multi-objetivo}
 
-\subsection{5.2.1. Metodología de búsqueda}
+\subsection{Metodología de búsqueda}
 
 Se evalúan valores de k en el rango {[}3, 8{]} usando cuatro métricas complementarias. Cada métrica captura un aspecto distinto de calidad de \emph{clustering}.
 
@@ -19,7 +18,7 @@ Se evalúan valores de k en el rango {[}3, 8{]} usando cuatro métricas compleme
 
 \textbf{Método del Codo (Elbow Method).} Plotear inercia (suma distancias cuadradas) vs.~k, buscar punto donde decrecimiento se ralentiza.
 
-\subsection{5.2.2. Resultados observados}\label{resultados-observados}
+\subsection{Resultados observados}\label{resultados-observados}
 
 Se ejecutó K-means para k ∈ {[}3, 8{]} con configuración fija (random\_state=42, n\_init=20, max\_iter=500, init=`k-means++').
 
@@ -60,7 +59,7 @@ Se ejecutó K-means para k ∈ {[}3, 8{]} con configuración fija (random\_state
 
 \textbf{Tabla 5.1.} Métricas de \emph{clustering} para k ∈ {[}3, 8{]}. Valores en negrita indican resultado óptimo. ↑ = mayor es mejor, ↓ = menor es mejor.
 
-\subsection{5.2.3. Justificación de k=5}
+\subsection{Justificación de k=5}
 
 La selección de k=5 se basa en consenso multi-objetivo.
 
@@ -76,29 +75,27 @@ La selección de k=5 se basa en consenso multi-objetivo.
 
 \textbf{Conclusión.} k=5 es punto de equilibrio óptimo entre calidad estadística, interpretabilidad, y practicidad operacional.
 
-\section{5.3. Algoritmo de \emph{clustering} seleccionado: K-means}\label{algoritmo-de-clustering-seleccionado-k-means}
+\section{Algoritmo de \emph{clustering} seleccionado: K-means}\label{algoritmo-de-clustering-seleccionado-k-means}
 
-\subsection{5.3.1. Configuración}
+\subsection{Configuración}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\ImportTok{from}\NormalTok{ sklearn.cluster }\ImportTok{import}\NormalTok{ KMeans}
-\NormalTok{kmeans\_final }\OperatorTok{=}\NormalTok{ KMeans(}
-\NormalTok{    n\_clusters}\OperatorTok{=}\DecValTok{5}\NormalTok{,}
-\NormalTok{    init}\OperatorTok{=}\StringTok{\textquotesingle{}k{-}means++\textquotesingle{}}\NormalTok{,           }\CommentTok{\# Inicialización inteligente}
-\NormalTok{    n\_init}\OperatorTok{=}\DecValTok{20}\NormalTok{,                  }\CommentTok{\# 20 ejecuciones con semillas distintas}
-\NormalTok{    max\_iter}\OperatorTok{=}\DecValTok{500}\NormalTok{,               }\CommentTok{\# Máximo iteraciones}
-\NormalTok{    tol}\OperatorTok{=}\FloatTok{1e{-}4}\NormalTok{,                   }\CommentTok{\# Tolerancia convergencia}
-\NormalTok{    random\_state}\OperatorTok{=}\DecValTok{42}\NormalTok{,            }\CommentTok{\# Reproducibilidad}
-\NormalTok{    algorithm}\OperatorTok{=}\StringTok{\textquotesingle{}lloyd\textquotesingle{}}\NormalTok{,          }\CommentTok{\# Algoritmo clásico}
-\NormalTok{    n\_jobs}\OperatorTok{={-}}\DecValTok{1}                   \CommentTok{\# Paralelización}
-\NormalTok{)}
-\CommentTok{\# Fit en espacio PCA 30D}
-\NormalTok{kmeans\_final.fit(X\_pca)}
-\CommentTok{\# Asignación de clusters}
-\NormalTok{labels }\OperatorTok{=}\NormalTok{ kmeans\_final.predict(X\_pca)}
-\end{Highlighting}
-\end{Shaded}
+\begin{lstlisting}[language=Python]
+from sklearn.cluster import KMeans
+kmeans_final = KMeans(
+    n_clusters=5,
+    init='k{-}means++',           # Inicialización inteligente
+    n_init=20,                  # 20 ejecuciones con semillas distintas
+    max_iter=500,               # Máximo iteraciones
+    tol=1e{-}4,                   # Tolerancia convergencia
+    random_state=42,            # Reproducibilidad
+    algorithm='lloyd',          # Algoritmo clásico
+    n_jobs={-}1                   # Paralelización
+)
+# Fit en espacio PCA 30D
+kmeans_final.fit(X_pca)
+# Asignación de clusters
+labels = kmeans_final.predict(X_pca)
+\end{lstlisting}
 
 \textbf{Justificación de hiperparámetros (2).}
 
@@ -114,7 +111,7 @@ La selección de k=5 se basa en consenso multi-objetivo.
 
 \textbf{algorithm=`lloyd':} Algoritmo K-means clásico (vs.~`elkan'). Es más estable con datos de alta dimensionalidad.
 
-\subsection{5.3.2. Por qué K-means vs.~alternativas}
+\subsection{Por qué K-means vs.~alternativas}
 
 Se consideraron tres algoritmos. K-means fue seleccionado por razones documentadas en Capítulo 2 (§2.4). Aquí resumimos la justificación operativa:
 
@@ -150,9 +147,9 @@ HDBSCAN auto-detecta k, pero:
 
 Decisión: K-means es más práctico. Por otra parte, HDBSCAN podría usarse para validación en trabajo futuro.
 
-\section{5.4. Validación de estabilidad}
+\section{Validación de estabilidad}
 
-\subsection{5.4.1. \emph{Bootstrap stability} con \emph{Adjusted Rand Index} (ARI)}\label{bootstrap-stability-con-adjusted-rand-index-ari}
+\subsection{\emph{Bootstrap stability} con \emph{Adjusted Rand Index} (ARI)}\label{bootstrap-stability-con-adjusted-rand-index-ari}
 
 Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo (n = 50 iteraciones) sobre la matriz PCA (63.551 × 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en ambos (out-of-bag indexing). El ARI medio sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI ≈ 0 indica reasignación esencialmente aleatoria.
 
@@ -187,7 +184,7 @@ Máx & 1.000 & 1.000 \\
 
 \textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana ARI \textgreater{} 0.99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. K=4 es marginalmente más uniforme (std = 0.0005) que k=5 (std = 0.048), porque el segmento minoritario de k=5 (n = 598, 0,9 \%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese cluster (mín ARI = 0.677). Por tanto la elección entre k=4 y k=5 no se decide por estabilidad ---ambos son excelentes--- sino por el Davies-Bouldin más bajo (§5.2.2) y la mayor granularidad interpretativa de k=5.
 
-\section{5.5. Comparación con la literatura}
+\section{Comparación con la literatura}
 
 Para validar que k=5 es consistente con prácticas de la industria, los resultados se contrastan con estudios similares.
 
@@ -199,9 +196,9 @@ Para validar que k=5 es consistente con prácticas de la industria, los resultad
 
 \textbf{Conclusión.} Los resultados k=5, ARI=0.998 en este trabajo son consistentes con los estándares de comparación de la industria.
 
-\section{5.6. Caracterización de segmentos}
+\section{Caracterización de segmentos}
 
-\subsection{5.6.1. Distribución de clientes por \emph{cluster}}
+\subsection{Distribución de clientes por \emph{cluster}}
 
 La solución de \emph{clustering} produjo los siguientes tamaños de segmento:
 
@@ -239,7 +236,7 @@ La solución de \emph{clustering} produjo los siguientes tamaños de segmento:
 
 \textbf{Tabla 5.2.} Distribución de clientes por segmento. La etiqueta corta refleja la dimensión más discriminante (canal o composición demográfica), mientras que el perfil descriptivo recoge la actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0.9\%) es típico en el turismo urbano.
 
-\subsection{5.6.2. Visualización \emph{t-SNE} 2D}
+\subsection{Visualización \emph{t-SNE} 2D}
 
 Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton, 2008) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos de 50 dimensiones a 2D preservando la estructura local de similitudes.
 
@@ -264,7 +261,7 @@ La Figura 5.1 revela varios patrones importantes:
 
 El solapamiento parcial observado es consistente con el valor moderado del Silhouette (0.181), reflejando que los clientes hoteleros no se segregan en categorías perfectamente aisladas, sino que forman distribuciones con cierta continuidad en el espacio comportamental.
 
-\subsection{5.6.3. Perfiles detallados por \emph{cluster}}\label{perfiles-detallados-por-cluster}
+\subsection{Perfiles detallados por \emph{cluster}}\label{perfiles-detallados-por-cluster}
 
 El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados con tamaños que oscilan entre 598 clientes (0.9\%) y 35.038 clientes (55.1\%). A continuación, se describen las características distintivas de cada \emph{cluster}.
 
@@ -396,7 +393,7 @@ Ciertos \emph{special requests} actúan como indicadores efectivos:
   \textbf{SRQuietRoom}: proxy de valor del cliente (C1: 10.8\%, C4: 10.4\% vs C0: 3.9\%)
 \end{itemize}
 
-\subsection{5.6.4. Análisis de \emph{Special requests}}
+\subsection{Análisis de \emph{Special requests}}
 
 El análisis de prevalencia de \emph{special requests} (Figura 5.3) proporciona \emph{insights} adicionales sobre las preferencias latentes de cada segmento.
 
@@ -417,7 +414,7 @@ El análisis de prevalencia de \emph{special requests} (Figura 5.3) proporciona 
   \textbf{Requests raros} (SRBathtub \textless2\%, SRAccessibleRoom 0\%) no son útiles para segmentación, pero son críticos para personalización individual, destacando la diferencia entre segmentación de mercado y personalización uno-a-uno.
 \end{itemize}
 
-\subsection{5.6.5. Patrones de canal de reserva}\label{patrones-de-canal-de-reserva}
+\subsection{Patrones de canal de reserva}\label{patrones-de-canal-de-reserva}
 
 El análisis de canales de distribución revela un hallazgo notable: el canal actúa como proxy casi perfecto para ciertos segmentos (Tabla 5.4). Datos completos en \texttt{reports/tables/04\_channels\_by\_cluster.csv}.
 
@@ -471,7 +468,7 @@ C4 - Large Groups & 1.5\% & \textbf{97.8\%} & 0.6\% & 0.1\% \\
 
 Este \emph{finding} tiene implicaciones importantes para gestión de ingresos: estrategias de precios y promoción deben diferenciarse no solo por segmento sino también por canal, dado que capturan poblaciones distintas.
 
-\subsection{5.6.6. Patrones geográficos}
+\subsection{Patrones geográficos}
 
 El análisis de procedencia geográfica muestra que Southern Europe domina en todos los \emph{clusters} (rango: 19.4\% a 35.0\%), reflejo de la proximidad geográfica a Lisboa y la integración del mercado europeo. Datos completos en \texttt{reports/tables/04\_geography\_by\_cluster.csv}.
 
@@ -503,7 +500,7 @@ El análisis de procedencia geográfica muestra que Southern Europe domina en to
 
 La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}, lo cual valida el enfoque del estudio de inferir preferencias mediante características comportamentales en lugar de segmentación puramente demográfica.
 
-\subsection{5.6.7. Perfiles de actividad inferidos}\label{perfiles-de-actividad-inferidos}
+\subsection{Perfiles de actividad inferidos}\label{perfiles-de-actividad-inferidos}
 
 Los scores proxy de actividades (CR, NS, GASTRO, OUT) construidos en el Capítulo 4 permiten inferir preferencias latentes. La Tabla 5.3 resume los scores medios por \emph{cluster}. Datos canónicos en \texttt{reports/tables/segment\_profiles\_k5.csv}.
 
@@ -560,7 +557,7 @@ Cada \emph{cluster} muestra un perfil distintivo coherente con su composición d
 
 La diferenciación moderada en scores (no son valores binarios) refleja la limitación inherente a la inferencia mediante \emph{proxies}: capturan tendencias del segmento, pero no preferencias individuales precisas.
 
-\subsection{5.6.8. Coherencia interna de los perfiles}\label{coherencia-interna-de-los-perfiles}
+\subsection{Coherencia interna de los perfiles}\label{coherencia-interna-de-los-perfiles}
 
 Una prueba crítica de validez es evaluar si los perfiles identificados son coherentes desde una perspectiva de lógica de negocio. La Tabla 5.5 contrasta expectativas teóricas con evidencia empírica.
 
@@ -596,7 +593,7 @@ C0 - Direct & Difícil predicción a priori & Perfil intermedio, diferenciado po
 
 El resultado es altamente positivo: 4 de 5 \emph{clusters} son perfectamente coherentes. El \emph{Cluster} 0, si bien menos intuitivo, se explica como un segmento definido principalmente por comportamiento de compra (canal directo) más que por perfil demográfico o de actividades homogéneo.
 
-\section{5.7. Implicaciones para la gestión hotelera}
+\section{Implicaciones para la gestión hotelera}
 
 Los segmentos identificados tienen aplicaciones directas en tres áreas de gestión de ingresos.
 
@@ -645,34 +642,30 @@ Las características discriminantes permiten recomendaciones en tiempo real:
 
 La precisión de SRCrib (100\%) y canal (\textgreater99\% para C0/C1) permite implementación inmediata sin necesidad de modelos predictivos complejos.
 
-\section{5.8. Reproducibilidad y disponibilidad de código}
+\section{Reproducibilidad y disponibilidad de código}
 
-\subsection{5.8.1. Proceso (\emph{Pipeline}) completo}\label{proceso-pipeline-completo}
+\subsection{Proceso (\emph{Pipeline}) completo}\label{proceso-pipeline-completo}
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\ImportTok{from}\NormalTok{ sklearn.pipeline }\ImportTok{import}\NormalTok{ Pipeline}
-\ImportTok{from}\NormalTok{ sklearn.preprocessing }\ImportTok{import}\NormalTok{ StandardScaler}
-\ImportTok{from}\NormalTok{ sklearn.decomposition }\ImportTok{import}\NormalTok{ PCA}
-\ImportTok{from}\NormalTok{ sklearn.cluster }\ImportTok{import}\NormalTok{ KMeans}
-\CommentTok{\# Pipeline clustering}
-\NormalTok{pipeline }\OperatorTok{=}\NormalTok{ Pipeline([}
-\NormalTok{    (}\StringTok{\textquotesingle{}scaler\textquotesingle{}}\NormalTok{, StandardScaler()),}
-\NormalTok{    (}\StringTok{\textquotesingle{}pca\textquotesingle{}}\NormalTok{, PCA(n\_components}\OperatorTok{=}\DecValTok{30}\NormalTok{, random\_state}\OperatorTok{=}\DecValTok{42}\NormalTok{)),}
-\NormalTok{    (}\StringTok{\textquotesingle{}kmeans\textquotesingle{}}\NormalTok{, KMeans(n\_clusters}\OperatorTok{=}\DecValTok{5}\NormalTok{, random\_state}\OperatorTok{=}\DecValTok{42}\NormalTok{, n\_init}\OperatorTok{=}\DecValTok{20}\NormalTok{, max\_iter}\OperatorTok{=}\DecValTok{500}\NormalTok{))}
-\end{Highlighting}
-\end{Shaded}
+\begin{lstlisting}[language=Python]
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+from sklearn.cluster import KMeans
+# Pipeline clustering
+pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('pca', PCA(n_components=30, random_state=42)),
+    ('kmeans', KMeans(n_clusters=5, random_state=42, n_init=20, max_iter=500))
+\end{lstlisting}
 
 {]})
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\CommentTok{\# Fit}
-\NormalTok{pipeline.fit(X\_raw)}
-\CommentTok{\# Predict}
-\NormalTok{cluster\_labels }\OperatorTok{=}\NormalTok{ pipeline.predict(X\_raw)}
-\end{Highlighting}
-\end{Shaded}
+\begin{lstlisting}[language=Python]
+# Fit
+pipeline.fit(X_raw)
+# Predict
+cluster_labels = pipeline.predict(X_raw)
+\end{lstlisting}
 
 \textbf{Reproducibilidad.}
 
@@ -685,7 +678,7 @@ La precisión de SRCrib (100\%) y canal (\textgreater99\% para C0/C1) permite im
   Cualquier investigador puede ejecutar el proceso (\emph{pipeline}) exacto y obtener \emph{clusters} idénticos.
 \end{itemize}
 
-\section{5.9. Síntesis de hallazgos principales}
+\section{Síntesis de hallazgos principales}
 
 Este capítulo presentó el análisis de segmentación de 63.551 clientes del Hotel Lisboa, identificando cinco \emph{clusters} con características diferenciadas. A continuación, se sintetizan los hallazgos más relevantes:
 

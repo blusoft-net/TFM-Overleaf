@@ -1,0 +1,43 @@
+\usepackage[utf8]{inputenc}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{subfigure}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage[bookmarks,breaklinks,colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{listings}
+\usepackage{inconsolata}
+\usepackage{float}
+\usepackage{mathpazo} % Fuente Palatino
+\usepackage[labelfont=bf]{caption}
+
+\usepackage[square,numbers]{natbib}
+\usepackage[nottoc,notlof,notlot]{tocbibind}  % Mete la bibliografía como capítulo en la TOC, los parámetros excluyen los otros índices de aparecer también
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{parskip}
+\usepackage[official]{eurosym}
+\usepackage{todonotes}
+\usepackage{csquotes}
+\usepackage{tocbasic}  % Estilos de la TOC
+
+% --- Soporte para bloques de código emitidos por pandoc (Shaded + Highlighting) ---
+% Pandoc emite los bloques Python con tokens \ImportTok, \NormalTok, etc. La
+% plantilla original utiliza lstlisting; para mantener compatibilidad sin
+% reescribir cada bloque, redefinimos los tokens como no-ops y Shaded como
+% un entorno verbatim.
+\usepackage{fancyvrb}
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\providecommand{\NormalTok}[1]{#1}
+\providecommand{\KeywordTok}[1]{\textbf{\textcolor{blue}{#1}}}
+\providecommand{\ImportTok}[1]{\textbf{\textcolor{blue}{#1}}}
+\providecommand{\OperatorTok}[1]{#1}
+\providecommand{\StringTok}[1]{\textcolor{editorGreen}{#1}}
+\providecommand{\DecValTok}[1]{\textcolor{editorOcher}{#1}}
+\providecommand{\FloatTok}[1]{\textcolor{editorOcher}{#1}}
+\providecommand{\BuiltInTok}[1]{#1}
+\providecommand{\CommentTok}[1]{\textcolor{codegray}{\textit{#1}}}
+\providecommand{\ControlFlowTok}[1]{\textbf{\textcolor{blue}{#1}}}
