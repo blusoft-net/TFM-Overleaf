@@ -1,8 +1,8 @@
 {
-  "timestamp": "2025-10-25T04:39:12.776729",
-  "input_file": "/Users/user/Documents/Master/TFM/data/processed/hotel_cleaned.csv",
-  "output_file_raw": "/Users/user/Documents/Master/TFM/data/processed/hotel_features.csv",
-  "output_file_scaled": "/Users/user/Documents/Master/TFM/data/processed/hotel_features_scaled.csv",
+  "timestamp": "2026-05-09T19:33:42.148926",
+  "input_file": "../data/processed/hotel_cleaned.csv",
+  "output_file_raw": "../data/processed/hotel_features.csv",
+  "output_file_scaled": "../data/processed/hotel_features_scaled.csv",
   "random_seed": 42,
   "n_samples": 63551,
   "n_features": 50,
@@ -58,16 +58,16 @@
       "max": 1.0
     },
     "score_NS": {
-      "mean": 0.35155308335037994,
+      "mean": 0.35155308335038005,
       "median": 0.325,
       "std": 0.1738479766118742,
       "min": 0.0,
       "max": 1.0
     },
     "score_GASTRO": {
-      "mean": 0.4249297131890337,
-      "median": 0.4577358393669215,
-      "std": 0.19342530701278343,
+      "mean": 0.4249312536476146,
+      "median": 0.45773617348151363,
+      "std": 0.19342718618964375,
       "min": 0.0,
       "max": 1.0
     },

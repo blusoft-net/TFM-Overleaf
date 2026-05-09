@@ -30,7 +30,6 @@ tfm/
 │   ├── raw/                       # Original .xlsx (Kaggle, untouched)
 │   └── processed/                 # Cleaned + engineered datasets (.csv) and metadata
 ├── notebook/                      # Four sequential Jupyter notebooks (01 → 04)
-│   └── reports/                   # Local figures produced during exploration
 ├── models/                        # Persisted KMeans models (.pkl) + metadata (.json)
 └── reports/
     ├── figs/                      # Final figures used in the thesis

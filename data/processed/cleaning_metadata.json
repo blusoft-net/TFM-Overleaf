@@ -1,7 +1,7 @@
 {
-  "timestamp": "2025-10-25T04:34:48.832430",
-  "dataset_source": "Hotel Lisboa - Nuno Antonio (Kaggle)",
-  "dataset_original_file": "HotelCustomersDataset.xlsx",
+  "timestamp": "2026-05-09T19:28:50.743250",
+  "dataset_source": "Hotel Lisboa - Antonio, Almeida y Nunes (2020), Kaggle",
+  "dataset_original_file": "../data/raw/HotelCustomersDataset.xlsx",
   "dataset_output_file": "../data/processed/hotel_cleaned.csv",
   "random_seed": 42,
   "original_rows": 83590,
@@ -10,14 +10,20 @@
   "pct_removed": 23.972963273118793,
   "exclusions": {
     "negative_revenue": 0,
-    "zero_nights": 2
+    "zero_nights": 19921
   },
   "transformations": {
     "LodgingRevenue_p99": 1740.0,
     "OtherRevenue_p99": 473.043499999999,
-    "AverageLeadTime_cap": 365
+    "AverageLeadTime_cap": 365,
+    "RoomNights_p99": 8.0,
+    "MaxPersonsPerRoom_cap": 4
   },
-  "imputations": {},
+  "imputations": {
+    "Nationality_to_unknown": true,
+    "DocIDHash_to_unknown": true,
+    "NameHash_to_unknown": true
+  },
   "columns": [
     "ID",
     "Nationality",
@@ -72,7 +78,8 @@
   ],
   "derived_columns": [
     "adr",
-    "avg_persons_per_room"
+    "avg_persons_per_room",
+    "TotalRevenue"
   ],
   "summary_stats": {
     "mean_lead_time": 85.63405768595301,
