@@ -16,7 +16,7 @@ Este cluster representa más de la mitad del dataset y muestra un perfil coheren
 \item
   Aparicio et al. \cite{aparicio2022}, en su estudio de Burgos con 5,294 encuestas, también identifican las parejas como el segmento mayoritario en turismo urbano europeo, con una prevalencia del 58\% (similar a nuestro 55.1\%).
 \item
-  La asociación parejas → gastronomía premium es coherente con la literatura de segmentación turística urbana, que identifica sistemáticamente a las parejas como el segmento con mayor disposición al gasto en restauración y experiencias culinarias.
+  La asociación parejas $\rightarrow$ gastronomía premium es coherente con la literatura de segmentación turística urbana, que identifica sistemáticamente a las parejas como el segmento con mayor disposición al gasto en restauración y experiencias culinarias.
 \end{itemize}
 
 \textbf{Interpretación profunda:} El hecho de que este segmento use casi exclusivamente agencias (99.7\% vs 0.0\% direct) no es trivial. Sugiere que las parejas que buscan experiencias románticas valoran la intermediación profesional y la ``curación'' de la experiencia. El canal de distribución, en este caso, \textbf{no es solo un medio de compra sino un proxy de expectativas de servicio}.
@@ -62,11 +62,11 @@ Este cluster muestra scores bajos en todas las categorías de actividades (CR, N
   \textbf{Backpackers/solo leisure travelers} (resto que usa Agent): Viajeros económicos que hacen actividades no capturadas por nuestras proxies (free walking tours, street food, etc.).
 \end{itemize}
 
-\textbf{Limitación metodológica}: K-means asume que cada cluster es una distribución unimodal. Si C2 es realmente bimodal (business + backpackers), deberíamos haberlo detectado con GMM (que permite mixtures) o HDBSCAN (que encuentra sub-clusters). El \textbf{no haber implementado estos algoritmos adicionales} (mencionados en §2.4 del Cap. 2) es una limitación clara de este estudio.
+\textbf{Limitación metodológica}: K-means asume que cada cluster es una distribución unimodal. Si C2 es realmente bimodal (business + backpackers), deberíamos haberlo detectado con GMM (que permite mixtures) o HDBSCAN (que encuentra sub-clusters). El \textbf{no haber implementado estos algoritmos adicionales} (mencionados en \S{}2.4 del Cap. 2) es una limitación clara de este estudio.
 
 \textbf{Validación futura necesaria}: Analizar DayOfWeek de llegada: si el sub-grupo Corporate llega mayoritariamente lunes-martes y el sub-grupo leisure llega viernes-domingo, confirmaríamos la hipótesis bimodal.
 
-\subsubsection{Cluster 0 (Direct Bookers, 12.8\%): El Más Difícil de Interpretar}
+\subsubsection{Cluster 0 (Direct Bookers, 12.8\%): El Más Difícil de Interpretar}\label{cluster-0-direct-bookers-12.8-el-mas-dificil-de-interpretar}
 
 Este cluster se define casi exclusivamente por comportamiento de compra (99.8\% Direct) pero su perfil de actividades es intermedio en todo. No lidera en ningún score, no tiene características demográficas distintivas (62\% parejas, 21\% solos, 17\% grupos).
 
@@ -154,11 +154,11 @@ El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide repr
 
 \subsection{Los Scores Proxy: Qué Funcionó y Qué No}
 
-Recordemos la hipótesis central del §2.3.3 del Cap. 2: ``Las solicitudes especiales contienen señales sobre prioridades y estilo de viaje''.
+Recordemos la hipótesis central del \S{}2.3.3 del Cap. 2: ``Las solicitudes especiales contienen señales sobre prioridades y estilo de viaje''.
 
 \textbf{Evaluación de cada score:}
 
-\subsubsection{score\_GASTRO: ✅ Funciona Razonablemente Bien}\label{score_gastro-funciona-razonablemente-bien}
+\subsubsection{score\_GASTRO: Funciona Razonablemente Bien}\label{score_gastro-funciona-razonablemente-bien}
 
 Componentes: ADR, SRKingSizeBed, meal\_type (si disponible)
 
@@ -166,16 +166,16 @@ Componentes: ADR, SRKingSizeBed, meal\_type (si disponible)
 
 \begin{itemize}
 \item
-  C1 (Parejas) tiene el máximo (0.531) → Coherente con teoría
+  C1 (Parejas) tiene el máximo (0.531) $\rightarrow$ Coherente con teoría
 \item
-  C2 (Solos) tiene el mínimo (0.228) → Coherente con presupuestos más bajos
+  C2 (Solos) tiene el mínimo (0.228) $\rightarrow$ Coherente con presupuestos más bajos
 \item
-  C3 (Familias) tiene valor medio-alto (0.436) → Plausible, familias comen fuera
+  C3 (Familias) tiene valor medio-alto (0.436) $\rightarrow$ Plausible, familias comen fuera
 \end{itemize}
 
 \textbf{Limitación}: No sabemos si ADR alto refleja gasto en restaurante o en habitación premium. Sin datos de F\&B revenue por cliente, es imposible validar causalmente.
 
-\subsubsection{score\_OUT: ⚠️ Funciona Solo para Familias}\label{score_out-funciona-solo-para-familias}
+\subsubsection{score\_OUT: Funciona Solo para Familias}\label{score_out-funciona-solo-para-familias}
 
 Componentes: Temporada alta, weekend ratio, tiene niños
 
@@ -183,9 +183,9 @@ Componentes: Temporada alta, weekend ratio, tiene niños
 
 \begin{itemize}
 \item
-  C3 (Familias) domina (0.519) → ✅ Tiene sentido
+  C3 (Familias) domina (0.519) $\rightarrow$ Tiene sentido
 \item
-  Resto de clusters tienen valores muy bajos (\textless0.10) → ⚠️ Problemático
+  Resto de clusters tienen valores muy bajos (\textless0.10) $\rightarrow$ Problemático
 \end{itemize}
 
 \textbf{Pregunta}: ¿De verdad C1 (Parejas) y C2 (Solos) no hacen actividades outdoor? ¿O es que nuestro proxy es malo?
@@ -201,7 +201,7 @@ Componentes: Temporada alta, weekend ratio, tiene niños
 
 El proxy está \textbf{sobre-ajustado} al patrón de familias.
 
-\subsubsection{score\_NS: ⚠️ Ambiguo}\label{score_ns-ambiguo}
+\subsubsection{score\_NS: Ambiguo}\label{score_ns-ambiguo}
 
 Componentes: Proporción weekday, temporada media/baja, lead time bajo
 
@@ -214,11 +214,11 @@ Componentes: Proporción weekday, temporada media/baja, lead time bajo
   Last-minute deals (ocio espontáneo, no necesariamente discotecas)
 \end{itemize}
 
-C4 (Groups) lidera (0.428) → Plausible si son eventos sociales C2 (Solos) es alto (0.383) → ¿Business o realmente nightlife?
+C4 (Groups) lidera (0.428) $\rightarrow$ Plausible si son eventos sociales C2 (Solos) es alto (0.383) $\rightarrow$ ¿Business o realmente nightlife?
 
 \textbf{Validación no realizada}: Correlacionar con hora de check-out (si sale muy tarde el domingo, probablemente fue nightlife el sábado).
 
-\subsubsection{score\_CR: ❌ Casi Inútil}
+\subsubsection{score\_CR: Casi Inútil}
 
 Componentes: Temporada media, lead time medio, distribución balanceada weekday/weekend
 
@@ -234,13 +234,16 @@ Componentes: Temporada media, lead time medio, distribución balanceada weekday/
 
 Nuestros cinco segmentos se comparan favorablemente con estudios previos en cuanto a \textbf{tipología demográfica}:
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+\begin{table}[H]
+\centering
+\caption[Alineación con taxonomías de la literatura]{Alineación de los segmentos identificados con taxonomías establecidas en la literatura de segmentación turística.}
+\label{tab:alineacion_taxonomias}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Nuestro Estudio}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -250,17 +253,15 @@ Nuestros cinco segmentos se comparan favorablemente con estudios previos en cuan
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Alineación}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-C1 - Parejas (55\%) & Parejas (58\%) & Parejas / Couples & ✅ Alta \\
-C2 - Solos (20\%) & Backpackers (18\%) & Solos / Backpackers & ✅ Alta \\
-C3 - Familias (1\%) & Familias (4\%) & Families with kids (4\%) & ⚠️ Baja prevalencia \\
-C4 - Grupos (12\%) & Grupos amigos (12\%) & Grupos / MICE & ✅ Alta \\
-C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
-\end{longtable}
-}
+\midrule
+C1 - Parejas (55\%) & Parejas (58\%) & Parejas / Couples & Alta \\
+C2 - Solos (20\%) & Backpackers (18\%) & Solos / Backpackers & Alta \\
+C3 - Familias (1\%) & Familias (4\%) & Families with kids (4\%) & Baja prevalencia \\
+C4 - Grupos (12\%) & Grupos amigos (12\%) & Grupos / MICE & Alta \\
+C0 - Direct (13\%) & - & - & Sin equivalente \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Observaciones clave:}
 
@@ -276,21 +277,21 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
 \item
   Estacionalidad del dataset: si está sobrerrepresentado en temporada no escolar
 \item
-  \textbf{Cluster 0 (Direct Bookers) no tiene equivalente}: Ningún estudio de referencia segmenta por canal de distribución. Esto refuerza la sospecha de §6.1.1: C0 puede ser artefacto metodológico.
+  \textbf{Cluster 0 (Direct Bookers) no tiene equivalente}: Ningún estudio de referencia segmenta por canal de distribución. Esto refuerza la sospecha de \S{}6.1.1: C0 puede ser artefacto metodológico.
 \end{itemize}
 
 \subsection{Comparación de Métodos}
 
 \subsubsection{Nuestro Enfoque vs Aparicio et al. \cite{aparicio2022}}\label{nuestro-enfoque-vs-aparicio-et-al.-2022}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
+\begin{table}[H]
+\centering
+\caption[Comparación metodológica con Aparicio et al.]{Comparación metodológica entre el presente trabajo y Aparicio et al.~\cite{aparicio2022}.}
+\label{tab:comparacion_metodos}
+\begin{tabular}{@{}lll@{}}
+\toprule
 \textbf{Aspecto} & \textbf{Nuestro Estudio} & \textbf{Aparicio et al. \cite{aparicio2022}} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 \textbf{Datos} & Transaccionales (PMS) & Encuestas directas \\
 \textbf{n} & 63,551 & 5,294 \\
 \textbf{Features} & Inferidas (proxy) & Declaradas \\
@@ -298,24 +299,28 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
 \textbf{Objetivo} & Segmentación & Clasificación supervisada \\
 \textbf{Silhouette} & 0.181 & \textasciitilde0.35 (estimado de reporte) \\
 \textbf{ARI} & 0.998 & - \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Ventaja de Aparicio}: Tienen ground truth (encuestas). Saben que alguien quiere ``cultura'' porque lo dijo explícitamente.
 
 \textbf{Ventaja nuestra}: 10x más datos, escalabilidad a millones de clientes, reproducible sin recolección adicional.
 
-\textbf{Trade-off fundamental}: Nuestro enfoque es más práctico pero menos preciso. Es el trade-off pragmático mencionado en §2.1.1: ``segmentación conductual es menos rica que psicográfica, pero factible con datos existentes''.
+\textbf{Trade-off fundamental}: Nuestro enfoque es más práctico pero menos preciso. Es el trade-off pragmático mencionado en \S{}2.1.1: ``segmentación conductual es menos rica que psicográfica, pero factible con datos existentes''.
 
 \subsection{Métricas de Clustering: Benchmarking}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+\begin{table}[H]
+\centering
+\caption[Benchmarking de métricas de clustering]{Benchmarking de métricas de \emph{clustering} frente a Aparicio et al.~\cite{aparicio2022}.}
+\label{tab:benchmarking_metricas}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Métrica}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -325,219 +330,29 @@ C0 - Direct (13\%) & - & - & ❌ Sin equivalente \\
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Evaluación}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 \textbf{Silhouette} & 0.181 & : (ML supervisado) & Inferior \\
 \textbf{Davies-Bouldin} & 1.822 & - & Bueno (\textless2) \\
 \textbf{ARI} & 0.998 & 0.870 & Superior \\
 \textbf{Calinski-Harabasz} & 4862 & - & Alto \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Interpretación}:
 
 \begin{itemize}
 \item
-  Nuestro Silhouette es \textasciitilde25\% más bajo → Esperado dado que usamos proxies
+  Nuestro Silhouette es \textasciitilde25\% más bajo $\rightarrow$ Esperado dado que usamos proxies
 \item
-  Nuestro ARI es \textasciitilde7\% más alto → Clusters más estables/reproducibles
+  Nuestro ARI es \textasciitilde7\% más alto $\rightarrow$ Clusters más estables/reproducibles
 \item
   Davies-Bouldin \textless2 es consistente con clusters válidos
 \end{itemize}
 
 \textbf{Conclusión}: Estamos en el rango esperado para segmentación conductual en turismo. No somos outliers.
 
-\section{Limitaciones del Estudio}\label{limitaciones-del-estudio}
-
-\subsection{Limitaciones de Datos}\label{limitaciones-de-datos}
-
-\subsubsection{L1: Dataset de un Solo Hotel}\label{l1-dataset-de-un-solo-hotel}
-
-\textbf{Problema}: Todos los 63,551 clientes son del Hotel Lisboa (Antonio et al., 2019). Esto limita la \textbf{generalizabilidad externa}.
-
-\textbf{Implicaciones}:
-
-\begin{itemize}
-\item
-  Los segmentos pueden ser específicos de hoteles urbanos portugueses de 4 estrellas
-\item
-  No sabemos si funcionan en:
-\item
-  Hoteles de playa (donde outdoor sería más prevalente)
-\item
-  Hoteles de negocios (donde business travelers dominarían)
-\item
-  Hoteles de lujo (donde todos los clientes pagan ADR alto)
-\end{itemize}
-
-\textbf{Validación necesaria}: Aplicar el mismo pipeline a datos de otro hotel y comparar perfiles. Si C1, C2, C3, C4 se reproducen, tenemos evidencia de patrones universales. Si divergen significativamente, nuestros resultados son específicos del contexto.
-
-\textbf{Precedente en literatura}: Aparicio et al. \cite{aparicio2022} enfrentaron la misma limitación (datos de encuestas específicas de Burgos) y reconocen honestamente que su segmentación es ``contextual'' no ``universal''.
-
-\subsubsection{L2: Ausencia de Data de Actividades Reales}\label{l2-ausencia-de-data-de-actividades-reales}
-
-\textbf{Problema crítico}: No sabemos qué actividades hicieron realmente los clientes durante su estancia.
-
-\textbf{Consecuencias}:
-
-\begin{itemize}
-\item
-  Nuestros scores (CR, NS, GASTRO, OUT) son \textbf{inferencias}, no \textbf{mediciones}
-\item
-  Un cliente clasificado como ``alto GASTRO'' podría haber comido en McDonald's toda la semana
-\item
-  Un cliente clasificado como ``bajo OUT'' podría haber hecho free walking tours no capturados
-\end{itemize}
-
-\textbf{Solución ideal (no factible en este estudio)}: Integración con:
-
-\begin{itemize}
-\item
-  Datos de Google Timeline / Uber (movimientos geográficos)
-\item
-  Tickets de museos/restaurantes (actividades documentadas)
-\item
-  Post-stay surveys (preferencias declaradas)
-\end{itemize}
-
-\textbf{Por qué no lo hicimos}: Privacidad (GDPR), disponibilidad (no existen en dataset público), escalabilidad (imposible para 63k clientes históricos).
-
-\subsubsection{L3: Temporal Scope Limitado}\label{l3-temporal-scope-limitado}
-
-\textbf{Problema}: El dataset cubre julio 2015 - agosto 2017. No sabemos:
-
-\begin{itemize}
-\item
-  ¿Los patrones son estables en 2025?
-\item
-  ¿COVID-19 cambió los perfiles?
-\item
-  ¿La digitalización (apps de viaje) alteró comportamientos?
-\end{itemize}
-
-\textbf{Implicación}: Los resultados reflejan comportamiento pre-pandemia. Un hotel que implemente estas recomendaciones en 2025 debe validar si los perfiles siguen vigentes.
-
-\subsubsection{L4: Desbalanceo Severo}\label{l4-desbalanceo-severo}
-
-C1 (55\%) domina, C3 (0.9\%) es marginal. Esto afecta:
-
-\begin{itemize}
-\item
-  \textbf{Estabilidad de C3}: Con 598 casos, cualquier outlier tiene impacto desproporcionado
-\item
-  \textbf{Generalización}: Modelos predictivos entrenados en este dataset sobre-ajustarán a parejas
-\item
-  \textbf{Interpretación de métricas}: Silhouette está sesgado por C1
-\end{itemize}
-
-\textbf{Solución técnica no implementada}: Stratified sampling o class weighting. Deberíamos haber dado peso 10x a C3 en el cálculo de métricas.
-
-\subsection{Limitaciones Metodológicas}
-
-\subsubsection{L5: Solo K-means Implementado}\label{l5-solo-k-means-implementado}
-
-\textbf{Promesa del Cap. 2 (§2.4)}: ``Vamos a usar tres algoritmos complementarios: K-means, GMM, HDBSCAN''.
-
-\textbf{Realidad}: Solo implementamos K-means.
-
-\textbf{Consecuencias}:
-
-\begin{itemize}
-\item
-  No sabemos si los clusters son nítidos (K-means) o difusos (GMM lo revelaría)
-\item
-  No sabemos si hay sub-clusters ocultos (HDBSCAN los detectaría)
-\item
-  No podemos validar robustez multi-algoritmo
-\end{itemize}
-
-\textbf{Justificación pragmática}: K-means es suficiente para validación de concepto en un TFM. GMM y HDBSCAN son trabajo futuro.
-
-\textbf{Autocrítica}: Esta limitación debió explicitarse en Cap. 4, no solo en Cap. 6.
-
-\subsubsection{L6: Features Proxy No Validadas Causalmente}\label{l6-features-proxy-no-validadas-causalmente}
-
-\textbf{Problema central del estudio}: Asumimos que ADR alto → GASTRO, temporada alta → OUT, etc., sin validación empírica.
-
-\textbf{Test no realizado que debimos hacer}:
-
-\begin{itemize}
-\item
-  Seleccionar submuestra de 100 clientes
-\item
-  Enviar post-stay survey: ``¿Visitaste restaurantes premium? ¿Hiciste actividades outdoor?''
-\item
-  Correlacionar respuestas con nuestros scores
-\item
-  Calcular precision/recall de cada proxy
-\end{itemize}
-
-\textbf{Por qué no lo hicimos}: Tiempo, recursos, privacidad. Es trabajo para un estudio de seguimiento.
-
-\textbf{Admisión honesta}: Sin esta validación, nuestros scores son \textbf{heurísticas razonables}, no \textbf{features validadas}.
-
-\subsubsection{L7: Falta de Análisis Temporal}
-
-No estudiamos:
-
-\begin{itemize}
-\item
-  ¿Los clientes cambian de cluster con el tiempo? (¿Una pareja de C1 se convierte en familia de C3 después de tener hijos?)
-\item
-  ¿Hay estacionalidad intra-cluster? (¿C4 aumenta en verano, C2 en invierno?)
-\item
-  ¿La lealtad varía por cluster? (¿C1 repite más que C2?)
-\end{itemize}
-
-\textbf{Por qué importa}: Si los clusters son dinámicos, el hotel necesita estrategias de transición (¿cómo retener una pareja cuando tienen hijos?).
-
-\subsubsection{L8: No Excluimos Canal del Feature Set}\label{l8-no-excluimos-canal-del-feature-set}
-
-Como discutimos en §6.1.1, C0 puede ser artefacto de usar ``channel'' como feature.
-
-\textbf{Experimento no realizado}: Re-clusterear sin canal, ver si C0 desaparece.
-
-\textbf{Si hubiéramos hecho esto}: Posiblemente encontraríamos k=4 óptimo en lugar de k=5, con mejor Silhouette.
-
-\subsection{Limitaciones de Interpretabilidad}\label{limitaciones-de-interpretabilidad}
-
-\subsubsection{L9: Nombres de Clusters Son Post-hoc}\label{l9-nombres-de-clusters-son-post-hoc}
-
-Los nombres ``Romantic Couples'', ``Families'', etc., son \textbf{interpretaciones nuestras}, no salidas del algoritmo. K-means solo da ``Cluster 0, 1, 2, 3, 4''.
-
-\textbf{Riesgo}: Sesgo confirmatorio. Vemos ``95\% parejas'' y lo llamamos ``Romantic'', pero quizás son ``parejas de negocios'' o ``hermanos gemelos''.
-
-\textbf{Mitigación}: Validamos con características múltiples (canal, special requests, scores) no solo con una variable. Pero reconocemos que los nombres son conveniencia interpretativa.
-
-\subsubsection{L10: Correlaciones, No Causalidad}\label{l10-correlaciones-no-causalidad}
-
-\textbf{Crítico}: Todo el estudio es correlacional. Observamos que:
-
-\begin{itemize}
-\item
-  Parejas tienen alto GASTRO
-\item
-  Familias tienen alto OUT
-\item
-  Grupos tienen alto NS
-\end{itemize}
-
-Pero \textbf{no podemos afirmar causalidad}:
-
-\begin{itemize}
-\item
-  ¿Las parejas vienen a Lisboa porque hay buena gastronomía? (causal)
-\item
-  ¿O la gastronomía es cara y las parejas tienen más dinero? (confounded)
-\end{itemize}
-
-Sin experimentos controlados (imposibles en este contexto), nuestras afirmaciones son descriptivas, no explicativas.
-
 \section{Fortalezas del Estudio}\label{fortalezas-del-estudio}
-
-Después de listar 10 limitaciones, es justo destacar las fortalezas:
 
 \subsection{F1: Escala de Datos}\label{f1-escala-de-datos}
 
@@ -560,9 +375,9 @@ Esto da robustez estadística y permite detectar clusters pequeños (C3 con 598 
 \item
   Bootstrap con remuestreo (ARI mediano=0.998 sobre 50 iteraciones)
 \item
-  Validación de coherencia interna (Tabla 5.5 del Cap. 5)
+  Validación de coherencia interna (Tabla~\ref{tab:coherencia_interna} del Cap. 5)
 \item
-  Comparación con literatura (§5.5)
+  Comparación con literatura (\S{}5.5)
 \end{itemize}
 
 Pocos TFMs validan tan exhaustivamente.
@@ -579,11 +394,11 @@ A pesar de las limitaciones, los resultados son \textbf{accionables}:
 
 \begin{itemize}
 \item
-  SRCrib → familia (100\% precisión)
+  SRCrib $\rightarrow$ familia (100\% precisión)
 \item
-  Canal Direct → C0 (99.8\% precisión)
+  Canal Direct $\rightarrow$ C0 (99.8\% precisión)
 \item
-  Parejas + Agent → C1 (99.7\% precisión)
+  Parejas + Agent $\rightarrow$ C1 (99.7\% precisión)
 \end{itemize}
 
 Un hotel puede implementar segmentación básica \textbf{mañana} sin Machine Learning complejo.
@@ -610,15 +425,15 @@ Todo el código está en notebooks documentados (01-04). Cualquiera con el datas
 
 \begin{itemize}
 \item
-  SRCrib → 100\% efectivo
+  SRCrib $\rightarrow$ 100\% efectivo
 \item
-  SRKingSizeBed → 70\% efectivo
+  SRKingSizeBed $\rightarrow$ 70\% efectivo
 \item
-  SRQuietRoom → 50\% efectivo
+  SRQuietRoom $\rightarrow$ 50\% efectivo
 \item
-  score\_OUT → 40\% efectivo
+  score\_OUT $\rightarrow$ 40\% efectivo
 \item
-  score\_CR → 20\% efectivo
+  score\_CR $\rightarrow$ 20\% efectivo
 \end{itemize}
 
 \textbf{Implicación metodológica}: No todos los proxies son iguales. Futuros estudios deben validar cada proxy independientemente antes de usarlo en modelos.
@@ -649,9 +464,9 @@ Todo el código está en notebooks documentados (01-04). Cualquiera con el datas
 \item
   \textbf{Overbooking estratégico}:
 \item
-  C1 (parejas agent): Históricamente menor no-show rate → Overbooking conservador
+  C1 (parejas agent): Históricamente menor no-show rate $\rightarrow$ Overbooking conservador
 \item
-  C2 (solos, incluyendo business): Mayor no-show rate → Overbooking más agresivo
+  C2 (solos, incluyendo business): Mayor no-show rate $\rightarrow$ Overbooking más agresivo
 \item
   \textbf{Yield management}:
 \item
@@ -722,36 +537,36 @@ Todo el código está en notebooks documentados (01-04). Cualquiera con el datas
 
 INPUT: Nueva reserva llega
 
-↓
+$\downarrow$
 
 PASO 1: Clasificación rápida
 
 \begin{itemize}
 \item
-  ¿Solicita cuna? → C3 (familia)
+  ¿Solicita cuna? $\rightarrow$ C3 (familia)
 \item
-  ¿Canal Direct? → C0
+  ¿Canal Direct? $\rightarrow$ C0
 \item
-  ¿Canal Agent + pareja? → C1
+  ¿Canal Agent + pareja? $\rightarrow$ C1
 \item
-  ¿\textgreater4 personas? → C4
+  ¿\textgreater4 personas? $\rightarrow$ C4
 \item
-  ¿Solo? → C2
+  ¿Solo? $\rightarrow$ C2
 \end{itemize}
 
-↓
+$\downarrow$
 
 PASO 2: Recomendaciones específicas
 
-C1 → Restaurante Michelin, wine bar
+C1 $\rightarrow$ Restaurante Michelin, wine bar
 
-C2 → Free walking tour, street food
+C2 $\rightarrow$ Free walking tour, street food
 
-C3 → Zoo, park, kids menu
+C3 $\rightarrow$ Zoo, park, kids menu
 
-C4 → Group dinner, nightclub table
+C4 $\rightarrow$ Group dinner, nightclub table
 
-↓
+$\downarrow$
 
 OUTPUT: Email/app notification pre-arrival
 
@@ -769,14 +584,31 @@ OUTPUT: Email/app notification pre-arrival
 \item
   Cookie tracking muestra historial de navegación
 \item
-  Si mira habitaciones king + restaurante → Inferir parecer → Mostrar paquetes C1
+  Si mira habitaciones king + restaurante $\rightarrow$ Inferir parecer $\rightarrow$ Mostrar paquetes C1
 \item
-  Si mira tarifas baratas + checkin flexible → Inferir solo → Mostrar ofertas C2
+  Si mira tarifas baratas + checkin flexible $\rightarrow$ Inferir solo $\rightarrow$ Mostrar ofertas C2
 \item
-  Si mira habitaciones comunicadas + servicios niños → Inferir familia → Mostrar paquetes C3
+  Si mira habitaciones comunicadas + servicios niños $\rightarrow$ Inferir familia $\rightarrow$ Mostrar paquetes C3
 \end{itemize}
 
 \textbf{Advertencia}: Esto es A/B testing territory. Necesitamos medir si la personalización aumenta conversión, no asumirlo.
+
+\subsubsection{Marketing diferenciado}
+
+Cada segmento requiere una estrategia de comunicación específica:
+
+\begin{itemize}
+\item
+  \textbf{C1 (Parejas, 55.1\%)}: campañas vía agencias internacionales premium, enfocadas en gastronomía de alta calidad y experiencias románticas. Colaboraciones con \emph{Michelin Guide} y \emph{Wine Tours}.
+\item
+  \textbf{C2 (Solos, 19.6\%)}: ofertas de última hora en redes sociales, colaboraciones con influencers de viaje individual. Promociones de vacaciones de trabajo para viajeros de negocios.
+\item
+  \textbf{C3 (Familias, 0.9\%)}: contenido orientado a familia en el sitio web, promociones en vacaciones escolares. Hay que destacar servicios de cuna, menús infantiles, actividades para niños.
+\item
+  \textbf{C4 (Grupos, 11.5\%)}: marketing MICE (eventos corporativos), contacto directo con organizadores de eventos, despedidas de soltero/a. Tarifas grupales competitivas.
+\item
+  \textbf{C0 (Direct, 12.8\%)}: SEO/SEM optimizado, programa de fidelidad, \emph{email marketing} personalizado. Incentivos para reservas directas (descuentos, \emph{early check-in}).
+\end{itemize}
 
 \subsection{Implicaciones Metodológicas}
 
@@ -788,15 +620,15 @@ OUTPUT: Email/app notification pre-arrival
 
 \begin{itemize}
 \item
-  \textbf{Features binarios discriminantes} (SRCrib, channel) → Poder máximo
+  \textbf{Features binarios discriminantes} (SRCrib, channel) $\rightarrow$ Poder máximo
 \item
-  \textbf{Features demográficos simples} (is\_couple, is\_solo) → Poder alto
+  \textbf{Features demográficos simples} (is\_couple, is\_solo) $\rightarrow$ Poder alto
 \item
-  \textbf{Features agregados validados} (ADR, total\_nights) → Poder medio
+  \textbf{Features agregados validados} (ADR, total\_nights) $\rightarrow$ Poder medio
 \item
-  \textbf{Features proxy inferidos} (score\_GASTRO, score\_OUT) → Poder bajo-medio
+  \textbf{Features proxy inferidos} (score\_GASTRO, score\_OUT) $\rightarrow$ Poder bajo-medio
 \item
-  \textbf{Features proxy no validados} (score\_CR) → Casi inútil
+  \textbf{Features proxy no validados} (score\_CR) $\rightarrow$ Casi inútil
 \end{itemize}
 
 \textbf{Recomendación}: En futuros proyectos, priorizar features de capas 1-3 antes de invertir en capas 4-5.
@@ -835,262 +667,3 @@ OUTPUT: Email/app notification pre-arrival
 
 \textbf{Todos son necesarios}. Ninguno es suficiente solo.
 
-\section{Trabajo Futuro}\label{trabajo-futuro}
-
-\subsection{Extensiones Inmediatas (Factibles en 1-2 meses)}\label{extensiones-inmediatas-factibles-en-1-2-meses}
-
-\subsubsection{F1: Implementar GMM y HDBSCAN}\label{f1-implementar-gmm-y-hdbscan}
-
-\textbf{Objetivo}: Validar si K-means encontró la mejor solución.
-
-\textbf{Hipótesis a testar}:
-
-\begin{itemize}
-\item
-  GMM revelará que C2 es bimodal (business + leisure)
-\item
-  HDBSCAN sugerirá k=6 o k=7 (sub-clusters dentro de C1 o C4)
-\end{itemize}
-
-\textbf{Esfuerzo}: \textasciitilde20 horas de código + análisis.
-
-\subsubsection{F2: Re-clustering Sin Canal}\label{f2-re-clustering-sin-canal}
-
-\textbf{Objetivo}: Determinar si C0 es artefacto.
-
-\textbf{Experimento}:
-
-\begin{itemize}
-\item
-  Excluir ``channel'' del feature set
-\item
-  Re-ejecutar K-means con k=4 y k=5
-\item
-  Comparar perfiles resultantes
-\end{itemize}
-
-\textbf{Predicción}: k=4 dará mejor Silhouette y C0 desaparecerá.
-
-\textbf{Esfuerzo}: \textasciitilde5 horas.
-
-\subsubsection{F3: Validación con Submuestra Encuestada}
-
-\textbf{Objetivo}: Validar scores proxy causalmente.
-
-\textbf{Metodología}:
-
-\begin{itemize}
-\item
-  Seleccionar 200 clientes (40 por cluster)
-\item
-  Enviar post-stay survey:
-\item
-  ``¿Visitaste \textgreater3 restaurantes de \textgreater30€/persona?'' → Valida GASTRO
-\item
-  ``¿Hiciste \textgreater2 actividades al aire libre?'' → Valida OUT
-\item
-  ``¿Fuiste a \textgreater1 club nocturno?'' → Valida NS
-\item
-  Calcular precision/recall de cada score
-\end{itemize}
-
-\textbf{Esfuerzo}: \textasciitilde30 horas + costos de survey (\textasciitilde200€).
-
-\subsection{Extensiones de Medio Plazo (Factibles en 3-6 meses)}\label{extensiones-de-medio-plazo-factibles-en-3-6-meses}
-
-\subsubsection{F4: Multi-Hotel Validation}\label{f4-multi-hotel-validation}
-
-\textbf{Objetivo}: Generalización externa.
-
-\textbf{Dataset objetivo}: Hoteles de la misma cadena en Lisboa, Oporto, Madrid.
-
-\textbf{Análisis}:
-
-\begin{itemize}
-\item
-  Aplicar mismo pipeline a cada hotel
-\item
-  Comparar perfiles de clusters
-\item
-  Medir ARI entre hoteles (¿mismo cliente cae en mismo cluster?)
-\end{itemize}
-
-\textbf{Outcome esperado}: C1, C3, C4 se reproducen; C0, C2 varían por contexto.
-
-\subsubsection{F5: Sistema de Recomendación End-to-End}
-
-\textbf{Objetivo}: Cerrar el loop desde clustering hasta acción.
-
-\textbf{Componentes}:
-
-\begin{itemize}
-\item
-  Clasificador de cluster (input: datos de reserva → output: cluster asignado)
-\item
-  Motor de recomendaciones (input: cluster → output: lista de actividades)
-\item
-  Email automation (envío pre-arrival)
-\item
-  Tracking de conversión (¿el cliente hizo la actividad recomendada?)
-\end{itemize}
-
-\textbf{Esfuerzo}: \textasciitilde200 horas (tesis de master completa).
-
-\subsubsection{F6: Análisis Temporal y Transiciones}
-
-\textbf{Objetivo}: Entender dinámica de clusters.
-
-\textbf{Preguntas}:
-
-\begin{itemize}
-\item
-  ¿Clientes repiten siempre en mismo cluster?
-\item
-  ¿Parejas (C1) → Familias (C3) tras tener hijos?
-\item
-  ¿Frecuencia de viaje varía por cluster?
-\end{itemize}
-
-\textbf{Dataset requerido}: Mismo hotel, ventana temporal más larga (5+ años).
-
-\subsection{Extensiones de Largo Plazo (Factibles en 1-2 años)}
-
-\subsubsection{F7: Integración con Datos de Actividades Reales}
-
-\textbf{Objetivo}: Eliminar dependencia de proxies.
-
-\textbf{Fuentes de datos}:
-
-\begin{itemize}
-\item
-  \textbf{Google Timeline API}: Movimientos geográficos (con consentimiento GDPR)
-\item
-  \textbf{Tickets de atracciones}: Museos, tours, restaurantes
-\item
-  \textbf{Transacciones F\&B internas}: Gasto en restaurante del hotel
-\item
-  \textbf{Social media geotagging}: Posts de Instagram/Twitter con geolocalización
-\end{itemize}
-
-\textbf{Desafío}: Privacidad, permisos, escalabilidad.
-
-\textbf{Outcome}: Scores de actividades medidos, no inferidos.
-
-\subsubsection{F8: Clustering Jerárquico Multi-nivel}
-
-\textbf{Objetivo}: Capturar heterogeneidad intra-cluster.
-
-\textbf{Metodología}:
-
-\begin{itemize}
-\item
-  Clustering nivel 1: 5 clusters principales (ya lo tenemos)
-\item
-  Clustering nivel 2: Sub-clusters dentro de cada cluster principal
-\item
-  C1 → C1a (parejas jóvenes), C1b (parejas mayores)
-\item
-  C2 → C2a (business), C2b (leisure)
-\item
-  C4 → C4a (MICE), C4b (eventos sociales), C4c (tours)
-\end{itemize}
-
-\textbf{Análisis}: Dendrograma jerárquico + perfiles detallados.
-
-\textbf{Esfuerzo}: \textasciitilde100 horas.
-
-\subsubsection{F9: Predictive Modeling de Satisfacción}
-
-\textbf{Objetivo}: ¿Qué clusters tienen mayor satisfacción? ¿Por qué?
-
-\textbf{Dataset requerido}: Ratings de TripAdvisor/Booking vinculados a reservas.
-
-\textbf{Modelo}:
-
-satisfaction \textasciitilde{} cluster + ADR + LOS + lead\_time + seasonality + \ldots{}
-
-\textbf{Insight esperado}: C1 tiene mayor satisfacción si reciben recomendaciones gastronómicas; C3 si hay servicios infantiles.
-
-\textbf{Aplicación}: Priorizar inversiones (¿mejorar gastronomía o añadir playground?).
-
-\section{Reflexiones Finales}\label{reflexiones-finales-discusion}
-
-\subsection{El Trade-off Inevitable: Precisión vs Escalabilidad}
-
-Este estudio ejemplifica un dilema fundamental en ciencia de datos aplicada:
-
-\textbf{Opción A}: Recoger datos perfectos (encuestas psicográficas, seguimiento de actividades) → Alta precisión, baja escala, no reproducible.
-
-\textbf{Opción B}: Usar datos existentes (PMS transaccional) → Precisión moderada, alta escala, reproducible.
-
-Elegimos Opción B conscientemente. Como resultado:
-
-\begin{itemize}
-\item
-  Podemos segmentar 63,551 clientes en horas
-\item
-  Cualquier hotel con PMS puede replicar el análisis
-\item
-  Nuestros scores de actividades son aproximaciones, no verdades
-\end{itemize}
-
-\textbf{Conclusión}: Para aplicaciones prácticas, Opción B es superior. Para investigación académica pura, Opción A es ideal. Este es un TFM orientado a aplicación, por lo que Opción B es apropiada.
-
-\subsection{La Importancia de la Interpretabilidad}\label{la-importancia-de-la-interpretabilidad}
-
-Un hallazgo meta del estudio: \textbf{Los mejores clusters son los más interpretables}.
-
-\begin{itemize}
-\item
-  C3 (Families): 100\% interpretable (SRCrib), 100\% útil
-\item
-  C1 (Couples): 99\% interpretable (canal + pareja), 99\% útil
-\item
-  C0 (Direct): 50\% interpretable (canal claro, perfil ambiguo), 50\% útil
-\end{itemize}
-
-\textbf{Lección}: En aplicaciones de negocio, un cluster que ``tiene sentido'' es más valioso que uno con Silhouette alto pero inexplicable.
-
-\textbf{Implicación para ML}: Modelos complejos (deep learning) pueden tener mejor performance numérica, pero peor adoptación práctica. La interpretabilidad no es lujo, es requisito.
-
-\subsection{Lo Que Este Estudio No Es}\label{lo-que-este-estudio-no-es}
-
-Honestidad final: Este TFM \textbf{no resuelve} el problema de inferir preferencias de actividades desde datos transaccionales. Lo que hace es:
-
-\begin{itemize}
-\item
-  \textbf{Demostrar que es posible} identificar segmentos válidos sin encuestas
-\item
-  \textbf{Cuantificar las limitaciones} de aproximaciones heurísticas (scores proxy)
-\item
-  \textbf{Establecer un baseline} para comparación con futuros trabajos
-\item
-  \textbf{Proporcionar herramientas prácticas} (discriminantes como SRCrib)
-\end{itemize}
-
-\textbf{Lo que sigue necesitándose}: Validación empírica con datos de actividades reales.
-
-\section{Síntesis del Capítulo}
-
-Este capítulo analizó críticamente los resultados del Capítulo 5, comparándolos con literatura existente y reconociendo honestamente las limitaciones metodológicas.
-
-\textbf{Hallazgos principales de la discusión}:
-
-\begin{itemize}
-\item
-  Los cinco clusters identificados se alinean con taxonomías establecidas en segmentación turística, validando el enfoque conductual.
-\item
-  El Silhouette moderado (0.181) no es defecto sino reflejo de la naturaleza continua del comportamiento humano. La estabilidad alta (ARI=0.998) compensa.
-\item
-  Los scores proxy tienen precisión variable: SRCrib (100\%), score\_GASTRO (70\%), score\_OUT (40\%), score\_CR (20\%). No todos los proxies son iguales.
-\item
-  El estudio tiene 10 limitaciones principales, siendo las más críticas: (a) dataset de un solo hotel, (b) ausencia de datos de actividades reales, (c) solo K-means implementado.
-\item
-  A pesar de las limitaciones, los resultados son accionables para revenue management, marketing diferenciado y sistemas de recomendación básicos.
-\end{itemize}
-
-\textbf{Contribución teórica}: Demostrar que segmentación interpretable y estable es posible con solo datos transaccionales, estableciendo benchmark de qué esperar de este enfoque.
-
-\textbf{Contribución práctica}: Features discriminantes (SRCrib, canal) permiten clasificación inmediata sin ML complejo.
-
-\textbf{Trabajo futuro esencial}: Validación con encuestas, multi-hotel testing, integración de datos de actividades reales.

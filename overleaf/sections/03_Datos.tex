@@ -62,15 +62,20 @@ Se aplica la siguiente secuencia de transformaciones.
 
 \textbf{Paso 1. Exclusión de cancelaciones.}
 
-df\_clean = df{[}df{[}`BookingsCanceled'{]} == 0{]}
+\begin{lstlisting}[language=Python,numbers=none]
+df_clean = df[df['BookingsCanceled'] == 0]
+\end{lstlisting}
 
-\textit{Resultado: 83.590 \(\rightarrow\) 63.553 registros (20.037 eliminados, 24\,\%).}
+\textit{Resultado: 83.590 $\rightarrow$ 63.553 registros (20.037 eliminados, 24\,\%).}
 
 \textbf{Paso 2. Eliminación de estancias con cero noches.}
 
-df\_clean = df\_clean{[}(df\_clean{[}`PersonsNights'{]} \textgreater{} 0) \& (df\_clean{[}`RoomNights'{]} \textgreater{} 0){]}
+\begin{lstlisting}[language=Python,numbers=none]
+df_clean = df_clean[(df_clean['PersonsNights'] > 0)
+                  & (df_clean['RoomNights']    > 0)]
+\end{lstlisting}
 
-\textit{Resultado: 63.553 \(\rightarrow\) 63.551 registros (2 eliminados).}
+\textit{Resultado: 63.553 $\rightarrow$ 63.551 registros (2 eliminados).}
 
 \textbf{Paso 3. Eliminación de revenues negativos.}
 
@@ -104,25 +109,37 @@ Se crean tres variables nuevas a partir de las existentes.
 
 Tarifa Media Diaria \emph{(ADR)}:
 
-df\_clean{[}`adr'{]} = df\_clean{[}`LodgingRevenue'{]} / df\_clean{[}`RoomNights'{]}
+\begin{lstlisting}[language=Python,numbers=none]
+df_clean['adr'] = df_clean['LodgingRevenue'] / df_clean['RoomNights']
+\end{lstlisting}
 
 Personas por habitación:
 
-df\_clean{[}`avg\_persons\_per\_room'{]} = df\_clean{[}`PersonsNights'{]} / df\_clean{[}`RoomNights'{]}
+\begin{lstlisting}[language=Python,numbers=none]
+df_clean['avg_persons_per_room'] = (df_clean['PersonsNights']
+                                  / df_clean['RoomNights'])
+\end{lstlisting}
 
 Ingreso total:
 
-df\_clean{[}`TotalRevenue'{]} = df\_clean{[}`LodgingRevenue'{]} + df\_clean{[}`OtherRevenue'{]}
+\begin{lstlisting}[language=Python,numbers=none]
+df_clean['TotalRevenue'] = df_clean['LodgingRevenue'] + df_clean['OtherRevenue']
+\end{lstlisting}
 
 \subsection{Resultado de limpieza}\label{resultado-de-limpieza}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+\begin{table}[H]
+\centering
+\caption[Resultado del pipeline de limpieza]{Resultado del proceso de limpieza paso a paso, con registros eliminados y conteo acumulado tras cada acción.}
+\label{tab:limpieza_pasos}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Paso}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -132,10 +149,7 @@ df\_clean{[}`TotalRevenue'{]} = df\_clean{[}`LodgingRevenue'{]} + df\_clean{[}`O
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{N acumulado}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 \textbf{Inicio} & Dataset agregado por cliente & : & 83.590 \\
 \textbf{1. Cancelaciones} & BookingsCanceled \textgreater{} 0 & 20.037 (24,0\%) & 63.553 \\
 \textbf{2. Cero noches} & PersonsNights == 0 o RoomNights == 0 & 2 & 63.551 \\
@@ -143,8 +157,9 @@ df\_clean{[}`TotalRevenue'{]} = df\_clean{[}`LodgingRevenue'{]} + df\_clean{[}`O
 \textbf{4. Capeo P99 y límites duros} & LodgingRevenue, OtherRevenue, AverageLeadTime, RoomNights, avg\_persons\_per\_room & 0 (winsorización, no eliminación) & 63.551 \\
 \textbf{5. Imputaciones} & Nationality, DocIDHash, NameHash \textgreater{} `Unknown' & 0 & 63.551 \\
 \textbf{6. Variables derivadas} & TotalRevenue, adr, avg\_persons\_per\_room & 0 & \textbf{63.551} \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Conjunto de datos final validado:} 63.551 clientes, 34 variables (31 originales + 3 derivadas), y 0 datos faltantes \emph{(missings)} en características críticas.
 
@@ -163,7 +178,7 @@ Se transforman las 34 variables del conjunto datos limpio en \textbf{50 caracter
 
 \subsection{Bloque RFM adaptado a hotelería}
 
-Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con la misma utilidad \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)}, definida en el notebook 02. Esta elección produce \emph{scores} en {[}0, 1{]}, preserva la lectura como ``porcentaje respecto al máximo observado'' y mantiene la fórmula de combinación lineal del sistema proxy (§3.3.7) en una escala homogénea. Se valoraron transformaciones logarítmicas para variables muy sesgadas (frecuencia, \emph{length-of-stay}), pero el \emph{winsorizing} al P99 aplicado en §3.2 ya mitiga el efecto de cola larga: la mejora marginal no compensaba la pérdida de interpretabilidad.
+Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con la misma utilidad \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)}, definida en el notebook 02. Esta elección produce \emph{scores} en {[}0, 1{]}, preserva la lectura como ``porcentaje respecto al máximo observado'' y mantiene la fórmula de combinación lineal del sistema proxy (\S{}3.3.7) en una escala homogénea. Se valoraron transformaciones logarítmicas para variables muy sesgadas (frecuencia, \emph{length-of-stay}), pero el \emph{winsorizing} al P99 aplicado en \S{}3.2 ya mitiga el efecto de cola larga: la mejora marginal no compensaba la pérdida de interpretabilidad.
 
 \textbf{Recencia (R).} Variable original DaysSinceLastStay. Los nuevos clientes (valor codificado como -1 en el dataset) se reasignan al valor centinela 9999 antes de normalizar, para que se sitúen en el extremo ``menos reciente'' del rango y se distingan claramente:
 
@@ -185,11 +200,11 @@ frequency\_score = normalize\_minmax(BookingsCheckedIn)
 
 Hallazgo crítico: 97.8 \% de los clientes tienen una sola estancia, reflejando baja lealtad a un hotel específico en el mercado urbano. Este patrón es típico del turismo urbano, donde el cambio entre hoteles es la norma \cite{antonio2019}.
 
-\textbf{Valor monetario (M).} Variable original LodgingRevenue (ya \emph{winsorized} al P99 en §3.2):
+\textbf{Valor monetario (M).} Variable original LodgingRevenue (ya \emph{winsorized} al P99 en \S{}3.2):
 
 monetary\_score = normalize\_minmax(LodgingRevenue)
 
-Adicionalmente, se calcula \texttt{adr\_score\ =\ normalize\_minmax(adr)}, que se reserva como entrada al \emph{score} GASTRO del sistema proxy (§3.3.7) y no entra en el bloque RFM para evitar redundancia con monetary\_score.
+Adicionalmente, se calcula \texttt{adr\_score\ =\ normalize\_minmax(adr)}, que se reserva como entrada al \emph{score} GASTRO del sistema proxy (\S{}3.3.7) y no entra en el bloque RFM para evitar redundancia con monetary\_score.
 
 Distribución de ADR: mediana = 108 €, media = 127 €, P95 = 242 €. Clientes \emph{premium} (ADR \textgreater{} 150 €) representan aproximadamente el 20 \%.
 
@@ -199,7 +214,7 @@ Distribución de ADR: mediana = 108 €, media = 127 €, P95 = 242 €. Cliente
 
 Sigue la misma convención: \texttt{normalize\_minmax} para variables continuas y categorización en \emph{bins} para variables que tienen una lectura natural por tramos.
 
-\textbf{Tiempo de anticipación \emph{(lead time)}.} Captura espontaneidad frente a planificación. Sobre la variable AverageLeadTime, ya capada a 365 días en §3.2:
+\textbf{Tiempo de anticipación \emph{(lead time)}.} Captura espontaneidad frente a planificación. Sobre la variable AverageLeadTime, ya capada a 365 días en \S{}3.2:
 
 lead\_time\_score = normalize\_minmax(AverageLeadTime)
 
@@ -209,7 +224,7 @@ lead\_time\_cat = pd.cut(AverageLeadTime, bins={[}0, 7, 30, 90, 365{]}, labels={
 
 \emph{Lead time} bajo (\textless{} 7 días) sugiere reservas de último momento (potencial interés en vida nocturna y eventos). \emph{Lead time} alto (\textgreater{} 90 días) sugiere planificadores (potencialmente familias o turismo cultural).
 
-\textbf{Duración de la estancia (LOS).} Sobre RoomNights, ya \emph{winsorized} al P99 en §3.2:
+\textbf{Duración de la estancia (LOS).} Sobre RoomNights, ya \emph{winsorized} al P99 en \S{}3.2:
 
 los\_score = normalize\_minmax(RoomNights)
 
@@ -217,13 +232,13 @@ con categorización paralela:
 
 los\_cat = pd.cut(RoomNights, bins={[}0, 2, 5, 10, 100{]}, labels={[}`Short', `Medium', `Long', `Extended'{]}, include\_lowest=True)
 
-Mediana = 3 noches; media = 6.1 noches. La categorización alimenta las \emph{features} binarias \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long} que aparecen como entradas del sistema proxy (§3.3.7).
+Mediana = 3 noches; media = 6.1 noches. La categorización alimenta las \emph{features} binarias \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long} que aparecen como entradas del sistema proxy (\S{}3.3.7).
 
 \textbf{Personas por habitación.} Proxy de composición de grupo:
 
 persons\_per\_room\_score = normalize\_minmax(avg\_persons\_per\_room)
 
-donde \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} con techo duro de 4 personas/habitación (ver §3.2).
+donde \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} con techo duro de 4 personas/habitación (ver \S{}3.2).
 
 \textbf{Tasa de cancelación derivada.} No es una \emph{feature} directa del \emph{bookings-level} sino una construcción del notebook 02 a partir de las dos columnas de booking outcome:
 
@@ -235,7 +250,7 @@ Se utiliza para alimentar el \emph{score} CR del sistema proxy mediante \texttt{
 
 Se crean variables binarias para el tipo de viajero derivadas de PersonsNights vs.~RoomNights.
 
-\begin{lstlisting}[language=Python]
+\begin{lstlisting}[language=Python,caption={Construcción de variables binarias de composición de grupo.},label={lst:composicion_grupo}]
 is_solo = 1 if avg_persons_per_room < 1.2 else 0       # 19% de clientes
 is_couple = 1 if 1.5 < avg_persons_per_room < 2.5 else 0 # 55% de clientes
 is_group = 1 if avg_persons_per_room > 2.5 else 0        # 24% de clientes
@@ -246,7 +261,7 @@ Nota: estas categorías son mutuamente excluyentes para claridad; no obstante, u
 
 \subsection{Bloque de estacionalidad (omitido)}\label{bloque-de-estacionalidad-omitido}
 
-Originalmente este bloque preveía variables de estacionalidad (is\_peak\_summer, is\_shoulder, is\_low\_season, weekend\_night\_ratio). Sin embargo, el dataset agregado por cliente de Antonio et al.~(2019) no conserva la fecha de llegada ni el desglose de noches en fin de semana frente a entre semana, por lo que estas variables no son computables a partir de hotel\_cleaned.csv. La inclusión exigiría reagregar desde la versión booking-level del dataset, fuera del alcance del presente trabajo. El bloque queda omitido y la numeración mantiene la secuencia original (§3.3.5 sigue siendo solicitudes especiales).
+Originalmente este bloque preveía variables de estacionalidad (is\_peak\_summer, is\_shoulder, is\_low\_season, weekend\_night\_ratio). Sin embargo, el dataset agregado por cliente de Antonio et al.~(2019) no conserva la fecha de llegada ni el desglose de noches en fin de semana frente a entre semana, por lo que estas variables no son computables a partir de hotel\_cleaned.csv. La inclusión exigiría reagregar desde la versión booking-level del dataset, fuera del alcance del presente trabajo. El bloque queda omitido y la numeración mantiene la secuencia original (\S{}3.3.5 sigue siendo solicitudes especiales).
 
 \subsection{Bloque de solicitudes especiales (13 variables)}\label{bloque-de-solicitudes-especiales-13-variables}
 
@@ -274,7 +289,7 @@ SRHighFloor. SRAwayFromElevator: proxies de preferencia de vistas y reposo.
 
 Se discretiza mediante puntajes continuos en lugar de \emph{``one-hot''} para evitar dimensionalidad excesiva.
 
-\begin{lstlisting}[language=Python]
+\begin{lstlisting}[language=Python,caption={Discretización del canal de distribución y del segmento de mercado.},label={lst:canal_segmento}]
 channel_direct_score = 1 if DistributionChannel = 'Direct' else 0
 channel_agent_score = 1 if DistributionChannel in ['Travel Agent'. 'Operator'] else 0
 channel_corporate_score = 1 if DistributionChannel = 'Corporate' else 0
@@ -321,12 +336,12 @@ Este es el elemento más innovador y frágil del enfoque. Se construyen cuatro v
 \textbf{Cultura \& Relajación (CR).}
 
 score\_CR = normalize(
-+1.0 × SRQuietRoom
-+0.6 × SRHighFloor \# vistas, tranquilidad
-+0.5 × lead\_time\_score \# alta antelación, planificadores
-+0.4 × los\_medium \# estancias medias (3-5 noches)
-+0.4 × is\_couple \# parejas, perfil cultural típico
-+0.3 × low\_cancellation \# 1 − cancellation\_rate, comprometidos
++1.0 $\times$ SRQuietRoom
++0.6 $\times$ SRHighFloor \# vistas, tranquilidad
++0.5 $\times$ lead\_time\_score \# alta antelación, planificadores
++0.4 $\times$ los\_medium \# estancias medias (3-5 noches)
++0.4 $\times$ is\_couple \# parejas, perfil cultural típico
++0.3 $\times$ low\_cancellation \# 1 $-$ cancellation\_rate, comprometidos
 )
 
 Interpretación: cliente que reserva con antelación una estancia de varias noches en habitación tranquila, en pareja y sin historial de cancelaciones, plausiblemente orientado a turismo cultural pausado.
@@ -334,12 +349,12 @@ Interpretación: cliente que reserva con antelación una estancia de varias noch
 \textbf{Vida nocturna (\emph{Nightlife}) \& Social (NS).}
 
 score\_NS = normalize(
-+1.0 × los\_short \# estancias cortas (1-2 noches)
-+0.8 × lead\_lastminute \# reserva a última hora
-+0.7 × SRTwinBed \# camas separadas, grupos de amigos
-+0.6 × is\_group \# \textgreater2.5 personas/habitación
-+0.5 × no\_children \# 1 − has\_children
-+0.4 × adr\_below\_median \# ADR por debajo de la mediana
++1.0 $\times$ los\_short \# estancias cortas (1-2 noches)
++0.8 $\times$ lead\_lastminute \# reserva a última hora
++0.7 $\times$ SRTwinBed \# camas separadas, grupos de amigos
++0.6 $\times$ is\_group \# \textgreater2.5 personas/habitación
++0.5 $\times$ no\_children \# 1 $-$ has\_children
++0.4 $\times$ adr\_below\_median \# ADR por debajo de la mediana
 )
 
 Interpretación: estancia corta a última hora en grupo, sin niños, con ADR por debajo de la mediana sugiere ocio nocturno y espontaneidad.
@@ -347,12 +362,12 @@ Interpretación: estancia corta a última hora en grupo, sin niños, con ADR por
 \textbf{Gastronomía (GASTRO).}
 
 score\_GASTRO = normalize(
-+1.0 × adr\_score \# ADR alto, capacidad de pago
-+0.8 × is\_couple \# perfil gastronómico típico
-+0.7 × SRKingSizeBed \# cama king, parejas románticas
-+0.6 × los\_medium \# tiempo para explorar restaurantes
-+0.5 × lead\_time\_score \# planifican reservas
-+0.4 × frequency\_score \# repeat customers
++1.0 $\times$ adr\_score \# ADR alto, capacidad de pago
++0.8 $\times$ is\_couple \# perfil gastronómico típico
++0.7 $\times$ SRKingSizeBed \# cama king, parejas románticas
++0.6 $\times$ los\_medium \# tiempo para explorar restaurantes
++0.5 $\times$ lead\_time\_score \# planifican reservas
++0.4 $\times$ frequency\_score \# repeat customers
 )
 
 Interpretación: parejas con capacidad de pago, estancia media planificada, posiblemente repeat customers que conocen la oferta gastronómica local.
@@ -360,16 +375,16 @@ Interpretación: parejas con capacidad de pago, estancia media planificada, posi
 \textbf{Actividades al aire libre \& Aventura (OUT).}
 
 score\_OUT = normalize(
-+1.0 × has\_children \# SRCrib, discriminante casi perfecto
-+0.8 × los\_long \# estancias largas (6+ noches)
-+0.7 × is\_group
-+0.6 × persons\_per\_room\_score \# familias numerosas
-+0.4 × frequency\_score
++1.0 $\times$ has\_children \# SRCrib, discriminante casi perfecto
++0.8 $\times$ los\_long \# estancias largas (6+ noches)
++0.7 $\times$ is\_group
++0.6 $\times$ persons\_per\_room\_score \# familias numerosas
++0.4 $\times$ frequency\_score
 )
 
 Interpretación: familias con niños o grupos en estancias largas, perfil orientado a ocio familiar y al aire libre.
 
-\textbf{Variables auxiliares.} Algunas se derivan en el propio notebook 02 antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 − cancellation\_rate, no\_children = 1 − has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
+\textbf{Variables auxiliares.} Algunas se derivan en el propio notebook 02 antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 $-$ cancellation\_rate, no\_children = 1 $-$ has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
 
 \textbf{Distribución de la categoría dominante} (post-cómputo, k=5): GASTRO 34.727 clientes (54,6\%), NS 23.293 (36,7\%), CR 3.223 (5,1\%), OUT 2.308 (3,6\%).
 
@@ -388,7 +403,7 @@ Previo al agrupamiento \emph{(clustering)} se aplican transformaciones de escala
 
 \textbf{StandardScaler (z-score normalization).}
 
-\begin{lstlisting}[language=Python]
+\begin{lstlisting}[language=Python,caption={Escalado de las 50 características con StandardScaler (z-score).},label={lst:scaler}]
 from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X_raw)
@@ -397,16 +412,19 @@ X_scaled = scaler.fit_transform(X_raw)
 
 Justificación: K-means es sensible a escala. Por ejemplo, variables con rango {[}0. 1000{]} dominan sobre variables {[}0. 1{]}. Sin embargo, StandardScaler iguala la contribución.
 
-La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.551 × 50), es la matriz que entra al notebook 03. La reducción dimensional con \textbf{PCA(30)} se realiza dentro del \emph{pipeline} de \emph{clustering} (notebook 03), no aquí: pertenece a la decisión de modelo, no al preprocesamiento de datos. Su análisis exploratorio se encuentra en §4.5 (varianza explicada acumulada y elección de 30 componentes) y su integración en el \emph{pipeline} final en §5.3 (configuración de K-means) y §5.8 (snippet del \emph{pipeline} completo).
+La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.551 $\times$ 50), es la matriz que entra al notebook 03. La reducción dimensional con \textbf{PCA(30)} se realiza dentro del \emph{pipeline} de \emph{clustering} (notebook 03), no aquí: pertenece a la decisión de modelo, no al preprocesamiento de datos. Su análisis exploratorio se encuentra en \S{}4.5 (varianza explicada acumulada y elección de 30 componentes) y su integración en el \emph{pipeline} final en \S{}5.3 (configuración de K-means) y \S{}5.7 (snippet del \emph{pipeline} completo).
 
 \section{Resumen del capítulo. De 83k clientes a features listas para clustering}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+\begin{table}[H]
+\centering
+\caption[Resumen del flujo de datos]{Resumen del flujo de datos: de la limpieza inicial al conjunto de \emph{features} escaladas listas para el \emph{clustering}.}
+\label{tab:resumen_pipeline_datos}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Etapa}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -414,14 +432,12 @@ La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Resultado}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 \textbf{Input} & Dataset agregado por cliente (Antonio, Kaggle) & 83.590 registros \\
 \textbf{Limpieza} & Exclusión de cancelaciones, cero noches, capping P99 & 63.551 registros (76\% retención) \\
 \textbf{Feature engineering} & RFM + Temporal + Composición + Solicitudes + Canal + Proxy & 50 características \\
-\textbf{Normalización} & StandardScaler (z-score) & 63.551 × 50 matriz \\
+\textbf{Normalización} & StandardScaler (z-score) & 63.551 $\times$ 50 matriz \\
 \textbf{Reducción dimensional} & PCA (Notebook 03) & 91,1\% varianza con 30 componentes \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}

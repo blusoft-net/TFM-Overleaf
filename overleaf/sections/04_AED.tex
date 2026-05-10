@@ -62,7 +62,7 @@ Distribución: Sesgada hacia valores bajos.
 
 Interpretación: Aunque la gastronomía es un interés frecuente, existe suficiente heterogeneidad para aportar valor al análisis de agrupamiento.
 
-\textbf{Puntuación Vida Nocturna \emph{(Nightlife)} \&}** Social (NS)**
+\textbf{Puntuación Vida Nocturna \emph{(Nightlife)} \& Social (NS)}
 
 Mediana: 0.220. Media: 0.248. Rango: {[}0, 1{]}
 
@@ -70,15 +70,15 @@ Distribución: Sesgo hacia valores bajos.
 
 Interpretación: La actividad de ocio nocturno aparece especialmente concentrada en grupos y fines de semana, lo que justifica su rareza relativa en la muestra global.
 
-\textbf{Puntuación Cultura \&}** Relajación (CR).**
+\textbf{Puntuación Cultura \& Relajación (CR).}
 
 Mediana: 0.079. Mean: 0.141. Rango: {[}0, 1{]}.
 
 Distribución: fuertemente sesgada hacia izquierda y cero.
 
-Interpretación: Solo una minoría (0‑15\%) presenta un perfil cultural planificado (mayor antelación, viajes entre semana y fuera de picos estacionales). Refleja un comportamiento efectivamente minoritario.
+Interpretación: Solo una minoría (0-15\%) presenta un perfil cultural planificado (mayor antelación, viajes entre semana y fuera de picos estacionales). Refleja un comportamiento efectivamente minoritario.
 
-\textbf{Puntuación Actividades al Aire Libre \&}** Aventura (OUT).**
+\textbf{Puntuación Actividades al Aire Libre \& Aventura (OUT).}
 
 Mediana: 0.186. Media: 0.232. Rango: {[}0,1{]}.
 
@@ -92,13 +92,16 @@ Interpretación: Se trata de un indicador débil, condicionado por la baja prese
 
 Se calcula la matriz de Pearson correlations entre los cuatro puntajes principales.
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+\begin{table}[H]
+\centering
+\caption[Correlaciones entre proxy scores]{Matriz de correlaciones de Pearson entre los cuatro \emph{scores} \emph{proxy} de actividad (CR, NS, GASTRO, OUT).}
+\label{tab:correlaciones_proxy}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Puntaje 1}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -108,18 +111,16 @@ Se calcula la matriz de Pearson correlations entre los cuatro puntajes principal
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Interpretación}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 CR & GASTRO & +0.67 & Correlación fuerte, ambos requieren capacidad de pago + planificación. \\
 CR & NS & -0.34 & Correlación negativa moderada, opuestos en espontaneidad. \\
 CR & OUT & +0.12 & Casi independientes, cultura no correlaciona con familia. \\
 GASTRO & NS & -0.56 & Correlación negativa moderada, trade-off entre planificación y espontaneidad. \\
 GASTRO & OUT & +0.18 & Débil, gastronomía débilmente correlacionada con outdoor. \\
 NS & OUT & -0.08 & Casi independientes, vida nocturna no implica actividades al aire libre. \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Hallazgo clave:} Las correlaciones son moderadas, sugiriendo que los valores capturan dimensiones distintas (no redundancia). Sin embargo, CR-GASTRO (+0.67) indica cierto solapamiento, lo cual es aceptable y esperado (ambos capturan ``turismo planificado'' vs.~espontáneo).
 
@@ -129,19 +130,20 @@ Se evalúan correlaciones entre recency\_score. frequency\_score. monetary\_scor
 
 \textbf{Pearson Correlations:}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
+\begin{table}[H]
+\centering
+\caption[Correlaciones en variables RFM]{Correlaciones de Pearson entre las variables RFM principales (recencia, frecuencia, valor monetario).}
+\label{tab:correlaciones_rfm}
+\begin{tabular}{@{}lll@{}}
+\toprule
 \textbf{Pares} & \textbf{Correlación} & \textbf{Observación} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 Recencia - Frecuencia & -0.02 & Independientes \\
 Recencia - Valor Monetario & +0.11 & Muy débil \\
 Frecuencia - Valor Monetario & +0.43 & Moderada (lealtad-gasto) \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Conclusión:} No hay colinealidad excesiva. RFM mantiene tres dimensiones independientes suficientemente. La correlación Frecuencia-Valor Monetario (+0.43) es natural en venta minorista y turismo.
 
@@ -157,21 +159,22 @@ Se analiza cómo los clientes se distribuyen a lo largo del año.
 
 \textbf{Ocupación por mes (\% de reservas):}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}ll@{}}
-\toprule\noalign{}
+\begin{table}[H]
+\centering
+\caption[Distribución estacional de las reservas]{Distribución estacional de las reservas: porcentaje del total por período del año.}
+\label{tab:estacionalidad}
+\begin{tabular}{@{}ll@{}}
+\toprule
 \textbf{Período} & \textbf{\% Reservas} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 \textbf{Enero-Febrero} & 8\% \\
 \textbf{Marzo-Mayo (shoulder)} & 18\% \\
 \textbf{Junio-Agosto (peak)} & 35\% \\
 \textbf{Septiembre-Octubre (shoulder)} & 20\% \\
 \textbf{Noviembre-Diciembre} & 19\% \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Hallazgo:} Patrón estacional marcado. Verano (junio-agosto) concentra 1/3 de todas las reservas. Esto afecta directamente los valores (peak\_summer influye en NS y OUT). Se documenta este sesgo.
 
@@ -197,14 +200,14 @@ Se ejecuta PCA sobre los 50 valores normalizados los cuales retienen componentes
 
 \textbf{Varianza explicada por n componentes:}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
+\begin{table}[H]
+\centering
+\caption[Varianza acumulada de PCA]{Varianza explicada acumulada por número de componentes principales (PCA).}
+\label{tab:pca_varianza}
+\begin{tabular}{@{}lll@{}}
+\toprule
 \textbf{n Componentes} & \textbf{Varianza Acumulada} & \textbf{Delta desde n-1} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 1 & 18.3\% & --- \\
 5 & 42.7\% & +8.6\% (PC2-5) \\
 10 & 64.2\% & +21.5\% (PC6-10) \\
@@ -212,8 +215,9 @@ Se ejecuta PCA sobre los 50 valores normalizados los cuales retienen componentes
 20 & 85.9\% & +8.1\% (PC16-20) \\
 25 & 90.2\% & +4.3\% (PC21-25) \\
 30 & 91.1\% & +0.9\% (PC26-30) \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Decisión: n\_components = 30 (en otras palabras, mantener 30 componentes)}
 
@@ -261,7 +265,7 @@ Se aplica una prueba heurística de ``distancia típica dentro de agrupamientos 
 
 Resultado esperado en datos correctamente separados: proporción inter/intra \textgreater{} 2.0.
 
-Con datos reales hoteleros, típicamente la proporción ≈ 1.5-2.5.
+Con datos reales hoteleros, típicamente la proporción $\approx$ 1.5-2.5.
 
 Conclusión. Violación moderada del supuesto de esfericidad, pero tolerable. GMM podría capturar agrupamientos elípticos mejor; sin embargo, K-means es aceptable dada su velocidad y estándar industrial.
 

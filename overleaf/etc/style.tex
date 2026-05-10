@@ -101,6 +101,9 @@
     tabsize=2,
     frame=tb,
     keywords=[2]{True,False},
+    extendedchars=true,
+    aboveskip=18pt,
+    belowskip=18pt,
     literate=%
 *{0}{{{\color{editorOcher}0}}}1
 {1}{{{\color{editorOcher}1}}}1
@@ -111,7 +114,12 @@
 {6}{{{\color{editorOcher}6}}}1
 {7}{{{\color{editorOcher}7}}}1
 {8}{{{\color{editorOcher}8}}}1
-{9}{{{\color{editorOcher}9}}}1,
+{9}{{{\color{editorOcher}9}}}1
+{á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+{Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+{ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+{¿}{{?`}}1 {¡}{{!`}}1 {€}{{\euro{}}}1
+,
 }
 
 \lstset{style=listingstyle}

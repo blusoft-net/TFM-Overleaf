@@ -12,25 +12,30 @@ Se evalúan valores de k en el rango {[}3, 8{]} usando cuatro métricas compleme
 
 \textbf{Silhouette Score (Rousseeuw \cite{rousseeuw1987}).} Compacidad interna vs.~separación externa. Rango {[}-1, +1{]}, valores \textgreater{} 0.5 indican buena estructura.
 
-\textbf{Davies-Bouldin Index} \cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Rango {[}0, ∞), valores bajos mejores. DBI \textless{} 1.5 sugiere separación clara.
+\textbf{Davies-Bouldin Index} \cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Rango {[}0, $\infty$), valores bajos mejores. DBI \textless{} 1.5 sugiere separación clara.
 
-\textbf{Calinski-Harabasz Index} \cite{calinski1974}. Varianza \emph{between-cluster} / \emph{within-cluster}. Rango {[}0, ∞), valores altos son preferibles.
+\textbf{Calinski-Harabasz Index} \cite{calinski1974}. Varianza \emph{between-cluster} / \emph{within-cluster}. Rango {[}0, $\infty$), valores altos son preferibles.
 
 \textbf{Método del Codo (Elbow Method).} Plotear inercia (suma distancias cuadradas) vs.~k, buscar punto donde decrecimiento se ralentiza.
 
 \subsection{Resultados observados}\label{resultados-observados}
 
-Se ejecutó K-means para k ∈ {[}3, 8{]} con configuración fija (random\_state=42, n\_init=20, max\_iter=500, init=`k-means++').
+Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_state=42, n\_init=20, max\_iter=500, init=`k-means++').
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+\begin{table}[H]
+\centering
+\caption[Métricas de clustering por valor de $k$]{Métricas de \emph{clustering} para $k \in [3, 8]$. Valores en negrita indican el resultado óptimo. $\uparrow$ = mayor es mejor, $\downarrow$ = menor es mejor.}
+\label{tab:kmeans_metricas}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{k}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -44,22 +49,18 @@ Se ejecutó K-means para k ∈ {[}3, 8{]} con configuración fija (random\_state
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Decisión}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 3 & 0.165 & 2.41 & 5.009 & 2.350.862 & --- \\
 4 & 0.184 & 2.14 & 4.921 & 2.208.424 & Candidato débil \\
 \textbf{5} & \textbf{0.181} & \textbf{1.82} & \textbf{4.862} & \textbf{2.083.701} & \textbf{SELECCIONADO} \\
 6 & 0.108 & 2.10 & 4.484 & 2.011.688 & Post-codo \\
 7 & 0.133 & 1.87 & 4.505 & 1.909.268 & Post-codo \\
 8 & 0.129 & 1.98 & 4.233 & 1.856.043 & Post-codo \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
-\textbf{Tabla 5.1.} Métricas de \emph{clustering} para k ∈ {[}3, 8{]}. Valores en negrita indican resultado óptimo. ↑ = mayor es mejor, ↓ = menor es mejor.
-
-La Figura~\ref{fig:kmeans_selection} representa gráficamente las cuatro métricas de la Tabla~5.1 frente a $k$. La inflexión clara en el método del codo (Inercia), el mínimo de Davies-Bouldin y la combinación con un Calinski-Harabasz aún competitivo y un Silhouette muy próximo al máximo configuran visualmente el argumento de la sección anterior: $k=5$ es el punto que mejor balancea los cuatro criterios.
+La Figura~\ref{fig:kmeans_selection} representa gráficamente las cuatro métricas de la Tabla~\ref{tab:kmeans_metricas} frente a $k$. La inflexión clara en el método del codo (Inercia), el mínimo de Davies-Bouldin y la combinación con un Calinski-Harabasz aún competitivo y un Silhouette muy próximo al máximo configuran visualmente el argumento de la sección anterior: $k=5$ es el punto que mejor balancea los cuatro criterios.
 
 \begin{figure}[H]
     \centering
@@ -90,21 +91,21 @@ K-means \cite{macqueen1967} es el algoritmo de \emph{clustering} particional má
 
 \subsection{Configuración}
 
-\begin{lstlisting}[language=Python]
+\begin{lstlisting}[language=Python,caption={Configuración del algoritmo K-means para $k=5$.},label={lst:kmeans_config}]
 from sklearn.cluster import KMeans
 kmeans_final = KMeans(
     n_clusters=5,
-    init='k{-}means++',           # Inicialización inteligente
+    init='k-means++',           # Inicializacion inteligente
     n_init=20,                  # 20 ejecuciones con semillas distintas
-    max_iter=500,               # Máximo iteraciones
-    tol=1e{-}4,                   # Tolerancia convergencia
+    max_iter=500,               # Maximo iteraciones
+    tol=1e-4,                   # Tolerancia convergencia
     random_state=42,            # Reproducibilidad
-    algorithm='lloyd',          # Algoritmo clásico
-    n_jobs={-}1                   # Paralelización
+    algorithm='lloyd',          # Algoritmo clasico
+    n_jobs=-1                   # Paralelizacion
 )
 # Fit en espacio PCA 30D
 kmeans_final.fit(X_pca)
-# Asignación de clusters
+# Asignacion de clusters
 labels = kmeans_final.predict(X_pca)
 \end{lstlisting}
 
@@ -124,7 +125,7 @@ labels = kmeans_final.predict(X_pca)
 
 \subsection{Por qué K-means vs.~alternativas}
 
-Se consideraron tres algoritmos. K-means fue seleccionado por razones documentadas en Capítulo 2 (§2.4). Aquí resumimos la justificación operativa:
+Se consideraron tres algoritmos. K-means fue seleccionado por razones documentadas en Capítulo 2 (\S{}2.4). Aquí resumimos la justificación operativa:
 
 \textbf{vs.~Gaussian Mixture Models (GMM).}
 
@@ -136,7 +137,7 @@ GMM es más flexible (permite \emph{clusters} elípticos, asignaciones flexibles
 \item
   Produce asignaciones probabilísticas, no asignaciones rígidas requeridas en CRM operativo.
 \item
-  Más lento. GMM requiere O(n·k·i²) vs.~K-means O(n·k·i).
+  Más lento. GMM requiere O(n·k·i$^2$) vs.~K-means O(n·k·i).
 \item
   Parámetros menos intuitivos (matrices de covarianza vs.~centroides simples).
 \end{itemize}
@@ -162,38 +163,39 @@ Decisión: K-means es más práctico. Por otra parte, HDBSCAN podría usarse par
 
 \subsection{\emph{Bootstrap stability} con \emph{Adjusted Rand Index} (ARI)}\label{bootstrap-stability-con-adjusted-rand-index-ari}
 
-Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo (n = 50 iteraciones) sobre la matriz PCA (63.551 × 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en ambos (out-of-bag indexing). El ARI medio sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI ≈ 0 indica reasignación esencialmente aleatoria.
+Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo (n = 50 iteraciones) sobre la matriz PCA (63.551 $\times$ 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en ambos (out-of-bag indexing). El ARI medio sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI $\approx$ 0 indica reasignación esencialmente aleatoria.
 
 \textbf{Procedimiento.}
 
 \begin{itemize}
 \item
-  Fit K-means base sobre X\_pca → labels\_base.
+  Fit K-means base sobre X\_pca $\rightarrow$ labels\_base.
 \item
-  Para cada iteración i ∈ {[}1, 50{]}: remuestrear índices con reemplazo (\texttt{indices\ =\ np.random.choice(n,\ n,\ replace=True)}); reentrenar K-means sobre X\_pca{[}indices{]} → labels\_boot; obtener los índices originales únicos que aparecen en el bootstrap (\texttt{np.unique(indices,\ return\_index=True)}); comparar \texttt{labels\_base} y \texttt{labels\_boot} para esos puntos vía ARI.
+  Para cada iteración i $\in$ {[}1, 50{]}: remuestrear índices con reemplazo (\texttt{indices\ =\ np.random.choice(n,\ n,\ replace=True)}); reentrenar K-means sobre X\_pca{[}indices{]} $\rightarrow$ labels\_boot; obtener los índices originales únicos que aparecen en el bootstrap (\texttt{np.unique(indices,\ return\_index=True)}); comparar \texttt{labels\_base} y \texttt{labels\_boot} para esos puntos vía ARI.
 \item
   Calcular mediana, media y std de las 50 iteraciones.
 \end{itemize}
 
 \textbf{Resultados.}
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
+\begin{table}[H]
+\centering
+\caption[Estabilidad por bootstrap (ARI)]{Resultados de estabilidad por \emph{bootstrap} con remuestreo (ARI mediano sobre 50 iteraciones) para $k=4$ y $k=5$.}
+\label{tab:bootstrap_ari}
+\begin{tabular}{@{}lll@{}}
+\toprule
 \textbf{Métrica} & \textbf{k = 4} & \textbf{k = 5} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 ARI mediana & 0.999 & 0.998 \\
 ARI media & 0.999 & 0.972 \\
 Std & 0.0005 & 0.048 \\
 Mín & 0.997 & 0.677 \\
 Máx & 1.000 & 1.000 \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
-\textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana ARI \textgreater{} 0.99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. K=4 es marginalmente más uniforme (std = 0.0005) que k=5 (std = 0.048), porque el segmento minoritario de k=5 (n = 598, 0,9 \%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese cluster (mín ARI = 0.677). Por tanto la elección entre k=4 y k=5 no se decide por estabilidad ---ambos son excelentes--- sino por el Davies-Bouldin más bajo (§5.2.2) y la mayor granularidad interpretativa de k=5.
+\textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana ARI \textgreater{} 0.99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. K=4 es marginalmente más uniforme (std = 0.0005) que k=5 (std = 0.048), porque el segmento minoritario de k=5 (n = 598, 0,9 \%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese cluster (mín ARI = 0.677). Por tanto la elección entre k=4 y k=5 no se decide por estabilidad ---ambos son excelentes--- sino por el Davies-Bouldin más bajo (\S{}5.2.2) y la mayor granularidad interpretativa de k=5.
 
 \section{Comparación con la literatura}
 
@@ -213,14 +215,19 @@ Para validar que k=5 es consistente con prácticas de la industria, los resultad
 
 La solución de \emph{clustering} produjo los siguientes tamaños de segmento:
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+\begin{table}[H]
+\centering
+\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta refleja la dimensión más discriminante (canal o composición demográfica), mientras que el perfil descriptivo recoge la actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0.9\%) es típico en el turismo urbano.}
+\label{tab:cluster_sizes}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Cluster}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -232,20 +239,16 @@ La solución de \emph{clustering} produjo los siguientes tamaños de segmento:
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Perfil descriptivo}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 0 & 8.149 & 12.8\% & Direct Bookers & Perfil exploración nocturna-gastronómica (NS-GASTRO mix) \\
 1 & 35.038 & 55.1\% & Romantic Couples & Gastronomía premium, parejas internacionales \\
 2 & 12.445 & 19.6\% & Solo Travelers & Vida nocturna \emph{low-budget}, presencia \emph{corporate} \\
 3 & 598 & 0.9\% & Families with Kids & Familias con menores, perfil \emph{outdoor} \\
 4 & 7.321 & 11.5\% & Large Groups & Grupos sociales, perfil NS-OUT mixto \\
 \textbf{TOTAL} & \textbf{63.551} & \textbf{100\%} & : & : \\
-\end{longtable}
-}
-
-\textbf{Tabla 5.2.} Distribución de clientes por segmento. La etiqueta corta refleja la dimensión más discriminante (canal o composición demográfica), mientras que el perfil descriptivo recoge la actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0.9\%) es típico en el turismo urbano.
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]
     \centering
@@ -443,7 +446,7 @@ El análisis de prevalencia de \emph{special requests} (Figura 5.3) proporciona 
 \item
   \textbf{SRKingSizeBed es la solicitud más común} (prevalencia bruta: 34.8\%), especialmente en \emph{clusters} orientados a parejas y familias (C1: 41.4\%, C3: 45.7\%), mientras que \emph{solo travelers} muestran menor demanda (C2: 24.9\%).
 \item
-  \textbf{SRCrib actúa como ``****golden standard****''}, siendo la única característica con discriminación perfecta (100\% en C3, 0\% en resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta, validando la calidad del \emph{clustering}.
+  \textbf{SRCrib actúa como \emph{golden standard}}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta, validando la calidad del \emph{clustering}.
 \item
   \textbf{SRQuietRoom indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10.8\%, C4: 10.4\%) versus \emph{direct bookers} (C0: 3.9\%). Esto sugiere que clientes que usan agencias están mejor informados sobre opciones disponibles y priorizan comodidad.
 \item
@@ -452,16 +455,21 @@ El análisis de prevalencia de \emph{special requests} (Figura 5.3) proporciona 
 
 \subsection{Patrones de canal de reserva}\label{patrones-de-canal-de-reserva}
 
-El análisis de canales de distribución revela un hallazgo notable: el canal actúa como proxy casi perfecto para ciertos segmentos (Tabla 5.4). Datos completos en \texttt{reports/tables/04\_channels\_by\_cluster.csv}.
+El análisis de canales de distribución revela un hallazgo notable: el canal actúa como proxy casi perfecto para ciertos segmentos (Tabla~\ref{tab:canales_por_cluster}). Datos completos en \texttt{reports/tables/04\_channels\_by\_cluster.csv}.
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+\begin{table}[H]
+\centering
+\caption[Canales de reserva por cluster]{Distribución (\%) de canales de reserva por \emph{cluster}. Valores en negrita indican el canal dominante.}
+\label{tab:canales_por_cluster}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{\emph{Cluster}}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -473,19 +481,15 @@ El análisis de canales de distribución revela un hallazgo notable: el canal ac
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Electronic}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 C0 - Direct Bookers & \textbf{99.8\%} & 0.1\% & 0.0\% & 0.0\% \\
 C1 - Romantic Couples & 0.0\% & \textbf{99.7\%} & 0.2\% & 0.1\% \\
 C2 - Solo Travelers & 0.7\% & 78.2\% & \textbf{17.4\%} & 3.7\% \\
 C3 - Families & 30.4\% & 68.6\% & 0.8\% & 0.2\% \\
 C4 - Large Groups & 1.5\% & \textbf{97.8\%} & 0.6\% & 0.1\% \\
-\end{longtable}
-}
-
-\textbf{Tabla 5.4}: Distribución (\%) de canales de reserva por \emph{cluster}. Valores en negrita indican canal dominante.
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Implicaciones:}
 
@@ -529,7 +533,7 @@ El análisis de procedencia geográfica muestra que Southern Europe domina en to
 \item
   \textbf{C1 (Romantic Couples) es el segmento más internacionalizado}, con mayor balance entre regiones europeas. Esto se alinea con el perfil de parejas que usan agencias de viaje internacionales y buscan experiencias románticas en destinos europeos.
 \item
-  \textbf{C0 y C2 son más ``****locales****''}, con \textgreater34\% procedente de Southern Europe, sugiriendo mayor penetración regional en canales directos y viajeros individuales.
+  \textbf{C0 y C2 son más ``locales''}: con $>$34\,\% procedente de Southern Europe, sugiriendo mayor penetración regional en canales directos y viajeros individuales.
 \item
   \textbf{Mercado asiático subrepresentado} (\textless2.3\% en todos los \emph{clusters}), indicando una oportunidad de desarrollo para expandir la base de clientes hacia mercados emergentes.
 \end{itemize}
@@ -538,17 +542,22 @@ La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters},
 
 \subsection{Perfiles de actividad inferidos}\label{perfiles-de-actividad-inferidos}
 
-Los scores proxy de actividades (CR, NS, GASTRO, OUT) construidos en el Capítulo 4 permiten inferir preferencias latentes. La Tabla 5.3 resume los scores medios por \emph{cluster}. Datos canónicos en \texttt{reports/tables/segment\_profiles\_k5.csv}.
+Los scores proxy de actividades (CR, NS, GASTRO, OUT) construidos en el Capítulo 4 permiten inferir preferencias latentes. La Tabla~\ref{tab:cluster_scores} resume los scores medios por \emph{cluster}. Datos canónicos en \texttt{reports/tables/segment\_profiles\_k5.csv}.
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+\begin{table}[H]
+\centering
+\caption[Scores medios por cluster]{\emph{Scores} medios de actividades \emph{proxy} por \emph{cluster}. Valores en negrita indican el máximo por \emph{cluster}.}
+\label{tab:cluster_scores}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{\emph{Cluster}}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -562,21 +571,17 @@ Los scores proxy de actividades (CR, NS, GASTRO, OUT) construidos en el Capítul
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Perfil dominante}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 C0 - Direct Bookers & 0.198 & \textbf{0.392} & 0.370 & 0.086 & Nightlife-Gastro \\
 C1 - Romantic Couples & 0.316 & 0.317 & \textbf{0.531} & 0.046 & Gastronomy Premium \\
 C2 - Solo Travelers & 0.107 & \textbf{0.383} & 0.228 & 0.023 & Nightlife Low-budget \\
 C3 - Families & 0.224 & 0.237 & 0.436 & \textbf{0.519} & Family Outdoor \\
 C4 - Large Groups & 0.165 & \textbf{0.428} & 0.311 & 0.333 & Group Social \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
-\textbf{Tabla 5.3}: Scores medios de actividades proxy por \emph{cluster}. Valores en negrita indican el máximo por \emph{cluster}.
-
-La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~5.3 como gráficos radar, una vista que facilita identificar visualmente la actividad dominante y la diferenciación entre segmentos. Cada eje corresponde a una de las cuatro categorías proxy (CR, NS, GASTRO, OUT), y el área del polígono refleja el balance multidimensional del perfil.
+La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~\ref{tab:cluster_scores} como gráficos radar, una vista que facilita identificar visualmente la actividad dominante y la diferenciación entre segmentos. Cada eje corresponde a una de las cuatro categorías proxy (CR, NS, GASTRO, OUT), y el área del polígono refleja el balance multidimensional del perfil.
 
 \begin{figure}[H]
     \centering
@@ -604,15 +609,18 @@ La diferenciación moderada en scores (no son valores binarios) refleja la limit
 
 \subsection{Coherencia interna de los perfiles}\label{coherencia-interna-de-los-perfiles}
 
-Una prueba crítica de validez es evaluar si los perfiles identificados son coherentes desde una perspectiva de lógica de negocio. La Tabla 5.5 contrasta expectativas teóricas con evidencia empírica.
+Una prueba crítica de validez es evaluar si los perfiles identificados son coherentes desde una perspectiva de lógica de negocio. La Tabla~\ref{tab:coherencia_interna} contrasta expectativas teóricas con evidencia empírica.
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+\begin{table}[H]
+\centering
+\caption[Test de coherencia interna por cluster]{Test de coherencia interna. Cuatro de cinco \emph{clusters} muestran alineación perfecta entre la expectativa teórica y la evidencia empírica.}
+\label{tab:coherencia_interna}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\toprule\noalign{}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{\emph{Cluster}}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -622,76 +630,23 @@ Una prueba crítica de validez es evaluar si los perfiles identificados son cohe
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Coherencia}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 C1 - Parejas & Alto GASTRO, King Bed, canal premium & GASTRO=0.531 (max), King=41.4\%, Agent=99.7\% & Alta \\
 C2 - Solos & Bajo en todo, más económico & Scores bajos, King=24.9\%, 17.4\% Corporate & Alta \\
 C3 - Familias & Alto OUT, Crib al 100\% & OUT=0.519 (max), Crib=100\%, Direct=30.4\% & Alta \\
 C4 - Grupos & Alto NS, Agent bookings & NS=0.428 (max), Agent=97.8\% & Alta \\
 C0 - Direct & Difícil predicción a priori & Perfil intermedio, diferenciado por canal & Moderada \\
-\end{longtable}
-}
-
-\textbf{Tabla 5.5}: Test de coherencia interna. 4 de 5 \emph{clusters} muestran alineación perfecta entre teoría y datos.
+\bottomrule
+\end{tabular}
+\end{table}
 
 El resultado es altamente positivo: 4 de 5 \emph{clusters} son perfectamente coherentes. El \emph{Cluster} 0, si bien menos intuitivo, se explica como un segmento definido principalmente por comportamiento de compra (canal directo) más que por perfil demográfico o de actividades homogéneo.
-
-\section{Implicaciones para la gestión hotelera}
-
-Los segmentos identificados tienen aplicaciones directas en tres áreas de gestión de ingresos.
-
-\textbf{A. Marketing diferenciado}
-
-Cada segmento requiere una estrategia de comunicación específica:
-
-\begin{itemize}
-\item
-  \textbf{C1 (Parejas, 55.1\%)}: campañas vía agencias internacionales premium, enfocadas en gastronomía de alta calidad y experiencias románticas. Colaboraciones con \emph{Michelin Guide} y \emph{Wine Tours}.
-\item
-  \textbf{C2 (Solos, 19.6\%)}: ofertas de última hora en redes sociales, colaboraciones con influencers de viaje individual. Promociones de vacaciones de trabajo para viajeros de negocios.
-\item
-  \textbf{C3 (Familias, 0.9\%)}: contenido orientado a familia en el sitio web, promociones en vacaciones escolares. Hay que destacar servicios de cuna, menús infantiles, actividades para niños.
-\item
-  \textbf{C4 (Grupos, 11.5\%)}: marketing MICE (eventos corporativos), contacto directo con organizadores de eventos, despedidas de soltero/a. Tarifas grupales competitivas.
-\item
-  \textbf{C0 (Direct, 12.8\%)}: SEO/SEM optimizado, programa de fidelidad, \emph{email marketing} personalizado. Incentivos para reservas directas (descuentos, \emph{early check-in}).
-\end{itemize}
-
-\textbf{B. Gestión de ingresos}
-
-El canal de distribución como proxy de segmento permite optimizaciones operativas:
-
-\begin{itemize}
-\item
-  \textbf{Precio dinámico}: ajustar tarifas según canal (directo vs agente) y segmento esperado.
-\item
-  \textbf{Yield management}: optimizar mezcla de canales según ocupación y estacionalidad.
-\item
-  \textbf{Overbooking estratégico}: tarifas diferenciadas por segmento basadas en las tasas históricas de \emph{no-show} (inasistencias).
-\end{itemize}
-
-\textbf{C. Personalización y sistemas de recomendación}
-
-Las características discriminantes permiten recomendaciones en tiempo real:
-
-\begin{itemize}
-\item
-  Cliente solicita cuna: asignar a C3, recomendar zoo, acuario, parques temáticos.
-\item
-  Reserva de pareja por agencia: asignar a C1, venta incrementada de cena romántica, spa en pareja.
-\item
-  Grupo de \textgreater5 personas: asignar a C4, sugerir bar crawl, reservas grupales en restaurantes.
-\end{itemize}
-
-La precisión de SRCrib (100\%) y canal (\textgreater99\% para C0/C1) permite implementación inmediata sin necesidad de modelos predictivos complejos.
 
 \section{Reproducibilidad y disponibilidad de código}
 
 \subsection{Proceso (\emph{Pipeline}) completo}\label{proceso-pipeline-completo}
 
-\begin{lstlisting}[language=Python]
+\begin{lstlisting}[language=Python,caption={Pipeline reproducible de clustering: StandardScaler + PCA(30) + K-means($k=5$).},label={lst:pipeline}]
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
@@ -705,7 +660,7 @@ pipeline = Pipeline([
 
 {]})
 
-\begin{lstlisting}[language=Python]
+\begin{lstlisting}[language=Python,caption={Uso del pipeline: ajuste y asignación de \emph{clusters}.},label={lst:pipeline_fit_predict}]
 # Fit
 pipeline.fit(X_raw)
 # Predict
@@ -723,41 +678,3 @@ cluster_labels = pipeline.predict(X_raw)
   Cualquier investigador puede ejecutar el proceso (\emph{pipeline}) exacto y obtener \emph{clusters} idénticos.
 \end{itemize}
 
-\section{Síntesis de hallazgos principales}
-
-Este capítulo presentó el análisis de segmentación de 63.551 clientes del Hotel Lisboa, identificando cinco \emph{clusters} con características diferenciadas. A continuación, se sintetizan los hallazgos más relevantes:
-
-\textbf{Sobre la calidad del \emph{clustering}}
-
-\begin{itemize}
-\item
-  \textbf{Validación robusta}: ARI=0.998 confirma reproducibilidad excelente, mientras que Silhouette=0.181 (moderado) refleja la complejidad natural de segmentación comportamental.
-\item
-  \textbf{Estructura estadísticamente significativa}: Davies-Bouldin=1.822 indica \emph{clusters} compactos y bien separados.
-\end{itemize}
-
-\textbf{Sobre los segmentos identificados}
-
-\begin{itemize}
-\item
-  \textbf{Discriminación casi perfecta por canal}: C0 (99.8\% Direct) y C1 (99.7\% Agent) son distinguibles con \textgreater99\% precisión solo por canal de reserva, sugiriendo que este refleja diferencias comportamentales profundas.
-\item
-  \textbf{SRCrib como estándar de oro}: única característica con discriminación perfecta (100\% en familias, 0\% en resto), validando calidad del algoritmo.
-\item
-  \textbf{Perfil de actividades coherente}: cada \emph{cluster} muestra preferencias alineadas con su demografía (Familias \textgreater{} OUT, Parejas \textgreater{} GASTRO, Grupos \textgreater{} NS).
-\item
-  \textbf{Composición realista del mercado}: C1 domina con 55.1\%, coherente con hoteles urbanos donde parejas son mayoría.
-\end{itemize}
-
-\textbf{Sobre limitaciones y oportunidades}
-
-\begin{itemize}
-\item
-  \textbf{Solapamiento moderado pero interpretable}: límites entre \emph{clusters} no son discretos, reflejando continuidad en comportamiento humano.
-\item
-  \textbf{Características proxy: fortaleza y limitación}: capturan tendencias de segmento, pero no preferencias individuales precisas, destacando necesidad de datos complementarios (encuestas post-estancia).
-\item
-  \textbf{\emph{Cluster}} \textbf{0 requiere investigación adicional}: diferenciación clara por canal pero perfil de actividades menos distintivo.
-\item
-  \textbf{Oportunidad de expansión geográfica}: mercado asiático subrepresentado sugiere potencial de crecimiento.
-\end{itemize}

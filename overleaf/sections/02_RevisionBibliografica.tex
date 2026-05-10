@@ -1,5 +1,47 @@
 \chapter{Revisión bibliográfica y fundamentos metodológicos}\label{cap:revision}
 
+% Patrones de silabacion para palabras (sin acentos) que aparecen en
+% celdas estrechas de la Tabla 2.1. pdfTeX no acepta caracteres
+% acentados en \hyphenation, por lo que solo se incluyen las palabras
+% ASCII. Babel-spanish ya maneja correctamente las acentadas
+% (inicializacion, geometria, hiperparametros, etc.) mediante sus
+% patrones nativos.
+\hyphenation{%
+  Inter-pre-ta-bi-li-dad
+  Com-ple-ji-dad
+  Des-ven-ta-jas
+  agru-pa-mien-tos
+  cen-troi-des
+  in-ter-va-los
+  Asig-na-cio-nes
+  pro-ba-bi-li-da-des
+  ex-plo-ra-to-rio
+  so-bre-a-jus-te
+  es-ca-la-ble
+  par-ti-ti-vo
+  ar-bi-tra-rios
+  ir-re-gu-la-res
+  es-truc-tu-ra
+  cru-za-da
+  frag-men-tar
+  ma-ne-ja
+  den-si-da-des
+  va-ria-bles
+  va-lo-res
+  stake-hold-ers
+  Re-pro-du-ci-bi-li-dad
+  Au-to-de-tec-ta
+  Re-quie-re
+  Se-lec-cio-na-do
+  SE-LEC-CIO-NA-DO
+  com-pu-ta-cio-nal
+  Lod-ging-Re-ve-nue
+  Other-Re-ve-nue
+  Av-er-age-Lead-Time
+  Room-Nights
+  Boo-kings-Can-ce-led
+  Per-sons-Nights}
+
 \section{Segmentación en turismo. De la teoría a la práctica con datos transaccionales}
 
 \textbf{2.1.1. Bases clásicas de segmentación turística}
@@ -58,7 +100,7 @@ En hotelería, RFM se adapta con ajustes contextuales\cite{hughes1994}:
 
 \textbf{F.} Número de estancias o número total de noches. No es lo mismo cinco estancias de una noche que una estancia de cinco noches. Elegimos el número de noches porque mide mejor el compromiso temporal.
 
-\textbf{M.} Ingreso total (sum(ADR × noches)) o Tarifa Media Diaria (ADR) promedio. Elegimos TMD promedio ponderado. La razón es que un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo.
+\textbf{M.} Ingreso total (sum(ADR $\times$ noches)) o Tarifa Media Diaria (ADR) promedio. Elegimos TMD promedio ponderado. La razón es que un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo.
 
 \textbf{2.3. Características complementarias. Composición de estancia, estacionalidad y solicitudes especiales}
 
@@ -146,47 +188,53 @@ Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir m
 
 Se utiliza HDBSCAN como validación cruzada. Sí sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Sí sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
 
-\textbf{TABLA 2.1. Comparación de Algoritmos de Clustering para Segmentación Turística}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
-\toprule\noalign{}
+\begin{table}[H]
+\centering
+\caption[Comparación de algoritmos de clustering]{Comparación de algoritmos de clustering para segmentación turística.}
+\label{tab:comparacion_algoritmos}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\sloppy
+\emergencystretch=8em
+% Anchos de columna variables (suman 1.00): se da mas espacio a Ventajas,
+% Desventajas y Cuando usar (textos largos) y menos a Algoritmo, Tipo,
+% Complejidad e Interpretabilidad (textos cortos).
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}@{}}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Algoritmo}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Tipo}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Complejidad}
+\textbf{Comple-}\\\textbf{jidad}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Forma Clusters}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Interpretabilidad}
+\textbf{Interpre-}\\\textbf{tabilidad}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Ventajas}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Desventajas}
+\textbf{Desven-}\\\textbf{tajas}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Cuándo usar}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 K-means & Partitivo & O(n·k·i) & Esféricos, convexos & Excelente & Rápido, escalable, centroides claros, estándar industria & Requiere k a priori, sensible inicialización, asume geometría específica & Segmentación de puntos de referencia, comunicación a grupos de interés \emph{(stakeholders)}, datos hoteleros \\
-Gaussian Mixture Models (GMM) & Probabilístico & O(n·k·i²) & Elípticos, variables & Buena & Asignaciones blandas (probabilidades), agrupamientos \emph{(clusters)} elípticos, intervalos confianza & Menos eficacia que K-means, riesgo de sobreajuste, parámetros menos intuitivos & Detectar clientes ``híbridos'', validación cruzada K-means \\
-HDBSCAN & Basado en densidad & O(n log n) & Arbitrarios, irregulares & Buena & Auto-detecta k, maneja densidades variables, identifica valores fuera de rango como ruido & Sensible hiperparámetros (min\_cluster\_size), puede fragmentar, menos estándar & Exploratorio, validación estructura, detección anomalías \\
-\end{longtable}
-}
+Gaussian Mixture Models (GMM) & Probabilístico & O(n·k·i$^2$) & Elípticos, variables & Buena & Asignaciones blandas (probabilidades), agrupamientos \emph{(clusters)} elípticos, intervalos confianza & Menos eficacia que K-means, riesgo de sobreajuste, parámetros menos intuitivos & Detectar clientes ``híbridos'', validación cruzada K-means \\
+HDBSCAN & Basado en densidad & O(n log n) & Arbitrarios, irregulares & Buena & Auto-detecta k, maneja densidades variables, identifica valores fuera de rango como ruido & Sensible hiperparámetros (min\_clus\-ter\_size), puede fragmentar, menos estándar & Exploratorio, validación estructura, detección anomalías \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\textbf{Notas sobre la tabla 2.1.:}
+\textbf{Notas sobre la Tabla~\ref{tab:comparacion_algoritmos}:}
 
 \textbf{Columna de ``Complejidad'':} n = número de observaciones, k = número clusters, i = iteraciones hasta convergencia. HDBSCAN usa O(n log n) pero con constante multiplicativa más alta que K-means.
 
@@ -194,17 +242,24 @@ HDBSCAN & Basado en densidad & O(n log n) & Arbitrarios, irregulares & Buena & A
 
 \textbf{Columna de ``Cuándo usar'':} En este trabajo usamos K-means como algoritmo principal por su balance entre velocidad, interpretabilidad y robustez en contexto hotelero.
 
-\textbf{TABLA 2.3. Matriz de Decisión. Selección de Algoritmo Final}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\toprule\noalign{}
+\begin{table}[H]
+\centering
+\caption[Matriz de decisión: selección de algoritmo]{Matriz de decisión para la selección del algoritmo de clustering final.}
+\label{tab:matriz_decision}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\sloppy
+\emergencystretch=5em
+% Anchos variables: Criterio (textos largos) y Ganador reciben mas espacio,
+% Peso (porcentajes) y las columnas de puntuacion se ajustan a su contenido.
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.30}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.08}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.22}}@{}}
+\toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Criterio}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -218,10 +273,7 @@ HDBSCAN & Basado en densidad & O(n log n) & Arbitrarios, irregulares & Buena & A
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Ganador}
 \end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\midrule
 Velocidad computacional & 15\% & 5/5 & 3/5 & 4/5 & K-means \\
 Interpretabilidad de grupos de interés \emph{(stakeholders)} & 20\% & 5/5 & 2/5 & 3/5 & K-means \\
 Estándar en literatura turística & 15\% & 5/5 & 2/5 & 1/5 & K-means \\
@@ -230,8 +282,9 @@ Manejo de valores fuera de rango & 10\% & 2/5 & 2/5 & 5/5 & HDBSCAN \\
 Especificación parámetros & 15\% & 4/5 (k) & 4/5 (k) & 2/5 (hiperparámetros) & K-means / GMM \\
 Reproducibilidad & 15\% & 5/5 & 4/5 & 2/5 & K-means \\
 \textbf{PUNTUACIÓN TOTAL} & --- & \textbf{4.3/5} & \textbf{2.9/5} & \textbf{3.1/5} & \textbf{K-means} \\
-\end{longtable}
-}
+\bottomrule
+\end{tabular}
+\end{table}
 
 K-means es la opción óptima para este contexto. Ofrece mejor balance entre velocidad, interpretabilidad, estándar industrial y reproducibilidad. GMM se usa para validación cruzada (detectar solapamiento). HDBSCAN como exploración alternativa.
 
@@ -279,33 +332,26 @@ Los números no son suficientes, ya que se requiere que los segmentos tengan sen
 
 Se diseñó un sistema de puntuación donde cada cliente recibe un puntaje {[}0,1{]} en cuatro macro-categorías:
 
-\textbf{Cultura \&}** Relajación.** Museos, monumentos, spa, paseos urbanos.
+\textbf{Cultura \& Relajación.} Museos, monumentos, spa, paseos urbanos.
 
-\textbf{Vida nocturna \&}** Social.** Bares, clubs, eventos, conciertos.
+\textbf{Vida nocturna \& Social.} Bares, clubs, eventos, conciertos.
 
-\textbf{Gastronomia.} Restaurantes, tours de vino, mercados.
+\textbf{Gastronomía.} Restaurantes, tours de vino, mercados.
 
-\textbf{Actividades al aire libre \&}** Aventura.** Playa, senderismo, deportes, actividades familiares.
+\textbf{Actividades al aire libre \& Aventura.} Playa, senderismo, deportes, actividades familiares.
 
-Para cada categoría, se define un vector de pesos sobre las características. Para hacer un ejemplo, Cultura \& Relajación:
+Para cada categoría, se define un vector de pesos sobre las características. A modo de ejemplo, la categoría Cultura \& Relajación queda definida por el siguiente vector (Extracto~\ref{lst:proxy_cr_pesos}):
 
-score\_cultura = normalize(
-
-\begin{verbatim}
-+1.0 * habitacion_tranquila
-
-+0.8 * ratio_weekday
-
-+0.6 * long_LOS
-
-+0.5 * temporada_media
-
-+0.3 * high_floor
-
--0.4 * cancellations_ratio
-\end{verbatim}
-
+\begin{lstlisting}[language=Python,caption={Vector de pesos del \emph{score} \emph{proxy} Cultura \& Relajación (CR).},label={lst:proxy_cr_pesos}]
+score_cultura = normalize(
+    +1.0 * habitacion_tranquila
+    +0.8 * ratio_weekday
+    +0.6 * long_LOS
+    +0.5 * temporada_media
+    +0.3 * high_floor
+    -0.4 * cancellations_ratio
 )
+\end{lstlisting}
 
 Se repite el mapeo para las otras tres categorías con pesos distintos. Se agregan por agrupamiento para obtener un ``perfil de actividad promedio'' del segmento.
 
@@ -315,7 +361,7 @@ Se repite el mapeo para las otras tres categorías con pesos distintos. Se agreg
 
 \textbf{Comparación con puntos de referencia.} ¿Se parecen los perfiles a los de Aparicio et al.~los cuales se habian realizado con encuestas?
 
-\textbf{Análisis de sensibilidad.} Si se perturban los pesos ±20\%, ¿las clasificaciones permanecen estables?
+\textbf{Análisis de sensibilidad.} Si se perturban los pesos $\pm$20\%, ¿las clasificaciones permanecen estables?
 
 \textbf{2.7. Consideraciones éticas en la segmentación automatizada}
 

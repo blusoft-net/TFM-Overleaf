@@ -102,11 +102,11 @@ A continuación, se presentan las cinco conclusiones principales del estudio, ca
 \item
   \textbf{Clasificación por reglas}: Se identificaron reglas simples tipo if-then para asignar nuevos clientes a segmentos:
 \item
-  Si SRCrib == 1 → C3 (Familias)
+  Si SRCrib == 1 $\rightarrow$ C3 (Familias)
 \item
-  Si distribution\_channel == `Direct' → C0 (Clientes Directos)
+  Si distribution\_channel == `Direct' $\rightarrow$ C0 (Clientes Directos)
 \item
-  Si distribution\_channel == `TA/TO' AND persons\_per\_room \textgreater{} 2 → C4 (Sociales)
+  Si distribution\_channel == `TA/TO' AND persons\_per\_room \textgreater{} 2 $\rightarrow$ C4 (Sociales)
 \item
   \textbf{Playbook de marketing}: Cada \emph{cluster} tiene un perfil accionable con estrategias diferenciadas documentadas (ej. C1 recibe ofertas de restaurantes gourmet, C3 paquetes familiares con parques temáticos).
 \item
@@ -131,7 +131,7 @@ A continuación, se presentan las cinco conclusiones principales del estudio, ca
 \item
   \textbf{L1 - Single-hotel dataset}: Los resultados podrían ser específicos de Lisboa (turismo urbano, perfil de hotel mid-scale). Generalización a otros contextos no está garantizada.
 \item
-  \textbf{L6 - \emph{Proxies} no validadas causalmente}: SRCrib → familia es una asociación fuerte, pero score\_GASTRO → preferencia gastronómica es especulativa.
+  \textbf{L6 - \emph{Proxies} no validadas causalmente}: SRCrib $\rightarrow$ familia es una asociación fuerte, pero score\_GASTRO $\rightarrow$ preferencia gastronómica es especulativa.
 \item
   \textbf{L4 - Desbalanceo extremo}: C3 representa solo 0.9\% de clientes. Pese a ser interpretable, es estadísticamente frágil.
 \item
@@ -165,7 +165,7 @@ Este trabajo constituye, según nuestro conocimiento, el primer estudio en la li
 
 Este marco de referencia permite a futuros investigadores contrastar sus resultados y jerarquizar qué variables requieren una investigación más profunda según su potencial de clasificación.
 
-\textbf{CT2. Validación de la paradoja ``****Silhouette-Estabilidad****''}
+\textbf{CT2. Validación de la paradoja ``Silhouette-Estabilidad''}
 
 Se documenta empíricamente que, en el ámbito de la segmentación del comportamiento hotelero, es posible ---y frecuente--- observar una divergencia en las métricas de calidad:
 
@@ -307,8 +307,6 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
 
 \section{Limitaciones Principales}\label{limitaciones-principales}
 
-Las limitaciones de la presente investigación han sido analizadas en profundidad en el Capítulo 6. A continuación, se sintetizan las cinco más relevantes, clasificadas según su grado de impacto en la validez de los resultados:
-
 \subsection{L2. Ausencia de Datos de Actividades Reales (Impacto: Crítico)}
 
 \textbf{Naturaleza del problema:} Los índices calculados (\emph{scores proxy} como score\_GASTRO, score\_OUT, entre otros) constituyen inferencias basadas en correlaciones hipotéticas y no mediciones causales de las preferencias de los huéspedes. Al carecer de una \textbf{verdad de terreno} (\emph{ground truth}) ---como podrían ser datos de geolocalización (GPS) de actividades post-estancia o encuestas de satisfacción con ítems específicos de consumo---, no es posible validar empíricamente si los clientes clasificados como ``perfil gastronómico'' efectivamente realizaron un mayor gasto o frecuencia de visitas a restaurantes.
@@ -393,13 +391,79 @@ Estas son hipótesis plausibles, pero sin validación causal (ej. experimentos, 
 
 \textbf{Mitigación aplicada:} Reconocimiento explícito de la asimetría de los datos, otorgando al \textbf{C3} un tratamiento de segmento de nicho en lugar de una categoría mayoritaria.
 
-\textbf{Línea de solución futura:} Captación intencional de datos del segmento familiar mediante campañas de marketing dirigido para incrementar el tamaño de la muestra (\emph{n}). Alternativamente, se podría evaluar la fusión del \textbf{C3} con otros grupos si el desbalanceo dificultara excesivamente la operatividad de las estrategias de \emph{Revenue Management}.
+\textbf{Línea de solución futura:} Captación intencional de datos del segmento familiar mediante campañas de marketing dirigido para incrementar el tamaño de la muestra (\emph{n}). Alternativamente, se podría evaluar la fusión del \textbf{C3} con otros grupos si el desbalanceo dificultara excesivamente la operatividad de las estrategias de \emph{revenue management}.
 
-\textbf{Limitaciones Secundarias} (L3, L7, L8, L9, L10) fueron desarrolladas en Capítulo 6 pero tienen impacto menor en las conclusiones principales.
+\subsection{L3: Temporal Scope Limitado}\label{l3-temporal-scope-limitado}
+
+\textbf{Problema}: El dataset cubre julio 2015 - agosto 2017. No sabemos:
+
+\begin{itemize}
+\item
+  ¿Los patrones son estables en 2025?
+\item
+  ¿COVID-19 cambió los perfiles?
+\item
+  ¿La digitalización (apps de viaje) alteró comportamientos?
+\end{itemize}
+
+\textbf{Implicación}: Los resultados reflejan comportamiento pre-pandemia. Un hotel que implemente estas recomendaciones en 2025 debe validar si los perfiles siguen vigentes.
+
+\subsection{L7: Falta de Análisis Temporal}
+
+No estudiamos:
+
+\begin{itemize}
+\item
+  ¿Los clientes cambian de cluster con el tiempo? (¿Una pareja de C1 se convierte en familia de C3 después de tener hijos?)
+\item
+  ¿Hay estacionalidad intra-cluster? (¿C4 aumenta en verano, C2 en invierno?)
+\item
+  ¿La lealtad varía por cluster? (¿C1 repite más que C2?)
+\end{itemize}
+
+\textbf{Por qué importa}: Si los clusters son dinámicos, el hotel necesita estrategias de transición (¿cómo retener una pareja cuando tienen hijos?).
+
+\subsection{L8: No Excluimos Canal del Feature Set}\label{l8-no-excluimos-canal-del-feature-set}
+
+Como discutimos en \S{}\ref{cluster-0-direct-bookers-12.8-el-mas-dificil-de-interpretar}, C0 puede ser artefacto de usar ``channel'' como feature.
+
+\textbf{Experimento no realizado}: Re-clusterear sin canal, ver si C0 desaparece.
+
+\textbf{Si hubiéramos hecho esto}: Posiblemente encontraríamos k=4 óptimo en lugar de k=5, con mejor Silhouette.
+
+\subsection{L9: Nombres de Clusters Son Post-hoc}\label{l9-nombres-de-clusters-son-post-hoc}
+
+Los nombres ``Romantic Couples'', ``Families'', etc., son \textbf{interpretaciones nuestras}, no salidas del algoritmo. K-means solo da ``Cluster 0, 1, 2, 3, 4''.
+
+\textbf{Riesgo}: Sesgo confirmatorio. Vemos ``95\% parejas'' y lo llamamos ``Romantic'', pero quizás son ``parejas de negocios'' o ``hermanos gemelos''.
+
+\textbf{Mitigación}: Validamos con características múltiples (canal, special requests, scores) no solo con una variable. Pero reconocemos que los nombres son conveniencia interpretativa.
+
+\subsection{L10: Correlaciones, No Causalidad}\label{l10-correlaciones-no-causalidad}
+
+\textbf{Crítico}: Todo el estudio es correlacional. Observamos que:
+
+\begin{itemize}
+\item
+  Parejas tienen alto GASTRO
+\item
+  Familias tienen alto OUT
+\item
+  Grupos tienen alto NS
+\end{itemize}
+
+Pero \textbf{no podemos afirmar causalidad}:
+
+\begin{itemize}
+\item
+  ¿Las parejas vienen a Lisboa porque hay buena gastronomía? (causal)
+\item
+  ¿O la gastronomía es cara y las parejas tienen más dinero? (confounded)
+\end{itemize}
+
+Sin experimentos controlados (imposibles en este contexto), nuestras afirmaciones son descriptivas, no explicativas.
 
 \section{Líneas de Trabajo Futuro}
-
-El Capítulo 6 detalla doce extensiones potenciales del estudio. A continuación, se priorizan las seis líneas de investigación más relevantes, organizadas según su complejidad y horizonte temporal.
 
 \subsection{Extensiones Inmediatas (1-2 meses, factibles para validad individual)}\label{extensiones-inmediatas-1-2-meses-factibles-para-validad-individual}
 
@@ -580,6 +644,23 @@ Cerrar el loop de retroalimentación:
 
 \textbf{Valor añadido}: Cuantificaría el ROI de la segmentación. Si NPS aumenta +10 puntos y ADR +5\%, justifica inversión.
 
+\subsubsection{F6: Análisis Temporal y Transiciones}
+
+\textbf{Objetivo}: Entender dinámica de clusters.
+
+\textbf{Preguntas}:
+
+\begin{itemize}
+\item
+  ¿Clientes repiten siempre en mismo cluster?
+\item
+  ¿Parejas (C1) $\rightarrow$ Familias (C3) tras tener hijos?
+\item
+  ¿Frecuencia de viaje varía por cluster?
+\end{itemize}
+
+\textbf{Dataset requerido}: Mismo hotel, ventana temporal más larga (5+ años).
+
 \subsection{Extensiones de Largo Plazo (1-2 años, proyectos de tesis doctoral)}
 
 \textbf{W6. Integración con Datos Reales de Actividades}
@@ -624,9 +705,44 @@ La limitación crítica (L2) solo se resuelve completamente con datos externos. 
 
 \textbf{Valor añadido}: Eliminaría completamente la dependencia de los proxies. Sabríamos exactamente qué actividades realizó cada cliente.
 
-\section{Reflexiones Finales}\label{reflexiones-finales}
+\subsubsection{F8: Clustering Jerárquico Multi-nivel}
 
-Más allá de los resultados técnicos específicos, este estudio invita a tres reflexiones de carácter ``meta'' sobre la segmentación, el aprendizaje automático (\emph{machine learning}) aplicado y el futuro de la personalización en la industria de la hospitalidad.
+\textbf{Objetivo}: Capturar heterogeneidad intra-cluster.
+
+\textbf{Metodología}:
+
+\begin{itemize}
+\item
+  Clustering nivel 1: 5 clusters principales (ya lo tenemos)
+\item
+  Clustering nivel 2: Sub-clusters dentro de cada cluster principal
+\item
+  C1 $\rightarrow$ C1a (parejas jóvenes), C1b (parejas mayores)
+\item
+  C2 $\rightarrow$ C2a (business), C2b (leisure)
+\item
+  C4 $\rightarrow$ C4a (MICE), C4b (eventos sociales), C4c (tours)
+\end{itemize}
+
+\textbf{Análisis}: Dendrograma jerárquico + perfiles detallados.
+
+\textbf{Esfuerzo}: \textasciitilde100 horas.
+
+\subsubsection{F9: Predictive Modeling de Satisfacción}
+
+\textbf{Objetivo}: ¿Qué clusters tienen mayor satisfacción? ¿Por qué?
+
+\textbf{Dataset requerido}: Ratings de TripAdvisor/Booking vinculados a reservas.
+
+\textbf{Modelo}:
+
+satisfaction \textasciitilde{} cluster + ADR + LOS + lead\_time + seasonality + \ldots{}
+
+\textbf{Insight esperado}: C1 tiene mayor satisfacción si reciben recomendaciones gastronómicas; C3 si hay servicios infantiles.
+
+\textbf{Aplicación}: Priorizar inversiones (¿mejorar gastronomía o añadir playground?).
+
+\section{Reflexiones Finales}\label{reflexiones-finales}
 
 \subsection{Reflexión 1: El Valor de la Imperfección Honesta}
 
@@ -701,6 +817,61 @@ Este estudio entrega un flujo de trabajo (\emph{pipeline}) funcional, código re
 \end{itemize}
 
 El mejor modelo técnico fracasa si ignora estas dimensiones humanas y éticas.
+
+\subsection{El Trade-off Inevitable: Precisión vs Escalabilidad}
+
+Este estudio ejemplifica un dilema fundamental en ciencia de datos aplicada:
+
+\textbf{Opción A}: Recoger datos perfectos (encuestas psicográficas, seguimiento de actividades) $\rightarrow$ Alta precisión, baja escala, no reproducible.
+
+\textbf{Opción B}: Usar datos existentes (PMS transaccional) $\rightarrow$ Precisión moderada, alta escala, reproducible.
+
+Elegimos Opción B conscientemente. Como resultado:
+
+\begin{itemize}
+\item
+  Podemos segmentar 63,551 clientes en horas
+\item
+  Cualquier hotel con PMS puede replicar el análisis
+\item
+  Nuestros scores de actividades son aproximaciones, no verdades
+\end{itemize}
+
+\textbf{Conclusión}: Para aplicaciones prácticas, Opción B es superior. Para investigación académica pura, Opción A es ideal. Este es un TFM orientado a aplicación, por lo que Opción B es apropiada.
+
+\subsection{La Importancia de la Interpretabilidad}\label{la-importancia-de-la-interpretabilidad}
+
+Un hallazgo meta del estudio: \textbf{Los mejores clusters son los más interpretables}.
+
+\begin{itemize}
+\item
+  C3 (Families): 100\% interpretable (SRCrib), 100\% útil
+\item
+  C1 (Couples): 99\% interpretable (canal + pareja), 99\% útil
+\item
+  C0 (Direct): 50\% interpretable (canal claro, perfil ambiguo), 50\% útil
+\end{itemize}
+
+\textbf{Lección}: En aplicaciones de negocio, un cluster que ``tiene sentido'' es más valioso que uno con Silhouette alto pero inexplicable.
+
+\textbf{Implicación para ML}: Modelos complejos (deep learning) pueden tener mejor performance numérica, pero peor adoptación práctica. La interpretabilidad no es lujo, es requisito.
+
+\subsection{Lo Que Este Estudio No Es}\label{lo-que-este-estudio-no-es}
+
+Honestidad final: Este TFM \textbf{no resuelve} el problema de inferir preferencias de actividades desde datos transaccionales. Lo que hace es:
+
+\begin{itemize}
+\item
+  \textbf{Demostrar que es posible} identificar segmentos válidos sin encuestas
+\item
+  \textbf{Cuantificar las limitaciones} de aproximaciones heurísticas (scores proxy)
+\item
+  \textbf{Establecer un baseline} para comparación con futuros trabajos
+\item
+  \textbf{Proporcionar herramientas prácticas} (discriminantes como SRCrib)
+\end{itemize}
+
+\textbf{Lo que sigue necesitándose}: Validación empírica con datos de actividades reales.
 
 \section{Síntesis Final}
 
