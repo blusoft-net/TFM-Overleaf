@@ -1,0 +1,378 @@
+\chapter{Revisión bibliográfica y fundamentos metodológicos}\label{cap:revision}
+
+% Patrones de silabacion para palabras (sin acentos) que aparecen en
+% celdas estrechas de la Tabla 2.1. pdfTeX no acepta caracteres
+% acentados en \hyphenation, por lo que solo se incluyen las palabras
+% ASCII. Babel-spanish ya maneja correctamente las acentadas
+% (inicializacion, geometria, hiperparametros, etc.) mediante sus
+% patrones nativos.
+\hyphenation{%
+  Inter-pre-ta-bi-li-dad
+  Com-ple-ji-dad
+  Des-ven-ta-jas
+  agru-pa-mien-tos
+  cen-troi-des
+  in-ter-va-los
+  Asig-na-cio-nes
+  pro-ba-bi-li-da-des
+  ex-plo-ra-to-rio
+  so-bre-a-jus-te
+  es-ca-la-ble
+  par-ti-ti-vo
+  ar-bi-tra-rios
+  ir-re-gu-la-res
+  es-truc-tu-ra
+  cru-za-da
+  frag-men-tar
+  ma-ne-ja
+  den-si-da-des
+  va-ria-bles
+  va-lo-res
+  stake-hold-ers
+  Re-pro-du-ci-bi-li-dad
+  Au-to-de-tec-ta
+  Re-quie-re
+  Se-lec-cio-na-do
+  SE-LEC-CIO-NA-DO
+  com-pu-ta-cio-nal
+  Lod-ging-Re-ve-nue
+  Other-Re-ve-nue
+  Av-er-age-Lead-Time
+  Room-Nights
+  Boo-kings-Can-ce-led
+  Per-sons-Nights}
+
+\section{Segmentación en turismo. De la teoría a la práctica con datos transaccionales}
+
+\textbf{2.1.1. Bases clásicas de segmentación turística}
+
+La segmentación de clientes en turismo no es un concepto nuevo. Desde los años ochenta, la literatura distingue entre tres enfoques principales\cite{dolnicar2008}:
+
+\textbf{Segmentación demográfica.} Edad, género, nacionalidad, nivel educativo, ingresos. Es fácil de obtener y aplicar; pese a ello, también asume que ``todos las personas alemanas de 45 años desean lo mismo'', lo cual es evidentemente falso.
+
+\textbf{Segmentación psicográfica.} Valores, actitudes, motivaciones intrínsecas, estilo de vida. Es conceptualmente rica \cite{cohen2014, plog1974}; sin embargo requiere encuestas específicas que rara vez están disponibles en conjuntos de datos transaccionales históricos. La fundamentación conceptual de este enfoque proviene de los trabajos clásicos de Cohen \cite{cohen1972, cohen1979}, que distinguen cuatro tipologías de turistas según el grado de institucionalización del viaje (\emph{organized mass tourist}, \emph{individual mass tourist}, \emph{explorer}, \emph{drifter}) y describen la fenomenología de la experiencia turística como continuum entre el modo recreativo y el existencial. La literatura aplicada también ha explorado dimensiones específicas como la oposición entre turismo rural y urbano \cite{kastenholz1999} o la división entre turismo cultural, de playa y urbano \cite{frochot2000}, ejes que en este trabajo no son aplicables por la naturaleza puramente urbana del dataset (Hotel Lisboa, ámbito metropolitano) pero que ilustran la diversidad de criterios psicográficos disponibles en la literatura.
+
+\textbf{Segmentación de comportamiento (behavioural).} Qué hacen los clientes, no quiénes son o qué dicen que quieren. Incluye patrones de compra, frecuencia de viaje, gastos, estacionalidad, lealtad. Esta suele ser la más práctica cuando se trabaja con datos operativos reales.
+
+Este trabajo se enfoca explícitamente en el tercer grupo, ya que no hay acceso a encuestas psicográficas, ni posibilidad de recopilarlas. No obstante, existen registros completos del comportamiento de las reservas, lo que lleva a plantear que la pregunta no es ``qué tipo de turista es uno según su personalidad'' sino más bien ``qué patrones de reserva muestra uno y qué se puede inferir de ellos''.
+
+\textbf{Por qué esto es más relevante para este caso.} De ahí que la literatura más reciente avale con claridad el enfoque que adoptamos. Sancho Núñez et al.~\cite{nunez2024}, en su revisión sistemática de 397 trabajos publicados entre 2018 y 2023, confirman que las técnicas de segmentación no supervisada, y en particular K-means, son herramientas recurrentes en la investigación aplicada al sector turístico, precisamente porque permiten identificar grupos de demanda a partir de datos operativos sin necesidad de etiquetas declaradas. Consecuentemente, la razón de fondo es pragmática: los datos conductuales ya existen en los sistemas CRM y PMS de cualquier establecimiento hotelero, mientras que los datos psicográficos hay que generarlos desde cero mediante encuestas costosas de diseñar, administrar y mantener actualizadas.
+
+\textbf{2.1.2. Ventajas y desafíos del agrupamiento no supervisado para la segmentación}
+
+Tradicionalmente, la segmentación turística se hacía mediante agrupamiento jerárquico o métodos basados en reglas. Para hacer un ejemplo, ``clientes de lujo = ADR \textgreater{} 200€''\cite{jain2010}.
+
+El problema es que estos enfoques requieren definir los criterios \emph{a priori.} Esto introduce sesgos y pierde patrones no obvios en los datos.
+
+El agrupamiento no supervisado\cite{jain2010}, en contraste, deja que los datos ``hablen'' sobre su estructura interna sin imponer etiquetas predefinidas. El algoritmo recibe un conjunto de características para que encuentre agrupaciones naturales que minimizan varianza intragrupo \emph{(intra-cluster)} y maximizan separación intergrupo \emph{(inter-cluster)}.
+
+\textbf{Ventajas para el problema planteado:}
+
+Primero, no se necesitan etiquetas de actividades predefinidas (las cuales no están disponibles). Y segundo, se descubrieron segmentos que podrían no ser intuitivos (para hacer un ejemplo, ``viajeros de negocios que se comportan como turistas de descanso los fines de semana''). Adicionalmente, es reproducible y escalable a millones de registros.
+
+\textbf{Desafíos que deben abordarse:}
+
+Hay infinitas soluciones posibles lo cual crea desafios. Por ejemplo, ¿cuántos agrupamientos \emph{(clusters)} tiene sentido usar? Por ello, se requieren criterios de selección multi-objetivo (Capítulo 4). Adicionalemente, los agrupamientos no vienen con etiquetas semánticas: ``Cluster 2'' no significa nada por si mismo. Consecuentemente, es necesario interpretarlos manualmente, ya que la estabilidad constituye otro factor crítico: un algoritmo podría generar agrupamientos distintos si se cambia la semilla aleatoria o el orden de los datos. Por ello, se requiere de una validación rigurosa.
+
+La conexión con la práctica aplicada la proporciona Aparicio Castillo et al.~\cite{aparicio2022}, que trabajan con 5.294 encuestas recogidas en la provincia de Burgos y aplican clasificadores supervisados (SVM, Random Forest, k-NN) sobre variables de perfil, motivación y comportamiento de viaje. Su aportación clave, más allá de los resultados de clasificación en sí, es la demostración de que variables conductuales binarizadas, como el tipo de alojamiento utilizado, el gasto diario o la motivación declarada, tienen capacidad discriminante real sobre la intención de recomendación. Trasladado a nuestro contexto: si esas variables funcionan en un entorno supervisado con ground truth, variables de comportamiento de reserva análogas deberían contener señal útil también en un entorno no supervisado. Es decir, la señal existe en los datos transaccionales. Lo que añadimos en este trabajo es el paso de inferirla sin etiquetas.
+
+En la misma línea de evidencia aplicada, Kongpeng y Hanskunatai \cite{kongpeng2024} construyen un sistema de recomendación de destinos turísticos en Tailandia comparando árboles de decisión, \emph{Random Forest}, k-NN y un perceptrón multicapa: confirman que las variables conductuales sobre patrones de reserva tienen poder predictivo suficiente para alimentar un \emph{recommender}, aunque su enfoque parte de etiquetas declaradas y no aborda el problema no supervisado. Por su parte, Alsahafi, Mehmood y Alqahtany \cite{alsahafi2025} realizan un análisis basado en aprendizaje automático sobre sistemas de recomendación turística existentes y catalogan los parámetros que la literatura ha identificado como discriminantes (perfil del usuario, contexto, restricciones de viaje, preferencias declaradas), reforzando la idea de que los atributos comportamentales son un eje diferenciador habitual en la práctica aplicada. Ambos trabajos consolidan el contexto en el que se inserta esta tesis: la pregunta abierta no es si las variables transaccionales contienen señal, sino cómo extraerla sin un \emph{ground truth} directo.
+
+\textbf{2.2. RFM y métricas conductuales adaptadas al contexto hotelero}
+
+\textbf{2.2.1. El modelo RFM clásico}
+
+RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conductual originalmente diseñado para el comercio minorista directo\cite{hughes1994}. La lógica es simple:
+
+\textbf{Recencia (R).} ¿Cuándo fue la última compra? Los clientes recientes son más propensos a volver.
+
+\textbf{Frecuencia (F).} ¿Cuántas veces ha comprado? Alta frecuencia indica lealtad.
+
+\textbf{Valor Monetario (M).} ¿Cuánto ha gastado? Alto valor monetario identifica clientes de alta gama.
+
+Combinar estas tres dimensiones permite segmentar clientes de forma interpretable. Por ejemplo, un cliente con baja R, alta F y alta M es un ``cliente leal de alto valor que no hemos visto recientemente'' (riesgo de pérdida de cliente). Otro perfil con alta R, baja F y baja M es un ``nuevo cliente de bajo gasto'' (oportunidad de desarrollo).
+
+\textbf{2.2.2. Adaptación de RFM al comportamiento hotelero}
+
+En hotelería, RFM se adapta con ajustes contextuales\cite{hughes1994}:
+
+\textbf{R.} Días desde última reserva o última estancia. Elegimos la última estancia porque refleja comportamiento efectivo, no intenciones canceladas.
+
+\textbf{F.} Número de estancias o número total de noches. No es lo mismo cinco estancias de una noche que una estancia de cinco noches. Elegimos el número de noches porque mide mejor el compromiso temporal.
+
+\textbf{M.} Ingreso total (sum(ADR $\times$ noches)) o Tarifa Media Diaria (ADR) promedio. Elegimos TMD promedio ponderado. La razón es que un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo.
+
+\textbf{2.3. Características complementarias. Composición de estancia, estacionalidad y solicitudes especiales}
+
+RFM es insuficiente por sí solo, ya que captura valor transaccional pero no preferencias. Dos clientes con el mismo RFM podrían tener perfiles completamente distintos. Para hacer un ejemplo, un cliente con familia de vacaciones en verano tiene interés en actividades al aire libre; en contraste, un cliente que decide viajar en otoño sólo está más interesado por la cultura.
+
+Más allá de RFM, la literatura identifica tres bloques adicionales de características conductuales que mejoran la segmentación hotelera.
+
+\textbf{2.3.1. Patrones de composición temporal de la estancia}
+
+No es lo mismo reservar cinco noches de lunes a viernes que cinco noches de viernes a martes. Las variables clave incluyen:
+
+\textbf{Noches en fin de semana \emph{(weekend nights)} vs.~Noches entre semana \emph{(weekday nights)}.} Se refiere a las proporciones de noches que el cliente reserva para determinar la actividad. Una alta proporción (\emph{ratio}) de noches en fin de semana sugiere ocio, mientras que una alta proporción entre semana sugiere negocios o turismo cultural urbano\cite{aparicio2022}.
+
+\textbf{Duración de la estancia \emph{(LOS)}.} Estancias cortas (1-2 noches) vs.~medias (3-5) vs.~largas (6+). Patrones distintos pueden reflejar turistas de fin de semana vs.~vacaciones familiares.
+
+\textbf{Tiempo de anticipación de la reserva \emph{(Lead time)}.} Días entre la reserva y la llegada. Bajo tiempo de anticipo (\textless7 días) indica espontaneidad (potencialmente vida nocturna, eventos). Alto tiempo de anticipo (\textgreater60 días) indica planificación (familias, grupos culturales).
+
+\textbf{2.3.2. Estacionalidad y temporalidad}
+
+La fecha en la que una persona decide viajar suele reflejar el motivo de su viaje.
+
+\textbf{Temporada alta vs.~media vs.~baja.} Los patrones de actividades varían significativamente. Los turistas en temporada alta priorizan actividades sociales y al aire libre. En temporada baja prefieren experiencias culturales y relajación\cite{antonio2019}.
+
+\textbf{Mes de llegada.} Julio-agosto (playa/al aire libre), noviembre-febrero (viajes urbanos \emph{``city breaks''}, cultura), abril-mayo (temporada media \emph{``shoulder season''}, gastronomía).
+
+\textbf{2.3.3. Solicitudes especiales como proxy de preferencias}
+
+Este es el elemento más innovador del enfoque de este trabajo. La hipótesis indica que las solicitudes especiales que un cliente hace al reservar contienen señales sobre sus prioridades y estilo de viaje\cite{rousseeuw1987}.
+
+\textbf{Ejemplos de solicitudes disponibles en el conjunto de datos:}
+
+\textbf{Habitación tranquila / piso alto.} Posible proxy de preferencia por descanso, trabajo, o turismo cultural pausado (no discotecas).
+
+\textbf{Cama king / cama doble.} Parejas vs.~individuos/grupos. Parejas gastronómicas vs.~grupos de amigos nocturnos.
+
+\textbf{Cuna de bebé / aparcamiento.} Familias, actividades al aire libre/familiares.
+
+\textbf{Entrada anticipada (\emph{early check-in}) / salida tardía \emph{(late check-out)}.} Optimizadores de tiempo, agendas apretadas, posiblemente turismo intensivo cultural.
+
+\textbf{Advertencia crítica.} Estos proxies son heurísticos, no causales. Alguien que pide habitación tranquila podría simplemente ser sensible al ruido, y no necesariamente un aficionado de museos. La validación vendrá de la consistencia interna; es decir, ¿los agrupamientos (\emph{clusters}) con alta prevalencia de ``habitación tranquila'' tienen también alta proporción (\emph{ratio}) de reservaciones ``entre semana'' y ``temporada media''? Esta validación se compara también con literatura para verificar sí tiene etiquetas directas.
+
+\textbf{2.4. Algoritmos de agrupamiento}
+
+Consideramos tres algoritmos complementarios. La razón es que cada uno tiene fortalezas distintas y se busca ver si convergen en soluciones similares (robustez) o divergen (indicando ambigüedad estructural).
+
+\textbf{2.4.1. K-means}
+
+Permite particionar los datos en \emph{k clusters} minimizando la suma de las distancias cuadráticas intragrupo \emph{(intra-cluster)}\cite{reynolds2009}. Cada punto pertenece al cluster cuyo centroide está más cerca.
+
+\textbf{Ventajas:}
+
+Rápido computacionalmente. O(n·k·i) donde i es número de iteraciones. Los centroides son interpretables. Es decir, el centroide de un agrupamiento es el ``cliente promedio'' del segmento. Estándar en segmentación turística, lo cual permite la comparación directa con la literatura.
+
+\textbf{Desventajas:}
+
+Asume agrupamientos convexos e isotrópicos (puede llevar a sesgo geométrico). Sensible a la inicialización. Distintas semillas dan distintos resultados. Requiere especificar k a priori.
+
+En segmentación turística, K-means es el estándar industrial. Permite un punto de referencia interpretable y comunicable a grupos de interés \emph{(stakeholders)} no técnicos.
+
+\textbf{2.4.2. Gaussian Mixture Models (GMM)}
+
+GMM modela los datos como una mezcla de k distribuciones gaussianas multivariantes. Cada punto tiene una probabilidad de pertenecer a cada cluster\cite{mcinnes2017}.
+
+\textbf{Ventajas:}
+
+Asignaciones blandas. Esto es útil si un cliente está entre dos segmentos (70\% cultura, 30\% vida nocturna). Permite agrupamientos elípticos con distinta orientación y volumen (más flexible que K-means). Produce intervalos de confianza para las asignaciones.
+
+\textbf{Desventajas:}
+
+Menor eficacia a comparación de K-means. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
+
+Se evalúa GMM para detectar clientes ``híbridos''. Si GMM con k=5 produce agrupamientos (\emph{clusters}) casi idénticos a K-means, sabemos que los segmentos son nítidos. Si divergen, hay solapamiento.
+
+\textbf{2.4.3. HDBSCAN}
+
+Identifica regiones de alta densidad en el espacio de características y las clasifica como agrupamientos. Al no requerir especificar k, este detecta el número ``natural'' de grupos\cite{hennig2007}.
+
+\textbf{Ventajas:}
+
+Descubre agrupamientos de forma arbitraria (no solo esféricos). Robusto a valores fuera de rango \emph{(outliers)}. Es decir, puntos aislados se marcan como ``ruido''. No se necesita especificar k.
+
+\textbf{Desventajas:}
+
+Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir muchos puntos de ``ruido'' si la densidad es difusa. Además, tiene un menor estándar en la industria hotelera.
+
+Se utiliza HDBSCAN como validación cruzada. Sí sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Sí sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
+
+\begin{table}[H]
+\centering
+\caption[Comparación de algoritmos de clustering]{Comparación de algoritmos de clustering para segmentación turística.}
+\label{tab:comparacion_algoritmos}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\sloppy
+\emergencystretch=8em
+% Anchos de columna variables (suman 1.00): se da mas espacio a Ventajas,
+% Desventajas y Cuando usar (textos largos) y menos a Algoritmo, Tipo,
+% Complejidad e Interpretabilidad (textos cortos).
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Algoritmo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tipo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comple-}\\\textbf{jidad}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Forma Clusters}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpre-}\\\textbf{tabilidad}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ventajas}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Desven-}\\\textbf{tajas}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cuándo usar}
+\end{minipage} \\
+\midrule
+K-means & Partitivo & O(n·k·i) & Esféricos, convexos & Excelente & Rápido, escalable, centroides claros, estándar industria & Requiere k a priori, sensible inicialización, asume geometría específica & Segmentación de puntos de referencia, comunicación a grupos de interés \emph{(stakeholders)}, datos hoteleros \\
+Gaussian Mixture Models (GMM) & Probabilístico & O(n·k·i$^2$) & Elípticos, variables & Buena & Asignaciones blandas (probabilidades), agrupamientos \emph{(clusters)} elípticos, intervalos confianza & Menos eficacia que K-means, riesgo de sobreajuste, parámetros menos intuitivos & Detectar clientes ``híbridos'', validación cruzada K-means \\
+HDBSCAN & Basado en densidad & O(n log n) & Arbitrarios, irregulares & Buena & Auto-detecta k, maneja densidades variables, identifica valores fuera de rango como ruido & Sensible hiperparámetros (min\_clus\-ter\_size), puede fragmentar, menos estándar & Exploratorio, validación estructura, detección anomalías \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Notas sobre la Tabla~\ref{tab:comparacion_algoritmos}:}
+
+\textbf{Columna de ``Complejidad'':} n = número de observaciones, k = número clusters, i = iteraciones hasta convergencia. HDBSCAN usa O(n log n) pero con constante multiplicativa más alta que K-means.
+
+\textbf{Columna de ``Interpretabilidad'':} Medida subjetiva de facilidad para explicar a no técnicos. K-means gana porque el centroide es ``cliente promedio''.
+
+\textbf{Columna de ``Cuándo usar'':} En este trabajo usamos K-means como algoritmo principal por su balance entre velocidad, interpretabilidad y robustez en contexto hotelero.
+
+\begin{table}[H]
+\centering
+\caption[Matriz de decisión: selección de algoritmo]{Matriz de decisión para la selección del algoritmo de clustering final.}
+\label{tab:matriz_decision}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\sloppy
+\emergencystretch=5em
+% Anchos variables: Criterio (textos largos) y Ganador reciben mas espacio,
+% Peso (porcentajes) y las columnas de puntuacion se ajustan a su contenido.
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.30}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.08}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.22}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Criterio}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Peso}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{K-means}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{GMM}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{HDBSCAN}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Ganador}
+\end{minipage} \\
+\midrule
+Velocidad computacional & 15\% & 5/5 & 3/5 & 4/5 & K-means \\
+Interpretabilidad de grupos de interés \emph{(stakeholders)} & 20\% & 5/5 & 2/5 & 3/5 & K-means \\
+Estándar en literatura turística & 15\% & 5/5 & 2/5 & 1/5 & K-means \\
+Flexibilidad geométrica & 10\% & 2/5 & 4/5 & 5/5 & HDBSCAN \\
+Manejo de valores fuera de rango & 10\% & 2/5 & 2/5 & 5/5 & HDBSCAN \\
+Especificación parámetros & 15\% & 4/5 (k) & 4/5 (k) & 2/5 (hiperparámetros) & K-means / GMM \\
+Reproducibilidad & 15\% & 5/5 & 4/5 & 2/5 & K-means \\
+\textbf{PUNTUACIÓN TOTAL} & --- & \textbf{4.3/5} & \textbf{2.9/5} & \textbf{3.1/5} & \textbf{K-means} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+K-means es la opción óptima para este contexto. Ofrece mejor balance entre velocidad, interpretabilidad, estándar industrial y reproducibilidad. GMM se usa para validación cruzada (detectar solapamiento). HDBSCAN como exploración alternativa.
+
+\textbf{2.5. Métricas internas de validación}
+
+Encontrar agrupamientos es sencillo, sin embargo, evaluar si son adecuados es la parte complicada; por lo tanto se tiene que utilizar una aproximación multi-capa.
+
+\textbf{2.5.1. Métricas de calidad interna}
+
+\textbf{Silhouette Score}\cite{nunez2024}. Rango {[}-1, +1{]}. Valores cercanos a +1 indican buena asignación. \textgreater{} 0.5 es ``bueno'', \textgreater{} 0.7 es ``excelente'', \textless{} 0.25 indica clusters débiles.
+
+\textbf{Índice Davies-Bouldin.} Ratio intra-cluster vs.~inter-cluster. Los valores bajos indican mejores resultados. DBI \textless{} 1 sugiere una separación clara. DBI \textgreater{} 2 indica solapamiento.
+
+\textbf{Índice Calinski-Harabasz.} Ratio de varianza between vs.~within-cluster. Los valores altos indican un mejor resultado. Se usa para comparar distintas k's.
+
+Estas métricas tienden a favorecer agrupamientos pequeños; por ello, se requieran criterios adicionales (estabilidad, interpretabilidad).
+
+\textbf{2.5.2. Estabilidad}
+
+Un agrupamiento adecuado debería aparecer consistentemente aunque se perturben ligeramente los datos o la inicialización\cite{cohen1972}.
+
+\textbf{Método de estabilidad Bootstrap.} Remuestreo con reemplazo, reentrenamiento del modelo, comparación de asignaciones con Índice de Rand Ajustado (ARI). ARI = 1 indica idénticos. ARI \textgreater{} 0.8 indica estabilidad alta. Posteriormente, se repite 100 veces. Sí mediana(ARI) es \textgreater{} 0.75, confiamos en la solución.
+
+\textbf{Sensibilidad a la semilla (\emph{seed sensitivity}).} K-means depende de la inicialización. Reentrenamos con 50 semillas distintas. Si el ARI entre ejecuciones es \textgreater{} 0.9, la solución es estable.
+
+\textbf{Robustez temporal.} Si el conjunto de datos cubre varios años, se entrena en años 1-2 y evaluamos en año 3. ¿Los clusters siguen siendo coherentes?
+
+\textbf{2.5.3. Verificaciones cualitativas de consistencia}
+
+Los números no son suficientes, ya que se requiere que los segmentos tengan sentido gerencial.
+
+¿Los clusters tienen nombres interpretables? ``Turistas de fin de semana de alto ADR'' suena razonable, sin embargo, ``Cluster 3'' no dice nada por si solo. ¿Las características discriminantes son coherentes? (Si un segmento tiene alta proporción (\emph{ratio}) de ``habitación tranquila'' pero también alta proporción (\emph{ratio)} de fines de semana nocturnos, indica un resultado incorrecto) ¿Los perfiles se alinean con arquetipos conocidos? (Familias en verano, viajes culturales urbanos en otoño, viajeros de negocios entre semana.)
+
+\textbf{2.6. Estado del arte y enfoque propuesto}
+
+\textbf{2.6.1. Literatura cercana al enfoque}
+
+\textbf{Aparicio et al. \cite{aparicio2022}.} Encuesta a 5.294 turistas en Burgos preguntando directamente qué actividades realizaron (museos, gastronomía, compras, vida nocturna). Luego cruzan con datos de estancia. Hallazgo: correlación alta entre ``estancias largas + temporada media + parejas'' y ``cultura + gastronomía''. Bajo tiempo de anticipacion de la reserva + fines de semana + grupos jóvenes correlaciona con vida nocturna\cite{aparicio2022}.
+
+\textbf{Cohen et al. \cite{cohen2014}.} Revisión comprehensiva de comportamiento consumidor en turismo. Establece la distinción entre factores demográficos, psicográficos y comportamentales\cite{cohen2014}.
+
+\textbf{Plog \cite{plog1974}.} Propone el modelo alocéntrico-psicocéntrico, clasificando turistas por orientación psicológica. Aunque influyente, la evidencia empírica es mixta y la aplicación práctica sin datos psicográficos es limitada\cite{plog1974}.
+
+\textbf{2.6.2. La propuesta de este trabajo. Mapeo proxy basado en heurísticas interpretables}
+
+Se diseñó un sistema de puntuación donde cada cliente recibe un puntaje {[}0,1{]} en cuatro macro-categorías:
+
+\textbf{Cultura \& Relajación.} Museos, monumentos, spa, paseos urbanos.
+
+\textbf{Vida nocturna \& Social.} Bares, clubs, eventos, conciertos.
+
+\textbf{Gastronomía.} Restaurantes, tours de vino, mercados.
+
+\textbf{Actividades al aire libre \& Aventura.} Playa, senderismo, deportes, actividades familiares.
+
+Para cada categoría, se define un vector de pesos sobre las características. A modo de ejemplo, la categoría Cultura \& Relajación queda definida por el siguiente vector (Extracto~\ref{lst:proxy_cr_pesos}):
+
+\begin{lstlisting}[language=Python,caption={Vector de pesos del \emph{score} \emph{proxy} Cultura \& Relajación (CR).},label={lst:proxy_cr_pesos}]
+score_cultura = normalize(
+    +1.0 * habitacion_tranquila
+    +0.8 * ratio_weekday
+    +0.6 * long_LOS
+    +0.5 * temporada_media
+    +0.3 * high_floor
+    -0.4 * cancellations_ratio
+)
+\end{lstlisting}
+
+Se repite el mapeo para las otras tres categorías con pesos distintos. Se agregan por agrupamiento para obtener un ``perfil de actividad promedio'' del segmento.
+
+\textbf{Validación del mapeo:}
+
+\textbf{Consistencia interna.} ¿Los segmentos con alto puntaje en ``Cultura'' también tienen alta prevalencia de características culturales?
+
+\textbf{Comparación con puntos de referencia.} ¿Se parecen los perfiles a los de Aparicio et al.~los cuales se habian realizado con encuestas?
+
+\textbf{Análisis de sensibilidad.} Si se perturban los pesos $\pm$20\%, ¿las clasificaciones permanecen estables?
+
+\textbf{2.7. Consideraciones éticas en la segmentación automatizada}
+
+Como se utilizan técnicas de ML no supervisadas en este trabajo, es necesario mencionar brevemente los siguientes aspectos éticos.
+
+\textbf{Sesgo en los datos.} El conjunto de datos de hoteles portugueses entre 2015-2017 no es generalizable sin verificación previa. Posibles sesgos de mercado en sobrerrepresentación de canales, nacionalidades, temporadas.
+
+\textbf{Transparencia vs.~caja negra.} Se prioriza modelos interpretables (K-means con centroides claros) sobre aprendizaje profundo \emph{(deep learning)} incomprensible. El mapeo proxy-actividad es totalmente auditable.
+
+\textbf{Uso responsable.} Los segmentos reflejan patrones pasados, no predicciones exactas. No deben utilizarse para discriminación injusta. Requieren supervisión humana antes de la implementación.
+
+\textbf{Reproducibilidad.} Código abierto, semillas fijas, documentación completa. Cualquier investigador debería poder replicar la segmentación exactamente.
+
+Este sistema no pretende predecir preferencias de un cliente. Lo que hace es inferir cuáles podrían ser las preferencias basadas en patrones históricos. Previo a su implementación, se recomienda a establecimientos hoteleros que recopilen retroalimentación de clientes reales, incluyan opciones de exclusión, y eviten discriminación involuntaria.

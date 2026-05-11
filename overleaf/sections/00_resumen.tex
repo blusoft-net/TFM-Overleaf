@@ -1,0 +1,11 @@
+\chapter*{Resumen}
+
+Este Trabajo Fin de Máster aborda el problema de la segmentación de clientes hoteleros y la inferencia de sus preferencias de actividades cuando el conjunto de datos disponible no contiene etiquetas declaradas. Sobre el dataset público de un hotel urbano de Lisboa con 83.590 clientes \cite{antonio2019,antonio2020kaggle}, se aplica un \emph{pipeline} reproducible de cuatro etapas (limpieza, ingeniería de variables, agrupamiento y perfilado) que culmina con una solución de cinco \emph{clusters} validada mediante \emph{bootstrap} con remuestreo (ARI mediano = 0,998).
+
+La principal contribución es un sistema \emph{proxy-actividad}: cuatro \emph{scores} ponderados en $[0, 1]$ (Cultura/Relax, \emph{Nightlife}/Social, Gastronomía y \emph{Outdoor}) que mapean el comportamiento observable de reserva (solicitudes especiales, lead time, length of stay, composición de grupo) a categorías interpretables de actividad. El sistema se construye sobre hipótesis fundamentadas en la literatura de segmentación turística \cite{dolnicar2002,cohen2014} y se valida indirectamente por la coherencia interna de los segmentos identificados.
+
+Los resultados muestran cinco perfiles diferenciados (\emph{Direct Bookers}, \emph{Romantic Couples}, \emph{Solo Travelers}, \emph{Families with Kids}, \emph{Large Groups}) con métricas de calidad consistentes (Silhouette = 0,181, Davies-Bouldin = 1,82, Calinski-Harabasz = 4.862). El segmento \emph{Families with Kids} se identifica con precisión del 100\% mediante la solicitud de cuna (SRCrib), y los segmentos \emph{Direct Bookers} y \emph{Romantic Couples} son discriminables con precisión superior al 99\% solo por canal de distribución, evidenciando que las variables conductuales contienen señal suficiente para alimentar un sistema de recomendación operativo sin necesidad de encuestas adicionales.
+
+\vspace{.5cm}
+
+\textbf{Palabras clave:} segmentación de clientes, K-means, RFM, sistema de recomendación, turismo urbano, hostelería, scores proxy, \emph{clustering} no supervisado.

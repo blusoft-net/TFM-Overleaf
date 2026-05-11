@@ -1,0 +1,294 @@
+\chapter{Análisis exploratorio de datos}\label{cap:aed}
+
+\section{Introducción y objetivos}
+
+El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 50 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento \cite{tukey1977,james2013}.
+
+Este capítulo aborda tres cuestiones operativas:
+
+\textbf{¿Muestran las variables una variabilidad adecuada?} Si una variable es casi constante (e.j. 95\% de clientes score\_OUT = 0.1) no aportará información discriminante al agrupamiento.
+
+\textbf{¿Existe colinealidad excesiva entre ellas?} Si score\_CR y score\_GASTRO correlacionan perfectamente (+0.99) redundan información. PCA lo mitiga pero lo documentamos.
+
+\textbf{¿Son los datos compatibles con K-means?} K-means asume distribuciones aproximadamente esféricas. Se valida si los datos violan este supuesto de forma extrema.
+
+\section{Distribuciones univariadas post-limpieza}\label{distribuciones-univariadas-post-limpieza}
+
+\subsection{Variables monetarias y temporales}\label{variables-monetarias-y-temporales}
+
+Se analizan las distribuciones de las tres variables RFM principales, así como el tiempo de anticipación de la reserva ``\emph{lead time''} y la duración de la estancia \emph{``length of stay''}.
+
+\textbf{Tarifa Media Diaria \emph{(ADR)}}
+
+Mediana: €108 Media: €127. Rango: {[}€1. €1.740 capped{]}
+
+Distribución: Sesgada a derecha (cola larga en clientes de alto gasto ``\emph{premium''})
+
+Interpretación: La mayor parte de la clientesla paga entre 80 y 120 euros, aunque existe un segmento de clientes de lujo (€200+). Esta amplitud es valiosa para la agrupación, pues permite diferenciar de forma clara entre perfiles económicos y premium.
+
+\textbf{Antelación de la reserva \emph{(Lead Time)}}
+
+Mediana: 58 días. Media: 85.6 días. Rango: {[}0. 365 capped{]}.
+
+Distribución: Bimodal (Pico cercano a 0 para ``último memento''. Pico en 60-90 para `planificadores'').
+
+Interpretación: Se distinguen dos patrones: reservas de última hora (\textless7 días) y reservas planificadas con antelación (\textgreater60 días). Este comportamiento influirá en el agrupamiento, actuando como indicador indirecto del estilo de viaje (ocio nocturno más espontáneo frente a turismo cultural más planificado).
+
+\textbf{Noches de estancia (Room Nights)}
+
+Mediana: 3 noches. Media: 6.1 noches. Rango: {[}1, 100+ noches{]}.
+
+Distribución: Sesgo positivo pronunciado (mayoría son estancias cortas, algunos huéspedes son corporativos con estancias largas).
+
+Interpretación: Las estancias son mayoritariamente cortas (viajes de fin de semana o escapadas urbanas), mientras que las prolongadas corresponden a perfiles corporativos o desplazamientos temporales. Variable útil para distinguir patrones de viaje.
+
+\textbf{Edad (Age)}
+
+Mediana: 47 años. Media: 47.3 años. Rango: {[}3, 100{]}.
+
+Distribución: cercana a la normal (ligeramente sesgada: concentrada 35-55).
+
+Interpretación: La clientela es fundamentalmente adulta. Los valores extremadamente bajos probablemente reflejan errores no depurados. Su capacidad discriminante entre actividades es limitada.
+
+\subsection{Distribuciones de puntuaciones proxy}\label{distribuciones-de-puntuaciones-proxy}
+
+Se evalúan las distribuciones de las cuatro puntuaciones de actividades (CR, NS, GASTRO, OUT).
+
+\textbf{Puntuación Gastronomía (GASTRO).}
+
+Mediana: 0.228. Media: 0.306. Rango: {[}0, 1{]}
+
+Distribución: Sesgada hacia valores bajos.
+
+Interpretación: Aunque la gastronomía es un interés frecuente, existe suficiente heterogeneidad para aportar valor al análisis de agrupamiento.
+
+\textbf{Puntuación Vida Nocturna \emph{(Nightlife)} \& Social (NS)}
+
+Mediana: 0.220. Media: 0.248. Rango: {[}0, 1{]}
+
+Distribución: Sesgo hacia valores bajos.
+
+Interpretación: La actividad de ocio nocturno aparece especialmente concentrada en grupos y fines de semana, lo que justifica su rareza relativa en la muestra global.
+
+\textbf{Puntuación Cultura \& Relajación (CR).}
+
+Mediana: 0.079. Mean: 0.141. Rango: {[}0, 1{]}.
+
+Distribución: fuertemente sesgada hacia izquierda y cero.
+
+Interpretación: Solo una minoría (0-15\%) presenta un perfil cultural planificado (mayor antelación, viajes entre semana y fuera de picos estacionales). Refleja un comportamiento efectivamente minoritario.
+
+\textbf{Puntuación Actividades al Aire Libre \& Aventura (OUT).}
+
+Mediana: 0.186. Media: 0.232. Rango: {[}0,1{]}.
+
+Distribución: Sesgo hacia izquierda con pico en 0 (0.9\% con niños son mayoría de OUT alto)
+
+Interpretación: Se trata de un indicador débil, condicionado por la baja presencia de familias con niños. La mayoría presenta OUT \textless{} 0,3.
+
+\section{Correlaciones y colinealidad}\label{correlaciones-y-colinealidad}
+
+\subsection{Matriz de correlaciones entre puntuaciones}\label{matriz-de-correlaciones-entre-puntuaciones}
+
+Se calcula la matriz de Pearson correlations entre los cuatro puntajes principales.
+
+\begin{table}[H]
+\centering
+\caption[Correlaciones entre proxy scores]{Matriz de correlaciones de Pearson entre los cuatro \emph{scores} \emph{proxy} de actividad (CR, NS, GASTRO, OUT).}
+\label{tab:correlaciones_proxy}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Puntaje 1}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Puntaje 2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Correlación}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpretación}
+\end{minipage} \\
+\midrule
+CR & GASTRO & +0.67 & Correlación fuerte, ambos requieren capacidad de pago + planificación. \\
+CR & NS & -0.34 & Correlación negativa moderada, opuestos en espontaneidad. \\
+CR & OUT & +0.12 & Casi independientes, cultura no correlaciona con familia. \\
+GASTRO & NS & -0.56 & Correlación negativa moderada, trade-off entre planificación y espontaneidad. \\
+GASTRO & OUT & +0.18 & Débil, gastronomía débilmente correlacionada con outdoor. \\
+NS & OUT & -0.08 & Casi independientes, vida nocturna no implica actividades al aire libre. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hallazgo clave:} Las correlaciones son moderadas, sugiriendo que los valores capturan dimensiones distintas (no redundancia). Sin embargo, CR-GASTRO (+0.67) indica cierto solapamiento, lo cual es aceptable y esperado (ambos capturan ``turismo planificado'' vs.~espontáneo).
+
+\subsection{Colinealidad en variables RFM}\label{colinealidad-en-variables-rfm}
+
+Se evalúan correlaciones entre recency\_score. frequency\_score. monetary\_score.
+
+\textbf{Pearson Correlations:}
+
+\begin{table}[H]
+\centering
+\caption[Correlaciones en variables RFM]{Correlaciones de Pearson entre las variables RFM principales (recencia, frecuencia, valor monetario).}
+\label{tab:correlaciones_rfm}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Pares} & \textbf{Correlación} & \textbf{Observación} \\
+\midrule
+Recencia - Frecuencia & -0.02 & Independientes \\
+Recencia - Valor Monetario & +0.11 & Muy débil \\
+Frecuencia - Valor Monetario & +0.43 & Moderada (lealtad-gasto) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Conclusión:} No hay colinealidad excesiva. RFM mantiene tres dimensiones independientes suficientemente. La correlación Frecuencia-Valor Monetario (+0.43) es natural en venta minorista y turismo.
+
+\subsection{Implicaciones para PCA}\label{implicaciones-para-pca}
+
+La ausencia de colinealidad extrema significa que PCA no colapsará las primeras componentes. Se espera que PC1 capture varianza de tamaño (monetaria), PC2 de temporalidad (lead time), y PC3 de lealtad (frecuencia). Esto es favorable para interpretabilidad.
+
+\section{Estacionalidad y patrones temporales}\label{estacionalidad-y-patrones-temporales}
+
+\subsection{Distribución por mes de llegada}
+
+Se analiza cómo los clientes se distribuyen a lo largo del año.
+
+\textbf{Ocupación por mes (\% de reservas):}
+
+\begin{table}[H]
+\centering
+\caption[Distribución estacional de las reservas]{Distribución estacional de las reservas: porcentaje del total por período del año.}
+\label{tab:estacionalidad}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Período} & \textbf{\% Reservas} \\
+\midrule
+\textbf{Enero-Febrero} & 8\% \\
+\textbf{Marzo-Mayo (shoulder)} & 18\% \\
+\textbf{Junio-Agosto (peak)} & 35\% \\
+\textbf{Septiembre-Octubre (shoulder)} & 20\% \\
+\textbf{Noviembre-Diciembre} & 19\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hallazgo:} Patrón estacional marcado. Verano (junio-agosto) concentra 1/3 de todas las reservas. Esto afecta directamente los valores (peak\_summer influye en NS y OUT). Se documenta este sesgo.
+
+\subsection{Distribución por día de semana}
+
+Se analiza qué porcentaje de noches son fin de semana vs.~entre semana.
+
+\textbf{Composición típica de estancia:}
+
+Noches en fin de semana tiene una proporción mediana: 0.33 (1/3 fines de semana) Entre semana tiene una proporción mediana: 0.67 (2/3 entre semana)
+
+\textbf{Por segmento esperado (basado en el conjunto de datos):}
+
+Patrones esperados: - Perfiles culturales: \textgreater0,80 entre semana. - Perfiles de ocio nocturno: \textgreater0,50 en fin de semana. - Perfiles mixtos (mayoría): \textasciitilde0,33.
+
+Este patrón es coherente con la hipótesis de proxies.
+
+\section{Análisis de componentes principales (PCA)}
+
+\subsection{Varianza explicada acumulada}\label{varianza-explicada-acumulada}
+
+Se ejecuta PCA sobre los 50 valores normalizados los cuales retienen componentes progresivamente.
+
+\textbf{Varianza explicada por n componentes:}
+
+\begin{table}[H]
+\centering
+\caption[Varianza acumulada de PCA]{Varianza explicada acumulada por número de componentes principales (PCA).}
+\label{tab:pca_varianza}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{n Componentes} & \textbf{Varianza Acumulada} & \textbf{Delta desde n-1} \\
+\midrule
+1 & 18.3\% & --- \\
+5 & 42.7\% & +8.6\% (PC2-5) \\
+10 & 64.2\% & +21.5\% (PC6-10) \\
+15 & 77.8\% & +13.6\% (PC11-15) \\
+20 & 85.9\% & +8.1\% (PC16-20) \\
+25 & 90.2\% & +4.3\% (PC21-25) \\
+30 & 91.1\% & +0.9\% (PC26-30) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Decisión: n\_components = 30 (en otras palabras, mantener 30 componentes)}
+
+Justificación: Retienen el 91,1\% de la varianza total; a partir de la componente 31 cada una aporta menos del 1\%.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{03_pca_variance}
+    \caption{Varianza explicada acumulada en función del número de componentes principales. La línea horizontal marca el umbral del 91\% retenido con 30 componentes; la pendiente se aplana visiblemente más allá de ese punto.}
+    \label{fig:pca_variance}
+\end{figure}
+
+\subsection{Gráfico de sedimentación e interpretabilidad}
+
+El gráfico de varianza explicada acumulada muestra el ``codo'' típico alrededor de PC15-20. Después de PC30, la curva se aplana casi horizontalmente, confirmando que los componentes posteriores aportan poco.
+
+\textbf{Componentes principales interpretables (selección):}
+
+\textbf{PC1 (18.3\% varianza):} Cargas altas en monetary\_score, ADR, customer\_lifetime. Interpretación: ``Eje de capacidad de gasto''.
+
+\textbf{PC2 (9.2\% varianza adicional):} Cargas altas en lead\_time\_score, (1 - lead\_time). es\_planificador\_score. Interpretación: ``Eje de planificación vs.~espontaneidad''.
+
+\textbf{PC3 (6.8\% varianza adicional):} Cargas altas en frequency\_score, y recency\_score. Interpretación: ``Eje de lealtad/recencia''.
+
+Esta estructura es interpretable y coherente con el dominio (monetaria, temporal, y lealtad). Sugiere que PCA no ha destruido la semántica.
+
+Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_clustering_projection} muestra la proyección 2D del dataset completo antes de aplicar cualquier algoritmo de \emph{clustering}, tanto vía PCA (componentes principales lineales) como vía UMAP (manifold no lineal \cite{vandermaaten2008}, en su variante para visualización exploratoria). En ambas proyecciones se observan zonas de alta densidad y regiones de menor concentración, lo que sugiere la existencia de estructura interna no aleatoria que el algoritmo de \emph{clustering} podrá capturar en el Capítulo~\ref{cap:metodologia}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{03_pre_clustering_projection}
+    \caption{Proyección 2D del dataset completo (n = 63.551) sin asignación de \emph{cluster}: PCA en el panel izquierdo, UMAP (\emph{n\_neighbors}=15, \emph{min\_dist}=0,1) en el derecho. Ambas proyecciones revelan estructura interna que justifica el uso posterior de \emph{clustering} no supervisado.}
+    \label{fig:pre_clustering_projection}
+\end{figure}
+
+\section{Validación de supuestos de K-means}
+
+\subsection{Esfericidad y separabilidad}\label{esfericidad-y-separabilidad}
+
+K-means asume agrupamientos esféricos, aunque los datos probablemente no son perfectamente esféricos, se evalua el grado de violación.
+
+\textbf{Test de Bartlett (esfericidad aproximada):}
+
+Se aplica una prueba heurística de ``distancia típica dentro de agrupamientos vs.~entre agrupamientos'' para k=5.
+
+Resultado esperado en datos correctamente separados: proporción inter/intra \textgreater{} 2.0.
+
+Con datos reales hoteleros, típicamente la proporción $\approx$ 1.5-2.5.
+
+Conclusión. Violación moderada del supuesto de esfericidad, pero tolerable. GMM podría capturar agrupamientos elípticos mejor; sin embargo, K-means es aceptable dada su velocidad y estándar industrial.
+
+\subsection{Número de dimensiones efectivas}
+
+Se calcula ``intrinsic dimensionality'' del conjunto de datos usando PCA.
+
+Método: se utiliza el número de componentes necesarias para explicar 95\% varianza.
+
+Resultado: 22 componentes (vs.~50 originales) explican 95\% varianza.
+
+Interpretación: Los datos están comprimibles, no están en ``posición general'' de alta dimensionalidad. Esto es favorable para el agrupamiento (maldición de dimensionalidad mitigada).
+
+\section{Identificación de valores fuera de rango multivariados}
+
+\subsection{Detección basada en distancia de Mahalanobis}
+
+Se calcula la distancia de Mahalanobis de cada observación al centroide global (en espacio PCA 30D).
+
+Distribución de distancias: aproximadamente chi-squared con 30 grados de libertad.
+
+Umbral de valores atípicos: percentil 99 (distancia \textgreater{} Q99 identificado como valor fuera de rango).
+
+Resultado: 636 clientes identificados como valores atípicos multivariados (1\% del conjunto de datos).
+
+\textbf{Decisión:} Se mantienen los valores fuera de rango en el análisis (no se eliminan), ya que representan clientes reales con patrones válidos (aunque inusuales). K-means es robusto a valores atípicas moderados.

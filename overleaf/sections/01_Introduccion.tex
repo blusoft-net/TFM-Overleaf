@@ -1,0 +1,127 @@
+\chapter{Introducción}\label{cap:introduccion}
+
+\section{Motivación y contexto. Por qué esto importa (aunque sea con proxies)}
+
+Existe una paradoja fundamental sobre la cual opera la industria turística: mientras todas aquellas empresas que son proveedoras de servicios pueden acumular cantidades masivas de datos transaccionales sobre sus clientes, como reservas, cancelaciones, patrones de consumo y solicitudes especiales, esto rara vez lleva los mismos a disponer de un patrón de información explícito sobre las preferencias en tema de actividades de dichos clientes\cite{antonio2019}. Lo más usual es que un establecimiento hotelero o análogo sepa que, por ejemplo, un huésped reserva una habitación tranquila en la planta alta durante \emph{n} noches entre semana en el mes de noviembre. Sin embargo, no posee ningún conocimiento sobre el propósito de la visita del cliente; si está en la ciudad para visitar museos, asistir a congresos, o para relajarse en el spa.
+
+Este vacío informativo tiene claramente consecuencias prácticas, económicas (falta de ganancias) y logísticas (falta de adaptación al cliente específico) inmediatas, que inciden sobre el enfoque y el rendimiento del producto. Las Agencias de Viaje en Línea (OTAs), los hoteles y los operadores turísticos necesitan segmentar a sus clientes para personalizar ofertas, optimizar campañas de marketing y mejorar la experiencia del usuario. Entonces cuando los datos explícitos de actividades no existen (ya que, históricamente, no se ha preguntado ni utilizado otros medios para determinar qué planea hacer un cliente durante su estancia cuando reserva de manera espontánea), la segmentación se limita a criterios demográficos básicos (edad, nacionalidad) o transaccionales genéricos (gasto medio, frecuencia de reserva). El resultado es paradójico, por lo que las recomendaciones de experiencias son, en el mejor de los casos, ruido estadístico. En el peor, contraproducentes: ofrecer entradas para discotecas a quien busca retiros y relax.
+
+De ahí surge la pregunta: ¿Es posible obtener mejores resultados con los datos disponibles? Este trabajo parte de una hipótesis pragmática. Aunque los conjuntos de datos hoteleros no incluyen indicaciones directas de preferencias de actividades, pueden contener señales indirectas (llamadas proxies) que permiten inferir patrones de comportamiento asociados a ciertos perfiles de viajero. Algunos ejemplos para ilustrar la idea:
+
+Ejemplo 1. Un cliente que solicita una habitación tranquila, reserva con mucha antelación, se aloja mayoritariamente entre semana y durante temporadas medias podría estar interesado en turismo cultural y relajación.
+
+Ejemplo 2. Una reserva para estancias cortas durante el fin de semana, de bajo lead time y alta variabilidad en el precio medio por noche, podría encajar en un perfil de un cliente que busca la vida nocturna y ocio social.
+
+Ejemplo 3. Otro perfil que tiene estancias largas en temporada de verano, solicita parking y con presencia de niños podría orientarse hacia actividades al aire libre y familiares.
+
+Claramente estas inferencias no son verdades absolutas. Son aproximaciones basadas en correlaciones observables, ya que no se dispone de un dominio ad hoc sobre qué inferir con cierta seguridad comprobada \cite{rousseeuw1987}. Aún así, pueden ser suficientemente útiles como para guiar decisiones operativas si se validan adecuadamente y se interpretan con transparencia.
+
+De hecho, la industria ya utiliza técnicas similares en otros dominios. Amazon no sabe explícitamente por qué uno compra ciertos libros, pero infiere patrones de co-compra \cite{jain2010}. Netflix no pregunta qué tipo de contenido quiere ver uno esta noche, pero aprende del historial de visualización. Este trabajo traslada esa lógica al turismo. Si no están disponibles las etiquetas ideales, se trabaja con las señales que sí hay disponibles con sentido común a partir de experiencias previas análogas en otros entornos, pero de forma honesta y metodológicamente rigurosa.
+
+\section{Planteamiento del problema. Qué vamos a hacer}
+
+El problema que este trabajo aborda se puede aproximar de manera directa y formularlo de la siguiente manera:
+
+¿De qué manera se puede segmentar los clientes de hoteles y afines para aproximar sus preferencias de actividades turísticas utilizando únicamente datos de comportamiento de reserva y solicitudes especiales, no teniendo etiquetas directas de preferencias?
+
+De este planteamiento se desarrollan tres tareas concretas que estructuran el trabajo:
+
+\textbf{Tarea 1. Segmentación:} Segmentar la base de clientes en grupos que sean homogéneos internamente pero diferenciados entre sí. Para ello se utilizan técnicas de agrupamiento (clustering) no supervisado (K-means, Gaussian Mixture Models, HDBSCAN)\cite{mcinnes2017}.
+
+\textbf{Tarea 2. Interpretación:} Deducir información a partir de cada segmento identificado. Para tal fin, se construyen perfiles basados en características discriminantes (RFM adaptado, patrones de reserva, estacionalidad, solicitudes especiales).
+
+\textbf{Tarea 3. Mapeo proxy-actividad:} Se asocia cada segmento a posibles categorías de preferencias de actividades (para hacer un ejemplo, cultura y relajación, vida nocturna, gastronomía, actividades al aire libre). Dicho mapeo se realiza mediante un sistema de puntuación ponderada, construido sobre hipótesis razonables y validadas empíricamente en la literatura.
+
+\section{Las preguntas que guían el trabajo}
+
+La investigación se estructura en torno a cuatro Preguntas de Investigación (RQ), las cuales orientan el análisis y definen métricas de éxito explícitas.
+
+\textbf{RQ1. Surgimiento de segmentos:} ¿Al analizar el comportamiento de reservas y solicitudes especiales, emergen segmentos coherentes y estables? En caso afirmativo, ¿cuáles son?
+
+\begin{itemize}
+\item
+  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad) que maximice la validez interna, la robustez temporal y la interpretabilidad gerencial (para la toma de decisiones prácticas).
+\item
+  \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index, Calinski-Harabasz Index, Adjusted Rand Index (ARI para evaluar estabilidad mediante bootstrap).
+\end{itemize}
+
+\textbf{RQ2. Poder discriminante:} ¿Qué características distinguen más claramente a los segmentos identificados?
+
+\begin{itemize}
+\item
+  \textbf{Objetivo:} Determinar qué variables ejercen mayor poder discriminante entre clusters. Entre dichas variables consideramos RFM, patrones de reserva, composición de estancia, solicitudes especiales y estacionalidad.
+\item
+  \textbf{Herramientas:} ANOVA/eta$^2$, mutual information, permutation importance sobre un clasificador supervisado post-hoc.
+\end{itemize}
+
+\textbf{RQ3. Mapeo proxy-actividad:} ¿En qué manera se puede construir un mapeo desde características de reserva hasta categorías plausibles de preferencias de actividades (para hacer un ejemplo, cultura, vida nocturna, gastronomía, al aire libre)?
+
+\begin{itemize}
+\item
+  \textbf{Objetivo:} Diseñar un sistema de puntuación ponderada que asigne a cada cliente (y, por ende, a cada segmento) puntajes normalizados en cuatro macrocategorías de actividades. Dicho sistema se basa en señales indirectas interpretables.
+\item
+  \textbf{Validación:} Consistencia con perfiles de mercado conocidos, robustez ante perturbaciones de pesos (análisis de sensibilidad $\pm$20\%).
+\end{itemize}
+
+\textbf{RQ4. Robustez temporal:} ¿Qué tan robustos son los segmentos identificados con respecto a variaciones de muestreo, semillas aleatorias y particiones temporales?
+
+\begin{itemize}
+\item
+  \textbf{Objetivo:} Evaluar la estabilidad de la solución de agrupamiento (clustering) mediante bootstrap, perturbaciones de inicialización y validación out-of-time (se entrena en los años 1-2, se evalúa en el año 3).
+\item
+  \textbf{Métricas:} ARI/NMI across runs, drift temporal, consistencia de asignaciones.
+\end{itemize}
+
+\section{Resultados y entregas}\label{resultados-y-entregas}
+
+\textbf{1.4. Resultados y entregas}
+
+Se presenta una solución funcional, validada y honesta sobre sus limitaciones. Se trata de una propuesta que un hotel o una OTA podría adaptar a su contexto con un esfuerzo razonable. Se trata de una solución imperfecta pero útil, con instrucciones claras sobre cómo interpretarla y mejorarla.
+
+No se pretende revolucionar la segmentación turística ni inventar algoritmos nuevos\cite{cohen2014}. El valor de este trabajo reside en tres contribuciones prácticas concretas:
+
+\textbf{Contribución 1. Proceso reproducible:} Se presenta un proceso completo y reproducible de segmentación turística con validación de estabilidad, el cual incluye un código abierto documentado y versionado (Python, notebooks estructurados, semillas fijas). Además, se propone una metodología de selección de modelos multi-objetivo (validez interna, estabilidad, interpretabilidad) y protocolos de validación robustos (bootstrap, temporal, sensibilidad).
+
+\textbf{Contribución 2. Marco de referencia transparente:} Un marco transparente de mapeo proxy-actividad con interpretación gerencial. Se propone un sistema de puntuación basado en hipótesis específicas. Dicho sistema mapea cada segmento a través de recomendaciones de experiencias accionables (paquetes de actividades). Adicionalmente, se incluyó un análisis de sensibilidad, el cual muestra cuánto influyen las decisiones de ponderación en los resultados finales.
+
+\textbf{Contribución 3. Documentación de dinámicas:} Documentación rigurosa de las dinámicas aprendidas al trabajar con datos imperfectos para determinar qué funciona (y qué no) al inferir preferencias no teniendo etiquetas directas. Cómo se logra un equilibrio entre rigor metodológico y pragmatismo operativo. Qué extensiones serían necesarias para pasar de un ejercicio académico a un sistema en producción.
+
+\textbf{1.5. Alcance y limitaciones}
+
+Este trabajo opera bajo restricciones conscientes que es necesario especificar desde el principio. La honestidad metodológica sobre limitaciones es más valiosa que la simulación de certeza falsa.
+
+\textbf{Limitación 1. No existe una verdad fundamental de las actividades}
+
+Los proxy son inferencias razonables, no certezas. Tomando como referencia un ejemplo expuesto previamente, un cliente que solicita habitación tranquila podría estar interesado en cultura; no obstante, también podría simplemente ser sensible al ruido y planear trabajar todo el día\cite{plog1974}.
+
+\emph{Validación implementada:} Comparamos nuestros resultados con perfiles de mercado conocidos desde la literatura. Aplicamos también chequeos de coherencia (por ejemplo, los segmentos de ``vida nocturna'' deberían tener registrado más reservas en fines de semana que entre semana). Sin embargo, no podemos verificar empíricamente que las asignaciones sean correctas al 100\%.
+
+\emph{Implicación:} Las puntuaciones de las actividades representan ordenaciones plausibles, no mediciones exactas. Deben interpretarse como clasificaciones relativas dentro de cada segmento, no como probabilidades absolutas.
+
+\textbf{Limitación 2. Un único conjunto de datos abierto}
+
+Trabajamos con el conjunto de datos de Antonio et al.~(2019). Este contiene aproximadamente 83.000 clientes de hoteles portugueses entre 2015-2017.
+
+\emph{Sesgos potenciales:} La muestra se concentra en hoteles de ciudad (no complejos turísticos), en una región específica (Portugal). También, existe un posible sesgo hacia canales de reserva en línea dominantes en ese período. Claramente, la estructura de mercado portuguesa no es necesariamente generalizable a otros países o regiones.
+
+\emph{Implicación:} No se plantea una validez universal, dado que los resultados son exploratorios y específicos al contexto. La generalización requeriría replicación en múltiples hoteles y geografías distintas.
+
+\textbf{Limitación 3. Enfoque descriptivo, no predictivo}
+
+El objetivo es describir segmentos actuales, no predecir comportamiento futuro de nuevos clientes (aunque el proceso podría extenderse a eso posteriormente).
+
+\emph{Implicación:} No se optimiza con el objetivo de maximizar conversiones o ingresos, ya que requeriría pruebas A/B y datos de resultados que no hay disponibles. Este trabajo es un primer paso descriptivo que debería anteceder cualquier optimización predictiva.
+
+\textbf{Limitación 4. Complejidad cultural y psicografía reducida}
+
+Las preferencias de actividades reales dependen de factores psicográficos complejos (valores personales, motivaciones intrínsecas, identidad social). Dichos factores no se han capturado en este estudio.
+
+\emph{Enfoque adoptado:} Se infieren patrones desde acciones observables (como días de reserva, solicitudes, composición grupo), sin tener en cuenta estados mentales o motivaciones declaradas. Esta es una simplificación explícita y consciente.
+
+\emph{Implicación:} Los perfiles describen patrones de comportamiento, no personalidades completas. Es decir, son útiles para operaciones de marketing y venta (recomendaciones, fijación de precios); sin embargo no son para la segmentación psicográfica profunda.
+
+\textbf{Limitación 5. Ausencia de validación con expertos de dominio}
+
+Los perfiles de segmentación y las recomendaciones de actividades se construyen mediante análisis cuantitativo y revisión bibliográfica. Aun así, no han sido validados con gestores hoteleros ni operadores turísticos reales.
+
+\emph{Implicación:} Consecuentemente, una aplicación práctica debería incluir un ciclo de retroalimentación humana antes de su implementación. Sabemos que los agrupamientos identificados son matemáticamente válidos; no obstante, operativamente no han sido verificados por profesionales del sector.
