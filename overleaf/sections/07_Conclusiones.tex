@@ -109,27 +109,27 @@ A continuación, se presentan las cinco conclusiones principales del estudio, ca
   \textbf{Integración con CRM}: Los segmentos pueden exportarse como etiquetas al Salesforce/HubSpot existente del hotel para automatización de campañas.
 \end{itemize}
 
-\textbf{Implicación}: El gap entre investigación académica y aplicación práctica es mínimo. Un hotel puede comenzar a personalizar experiencias \textbf{desde mañana} con los resultados (\emph{outputs}) de este estudio, sin inversión en software adicional. La barrera no es técnica sino organizacional (cambio de procesos, entrenamiento del personal de trabajo).
+\textbf{Implicación}: El gap entre la investigación académica y la aplicación práctica es mínimo. Un hotel puede comenzar a personalizar experiencias \textbf{desde mañana} con los resultados (\emph{outputs}) de este estudio, sin inversión en software adicional. La barrera no es técnica sino organizacional (cambio de procesos, entrenamiento del personal de trabajo).
 
-\textbf{Matiz crítico}: La implementación exitosa requiere más que código. Se necesita: (1) buy-in directivo, (2) procesos operativos rediseñados (ej. recepcionistas capacitados para personalizar según segmento), (3) medición de impacto en métricas de negocio (conversión, satisfaction scores, ADR uplift), (4) retroalimentación continua para refinamiento. La tecnología es el 20\%; la gestión del cambio es el 80\%.
+\textbf{Matiz crítico}: La implementación exitosa requiere más que código. Se necesita: (1) buy-in directivo, (2) procesos operativos rediseñados (ej. recepcionistas capacitados para personalizar según segmento), (3) medición de impacto en métricas de negocio (conversión, satisfaction scores, ADR uplift), (4) retroalimentación continua para el refinamiento. La tecnología es el 20\%; la gestión del cambio es el 80\%.
 
 \subsection{Limitaciones Fundamentales y su Gestión}\label{c5-limitaciones}
 
 \textbf{Conclusión}: El estudio presenta limitaciones críticas que acotan su alcance y generalización, pero estas limitaciones están bien documentadas y sugieren caminos claros de mejora futura.
 
-\textbf{Evidencia de Limitaciones Clave}:
+\textbf{Evidencia de Limitaciones Clave} (ordenadas por gravedad de impacto; el detalle de las diez limitaciones se desarrolla en §\ref{limitaciones-principales}):
 
 \begin{itemize}
 \item
-  \textbf{L2 - Ausencia de ground truth}: Sin datos reales de actividades post-estancia, los scores proxy son inferencias no validadas. No sabemos si los clientes de C1 ``gastronómicos'' realmente visitaron más restaurantes que C2.
+  \textbf{Ausencia de ground truth}: Sin datos reales de actividades post-estancia, los scores proxy son inferencias no validadas. No sabemos si los clientes de C1 ``gastronómicos'' realmente visitaron más restaurantes que C2.
 \item
-  \textbf{L1 - Single-hotel dataset}: Los resultados podrían ser específicos de Lisboa (turismo urbano, perfil de hotel mid-scale). Generalización a otros contextos no está garantizada.
+  \textbf{Single-hotel dataset}: Los resultados podrían ser específicos de Lisboa (turismo urbano, perfil de hotel mid-scale). Generalización a otros contextos no está garantizada.
 \item
-  \textbf{L6 - \emph{Proxies} no validadas causalmente}: SRCrib $\rightarrow$ familia es una asociación fuerte, pero score\_GASTRO $\rightarrow$ preferencia gastronómica es especulativa.
+  \textbf{\emph{Proxies} no validadas causalmente}: SRCrib $\rightarrow$ familia es una asociación fuerte, pero score\_GASTRO $\rightarrow$ preferencia gastronómica es especulativa.
 \item
-  \textbf{L4 - Desbalanceo extremo}: C3 representa solo 0,9\% de clientes. Pese a ser interpretable, es estadísticamente frágil.
+  \textbf{Desbalanceo extremo}: C3 representa solo 0,9\% de clientes. Pese a ser interpretable, es estadísticamente frágil.
 \item
-  \textbf{L5 - Metodología}: Solo se implementó K-means; no se exploraron HDBSCAN o Gaussian Mixture Models que podrían capturar estructuras más complejas.
+  \textbf{Solo K-means implementado}: no se exploraron HDBSCAN o Gaussian Mixture Models que podrían capturar estructuras más complejas.
 \end{itemize}
 
 \textbf{Implicación}: La honestidad sobre limitaciones es un activo, no un pasivo. Permite a futuros investigadores saber qué validar primero (survey de actividades reales) y a practitioners entender dónde confiar más (SRCrib) y dónde ser cautelosos (scores inducidos). Transparencia genera credibilidad.
