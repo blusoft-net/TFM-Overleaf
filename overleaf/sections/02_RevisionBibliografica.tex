@@ -150,11 +150,11 @@ Consideramos tres algoritmos complementarios. La razón es que cada uno tiene fo
 
 Permite particionar los datos en \emph{k clusters} minimizando la suma de las distancias cuadráticas intragrupo \emph{(intra-cluster)}\cite{reynolds2009}. Cada punto pertenece al cluster cuyo centroide está más cerca.
 
-\textbf{Ventajas:}
+\textbf{Ventajas:}\nopagebreak
 
 Rápido computacionalmente. O(n·k·i) donde i es número de iteraciones. Los centroides son interpretables. Es decir, el centroide de un agrupamiento es el ``cliente promedio'' del segmento. Estándar en segmentación turística, lo cual permite la comparación directa con la literatura.
 
-\textbf{Desventajas:}
+\textbf{Desventajas:}\nopagebreak
 
 Asume agrupamientos convexos e isotrópicos (puede llevar a sesgo geométrico). Sensible a la inicialización. Distintas semillas dan distintos resultados. Requiere especificar k a priori.
 
@@ -170,7 +170,7 @@ GMM modela los datos como una mezcla de k distribuciones gaussianas multivariant
 
 Asignaciones blandas. Esto es útil si un cliente está entre dos segmentos (70\% cultura, 30\% vida nocturna). Permite agrupamientos elípticos con distinta orientación y volumen (más flexible que K-means). Produce intervalos de confianza para las asignaciones.
 
-\textbf{Desventajas:}
+\textbf{Desventajas:}\nopagebreak
 
 Menor eficacia a comparación de K-means. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
 
@@ -180,11 +180,11 @@ Se evalúa GMM para detectar clientes ``híbridos''. Si GMM con k=5 produce agru
 
 Identifica regiones de alta densidad en el espacio de características y las clasifica como agrupamientos. Al no requerir especificar k, este detecta el número ``natural'' de grupos\cite{hennig2007}.
 
-\textbf{Ventajas:}
+\textbf{Ventajas:}\nopagebreak
 
 Descubre agrupamientos de forma arbitraria (no solo esféricos). Robusto a valores fuera de rango \emph{(outliers)}. Es decir, puntos aislados se marcan como ``ruido''. No se necesita especificar k.
 
-\textbf{Desventajas:}
+\textbf{Desventajas:}\nopagebreak
 
 Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir muchos puntos de ``ruido'' si la densidad es difusa. Además, tiene un menor estándar en la industria hotelera.
 
