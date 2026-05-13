@@ -50,12 +50,12 @@ Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_sta
 \textbf{Decisión}
 \end{minipage} \\
 \midrule
-3 & 0.165 & 2.41 & 5.009 & 2.350.862 & --- \\
-4 & 0.184 & 2.14 & 4.921 & 2.208.424 & Candidato débil \\
-\textbf{5} & \textbf{0.181} & \textbf{1.82} & \textbf{4.862} & \textbf{2.083.701} & \textbf{SELECCIONADO} \\
-6 & 0.108 & 2.10 & 4.484 & 2.011.688 & Post-codo \\
-7 & 0.133 & 1.87 & 4.505 & 1.909.268 & Post-codo \\
-8 & 0.129 & 1.98 & 4.233 & 1.856.043 & Post-codo \\
+3 & 0,165 & 2,41 & 5009,0 & 2.350.862 & --- \\
+4 & 0,184 & 2,14 & 4920,8 & 2.208.424 & Candidato débil \\
+\textbf{5} & \textbf{0,181} & \textbf{1,82} & \textbf{4862,4} & \textbf{2.083.701} & \textbf{SELECCIONADO} \\
+6 & 0,108 & 2,10 & 4484,0 & 2.011.688 & Post-codo \\
+7 & 0,133 & 1,87 & 4505,2 & 1.909.268 & Post-codo \\
+8 & 0,143 & 1,71 & 4311,9 & 1.845.045 & Post-codo \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -77,7 +77,7 @@ La selección de k=5 se basa en consenso multi-objetivo.
 
 \textbf{Davies-Bouldin (métrica principal).} k=5 alcanza el mínimo global (1.82). Esto es el indicador más fuerte de separación clara entre \emph{clusters}. k=4 (2.14) muestra solapamiento mayor. k=6+ son post-óptimo.
 
-\textbf{Calinski-Harabasz.} k=5 tiene valor elevadamente alto (4.862), indicando que la varianza explicada es significativa. Después de k=5, el índice se estanca (k=6: 4.484), sugerencia clásica de optimalidad.
+\textbf{Calinski-Harabasz.} k=5 tiene valor elevadamente alto (4862,4), indicando que la varianza explicada es significativa. Después de k=5, el índice se estanca (k=6: 4484,0), sugerencia clásica de optimalidad.
 
 \textbf{Método del Codo.} El gráfico de inercia muestra caída abrupta hasta k=5 (reducción -5.6\% de k=4 a k=5). Después de k=5, la pendiente se ralentiza (k=5 a k=6: -3.5\%). Esto es el ``codo'' clásico.
 
@@ -415,6 +415,8 @@ Los scores inferidos mediante características proxy muestran patrones coherente
 \item
   \textbf{score\_CR}: valores más homogéneos entre \emph{clusters}, sugiriendo que cultura/relajación es transversal.
 \end{itemize}
+
+\textit{[Pendiente: añadir caveat sobre la baja discriminación de score\_CR, anticipando la discusión más extensa de \S\ref{cap:discusion}.]}
 
 \textbf{C. \emph{Special requests} como proxy de preferencias}
 

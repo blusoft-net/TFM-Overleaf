@@ -62,7 +62,7 @@ Este cluster muestra scores bajos en todas las categorías de actividades (CR, N
   \textbf{Backpackers/solo leisure travelers} (resto que usa Agent): Viajeros económicos que hacen actividades no capturadas por nuestras proxies (free walking tours, street food, etc.).
 \end{itemize}
 
-\textbf{Limitación metodológica}: K-means asume que cada cluster es una distribución unimodal. Si C2 es realmente bimodal (business + backpackers), deberíamos haberlo detectado con GMM (que permite mixtures) o HDBSCAN (que encuentra sub-clusters). El \textbf{no haber implementado estos algoritmos adicionales} (mencionados en \S\ref{sec:algoritmos-agrupamiento}) es una limitación clara de este estudio.
+\textbf{Limitación metodológica}: K-means asume que cada cluster es una distribución unimodal. Si C2 es realmente bimodal (business + backpackers), un algoritmo más flexible como GMM (que permite mixtures) o HDBSCAN (que encuentra sub-clusters) podría capturarlo. Aunque ambos algoritmos se evaluaron como validación cruzada (\S\ref{sec:algoritmos-agrupamiento}), \textbf{no se utilizaron para extraer una segmentación alternativa de C2}, lo que deja la hipótesis bimodal sin contrastar formalmente.
 
 \textbf{Validación futura necesaria}: Analizar DayOfWeek de llegada: si el sub-grupo Corporate llega mayoritariamente lunes-martes y el sub-grupo leisure llega viernes-domingo, confirmaríamos la hipótesis bimodal.
 
@@ -334,7 +334,7 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 \textbf{Silhouette} & 0.181 & : (ML supervisado) & Inferior \\
 \textbf{Davies-Bouldin} & 1.822 & - & Bueno (\textless2) \\
 \textbf{ARI} & 0.998 & 0.870 & Superior \\
-\textbf{Calinski-Harabasz} & 4862 & - & Alto \\
+\textbf{Calinski-Harabasz} & 4862,4 & - & Alto \\
 \bottomrule
 \end{tabular}
 \end{table}

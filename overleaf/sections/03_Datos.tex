@@ -50,9 +50,9 @@ Número de cancelaciones y ausencias de los clientes (\emph{no-show)} histórico
 
 El conjunto de datos original presenta varios problemas comunes de datos operativos reales.
 
-\textbf{Registros con cancelaciones.} 20.039 registros (24,0\%) tienen BookingsCanceled \textgreater{} 0, indicando al menos una reserva cancelada en el histórico del cliente. Estos registros se excluyen para centrar la segmentación en el comportamiento \emph{in-stay} del cliente.
+\textbf{Registros con cancelaciones.} 118 registros (0,1\,\%) tienen BookingsCanceled \textgreater{} 0, indicando al menos una reserva cancelada en el histórico del cliente. Estos registros se excluyen para centrar la segmentación en el comportamiento \emph{in-stay} del cliente.
 
-\textbf{Estancias con cero noches.} 2 registros tienen PersonsNights == 0 o RoomNights == 0; se eliminan por ser físicamente imposibles.
+\textbf{Estancias con cero noches.} 19.921 registros (23,9\,\%) tienen PersonsNights == 0 o RoomNights == 0; se eliminan por ser físicamente imposibles. Este es, en la práctica, el filtro que más reduce la muestra.
 
 \textbf{Datos faltantes \emph{(missings)} limitados.} El conjunto de datos tiene cobertura excelente: 0 valores faltantes en variables críticas (RFM, solicitudes especiales, canal). Las categóricas Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown'.
 
@@ -66,7 +66,7 @@ Se aplica la siguiente secuencia de transformaciones.
 df_clean = df[df['BookingsCanceled'] == 0]
 \end{lstlisting}
 
-\textit{Resultado: 83.590 $\rightarrow$ 63.553 registros (20.037 eliminados, 24\,\%).}
+\textit{Resultado: 83.590 $\rightarrow$ 83.472 registros (118 eliminados, 0,1\,\%).}
 
 \textbf{Paso 2. Eliminación de estancias con cero noches.}
 
@@ -75,7 +75,7 @@ df_clean = df_clean[(df_clean['PersonsNights'] > 0)
                   & (df_clean['RoomNights']    > 0)]
 \end{lstlisting}
 
-\textit{Resultado: 63.553 $\rightarrow$ 63.551 registros (2 eliminados).}
+\textit{Resultado: 83.472 $\rightarrow$ 63.551 registros (19.921 eliminados, 23,9\,\%).}
 
 \textbf{Paso 3. Eliminación de revenues negativos.}
 
@@ -151,8 +151,8 @@ df_clean['TotalRevenue'] = df_clean['LodgingRevenue'] + df_clean['OtherRevenue']
 \end{minipage} \\
 \midrule
 \textbf{Inicio} & Dataset agregado por cliente & : & 83.590 \\
-\textbf{1. Cancelaciones} & BookingsCanceled \textgreater{} 0 & 20.037 (24,0\%) & 63.553 \\
-\textbf{2. Cero noches} & PersonsNights == 0 o RoomNights == 0 & 2 & 63.551 \\
+\textbf{1. Cancelaciones} & BookingsCanceled \textgreater{} 0 & 118 (0,1\%) & 83.472 \\
+\textbf{2. Cero noches} & PersonsNights == 0 o RoomNights == 0 & 19.921 (23,9\%) & 63.551 \\
 \textbf{3. Revenues negativos} & LodgingRevenue \textless{} 0 o OtherRevenue \textless{} 0 & 0 & 63.551 \\
 \textbf{4. Capeo P99 y límites duros} & LodgingRevenue, OtherRevenue, AverageLeadTime, RoomNights, avg\_persons\_per\_room & 0 (winsorización, no eliminación) & 63.551 \\
 \textbf{5. Imputaciones} & Nationality, DocIDHash, NameHash \textgreater{} `Unknown' & 0 & 63.551 \\
@@ -251,10 +251,10 @@ Se utiliza para alimentar el \emph{score} CR del sistema proxy mediante \texttt{
 Se crean variables binarias para el tipo de viajero derivadas de PersonsNights vs.~RoomNights.
 
 \begin{lstlisting}[language=Python,caption={Construcción de variables binarias de composición de grupo.},label={lst:composicion_grupo}]
-is_solo = 1 if avg_persons_per_room < 1.2 else 0       # 19% de clientes
-is_couple = 1 if 1.5 < avg_persons_per_room < 2.5 else 0 # 55% de clientes
-is_group = 1 if avg_persons_per_room > 2.5 else 0        # 24% de clientes
-has_children = 1 if SRCrib = 1 else 0                    # 0.9% de clientes
+is_solo   = 1 if avg_persons_per_room <= 1.2 else 0                       # 21,8% de clientes
+is_couple = 1 if 1.2 < avg_persons_per_room <= 2.5 else 0                 # 64,1% de clientes
+is_group  = 1 if avg_persons_per_room > 2.5 else 0                        # 14,0% de clientes
+has_children = 1 if SRCrib == 1 else 0                                    # 0,9% de clientes
 \end{lstlisting}
 
 Nota: estas categorías son mutuamente excluyentes para claridad; no obstante, un cliente puede caer entre límites.
