@@ -297,7 +297,7 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
 
 \section{Limitaciones Principales}\label{limitaciones-principales}
 
-\subsection{Ausencia de Datos de Actividades Reales (Impacto: Crítico)}\label{l2-ground-truth}
+\subsection{Carencia de Información sobre Actividades Reales (Impacto Potencial: Crítico)}\label{l2-ground-truth}
 
 \textbf{Naturaleza del problema:} Los índices calculados (\emph{scores proxy} como score\_GASTRO, score\_OUT, entre otros) constituyen inferencias basadas en correlaciones hipotéticas y no mediciones causales de las preferencias de los huéspedes. Al carecer de una \textbf{verdad de terreno} (\emph{ground truth}) ---como podrían ser datos de geolocalización (GPS) de actividades post-estancia o encuestas de satisfacción con ítems específicos de consumo---, no es posible validar empíricamente si los clientes clasificados como ``perfil gastronómico'' efectivamente realizaron un mayor gasto o frecuencia de visitas a restaurantes.
 
@@ -307,7 +307,7 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
 
 \textbf{Línea de solución futura:} Implementación de una encuesta post-estancia diseñada para cuantificar hábitos reales (ej. ``¿Cuántas veces cenó en restaurantes durante su visita?''). El análisis de correlación entre estas respuestas y el score\_GASTRO permitiría, por primera vez, asignar un coeficiente de precisión real al indicador \emph{proxy}.
 
-\subsection{Conjunto de datos de un solo hotel (Impacto: Alto)}\label{l1-single-hotel}
+\subsection{Conjunto de datos correspondiente a un único establecimiento hotelero (Impacto Potencial: Alto)}\label{l1-single-hotel}
 
 \textbf{Naturaleza del problema:} Los hallazgos de esta investigación se derivan de 63.551 registros de un único hotel urbano de categoría media (\emph{mid-scale}) ubicado en Lisboa, correspondientes al periodo 2015-2017. Por tanto, la \textbf{capacidad de generalización} de los resultados a otros contextos no está garantizada. Surgen interrogantes críticas sobre la transferibilidad del modelo:
 
@@ -326,7 +326,7 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
 
 \textbf{Línea de solución futura:} Desarrollo de una \textbf{validación multi-hotel} que incluya entre tres y cinco establecimientos de diversas tipologías. Este enfoque permitiría discernir si los segmentos identificados tienen un carácter universal o si son dependientes del contexto operativo y geográfico.
 
-\subsection{Proxies No Validadas Causalmente (Impacto: Alto)}\label{l6-proxies-no-causales}
+\subsection{Proxies sin Validación Causal (Impacto Potencial: Alto)}\label{l6-proxies-no-causales}
 
 \textbf{Naturaleza del problema:} Gran parte de las variables transformadas (\emph{engineered features}) se fundamentan en asunciones razonables dentro del dominio turístico, pero no han sido demostradas causalmente. El modelo opera bajo hipótesis que, aunque plausibles, mantienen un componente especulativo:
 
@@ -347,9 +347,9 @@ Estas son hipótesis plausibles, pero sin validación causal (ej. experimentos, 
 
 \textbf{Línea de solución futura:} Realización de un análisis causal mediante el uso de \textbf{variables instrumentales} o técnicas de \textbf{A/B testing}. Una vía prioritaria sería aleatorizar recomendaciones de actividades a subconjuntos de los distintos \emph{clusters} y medir la tasa de conversión (\emph{uptake}) real para validar la predisposición latente de cada segmento.
 
-\subsection{Solo K-means Implementado (Impacto: Medio)}\label{l5-solo-kmeans}
+\subsection{Implementación exclusiva del algoritmo K-means (Impacto Potencial: Medio)}\label{l5-solo-kmeans}
 
-\textbf{Naturaleza del problema:} Si bien en la fase metodológica se contempló la exploración de algoritmos como \textbf{HDBSCAN} y \textbf{Modelos de Mezcla Gaussiana (GMM)}, las restricciones temporales limitaron la ejecución final al algoritmo \emph{K-means}. Esta decisión deja interrogantes abiertas sobre la topología de los datos:
+\textbf{Naturaleza del problema:} Si bien en la fase metodológica se contempló la exploración de algoritmos como \textbf{HDBSCAN} y \textbf{Modelos de Mezcla Gaussiana (GMM)}, las restricciones en términos de recursos limitaron la ejecución final al algoritmo \emph{K-means}. Esta decisión deja interrogantes abiertas sobre la topología de los datos:
 
 \begin{itemize}
 \item
@@ -364,7 +364,7 @@ Estas son hipótesis plausibles, pero sin validación causal (ej. experimentos, 
 
 \textbf{Línea de solución futura:} Extensión del estudio mediante GMM y HDBSCAN para contrastar las configuraciones resultantes mediante el \textbf{ARI} y evaluar si una mayor complejidad algorítmica altera sustancialmente la narrativa de negocio identificada.
 
-\subsection{Desbalanceo Severo de \emph{Clusters} (Impacto: Medio)}\label{l4-desbalanceo}
+\subsection{Desbalance severo en la distribución de \emph{clusters} (Impacto Potencial: medio))}\label{l4-desbalanceo}
 
 \textbf{Naturaleza del problema:} El \textbf{C3 (Familias)} representa únicamente el \textbf{0,9\%} de la muestra total (598 de 63.551 clientes). Este desbalanceo introduce riesgos estadísticos específicos:
 
