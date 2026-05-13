@@ -29,7 +29,7 @@ La metodología completa está documentada en notebooks reproducibles y disponib
 
 \section{Conclusiones Principales}\label{conclusiones-principales}
 
-A continuación, se presentan las cinco conclusiones principales del estudio, cada una fundamentada en evidencia empírica y contextualizada con sus implicaciones y matices críticos.
+A continuación, se presentan las cuatro conclusiones principales del estudio, cada una fundamentada en evidencia empírica y contextualizada con sus implicaciones y matices críticos.
 
 \subsection{Validez de la Segmentación Conductual Sin Encuestas}\label{c1-validez}
 
@@ -112,29 +112,6 @@ A continuación, se presentan las cinco conclusiones principales del estudio, ca
 \textbf{Implicación}: El gap entre la investigación académica y la aplicación práctica es mínimo. Un hotel puede comenzar a personalizar experiencias \textbf{desde mañana} con los resultados (\emph{outputs}) de este estudio, sin inversión en software adicional. La barrera no es técnica sino organizacional (cambio de procesos, entrenamiento del personal de trabajo).
 
 \textbf{Matiz crítico}: La implementación exitosa requiere más que código. Se necesita: (1) buy-in directivo, (2) procesos operativos rediseñados (ej. recepcionistas capacitados para personalizar según segmento), (3) medición de impacto en métricas de negocio (conversión, satisfaction scores, ADR uplift), (4) retroalimentación continua para el refinamiento. La tecnología es el 20\%; la gestión del cambio es el 80\%.
-
-\subsection{Limitaciones Fundamentales y su Gestión}\label{c5-limitaciones}
-
-\textbf{Conclusión}: El estudio presenta limitaciones críticas que acotan su alcance y generalización, pero estas limitaciones están bien documentadas y sugieren caminos claros de mejora futura.
-
-\textbf{Evidencia de Limitaciones Clave} (ordenadas por gravedad de impacto; el detalle de las diez limitaciones se desarrolla en §\ref{limitaciones-principales}):
-
-\begin{itemize}
-\item
-  \textbf{Ausencia de ground truth}: Sin datos reales de actividades post-estancia, los scores proxy son inferencias no validadas. No sabemos si los clientes de C1 ``gastronómicos'' realmente visitaron más restaurantes que C2.
-\item
-  \textbf{Single-hotel dataset}: Los resultados podrían ser específicos de Lisboa (turismo urbano, perfil de hotel mid-scale). Generalización a otros contextos no está garantizada.
-\item
-  \textbf{\emph{Proxies} no validadas causalmente}: SRCrib $\rightarrow$ familia es una asociación fuerte, pero score\_GASTRO $\rightarrow$ preferencia gastronómica es especulativa.
-\item
-  \textbf{Desbalanceo extremo}: C3 representa solo 0,9\% de clientes. Pese a ser interpretable, es estadísticamente frágil.
-\item
-  \textbf{Solo K-means implementado}: no se exploraron HDBSCAN o Gaussian Mixture Models que podrían capturar estructuras más complejas.
-\end{itemize}
-
-\textbf{Implicación}: La honestidad sobre limitaciones es un activo, no un pasivo. Permite a futuros investigadores saber qué validar primero (survey de actividades reales) y a practitioners entender dónde confiar más (SRCrib) y dónde ser cautelosos (scores inducidos). Transparencia genera credibilidad.
-
-\textbf{Matiz crítico}: Algunas limitaciones son solucionables con recursos adicionales (encuestas, multi-hotel data), pero otras son inherentes al dominio (comportamiento humano es naturalmente difuso; nunca habrá ``separación perfecta''). El arte está en distinguir qué limitaciones atacar versus cuáles aceptar como características del problema.
 
 \section{Contribuciones del trabajo}\label{contribuciones-del-tfm}
 
@@ -860,48 +837,3 @@ Honestidad final: Este TFM \textbf{no resuelve} el problema de inferir preferenc
 \end{itemize}
 
 \textbf{Lo que sigue necesitándose}: Validación empírica con datos de actividades reales.
-
-\section{Síntesis Final}
-
-Este capítulo sintetiza las conclusiones principales del estudio de segmentación de clientes hoteleros mediante \emph{clustering} no supervisado sobre datos transaccionales:
-
-\textbf{Resultados Principales}:
-
-\begin{itemize}
-\item
-  Identificación de 5 segmentos interpretables (k=5) con excelente estabilidad (ARI=0.998)
-\item
-  Validación de viabilidad de segmentación conductual sin encuestas, aunque con métricas de separación moderadas (Silhouette=0.181)
-\item
-  Features discriminantes clave: SRCrib (100\% precisión familias), canal de distribución (\textgreater99\% C0/C1)
-\item
-  Perfiles coherentes con literatura turística: dominancia de parejas románticas (55,1\%), presencia de familias (0,9\%), viajeros sociales (11,5\%)
-\end{itemize}
-
-\textbf{Contribuciones}:
-
-\begin{itemize}
-\item
-  \textbf{Teóricas}: Establecimiento de un \emph{benchmark} cuantificado sobre la efectividad de variables \emph{proxy} y la validación empírica de la paradoja ``Silhouette-Estabilidad'', aportando una base comparativa (\emph{baseline}) para futuros estudios psicográficos.
-\item
-  \textbf{Metodológicas}: Entrega de un protocolo de trabajo (\emph{pipeline}) reproducible de extremo a extremo y la creación de un marco sistemático para la construcción de indicadores \emph{proxy} de actividad turística.
-\item
-  \textbf{Prácticas}: Desarrollo de un clasificador basado en reglas de negocio de implementación inmediata, un manual de estrategias (\emph{playbook}) de marketing diferenciado y la especificación técnica para cuadros de mando ejecutivos.
-\end{itemize}
-
-\textbf{Limitaciones Críticas}:
-
-La investigación reconoce la ausencia de una ``verdad de terreno'' (\emph{ground truth}) para validar causalmente las preferencias, así como la limitación de la validez externa al centrarse en un único establecimiento.
-
-\textbf{Trabajo Futuro Prioritario}:
-
-\begin{itemize}
-\item
-  \textbf{Inmediato}: el re-agrupamiento sin variables de canal e implementación de modelos \textbf{GMM/HDBSCAN}; encuesta de validación (30h)
-\item
-  \textbf{Medio plazo}: la validación multi-hotel (3-6 meses) y medición de impacto económico
-\item
-  \textbf{Largo plazo}: la integración con flujos de datos de geolocalización o aplicaciones turísticas (1-2 años)
-\end{itemize}
-
-\textbf{Mensaje Central}: La segmentación conductual basada en datos transaccionales es una estrategia viable, útil y escalable, pero exige un ejercicio de honestidad sobre sus limitaciones, una validación continua y una gestión del cambio organizacional profunda para alcanzar un impacto real. Los segmentos identificados deben ser entendidos como lentes interpretativas y no como verdades absolutas; su valor reside en su capacidad para transformar datos en decisiones estratégicas sabias y personalizadas.
