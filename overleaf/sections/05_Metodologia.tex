@@ -382,22 +382,20 @@ Para visualizar los perfiles diferenciados de cada segmento, se construyó un ma
 
 \textbf{Hallazgos clave del análisis de perfiles:}
 
-\textbf{A. Diferenciación por tipo de viajero (casi perfecta)}
+\textbf{A. Diferenciación estructural por tipo de viajero}
 
-Los \emph{clusters} muestran separación casi binaria en variables de tipo de viajero:
+Las variables binarias de composición (is\_solo, is\_couple, is\_group, has\_children) forman parte del feature set del \emph{clustering} (\S\ref{sec:composicion-grupo-binarios}). Por construcción, K-means tiende a particionar los clientes según ellas, así que la separación entre tipos de viajero no es un hallazgo emergente sino un efecto esperado. Lo relevante no es la separación en sí, sino su forma:
 
 \begin{itemize}
 \item
-  is\_solo alcanza 0.953 en C2 y \textless0.05 en resto
+  is\_group alcanza 1,0 en C4: ningún cliente que viaja en grupo queda fuera de su \emph{cluster}.
 \item
-  is\_couple alcanza 0.992 en C1 y \textless0.05 en C2 y C4
+  has\_children alcanza 1,0 en C3: ningún cliente con solicitud de cuna queda fuera.
 \item
-  is\_group alcanza 1.0 en C4 y \textless0.01 en resto
-\item
-  has\_children es exclusivo de C3
+  is\_solo alcanza 0,953 en C2 e is\_couple 0,992 en C1: separación casi pura, pero no completa.
 \end{itemize}
 
-Esta separación perfecta valida que el \emph{clustering} capturó efectivamente diferencias estructurales en la composición de las reservas.
+La separación pura en C3 y C4 es trivial: el algoritmo agrupa los binarios extremos por geometría del espacio. La separación incompleta en C1 y C2 sí es informativa, porque indica que K-means decide mezclar aproximadamente un 5\,\% de no-solos en C2 y un 1\,\% de no-parejas en C1 cuando su perfil global (canal, \emph{lead time}, ADR) los acerca a esos segmentos. Las \emph{features} no demográficas también pesan en la partición.
 
 \textbf{B. Scores de actividades proxy (diferenciación moderada)}
 
