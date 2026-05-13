@@ -125,7 +125,7 @@ labels = kmeans_final.predict(X_pca)
 
 \subsection{Por qué K-means vs.~alternativas}
 
-Se consideraron tres algoritmos. K-means fue seleccionado por razones documentadas en Capítulo 2 (\S{}2.4). Aquí resumimos la justificación operativa:
+Se evaluaron empíricamente tres algoritmos sobre el mismo espacio PCA de 30 componentes. K-means fue seleccionado por razones documentadas en Capítulo 2 (\S{}2.4). Aquí resumimos la justificación operativa:
 
 \textbf{vs.~Gaussian Mixture Models (GMM).}
 
@@ -142,7 +142,7 @@ GMM es más flexible (permite \emph{clusters} elípticos, asignaciones flexibles
   Parámetros menos intuitivos (matrices de covarianza vs.~centroides simples).
 \end{itemize}
 
-Decisión: K-means es el mejor balance entre efectividad y practicidad.
+En la práctica, GMM con $k=5$ produjo Silhouette = 0,146 y Davies-Bouldin = 3,33, peores que K-means en ambas métricas (0,181 y 1,82 respectivamente). Decisión: K-means es el mejor balance entre efectividad y practicidad.
 
 \textbf{vs.~HDBSCAN.}
 
@@ -157,7 +157,7 @@ HDBSCAN auto-detecta k, pero:
   Menos estándar en la industria hotelera.
 \end{itemize}
 
-Decisión: K-means es más práctico. Por otra parte, HDBSCAN podría usarse para validación en trabajo futuro.
+En la práctica, HDBSCAN identificó 46 \emph{clusters} y marcó 10.578 clientes (16,6\,\%) como ruido, una granularidad y un descarte incompatibles con un sistema operativo de segmentación. Decisión: K-means es más práctico. Por otra parte, HDBSCAN podría usarse para validación en trabajo futuro.
 
 \section{Validación de estabilidad}
 
