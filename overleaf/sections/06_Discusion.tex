@@ -103,7 +103,7 @@ No tenemos features para distinguirlos. La heterogeneidad interna de C4 (visible
 
 El coeficiente de Silhouette obtenido (0.181) está en el rango ``moderado'' según los criterios de Rousseeuw \cite{rousseeuw1987}. En contextos académicos puros, valores \textgreater0.5 son deseables. ¿Por qué el nuestro es más bajo?
 
-\textbf{Razón 1: Naturaleza del Comportamiento Humano}
+\paragraph{Razón 1: Naturaleza del Comportamiento Humano.}
 
 Los clientes hoteleros no son categorías discretas como ``especies biológicas'' o ``documentos de texto''. Existe continuidad:
 
@@ -118,7 +118,7 @@ Los clientes hoteleros no son categorías discretas como ``especies biológicas'
 
 Dolnicar \& Grün \cite{dolnicarGrun2008}, en su crítico paper ``Challenging `Factor-Cluster Segmentation'\,'', argumentan que Silhouette \textless0.3 es \textbf{esperado y aceptable} en segmentación turística porque ``los límites entre segmentos son inherentemente borrosos en comportamiento humano''.
 
-\textbf{Razón 2: Limitaciones de las Features Proxy}
+\paragraph{Razón 2: Limitaciones de las Features Proxy.}
 
 Nuestros scores de actividades (CR, NS, GASTRO, OUT) son inferencias indirectas, no mediciones directas. Esto añade ruido:
 
@@ -133,7 +133,7 @@ Nuestros scores de actividades (CR, NS, GASTRO, OUT) son inferencias indirectas,
 
 Aparicio et al. \cite{aparicio2022}, con encuestas directas de preferencias, obtienen Silhouette \textasciitilde0.35. Nuestro 0.181 refleja que estamos infiriendo, no midiendo.
 
-\textbf{Razón 3: Desbalanceo de Clusters}
+\paragraph{Razón 3: Desbalanceo de Clusters.}
 
 C1 tiene 55.1\% de los datos. Cuando un cluster es dominante, el Silhouette promedio se ve afectado porque muchos puntos de C1 están cerca del límite con otros clusters. Si hubiéramos tenido distribución uniforme (20\% cada cluster), el Silhouette probablemente sería \textgreater0.25.
 
