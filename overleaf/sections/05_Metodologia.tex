@@ -146,18 +146,16 @@ En la práctica, GMM con $k=5$ produjo Silhouette = 0,146 y Davies-Bouldin = 3,3
 
 \textbf{vs.~HDBSCAN.}
 
-HDBSCAN auto-detecta k, pero:
+HDBSCAN no requiere fijar $k$ a priori, lo que en teoría podría revelar la ``verdadera'' estructura del dataset sin imposición externa. En la práctica, sobre el mismo espacio PCA identificó \textbf{46 \emph{clusters}} y marcó \textbf{10.578 clientes (16,6\,\%) como ruido}. Ambos resultados son incompatibles con el objetivo del trabajo:
 
 \begin{itemize}
 \item
-  Sensible a hiperparámetros (min\_cluster\_size, min\_samples), sin método estándar para calibración.
+  Una segmentación con 46 grupos pierde toda capacidad explicativa y operativa: no se puede diseñar comunicación diferenciada para 46 perfiles.
 \item
-  Marca 5-10\% de clientes como ``ruido'' (\emph{outliers}), inaceptable en CRM donde cada cliente debe pertenecer a un segmento.
-\item
-  Menos estándar en la industria hotelera.
+  El 16,6\,\% de ruido implica que uno de cada seis clientes quedaría sin asignar a ningún segmento, inaceptable en un CRM donde cada cliente debe poder recibir tratamiento.
 \end{itemize}
 
-En la práctica, HDBSCAN identificó 46 \emph{clusters} y marcó 10.578 clientes (16,6\,\%) como ruido, una granularidad y un descarte incompatibles con un sistema operativo de segmentación. Decisión: K-means es más práctico. Por otra parte, HDBSCAN podría usarse para validación en trabajo futuro.
+Estos resultados sugieren que la estructura del dataset es de tipo \textbf{particional} (\emph{clusters} convexos en el espacio PCA), no jerárquica ni basada en densidad. K-means es el algoritmo adecuado para esta estructura.
 
 \section{Validación de estabilidad}
 
