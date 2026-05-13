@@ -66,3 +66,10 @@
 % tocdepth=3 hace que las subsubsections también aparezcan en el índice.
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{3}
+
+% --- Evitar títulos de sección huérfanos al final de página ---
+% Antes de cada \section{} exige 5 líneas de espacio detrás; si no caben,
+% fuerza salto de página antes del título.
+\usepackage{needspace}
+\usepackage{etoolbox}
+\pretocmd{\section}{\needspace{5\baselineskip}}{}{}
