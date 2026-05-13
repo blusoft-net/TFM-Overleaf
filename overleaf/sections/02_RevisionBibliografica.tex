@@ -126,7 +126,7 @@ La fecha en la que una persona decide viajar suele reflejar el motivo de su viaj
 
 \textbf{Mes de llegada.} Julio-agosto (playa/al aire libre), noviembre-febrero (viajes urbanos \emph{``city breaks''}, cultura), abril-mayo (temporada media \emph{``shoulder season''}, gastronomía).
 
-\subsection{Solicitudes especiales como proxy de preferencias}
+\subsection{Solicitudes especiales como proxy de preferencias}\label{sec:solicitudes-proxy}
 
 Este es el elemento más innovador del enfoque de este trabajo. La hipótesis indica que las solicitudes especiales que un cliente hace al reservar contienen señales sobre sus prioridades y estilo de viaje\cite{rousseeuw1987}.
 
@@ -142,7 +142,7 @@ Este es el elemento más innovador del enfoque de este trabajo. La hipótesis in
 
 \textbf{Advertencia crítica.} Estos proxies son heurísticos, no causales. Alguien que pide habitación tranquila podría simplemente ser sensible al ruido, y no necesariamente un aficionado de museos. La validación vendrá de la consistencia interna; es decir, ¿los agrupamientos (\emph{clusters}) con alta prevalencia de ``habitación tranquila'' tienen también alta proporción (\emph{ratio}) de reservaciones ``entre semana'' y ``temporada media''? Esta validación se compara también con literatura para verificar sí tiene etiquetas directas.
 
-\section{Algoritmos de agrupamiento}
+\section{Algoritmos de agrupamiento}\label{sec:algoritmos-agrupamiento}
 
 Consideramos tres algoritmos complementarios. La razón es que cada uno tiene fortalezas distintas y se busca ver si convergen en soluciones similares (robustez) o divergen (indicando ambigüedad estructural).
 

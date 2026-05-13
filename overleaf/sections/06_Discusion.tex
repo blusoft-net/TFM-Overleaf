@@ -62,7 +62,7 @@ Este cluster muestra scores bajos en todas las categorías de actividades (CR, N
   \textbf{Backpackers/solo leisure travelers} (resto que usa Agent): Viajeros económicos que hacen actividades no capturadas por nuestras proxies (free walking tours, street food, etc.).
 \end{itemize}
 
-\textbf{Limitación metodológica}: K-means asume que cada cluster es una distribución unimodal. Si C2 es realmente bimodal (business + backpackers), deberíamos haberlo detectado con GMM (que permite mixtures) o HDBSCAN (que encuentra sub-clusters). El \textbf{no haber implementado estos algoritmos adicionales} (mencionados en \S{}2.4 del Cap. 2) es una limitación clara de este estudio.
+\textbf{Limitación metodológica}: K-means asume que cada cluster es una distribución unimodal. Si C2 es realmente bimodal (business + backpackers), deberíamos haberlo detectado con GMM (que permite mixtures) o HDBSCAN (que encuentra sub-clusters). El \textbf{no haber implementado estos algoritmos adicionales} (mencionados en \S\ref{sec:algoritmos-agrupamiento}) es una limitación clara de este estudio.
 
 \textbf{Validación futura necesaria}: Analizar DayOfWeek de llegada: si el sub-grupo Corporate llega mayoritariamente lunes-martes y el sub-grupo leisure llega viernes-domingo, confirmaríamos la hipótesis bimodal.
 
@@ -154,7 +154,7 @@ El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide repr
 
 \subsection{Los Scores Proxy: Qué Funcionó y Qué No}
 
-Recordemos la hipótesis central del \S{}2.3.3 del Cap. 2: ``Las solicitudes especiales contienen señales sobre prioridades y estilo de viaje''.
+Recordemos la hipótesis central del \S\ref{sec:solicitudes-proxy}: ``Las solicitudes especiales contienen señales sobre prioridades y estilo de viaje''.
 
 \textbf{Evaluación de cada score:}
 
