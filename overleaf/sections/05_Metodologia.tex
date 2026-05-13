@@ -125,7 +125,7 @@ labels = kmeans_final.predict(X_pca)
 
 \subsection{Por qué K-means vs.~alternativas}
 
-Se evaluaron empíricamente tres algoritmos sobre el mismo espacio PCA de 30 componentes. K-means fue seleccionado por razones documentadas en Capítulo 2 (\S{}2.4). Aquí resumimos la justificación operativa:
+Se evaluaron empíricamente tres algoritmos sobre el mismo espacio PCA de 30 componentes (50 \emph{features} estandarizadas con \texttt{StandardScaler} y reducidas con PCA, 91,1\,\% de varianza retenida). K-means fue seleccionado por razones documentadas en Capítulo 2 (\S{}2.4). Aquí resumimos la justificación operativa:
 
 \textbf{vs.~Gaussian Mixture Models (GMM).}
 
