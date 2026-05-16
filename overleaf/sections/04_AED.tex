@@ -152,47 +152,6 @@ Frecuencia - Valor Monetario & +0.43 & Moderada (lealtad-gasto) \\
 
 La ausencia de colinealidad extrema significa que PCA no colapsará las primeras componentes. Se espera que PC1 capture varianza de tamaño (monetaria), PC2 de temporalidad (lead time), y PC3 de lealtad (frecuencia). Esto es favorable para interpretabilidad.
 
-\section{Estacionalidad y patrones temporales}\label{estacionalidad-y-patrones-temporales}
-
-\subsection{Distribución por mes de llegada}
-
-Se analiza cómo los clientes se distribuyen a lo largo del año.
-
-\textbf{Ocupación por mes (\% de reservas):}
-
-\begin{table}[H]
-\centering
-\caption[Distribución estacional de las reservas]{Distribución estacional de las reservas: porcentaje del total por período del año.}
-\label{tab:estacionalidad}
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Período} & \textbf{\% Reservas} \\
-\midrule
-\textbf{Enero-Febrero} & 8\% \\
-\textbf{Marzo-Mayo (shoulder)} & 18\% \\
-\textbf{Junio-Agosto (peak)} & 35\% \\
-\textbf{Septiembre-Octubre (shoulder)} & 20\% \\
-\textbf{Noviembre-Diciembre} & 19\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Hallazgo:} Patrón estacional marcado. Verano (junio-agosto) concentra 1/3 de todas las reservas. Esto afecta directamente los valores (peak\_summer influye en NS y OUT). Se documenta este sesgo.
-
-\subsection{Distribución por día de semana}
-
-Se analiza qué porcentaje de noches son fin de semana vs.~entre semana.
-
-\textbf{Composición típica de estancia:}
-
-Noches en fin de semana tiene una proporción mediana: 0.33 (1/3 fines de semana) Entre semana tiene una proporción mediana: 0.67 (2/3 entre semana)
-
-\textbf{Por segmento esperado (basado en el conjunto de datos):}
-
-Patrones esperados: - Perfiles culturales: \textgreater0,80 entre semana. - Perfiles de ocio nocturno: \textgreater0,50 en fin de semana. - Perfiles mixtos (mayoría): \textasciitilde0,33.
-
-Este patrón es coherente con la hipótesis de proxies.
-
 \section{Análisis de componentes principales (PCA)}
 
 \subsection{Varianza explicada acumulada}\label{varianza-explicada-acumulada}
@@ -207,15 +166,15 @@ Se ejecuta PCA sobre los 50 valores normalizados los cuales retienen componentes
 \label{tab:pca_varianza}
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{n Componentes} & \textbf{Varianza Acumulada} & \textbf{Delta desde n-1} \\
+\textbf{n Componentes} & \textbf{Varianza Acumulada} & \textbf{Delta acumulado} \\
 \midrule
-1 & 18.3\% & --- \\
-5 & 42.7\% & +8.6\% (PC2-5) \\
-10 & 64.2\% & +21.5\% (PC6-10) \\
-15 & 77.8\% & +13.6\% (PC11-15) \\
-20 & 85.9\% & +8.1\% (PC16-20) \\
-25 & 90.2\% & +4.3\% (PC21-25) \\
-30 & 91.1\% & +0.9\% (PC26-30) \\
+1 & 9,69\% & --- \\
+5 & 31,27\% & +21,58\% (PC2-5) \\
+10 & 47,49\% & +16,22\% (PC6-10) \\
+15 & 59,67\% & +12,18\% (PC11-15) \\
+20 & 70,68\% & +11,01\% (PC16-20) \\
+25 & 81,28\% & +10,61\% (PC21-25) \\
+30 & 91,11\% & +9,83\% (PC26-30) \\
 \bottomrule
 \end{tabular}
 \end{table}
