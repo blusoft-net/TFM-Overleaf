@@ -302,17 +302,13 @@ Encontrar agrupamientos es sencillo, sin embargo, evaluar si son adecuados es la
 
 \textbf{Índice Calinski-Harabasz.} Ratio de varianza between vs.~within-cluster. Los valores altos indican un mejor resultado. Se usa para comparar distintas k's.
 
-Estas métricas tienden a favorecer agrupamientos pequeños; por ello, se requieran criterios adicionales (estabilidad, interpretabilidad).
+Estas métricas tienden a favorecer agrupamientos pequeños; por ello, se requieren criterios adicionales (estabilidad, interpretabilidad).
 
 \subsection{Estabilidad}
 
 Un agrupamiento adecuado debería aparecer consistentemente aunque se perturben ligeramente los datos o la inicialización\cite{hennig2007}.
 
-\textbf{Método de estabilidad Bootstrap.} Remuestreo con reemplazo, reentrenamiento del modelo, comparación de asignaciones con Índice de Rand Ajustado (ARI). ARI = 1 indica idénticos. ARI \textgreater{} 0.8 indica estabilidad alta. Posteriormente, se repite 100 veces. Sí mediana(ARI) es \textgreater{} 0.75, confiamos en la solución.
-
-\textbf{Sensibilidad a la semilla (\emph{seed sensitivity}).} K-means depende de la inicialización. Reentrenamos con 50 semillas distintas. Si el ARI entre ejecuciones es \textgreater{} 0.9, la solución es estable.
-
-\textbf{Robustez temporal.} Si el conjunto de datos cubre varios años, se entrena en años 1-2 y evaluamos en año 3. ¿Los clusters siguen siendo coherentes?
+\textbf{Método de estabilidad por \emph{bootstrap}.} Remuestreo con reemplazo, reentrenamiento del modelo y comparación de asignaciones con el Índice de Rand Ajustado (ARI)\cite{hubert1985}. ARI = 1 indica asignaciones idénticas; ARI \textgreater{} 0,8 indica estabilidad alta. El procedimiento se repite n veces y se reporta la mediana del ARI sobre las iteraciones. En el presente trabajo se aplica este método con n = 50 iteraciones (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
 
 \subsection{Verificaciones cualitativas de consistencia}
 
