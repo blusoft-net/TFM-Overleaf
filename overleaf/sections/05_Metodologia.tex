@@ -197,15 +197,13 @@ Máx & 1.000 & 1.000 \\
 
 \section{Comparación con la literatura}
 
-Para validar que k=5 es consistente con prácticas de la industria, los resultados se contrastan con estudios similares.
+Hasta donde alcanza nuestra revisión, no existe trabajo publicado que aplique segmentación no supervisada sobre el dataset agregado por cliente de Antonio \cite{antonio2020kaggle} ni sobre datasets equivalentes de CRM hotelero que incorporen un sistema de inferencia proxy de actividades a partir de variables transaccionales y solicitudes especiales. Por esta razón no se realiza comparación numérica directa con un estudio previo equivalente.
 
-\textbf{Aparicio et al. \cite{aparicio2022}.} Segmentan 5.294 turistas culturales en Burgos (España) usando encuestas + K-means. Encontraron 4-5 perfiles interpretables. El resultado anterior k=5 de este trabajo está en el rango esperado.
+\textbf{Antonio et al.~\cite{antonio2019}.} Publican en \emph{Data in Brief} el release anterior del dataset, a nivel de reserva, sobre dos hoteles (H1 resort, H2 ciudad) y con 31 variables. Se trata de un \emph{data descriptor} cuyo objetivo es liberar los datos para uso académico, no aplicar análisis de segmentación; no propone valor de $k$ ni reporta métricas de clustering. La versión utilizada en el presente trabajo (\S{}3.1) es el release posterior de 2020 publicado por el mismo autor en Kaggle, agregado a nivel de cliente.
 
-\textbf{Aparicio et al. \cite{aparicio2022}.} Segmentan 5.294 turistas en Burgos y encuentran 4-5 perfiles interpretables. El resultado k=5 de este trabajo está en el rango esperado. El ARI=0.998 obtenido es coherente con los estándares de estabilidad documentados en la literatura de clustering aplicada a turismo.
+\textbf{Aparicio et al.~\cite{aparicio2022}.} Trabajan con 5.294 encuestas de turistas en la provincia de Burgos aplicando clasificación supervisada (SVM, árboles de decisión, k-NN) sobre la intención de recomendación como variable objetivo. Su contribución apoya la idea de que las variables conductuales binarizadas tienen capacidad discriminante en contextos turísticos ibéricos, pero no incluye análisis de \emph{clustering} ni reporta métricas comparables (Silhouette, Davies-Bouldin, ARI) que permitan un \emph{benchmark} directo con el presente trabajo.
 
-\textbf{Antonio et al.~(2019).} Publicaron análisis del conjunto de datos de Hotel Lisboa (el mismo que se utilizó en esta investigación), sugiriendo k=4 como un resultado óptimo. El resultado k=5 anteriormente visto en este trabajo difiere, sin embargo esto es esperado porque se utilizaron características distintas (se incluyeron sistemas proxy-actividad que ellos no tenían).
-
-\textbf{Conclusión.} Los resultados k=5, ARI=0.998 en este trabajo son consistentes con los estándares de comparación de la industria.
+\textbf{Conclusión.} La elección de $k=5$ se justifica internamente por los criterios multi-objetivo descritos en \S{}5.2 (Silhouette, Davies-Bouldin, Calinski-Harabasz e interpretabilidad de los perfiles) y la estabilidad ARI mediana = 0,998 reportada en \S{}5.4.1 describe la robustez interna del \emph{pipeline} ante remuestreo. Ambas cifras se interpretan en términos absolutos sobre este dataset, sin pretender equivalencia con benchmarks externos que, en el estado actual de la literatura revisada, no existen.
 
 \section{Caracterización de segmentos}
 
