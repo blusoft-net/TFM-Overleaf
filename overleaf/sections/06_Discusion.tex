@@ -10,14 +10,7 @@ Los resultados presentados en el Capítulo 5 identificaron cinco segmentos con p
 
 Este cluster representa más de la mitad del dataset y muestra un perfil coherente: parejas que reservan exclusivamente a través de agencias de viaje (99.7\%) y presentan el score más alto en Gastronomy (0.531). Este hallazgo \textbf{se alinea perfectamente} con la literatura de segmentación turística urbana.
 
-\textbf{Comparación con estudios previos:}
-
-\begin{itemize}
-\item
-  Aparicio et al. \cite{aparicio2022}, en su estudio de Burgos con 5,294 encuestas, también identifican las parejas como el segmento mayoritario en turismo urbano europeo, con una prevalencia del 58\% (similar a nuestro 55.1\%).
-\item
-  La asociación parejas $\rightarrow$ gastronomía premium es coherente con la literatura de segmentación turística urbana, que identifica sistemáticamente a las parejas como el segmento con mayor disposición al gasto en restauración y experiencias culinarias.
-\end{itemize}
+\textbf{Lectura en clave de literatura:} la asociación parejas $\rightarrow$ gastronomía premium es coherente con el encuadre tipológico general de la segmentación turística urbana \cite{cohen2014,dolnicar2002}, que identifica a las parejas como un segmento con disposición elevada al gasto en restauración y experiencias culinarias. No se realiza, sin embargo, una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}.
 
 \textbf{Interpretación profunda:} El hecho de que este segmento use casi exclusivamente agencias (99.7\% vs 0.0\% direct) no es trivial. Sugiere que las parejas que buscan experiencias románticas valoran la intermediación profesional y la ``curación'' de la experiencia. El canal de distribución, en este caso, \textbf{no es solo un medio de compra sino un proxy de expectativas de servicio}.
 
@@ -36,7 +29,7 @@ El hallazgo más notable de este estudio es que SRCrib actúa como discriminante
   \textbf{Limitación del tamaño muestral}: Con solo 598 clientes (0.9\%), este segmento es \textbf{estadísticamente frágil}. En un test set independiente, podríamos encontrar familias que no solicitan cuna (porque traen su propia, o viajan con niños mayores). El discriminante ``perfecto'' puede ser artefacto del dataset específico.
 \end{itemize}
 
-\textbf{Comparación con literatura:} Aparicio et al. \cite{aparicio2022}, en su estudio de 5.294 encuestas en Burgos, también identifican un segmento familiar (4\% de su muestra), diferenciado por variables de motivación y composición del grupo. La baja prevalencia del C3 en este trabajo (0,9\%) puede deberse al perfil urbano del Hotel Lisboa, orientado principalmente a parejas y viajeros adultos.
+\textbf{Sobre la baja prevalencia.} El 0,9\% de C3 puede deberse al perfil urbano del Hotel Lisboa, orientado principalmente a parejas y viajeros adultos, así como al sesgo de medición ya mencionado (SRCrib solo captura familias con infantes que solicitan cuna, no familias con niños mayores).
 
 \textbf{Pregunta abierta}: ¿Nuestro C3 pequeño (0.9\%) refleja que el Hotel Lisboa atrae pocas familias, o que pocas familias \textbf{solicitan} cuna en el sistema de reserva? Esta distinción es crucial y no podemos resolverla con estos datos.
 
@@ -131,7 +124,7 @@ Nuestros scores de actividades (CR, NS, GASTRO, OUT) son inferencias indirectas,
   Dos clientes con mismo special request pueden tener motivaciones distintas
 \end{itemize}
 
-Aparicio et al. \cite{aparicio2022}, con encuestas directas de preferencias, obtienen Silhouette \textasciitilde0.35. Nuestro 0.181 refleja que estamos infiriendo, no midiendo.
+El propio valor de 0,181 refleja que estamos infiriendo preferencias desde proxies conductuales, no midiéndolas directamente. No es posible un \emph{benchmark} cuantitativo con estudios de segmentación turística clásicos porque, según lo expuesto en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, los trabajos basados en encuestas no reportan métricas internas de \emph{clustering}.
 
 \paragraph{Razón 3: Desbalanceo de Clusters.}
 
@@ -254,10 +247,10 @@ Nuestros cinco segmentos se comparan favorablemente con estudios previos en cuan
 \textbf{Alineación}
 \end{minipage} \\
 \midrule
-C1 - Parejas (55\%) & Parejas (58\%) & Parejas / Couples & Alta \\
-C2 - Solos (20\%) & Backpackers (18\%) & Solos / Backpackers & Alta \\
-C3 - Familias (1\%) & Familias (4\%) & Families with kids (4\%) & Baja prevalencia \\
-C4 - Grupos (12\%) & Grupos amigos (12\%) & Grupos / MICE & Alta \\
+C1 - Parejas (55\%) & Categoría \emph{Partner} & Parejas / Couples & Alta \\
+C2 - Solos (20\%) & Categoría \emph{Alone} & Solos / Backpackers & Alta \\
+C3 - Familias (1\%) & Categoría \emph{Family} & Families with kids & Conceptual, sin \% comparable \\
+C4 - Grupos (12\%) & Categorías \emph{Friends} / \emph{Package Tour} & Grupos / MICE & Alta \\
 C0 - Direct (13\%) & - & - & Sin equivalente \\
 \bottomrule
 \end{tabular}
@@ -267,9 +260,9 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 
 \begin{itemize}
 \item
-  \textbf{Parejas como mayoría absoluta}: Los tres estudios coinciden en que parejas son \textgreater50\% en turismo urbano europeo. Esto valida nuestro C1 dominante.
+  \textbf{Parejas como mayoría absoluta}: el 55\% de C1 es coherente con el encuadre tipológico de la literatura turística urbana, que identifica sistemáticamente a las parejas como segmento dominante. Las taxonomías citadas incluyen \emph{Partner} (Aparicio) y \emph{Couples} (Dolnicar) como categoría, sin reportar prevalencias comparables sobre datasets de CRM hotelero.
 \item
-  \textbf{Familias subrepresentadas}: Nuestro 0.9\% es anómalamente bajo comparado con 4\% en otros estudios. Posibles explicaciones:
+  \textbf{Familias subrepresentadas}: el 0,9\% de C3 es bajo para un dataset hotelero generalista. Posibles explicaciones:
 \item
   El Hotel Lisboa es hotel urbano orientado a adultos (no tiene piscina infantil, animación, etc.)
 \item
@@ -293,12 +286,11 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 \textbf{Aspecto} & \textbf{Nuestro Estudio} & \textbf{Aparicio et al. \cite{aparicio2022}} \\
 \midrule
 \textbf{Datos} & Transaccionales (PMS) & Encuestas directas \\
-\textbf{n} & 63,551 & 5,294 \\
+\textbf{n} & 63.551 & 5.294 \\
 \textbf{Features} & Inferidas (proxy) & Declaradas \\
-\textbf{Algoritmo} & K-means & Random Forest + SMOTE \\
-\textbf{Objetivo} & Segmentación & Clasificación supervisada \\
-\textbf{Silhouette} & 0.181 & \textasciitilde0.35 (estimado de reporte) \\
-\textbf{ARI} & 0.998 & - \\
+\textbf{Algoritmo} & K-means & SVM + árboles de decisión + k-NN, con balanceo (SMOTE, ROS, RUS) \\
+\textbf{Objetivo} & Segmentación no supervisada & Clasificación supervisada de intención de recomendación \\
+\textbf{Métrica principal} & Silhouette, Davies-Bouldin, ARI (estabilidad) & AUC (área bajo ROC) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -309,48 +301,9 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 
 \textbf{Trade-off fundamental}: Nuestro enfoque es más práctico pero menos preciso. Es el trade-off pragmático mencionado en \S{}2.1.1: ``segmentación conductual es menos rica que psicográfica, pero factible con datos existentes''.
 
-\subsection{Métricas de Clustering: Benchmarking}
+\subsection{Métricas internas: lectura en términos absolutos}
 
-\begin{table}[H]
-\centering
-\caption[Benchmarking de métricas de clustering]{Benchmarking de métricas de \emph{clustering} frente a Aparicio et al.~\cite{aparicio2022}.}
-\label{tab:benchmarking_metricas}
-\begin{tabular}{@{}
->{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\toprule
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Métrica}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Nuestro Valor}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Aparicio et al. \cite{aparicio2022}}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Evaluación}
-\end{minipage} \\
-\midrule
-\textbf{Silhouette} & 0.181 & : (ML supervisado) & Inferior \\
-\textbf{Davies-Bouldin} & 1.822 & - & Bueno (\textless2) \\
-\textbf{ARI} & 0.998 & 0.870 & Superior \\
-\textbf{Calinski-Harabasz} & 4862,4 & - & Alto \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Interpretación}:
-
-\begin{itemize}
-\item
-  Nuestro Silhouette es \textasciitilde25\% más bajo $\rightarrow$ Esperado dado que usamos proxies
-\item
-  Nuestro ARI es \textasciitilde7\% más alto $\rightarrow$ Clusters más estables/reproducibles
-\item
-  Davies-Bouldin \textless2 es consistente con clusters válidos
-\end{itemize}
-
-\textbf{Conclusión}: Estamos en el rango esperado para segmentación conductual en turismo. No somos outliers.
+Las métricas internas de la solución de cinco \emph{clusters} se reportan en términos absolutos sobre este conjunto de datos, sin comparativa con literatura externa: Silhouette = 0,181 (compacidad moderada, esperable al usar \emph{proxies} en lugar de variables declaradas), Davies-Bouldin = 1,822 (separación razonable, por debajo del umbral 2 habitualmente citado como referencia informal), Calinski-Harabasz = 4862,4 y mediana de ARI = 0,998 sobre 50 iteraciones de \emph{bootstrap} (estabilidad muy alta, ver \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}). Tal y como se argumenta en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, no existe en la literatura revisada un estudio publicado sobre datos equivalentes que reporte estas mismas métricas, por lo que cualquier \emph{benchmark} numérico externo sería artificial.
 
 \section{Fortalezas del Estudio}\label{fortalezas-del-estudio}
 
@@ -405,7 +358,7 @@ Un hotel puede implementar segmentación básica \textbf{mañana} sin Machine Le
 
 \subsection{F5: Reproducibilidad}\label{f5-reproducibilidad}
 
-Todo el código está en notebooks documentados (01-04). Cualquiera con el dataset de Antonio et al.~(2019) puede reproducir nuestros resultados exactos. Pocos estudios turísticos son reproducibles.
+Todo el código está en notebooks documentados (01-04). Cualquiera con el dataset de Antonio en Kaggle \cite{antonio2020kaggle} puede reproducir nuestros resultados exactos. Pocos estudios turísticos son reproducibles.
 
 \section{Implicaciones}\label{implicaciones}
 
