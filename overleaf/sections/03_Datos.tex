@@ -4,7 +4,7 @@
 
 \subsection{Origen y características generales}
 
-Este trabajo utiliza el dataset agregado por cliente publicado por Nuno Antonio en Kaggle \cite{antonio2019}, una agregación a nivel de cliente del dataset original ``Hotel Booking Demand Dataset'' de Antonio et al.~(2019). La versión agregada reúne 83.590 clientes únicos de un hotel urbano de Lisboa, Portugal, correspondientes al período 2015-2018, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
+Este trabajo utiliza el dataset agregado por cliente publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, una agregación a nivel de cliente del dataset original ``Hotel Booking Demand Dataset'' publicado por Antonio et al.~en \emph{Data in Brief} \cite{antonio2019}. La versión agregada reúne 83.590 clientes únicos de un hotel urbano de Lisboa, Portugal, correspondientes al período 2015-2018, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
 
 \textbf{Ventajas clave del conjunto de datos}
 
@@ -198,7 +198,7 @@ Es la cuarta \emph{feature} del bloque RFM y permite a K-means separar el subgru
 
 frequency\_score = normalize\_minmax(BookingsCheckedIn)
 
-Hallazgo crítico: 97.8 \% de los clientes tienen una sola estancia, reflejando baja lealtad a un hotel específico en el mercado urbano. Este patrón es típico del turismo urbano, donde el cambio entre hoteles es la norma \cite{antonio2019}.
+Hallazgo crítico: 97.8 \% de los clientes tienen una sola estancia, reflejando baja lealtad a un hotel específico en el mercado urbano. Este patrón es coherente con el supuesto general de alta rotación característico del turismo urbano, aunque ninguna de las referencias revisadas reporta esta cifra concreta sobre datos equivalentes.
 
 \textbf{Valor monetario (M).} Variable original LodgingRevenue (ya \emph{winsorized} al P99 en \S{}3.2):
 
@@ -261,7 +261,7 @@ Nota: estas categorías son mutuamente excluyentes para claridad; no obstante, u
 
 \subsection{Bloque de estacionalidad (omitido)}\label{bloque-de-estacionalidad-omitido}
 
-Originalmente este bloque preveía variables de estacionalidad (is\_peak\_summer, is\_shoulder, is\_low\_season, weekend\_night\_ratio). Sin embargo, el dataset agregado por cliente de Antonio et al.~(2019) no conserva la fecha de llegada ni el desglose de noches en fin de semana frente a entre semana, por lo que estas variables no son computables a partir de hotel\_cleaned.csv. La inclusión exigiría reagregar desde la versión booking-level del dataset, fuera del alcance del presente trabajo. El bloque queda omitido y la numeración mantiene la secuencia original (\S{}3.3.5 sigue siendo solicitudes especiales).
+Originalmente este bloque preveía variables de estacionalidad (is\_peak\_summer, is\_shoulder, is\_low\_season, weekend\_night\_ratio). Sin embargo, el dataset agregado por cliente de Antonio en Kaggle \cite{antonio2020kaggle} no conserva la fecha de llegada ni el desglose de noches en fin de semana frente a entre semana, por lo que estas variables no son computables a partir de hotel\_cleaned.csv. La inclusión exigiría reagregar desde la versión booking-level del dataset original \cite{antonio2019}, fuera del alcance del presente trabajo. El bloque queda omitido y la numeración mantiene la secuencia original (\S{}3.3.5 sigue siendo solicitudes especiales).
 
 \subsection{Bloque de solicitudes especiales (13 variables)}\label{bloque-de-solicitudes-especiales-13-variables}
 
