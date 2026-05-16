@@ -4,7 +4,7 @@
 
 Este capítulo documenta el proceso de selección del algoritmo de \emph{clustering}, determinación del número óptimo de clusters (k), y validación de la robustez de la solución. El objetivo es identificar segmentos naturales en los datos que sean interpretables, estables y accionables para decisiones de marketing hotelero \cite{dolnicarGrun2008}.
 
-\section{Selección de k mediante análisis multi-objetivo}
+\section{Selección de k mediante análisis multi-objetivo}\label{sec:seleccion-k}
 
 \subsection{Metodología de búsqueda}
 
@@ -203,7 +203,7 @@ Hasta donde alcanza nuestra revisión, no se ha identificado ningún trabajo pub
 
 \textbf{Aparicio et al.~\cite{aparicio2022}.} Estos autores analizan 5.294 encuestas de turistas en la provincia de Burgos aplicando métodos de clasificación supervisada (SVM, árboles de decisión, k-NN), tomando la intención de recomendación como variable objetivo. Su contribución respalda la hipótesis de que las variables conductuales binarizadas poseen capacidad discriminante en contextos turísticos ibéricos; sin embargo, no incluye análisis de \emph{clustering} ni reporta métricas comparables (p.~ej., Silhouette, Davies-Bouldin, ARI) que permitan establecer un \emph{benchmark} directo con el presente estudio.
 
-\textbf{Conclusión.} La elección de $k=5$ se justifica internamente mediante los criterios multiobjetivo descritos en \S{}5.2 (Silhouette, Davies-Bouldin, Calinski-Harabasz e interpretabilidad de los perfiles). Asimismo, la estabilidad (mediana del ARI = 0{,}998) reportada en \S{}5.4.1 caracteriza la robustez interna del \emph{pipeline} frente al remuestreo. Ambas magnitudes se interpretan en términos absolutos sobre este conjunto de datos, sin asumir equivalencia con \emph{benchmarks} externos que, según el estado actual de la literatura revisada, no se encuentran disponibles.
+\textbf{Conclusión.} La elección de $k=5$ se justifica internamente mediante los criterios multiobjetivo descritos en \S{}\ref{sec:seleccion-k} (Silhouette, Davies-Bouldin, Calinski-Harabasz e interpretabilidad de los perfiles). Asimismo, la estabilidad (mediana del ARI = 0{,}998) reportada en \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari} caracteriza la robustez interna del \emph{pipeline} frente al remuestreo. Ambas magnitudes se interpretan en términos absolutos sobre este conjunto de datos, sin asumir equivalencia con \emph{benchmarks} externos que, según el estado actual de la literatura revisada, no se encuentran disponibles.
 
 \section{Caracterización de segmentos}
 
