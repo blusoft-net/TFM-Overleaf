@@ -305,10 +305,9 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 
 \textbf{Trade-off fundamental}: Nuestro enfoque es más práctico pero menos preciso. Es el trade-off pragmático mencionado en \S{}2.1.1: ``segmentación conductual es menos rica que psicográfica, pero factible con datos existentes''.
 
-\subsection{Métricas internas: lectura en términos absolutos}
+\subsection{Métricas internas: interpretación en términos absolutos}
 
-Las métricas internas de la solución de cinco \emph{clusters} se reportan en términos absolutos sobre este conjunto de datos, sin comparativa con literatura externa: Silhouette = 0,181 (compacidad moderada, esperable al usar \emph{proxies} en lugar de variables declaradas), Davies-Bouldin = 1,822 (separación razonable, por debajo del umbral 2 habitualmente citado como referencia informal), Calinski-Harabasz = 4862,4 y mediana de ARI = 0,998 sobre 50 iteraciones de \emph{bootstrap} (estabilidad muy alta, ver \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}). Tal y como se argumenta en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, no existe en la literatura revisada un estudio publicado sobre datos equivalentes que reporte estas mismas métricas, por lo que cualquier \emph{benchmark} numérico externo sería artificial.
-
+Las métricas internas de la solución de cinco \emph{clusters} se presentan en términos absolutos sobre este conjunto de datos, sin comparación directa con resultados publicados en la literatura. Los valores obtenidos son: índice de Silhouette = 0{,}181 (lo que indica una compacidad moderada, coherente con el uso de \emph{proxies} en lugar de variables directamente observadas), índice de Davies-Bouldin = 1{,}822 (que sugiere un grado de separación razonable entre \emph{clusters}, por debajo del umbral de 2 habitualmente citado como referencia informal), índice de Calinski-Harabasz = 4862{,}4 y mediana del índice de Rand ajustado (ARI) = 0{,}998 sobre 50 iteraciones de \emph{bootstrap} (lo que denota una estabilidad muy elevada, véase \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}). Tal como se argumenta en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, en la literatura revisada no se identifican estudios publicados sobre datos estrictamente comparables que reporten estas mismas métricas, por lo que cualquier \emph{benchmark} numérico externo resultaría metodológicamente artificial.
 \section{Fortalezas del Estudio}\label{fortalezas-del-estudio}
 
 \subsection{F1: Escala de Datos}\label{f1-escala-de-datos}
