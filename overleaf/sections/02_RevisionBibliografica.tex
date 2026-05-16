@@ -74,7 +74,7 @@ Primero, no se necesitan etiquetas de actividades predefinidas (las cuales no es
 
 Hay infinitas soluciones posibles lo cual crea desafios. Por ejemplo, ¿cuántos agrupamientos \emph{(clusters)} tiene sentido usar? Por ello, se requieren criterios de selección multi-objetivo (Capítulo 4). Adicionalemente, los agrupamientos no vienen con etiquetas semánticas: ``Cluster 2'' no significa nada por si mismo. Consecuentemente, es necesario interpretarlos manualmente, ya que la estabilidad constituye otro factor crítico: un algoritmo podría generar agrupamientos distintos si se cambia la semilla aleatoria o el orden de los datos. Por ello, se requiere de una validación rigurosa.
 
-La conexión con la práctica aplicada la proporciona Aparicio Castillo et al.~\cite{aparicio2022}, que trabajan con 5.294 encuestas recogidas en la provincia de Burgos y aplican clasificadores supervisados (SVM, Random Forest, k-NN) sobre variables de perfil, motivación y comportamiento de viaje. Su aportación clave, más allá de los resultados de clasificación en sí, es la demostración de que variables conductuales binarizadas, como el tipo de alojamiento utilizado, el gasto diario o la motivación declarada, tienen capacidad discriminante real sobre la intención de recomendación. Trasladado a nuestro contexto: si esas variables funcionan en un entorno supervisado con ground truth, variables de comportamiento de reserva análogas deberían contener señal útil también en un entorno no supervisado. Es decir, la señal existe en los datos transaccionales. Lo que añadimos en este trabajo es el paso de inferirla sin etiquetas.
+La conexión con la práctica aplicada la proporciona Aparicio Castillo et al.~\cite{aparicio2022}, que trabajan con 5.294 encuestas recogidas en la provincia de Burgos y aplican clasificadores supervisados (SVM, árboles de decisión, k-NN) sobre variables de perfil, motivación y comportamiento de viaje. Su aportación clave, más allá de los resultados de clasificación en sí, es la demostración de que variables conductuales binarizadas, como el tipo de alojamiento utilizado, el gasto diario o la motivación declarada, tienen capacidad discriminante real sobre la intención de recomendación. Trasladado a nuestro contexto: si esas variables funcionan en un entorno supervisado con ground truth, variables de comportamiento de reserva análogas deberían contener señal útil también en un entorno no supervisado. Es decir, la señal existe en los datos transaccionales. Lo que añadimos en este trabajo es el paso de inferirla sin etiquetas.
 
 En la misma línea de evidencia aplicada, Kongpeng y Hanskunatai \cite{kongpeng2024} construyen un sistema de recomendación de destinos turísticos en Tailandia comparando árboles de decisión, \emph{Random Forest}, k-NN y un perceptrón multicapa: confirman que las variables conductuales sobre patrones de reserva tienen poder predictivo suficiente para alimentar un \emph{recommender}, aunque su enfoque parte de etiquetas declaradas y no aborda el problema no supervisado. Por su parte, Alsahafi, Mehmood y Alqahtany \cite{alsahafi2025} realizan un análisis basado en aprendizaje automático sobre sistemas de recomendación turística existentes y catalogan los parámetros que la literatura ha identificado como discriminantes (perfil del usuario, contexto, restricciones de viaje, preferencias declaradas), reforzando la idea de que los atributos comportamentales son un eje diferenciador habitual en la práctica aplicada. Ambos trabajos consolidan el contexto en el que se inserta esta tesis: la pregunta abierta no es si las variables transaccionales contienen señal, sino cómo extraerla sin un \emph{ground truth} directo.
 
@@ -112,7 +112,7 @@ Más allá de RFM, la literatura identifica tres bloques adicionales de caracter
 
 No es lo mismo reservar cinco noches de lunes a viernes que cinco noches de viernes a martes. Las variables clave incluyen:
 
-\textbf{Noches en fin de semana \emph{(weekend nights)} vs.~Noches entre semana \emph{(weekday nights)}.} Se refiere a las proporciones de noches que el cliente reserva para determinar la actividad. Una alta proporción (\emph{ratio}) de noches en fin de semana sugiere ocio, mientras que una alta proporción entre semana sugiere negocios o turismo cultural urbano\cite{aparicio2022}.
+\textbf{Noches en fin de semana \emph{(weekend nights)} vs.~Noches entre semana \emph{(weekday nights)}.} Se refiere a las proporciones de noches que el cliente reserva para determinar la actividad. Una alta proporción (\emph{ratio}) de noches en fin de semana sugiere ocio, mientras que una alta proporción entre semana sugiere negocios o turismo cultural urbano.
 
 \textbf{Duración de la estancia \emph{(LOS)}.} Estancias cortas (1-2 noches) vs.~medias (3-5) vs.~largas (6+). Patrones distintos pueden reflejar turistas de fin de semana vs.~vacaciones familiares.
 
@@ -122,13 +122,13 @@ No es lo mismo reservar cinco noches de lunes a viernes que cinco noches de vier
 
 La fecha en la que una persona decide viajar suele reflejar el motivo de su viaje.
 
-\textbf{Temporada alta vs.~media vs.~baja.} Los patrones de actividades varían significativamente. Los turistas en temporada alta priorizan actividades sociales y al aire libre. En temporada baja prefieren experiencias culturales y relajación\cite{antonio2019}.
+\textbf{Temporada alta vs.~media vs.~baja.} Los patrones de actividades varían significativamente. Los turistas en temporada alta priorizan actividades sociales y al aire libre. En temporada baja prefieren experiencias culturales y relajación.
 
 \textbf{Mes de llegada.} Julio-agosto (playa/al aire libre), noviembre-febrero (viajes urbanos \emph{``city breaks''}, cultura), abril-mayo (temporada media \emph{``shoulder season''}, gastronomía).
 
 \subsection{Solicitudes especiales como proxy de preferencias}\label{sec:solicitudes-proxy}
 
-Este es el elemento más innovador del enfoque de este trabajo. La hipótesis indica que las solicitudes especiales que un cliente hace al reservar contienen señales sobre sus prioridades y estilo de viaje\cite{rousseeuw1987}.
+Este es el elemento más innovador del enfoque de este trabajo. La hipótesis indica que las solicitudes especiales que un cliente hace al reservar contienen señales sobre sus prioridades y estilo de viaje.
 
 \textbf{Ejemplos de solicitudes disponibles en el conjunto de datos:}
 
@@ -148,7 +148,7 @@ Consideramos tres algoritmos complementarios. La razón es que cada uno tiene fo
 
 \subsection{K-means}
 
-Permite particionar los datos en \emph{k clusters} minimizando la suma de las distancias cuadráticas intragrupo \emph{(intra-cluster)}\cite{reynolds2009}. Cada punto pertenece al cluster cuyo centroide está más cerca.
+Permite particionar los datos en \emph{k clusters} minimizando la suma de las distancias cuadráticas intragrupo \emph{(intra-cluster)}\cite{macqueen1967}. Cada punto pertenece al cluster cuyo centroide está más cerca.
 
 \textbf{Ventajas:}\nopagebreak
 
@@ -164,7 +164,7 @@ En segmentación turística, K-means es el estándar industrial. Permite un punt
 
 \subsection{Gaussian Mixture Models (GMM)}
 
-GMM modela los datos como una mezcla de k distribuciones gaussianas multivariantes. Cada punto tiene una probabilidad de pertenecer a cada cluster\cite{mcinnes2017}.
+GMM modela los datos como una mezcla de k distribuciones gaussianas multivariantes. Cada punto tiene una probabilidad de pertenecer a cada cluster\cite{reynolds2009}.
 
 \textbf{Ventajas:}\nopagebreak
 
@@ -178,7 +178,7 @@ Se evalúa GMM para detectar clientes ``híbridos''. Si GMM con k=5 produce agru
 
 \subsection{HDBSCAN}
 
-Identifica regiones de alta densidad en el espacio de características y las clasifica como agrupamientos. Al no requerir especificar k, este detecta el número ``natural'' de grupos\cite{hennig2007}.
+Identifica regiones de alta densidad en el espacio de características y las clasifica como agrupamientos. Al no requerir especificar k, este detecta el número ``natural'' de grupos\cite{mcinnes2017}.
 
 \textbf{Ventajas:}\nopagebreak
 
@@ -296,7 +296,7 @@ Encontrar agrupamientos es sencillo, sin embargo, evaluar si son adecuados es la
 
 \subsection{Métricas de calidad interna}
 
-\textbf{Silhouette Score}\cite{nunez2024}. Rango {[}-1, +1{]}. Valores cercanos a +1 indican buena asignación. \textgreater{} 0.5 es ``bueno'', \textgreater{} 0.7 es ``excelente'', \textless{} 0.25 indica clusters débiles.
+\textbf{Silhouette Score}\cite{rousseeuw1987}. Rango {[}-1, +1{]}. Valores cercanos a +1 indican buena asignación. \textgreater{} 0.5 es ``bueno'', \textgreater{} 0.7 es ``excelente'', \textless{} 0.25 indica clusters débiles.
 
 \textbf{Índice Davies-Bouldin.} Ratio intra-cluster vs.~inter-cluster. Los valores bajos indican mejores resultados. DBI \textless{} 1 sugiere una separación clara. DBI \textgreater{} 2 indica solapamiento.
 
@@ -306,7 +306,7 @@ Estas métricas tienden a favorecer agrupamientos pequeños; por ello, se requie
 
 \subsection{Estabilidad}
 
-Un agrupamiento adecuado debería aparecer consistentemente aunque se perturben ligeramente los datos o la inicialización\cite{cohen1972}.
+Un agrupamiento adecuado debería aparecer consistentemente aunque se perturben ligeramente los datos o la inicialización\cite{hennig2007}.
 
 \textbf{Método de estabilidad Bootstrap.} Remuestreo con reemplazo, reentrenamiento del modelo, comparación de asignaciones con Índice de Rand Ajustado (ARI). ARI = 1 indica idénticos. ARI \textgreater{} 0.8 indica estabilidad alta. Posteriormente, se repite 100 veces. Sí mediana(ARI) es \textgreater{} 0.75, confiamos en la solución.
 
