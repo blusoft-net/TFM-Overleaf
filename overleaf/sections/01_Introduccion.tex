@@ -8,11 +8,11 @@ Este vacío informativo tiene claramente consecuencias prácticas, económicas (
 
 De esta cuestión emerge el siguiente planteamiento de investigación: ¿es factible obtener resultados superiores utilizando únicamente los datos actualmente disponibles? El presente trabajo se fundamenta en una hipótesis de carácter pragmático. Si bien los conjuntos de datos procedentes del ámbito hotelero no suelen incorporar información explícita sobre las preferencias de actividades de los huéspedes, es posible que contengan señales indirectas (denominadas *proxies*) que permitan inferir patrones de comportamiento asociados a determinados perfiles de viajero. A continuación se presentan algunos ejemplos ilustrativos de este concepto:
 
-Ejemplo 1. Un cliente que solicita una habitación tranquila, reserva con mucha antelación, se aloja mayoritariamente entre semana y durante temporadas medias podría estar interesado en turismo cultural y relajación.
+Ejemplo 1. Un cliente que solicita una habitación tranquila en planta alta, reserva con mucha antelación, viaja en pareja y rara vez cancela podría estar interesado en turismo cultural y relajación.
 
-Ejemplo 2. Una reserva para estancias cortas durante el fin de semana, de bajo lead time y alta variabilidad en el precio medio por noche, podría encajar en un perfil de un cliente que busca la vida nocturna y ocio social.
+Ejemplo 2. Una reserva para estancias cortas, de bajo lead time, en grupo y con un precio por noche por debajo de la mediana, podría encajar en un perfil de un cliente que busca la vida nocturna y ocio social.
 
-Ejemplo 3. Otro perfil que tiene estancias largas en temporada de verano, solicita parking y con presencia de niños podría orientarse hacia actividades al aire libre y familiares.
+Ejemplo 3. Otro perfil que tiene estancias largas, viaja en grupo y con presencia de niños podría orientarse hacia actividades al aire libre y familiares.
 
 Claramente estas inferencias no son verdades absolutas. Son aproximaciones basadas en correlaciones observables, ya que no se dispone de un dominio ad hoc sobre qué inferir con cierta seguridad comprobada. Aún así, pueden ser suficientemente útiles como para guiar decisiones operativas si se validan adecuadamente y se interpretan con transparencia.
 
@@ -92,7 +92,7 @@ Este trabajo opera bajo restricciones conscientes que es necesario especificar d
 
 Los proxy son inferencias razonables, no certezas. Tomando como referencia un ejemplo expuesto previamente, un cliente que solicita habitación tranquila podría estar interesado en cultura; no obstante, también podría simplemente ser sensible al ruido y planear trabajar todo el día.
 
-\emph{Validación implementada:} Comparamos nuestros resultados con perfiles de mercado conocidos desde la literatura. Aplicamos también chequeos de coherencia (por ejemplo, los segmentos de ``vida nocturna'' deberían tener registrado más reservas en fines de semana que entre semana). Sin embargo, no podemos verificar empíricamente que las asignaciones sean correctas al 100\%.
+\emph{Validación implementada:} Comparamos nuestros resultados con perfiles de mercado conocidos desde la literatura. Aplicamos también chequeos de coherencia (por ejemplo, los segmentos de ``vida nocturna'' deberían concentrar estancias cortas y reservas de última hora con mayor frecuencia que el resto). Sin embargo, no podemos verificar empíricamente que las asignaciones sean correctas al 100\%.
 
 \emph{Implicación:} Las puntuaciones de las actividades representan ordenaciones plausibles, no mediciones exactas. Deben interpretarse como clasificaciones relativas dentro de cada segmento, no como probabilidades absolutas.
 
