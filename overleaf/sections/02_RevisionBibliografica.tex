@@ -341,13 +341,13 @@ Se diseñó un sistema de puntuación donde cada cliente recibe una puntuación 
 Para cada categoría, se define un vector de pesos sobre las características. A modo de ejemplo, la categoría Cultura \& Relajación queda definida por el siguiente vector (Extracto~\ref{lst:proxy_cr_pesos}):
 
 \begin{lstlisting}[language=Python,caption={Vector de pesos del \emph{score} \emph{proxy} Cultura \& Relajación (CR).},label={lst:proxy_cr_pesos}]
-score_cultura = normalize(
-    +1.0 * habitacion_tranquila
-    +0.8 * ratio_weekday
-    +0.6 * long_LOS
-    +0.5 * temporada_media
-    +0.3 * high_floor
-    -0.4 * cancellations_ratio
+score_CR = normalize(
+    +1.0 * SRQuietRoom
+    +0.6 * SRHighFloor
+    +0.5 * lead_time_score
+    +0.4 * los_medium
+    +0.4 * is_couple
+    +0.3 * low_cancellation
 )
 \end{lstlisting}
 

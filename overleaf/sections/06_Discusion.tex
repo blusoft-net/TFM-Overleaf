@@ -153,7 +153,7 @@ Recordemos la hipótesis central del \S\ref{sec:solicitudes-proxy}: ``Las solici
 
 \subsubsection{score\_GASTRO: Funciona Razonablemente Bien}\label{score_gastro-funciona-razonablemente-bien}
 
-Componentes: ADR, SRKingSizeBed, meal\_type (si disponible)
+Componentes (pesos reales en NB02): adr\_score, is\_couple, SRKingSizeBed, los\_medium, lead\_time\_score, frequency\_score
 
 \textbf{Evidencia de validez}:
 
@@ -170,7 +170,7 @@ Componentes: ADR, SRKingSizeBed, meal\_type (si disponible)
 
 \subsubsection{score\_OUT: Funciona Solo para Familias}\label{score_out-funciona-solo-para-familias}
 
-Componentes: Temporada alta, weekend ratio, tiene niños
+Componentes (pesos reales en NB02): has\_children, is\_group, los\_long, persons\_per\_room\_score, frequency\_score
 
 \textbf{Evidencia mixta}:
 
@@ -183,7 +183,7 @@ Componentes: Temporada alta, weekend ratio, tiene niños
 
 \textbf{Pregunta}: ¿De verdad C1 (Parejas) y C2 (Solos) no hacen actividades outdoor? ¿O es que nuestro proxy es malo?
 
-\textbf{Explicación alternativa}: Nuestro proxy asume que outdoor = temporada alta + fines de semana. Pero:
+\textbf{Explicación alternativa}: Nuestro proxy asume que outdoor = familias con niños + grupos + estancias largas. Pero:
 
 \begin{itemize}
 \item
@@ -196,9 +196,9 @@ El proxy está \textbf{sobre-ajustado} al patrón de familias.
 
 \subsubsection{score\_NS: Ambiguo}\label{score_ns-ambiguo}
 
-Componentes: Proporción weekday, temporada media/baja, lead time bajo
+Componentes (pesos reales en NB02): los\_short, lead\_lastminute, SRTwinBed, is\_group, adr\_below\_median, no\_children
 
-\textbf{Problema conceptual}: Inferimos nightlife de ``llega entre semana con poco lead time''. Pero esto también captura:
+\textbf{Problema conceptual}: Inferimos nightlife de ``estancia corta, reserva de última hora, camas separadas y grupo''. Pero esto también captura:
 
 \begin{itemize}
 \item
@@ -213,13 +213,15 @@ C4 (Groups) lidera (0.428) $\rightarrow$ Plausible si son eventos sociales C2 (S
 
 \subsubsection{score\_CR: Casi Inútil}
 
-Componentes: Temporada media, lead time medio, distribución balanceada weekday/weekend
+Componentes (pesos reales en NB02): SRQuietRoom, SRHighFloor, lead\_time\_score, los\_medium, is\_couple, low\_cancellation
 
 \textbf{Problema}: Este score pretende capturar ``cultura/relax'' pero sus valores son muy homogéneos entre clusters (rango: 0.107 a 0.316). No discrimina.
 
 \textbf{Razón}: ``Cultura/relax'' es demasiado amplio y transversal. Todos los tipos de turistas pueden hacer actividades culturales. No existe un patrón conductual único asociado.
 
 \textbf{Conclusión}: Este score debería eliminarse o rediseñarse con features más específicas (e.g., temporada de museos abiertos, proximidad a atracciones culturales).
+
+\textbf{Conexión con el análisis de sensibilidad (\S{}3.3.7).} El análisis de sensibilidad de los pesos mira esta misma cuestión desde otro ángulo: esta sección juzga si cada score significa lo que creemos, y aquel mide qué pesos sostienen de verdad la partición. Las dos lecturas coinciden donde más importa. En OUT, el peso has\_children (la señal de familias) es el término dominante, y frequency\_score es el peso más influyente de todo el sistema, de modo que la dimensión se articula casi por completo alrededor del patrón familiar: justo el sobre-ajuste que aquí se describe. En NS, de todos sus pesos solo los\_short mueve la segmentación por encima del ruido de inicialización de K-means, un proxy grueso de ``estancia corta'' que por sí mismo no separa ocio nocturno de viaje de negocios, lo que da soporte cuantitativo a la ambigüedad ya señalada. Conviene además un matiz que el análisis hace visible: el peso más influyente de todos, frequency\_score, se apoya en una variable muy degenerada (el 97,8\% de los clientes tiene una sola estancia, de modo que frequency\_score vale cero para todos ellos y solo varía para el 2,2\% recurrente), por lo que su influencia recae en esa minoría y se amplifica por la normalización min-max final del score. En conjunto, la fragilidad no está repartida por igual entre las cuatro familias, sino concentrada en las mismas que esta discusión ya identificaba como problemáticas.
 
 \section{Comparación con Estado del Arte}
 
