@@ -397,6 +397,24 @@ La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro scores p
     \label{fig:proxy_scores}
 \end{figure}
 
+\textbf{Análisis de sensibilidad de los pesos.} Para comprobar que la elección de los pesos no condiciona los resultados se realizó un análisis de sensibilidad (\emph{Notebook} 02b). Tomando como referencia inmóvil la partición de k=5 ya obtenida, se perturbó cada uno de los 23 pesos en $\pm$0,1 y $\pm$0,2 y se midió el índice de Rand ajustado (ARI) de la nueva segmentación frente a la original. Como referencia de ruido se fijó previamente el suelo de reproducibilidad del propio \emph{K-means}: reinicializar el algoritmo sobre las mismas variables ya produce un ARI en torno a 0,95, de modo que cualquier variación por encima de ese valor es indistinguible del ruido de inicialización. La mayoría de los pesos resultaron insensibles: trece de los veintitrés mantienen el ARI en el suelo o por encima, y entre ellos el peso de has\_children, identificado como la decisión más débil, se mantiene robusto. Cinco pesos concentran la influencia real sobre la segmentación (frequency\_score, los\_medium, SRQuietRoom y los\_short, con ARI entre 0,52 y 0,86), como recoge la Figura~\ref{fig:weight_sensitivity}. Bajo perturbación simultánea de todos los pesos (200 configuraciones, método de Montecarlo) el ARI mediano (0,955) coincide con el suelo de ruido (Figura~\ref{fig:weight_montecarlo}). El análisis no pretende, por tanto, que estos valores sean los únicos correctos, sino mostrar que la segmentación es robusta a la mayoría de ellos e identificar el subconjunto que realmente la sostiene.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{02b_weight_sensitivity_tornado}
+    \caption{Sensibilidad del clustering a cada peso del sistema proxy-actividad. Para cada peso se representa la caída máxima del ARI respecto al baseline al perturbarlo en $\pm$0,1 y $\pm$0,2. La banda verde marca el suelo de reproducibilidad de \emph{K-means}: las barras dentro de ella son indistinguibles del ruido de inicialización del algoritmo.}
+    \label{fig:weight_sensitivity}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{02b_montecarlo_ari}
+    \caption{Distribución del ARI respecto al baseline bajo perturbación conjunta y aleatoria de los 23 pesos en $\pm$0,2 (200 configuraciones, método de Montecarlo). La mediana coincide con el suelo de reproducibilidad de \emph{K-means}; solo combinaciones adversas concretas, en la cola inferior, reorganizan la segmentación.}
+    \label{fig:weight_montecarlo}
+\end{figure}
+
+Caso aparte es el peso low\_cancellation, cuya contribución es nula por construcción en este conjunto de datos: la exclusión de cancelaciones realizada en la limpieza (\S{}3.2) deja la tasa de cancelación en cero para todos los clientes, por lo que la variable es constante y su término, dentro de una combinación lineal seguida de normalización \emph{min-max}, se cancela. Se mantiene en la formulación por coherencia con la definición a priori del sistema y se documenta aquí su inercia en este \emph{dataset}, en lugar de eliminarla de forma post-hoc.
+
 \section{Normalización y escalamiento (\emph{scaling})}
 
 Previo al agrupamiento \emph{(clustering)} se aplican transformaciones de escala.

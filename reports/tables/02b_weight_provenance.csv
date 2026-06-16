@@ -1,0 +1,24 @@
+Categoria,Peso,Valor,Fundamento del constructo,Citas,Origen del valor
+CR,SRQuietRoom,1.0,"Habitacion tranquila, turismo cultural pausado",cohen1979; cohen2014; kastenholz1999,Heuristica del autor
+CR,SRHighFloor,0.6,Vistas y tranquilidad,cohen1979; cohen2014; kastenholz1999,Heuristica del autor
+CR,lead_time_score,0.5,"Alta antelacion, perfil planificador",cohen1979; cohen2014; kastenholz1999,Heuristica del autor
+CR,los_medium,0.4,Estancias medias (3-5 noches),cohen1979; cohen2014; kastenholz1999,Heuristica del autor
+CR,is_couple,0.4,"Parejas, perfil cultural tipico",cohen1979; cohen2014; kastenholz1999,Heuristica del autor
+CR,low_cancellation,0.3,Compromiso con la reserva,cohen1979; cohen2014; kastenholz1999,Heuristica del autor
+NS,los_short,1.0,Estancias cortas (1-2 noches),cohen1972; frochot2000,Heuristica del autor
+NS,lead_lastminute,0.8,"Reserva a ultima hora, espontaneidad",cohen1972; frochot2000,Heuristica del autor
+NS,SRTwinBed,0.7,"Camas separadas, grupos de amigos",cohen1972; frochot2000,Heuristica del autor
+NS,is_group,0.6,Grupos (>2.5 personas/habitacion),cohen1972; frochot2000,Heuristica del autor
+NS,adr_below_median,0.4,ADR por debajo de la mediana,cohen1972; frochot2000,Heuristica del autor
+NS,no_children,0.5,Ausencia de ninos,cohen1972; frochot2000,Heuristica del autor
+GASTRO,adr_score,1.0,"ADR alto, capacidad de gasto discrecional",cohen1979; cohen2014,Heuristica del autor
+GASTRO,is_couple,0.8,"Parejas, perfil gastronomico",cohen1979; cohen2014,Heuristica del autor
+GASTRO,SRKingSizeBed,0.7,"Cama king, parejas romanticas",cohen1979; cohen2014,Heuristica del autor
+GASTRO,los_medium,0.6,Tiempo para explorar restaurantes,cohen1979; cohen2014,Heuristica del autor
+GASTRO,lead_time_score,0.5,Planificacion de reservas,cohen1979; cohen2014,Heuristica del autor
+GASTRO,frequency_score,0.4,Clientes recurrentes que conocen la oferta,cohen1979; cohen2014,Heuristica del autor
+OUT,has_children,1.0,Familias con ninos (proxy SRCrib). Decision mas debil segun 3.3.7,plog1974; kastenholz1999,Heuristica del autor
+OUT,is_group,0.7,Grupos,plog1974; kastenholz1999,Heuristica del autor
+OUT,los_long,0.8,Estancias largas (6+ noches),plog1974; kastenholz1999,Heuristica del autor
+OUT,persons_per_room_score,0.6,Familias numerosas,plog1974; kastenholz1999,Heuristica del autor
+OUT,frequency_score,0.4,Recurrencia,plog1974; kastenholz1999,Heuristica del autor
