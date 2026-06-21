@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-05-09T19:28:50.743250",
+  "timestamp": "2026-06-21T16:43:24.144281",
   "dataset_source": "Hotel Lisboa - Antonio, Almeida y Nunes (2020), Kaggle",
   "dataset_original_file": "../data/raw/HotelCustomersDataset.xlsx",
   "dataset_output_file": "../data/processed/hotel_cleaned.csv",
@@ -16,8 +16,7 @@
     "LodgingRevenue_p99": 1740.0,
     "OtherRevenue_p99": 473.043499999999,
     "AverageLeadTime_cap": 365,
-    "RoomNights_p99": 8.0,
-    "MaxPersonsPerRoom_cap": 4
+    "RoomNights_p99": 8.0
   },
   "imputations": {
     "Nationality_to_unknown": true,
