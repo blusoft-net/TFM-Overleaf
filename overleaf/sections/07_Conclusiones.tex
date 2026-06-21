@@ -16,7 +16,7 @@ El estudio siguió un pipeline reproducible de cuatro etapas:
 
 \begin{itemize}
 \item
-  \textbf{Preprocesamiento de Datos}: Limpieza de \textbf{83.590 registros agregados por cliente}, excluyendo clientes con cancelaciones, estancias con cero noches y aplicando \emph{capping} al percentil 99 en variables monetarias y de lead time. El conjunto de datos final incluyó \textbf{63.551 clientes únicos} con \textbf{50 características generadas} mediante ingeniería de variables.
+  \textbf{Preprocesamiento de Datos}: Limpieza de \textbf{83.590 registros agregados por cliente}, excluyendo clientes con cancelaciones, estancias con cero noches y aplicando \emph{capping} al percentil 99 en variables monetarias y de lead time. El conjunto de datos final incluyó \textbf{63.551 clientes únicos} con \textbf{47 características generadas} mediante ingeniería de variables.
 \item
   \textbf{Ingeniería de características}: Construcción de \textbf{variables proxy} a partir de peticiones especiales (p.~ej., SRCrib para identificar el segmento familiar) y composición de grupos (persons\_per\_room\_score como indicador de socialización). Asimismo, se integraron métricas de comportamiento de reserva (\textbf{ADR}, \textbf{lead time}, recurrencia) y rasgos demográficos. El enfoque de \textbf{ingeniería de características} se fundamentó en los marcos tipológicos clásicos de la segmentación turística \cite{dolnicar2008,cohen1979,cohen2014}, adaptados a las variables observables del dataset.
 \item

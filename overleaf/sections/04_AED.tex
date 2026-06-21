@@ -2,7 +2,7 @@
 
 \section{Introducción y objetivos}
 
-El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 50 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento \cite{tukey1977,james2013}.
+El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 47 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento \cite{tukey1977,james2013}.
 
 Este capítulo aborda tres cuestiones operativas:
 
@@ -156,7 +156,7 @@ La ausencia de colinealidad extrema significa que PCA no colapsará las primeras
 
 \subsection{Varianza explicada acumulada}\label{varianza-explicada-acumulada}
 
-Se ejecuta PCA sobre los 50 valores normalizados los cuales retienen componentes progresivamente.
+Se ejecuta PCA sobre los 47 valores normalizados los cuales retienen componentes progresivamente.
 
 \textbf{Varianza explicada por n componentes:}
 
@@ -235,7 +235,7 @@ Se calcula ``intrinsic dimensionality'' del conjunto de datos usando PCA.
 
 Método: se utiliza el número de componentes necesarias para explicar 95\% varianza.
 
-Resultado: 22 componentes (vs.~50 originales) explican 95\% varianza.
+Resultado: 22 componentes (vs.~47 originales) explican 95\% varianza.
 
 Interpretación: Los datos están comprimibles, no están en ``posición general'' de alta dimensionalidad. Esto es favorable para el agrupamiento (maldición de dimensionalidad mitigada).
 

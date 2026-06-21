@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-05-09T19:33:42.148926",
+  "timestamp": "2026-06-21T17:12:56.258784",
   "input_file": "../data/processed/hotel_cleaned.csv",
   "output_file_raw": "../data/processed/hotel_features.csv",
   "output_file_scaled": "../data/processed/hotel_features_scaled.csv",
   "random_seed": 42,
   "n_samples": 63551,
-  "n_features": 50,
+  "n_features": 47,
   "feature_blocks": {
-    "RFM": 4,
-    "Temporal": 4,
+    "RFM": 3,
+    "Temporal": 2,
     "Composition": 5,
     "Special_Requests": 13,
     "Channel": 4,

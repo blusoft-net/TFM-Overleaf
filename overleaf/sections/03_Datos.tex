@@ -176,25 +176,21 @@ La Figura~\ref{fig:dist_post_cleaning} muestra las distribuciones univariadas de
 
 \section{\emph{Feature Engineering.} Construcción de bloques interpretativos}
 
-Se transforman las 34 variables del conjunto datos limpio en \textbf{50 características} específicamente diseñadas para agrupamiento de preferencias de actividades. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación.
+Se transforman las 34 variables del conjunto datos limpio en \textbf{47 características} específicamente diseñadas para agrupamiento de preferencias de actividades. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación.
 
 \subsection{Bloque RFM adaptado a hotelería}
 
 Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con la misma utilidad \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)}, definida en el notebook 02. Esta elección produce \emph{scores} en {[}0, 1{]}, preserva la lectura como ``porcentaje respecto al máximo observado'' y mantiene la fórmula de combinación lineal del sistema proxy (\S{}3.3.7) en una escala homogénea. Se valoraron transformaciones logarítmicas para variables muy sesgadas (frecuencia, \emph{length-of-stay}), pero el \emph{winsorizing} al P99 aplicado en \S{}3.2 ya mitiga el efecto de cola larga: la mejora marginal no compensaba la pérdida de interpretabilidad.
 
-\textbf{Recencia (R).} Variable original DaysSinceLastStay. Los nuevos clientes (valor codificado como -1 en el dataset) se reasignan al valor centinela 9999 antes de normalizar, para que se sitúen en el extremo ``menos reciente'' del rango y se distingan claramente:
+\textbf{Recencia (R).} Variable original DaysSinceLastStay. El dataset codifica con -1 a los clientes sin estancia registrada (solo cancelaciones o \emph{no-shows}, no clientes nuevos); la limpieza (\S{}3.2) los elimina por completo, de modo que en el conjunto de análisis no queda ningún valor -1. La reasignación al centinela 9999 se conserva en el código como salvaguarda, pero no llega a actuar sobre estos datos:
 
 recency\_score = normalize\_minmax(recency\_days)
 
-donde recency\_days = DaysSinceLastStay con -1 reemplazado por 9999. Rango resultante: {[}0, 1{]}, donde 0 = visitó recientemente y 1 = nunca volvió o cliente nuevo.
+donde recency\_days = DaysSinceLastStay con -1 reemplazado por 9999 (reemplazo sin efecto en este conjunto, al no quedar valores -1). Rango resultante: {[}0, 1{]}, donde 0 = visitó recientemente y 1 = visitó hace más tiempo.
 
 Distribución observada: mediana = 528 días; media = 530 días. Clientes recientes (recency\_score \textless{} 0.3) representan aproximadamente el 15 \% de la base.
 
-\textbf{Indicador de cliente nuevo.} Como contrapartida del centinela anterior, se añade una variable binaria que captura sin ambigüedad la condición:
-
-is\_new\_customer = 1 si DaysSinceLastStay == -1, 0 en caso contrario.
-
-Es la cuarta \emph{feature} del bloque RFM y permite a K-means separar el subgrupo de clientes sin historial previo sin depender del valor centinela elegido.
+\textbf{Indicador de cliente nuevo (descartado).} En una versión inicial se añadió una variable binaria is\_new\_customer = 1 si DaysSinceLastStay == -1. Dado que esos registros (clientes sin estancia) se eliminan por completo en la limpieza, la variable resulta constante (siempre 0) y no aporta información a la segmentación, por lo que se excluye del conjunto de \emph{features}.
 
 \textbf{Frecuencia (F).} Variable original BookingsCheckedIn:
 
@@ -210,7 +206,7 @@ Adicionalmente, se calcula \texttt{adr\_score\ =\ normalize\_minmax(adr)}, que s
 
 Distribución de ADR: mediana = 108 €, media = 127 €, P95 = 242 €. Clientes \emph{premium} (ADR \textgreater{} 150 €) representan aproximadamente el 20 \%.
 
-\textbf{Antigüedad del cliente (variable auxiliar, no incluida en el bloque RFM).} Se calcula \texttt{customer\_lifetime\_score\ =\ normalize\_minmax(DaysSinceFirstStay\ con\ -1\ reemplazado\ por\ 0)}. Esta variable resume cuándo se vio al cliente por primera vez. Se utiliza para inspección manual de perfiles, pero no entra en el conjunto de \emph{features} del \emph{clustering}: el bloque RFM se compone únicamente de las cuatro variables anteriores (recency\_score, is\_new\_customer, frequency\_score, monetary\_score), tal como queda registrado en \texttt{data/processed/features\_metadata.json}.
+\textbf{Antigüedad del cliente (variable auxiliar, no incluida en el bloque RFM).} Se calcula \texttt{customer\_lifetime\_score\ =\ normalize\_minmax(DaysSinceFirstStay\ con\ -1\ reemplazado\ por\ 0)}. Esta variable resume cuándo se vio al cliente por primera vez. Se utiliza para inspección manual de perfiles, pero no entra en el conjunto de \emph{features} del \emph{clustering}: el bloque RFM se compone de las tres variables anteriores (recency\_score, frequency\_score, monetary\_score), tal como queda registrado en \texttt{data/processed/features\_metadata.json}.
 
 \subsection{Bloque temporal y composición}
 
@@ -386,7 +382,7 @@ score\_OUT = normalize(
 
 Interpretación: familias con niños o grupos en estancias largas, perfil orientado a ocio familiar y al aire libre.
 
-\textbf{Variables auxiliares.} El criterio para no incluirlas en el conjunto de \emph{clustering} es la no redundancia: cada señal subyacente entra una sola vez, en su forma canónica (habitualmente la continua), de modo que las discretizaciones y los complementos del tipo $1-x$ se reservan como entradas intermedias de los \emph{scores} pero no se añaden a las 50 \emph{features}, para evitar la colinealidad y el doble conteo de una misma variable. Algunas se derivan en el propio notebook 02 antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 $-$ cancellation\_rate, no\_children = 1 $-$ has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
+\textbf{Variables auxiliares.} El criterio para no incluirlas en el conjunto de \emph{clustering} es la no redundancia: cada señal subyacente entra una sola vez, en su forma canónica (habitualmente la continua), de modo que las discretizaciones y los complementos del tipo $1-x$ se reservan como entradas intermedias de los \emph{scores} pero no se añaden a las 47 \emph{features}, para evitar la colinealidad y el doble conteo de una misma variable. Algunas se derivan en el propio notebook 02 antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 $-$ cancellation\_rate, no\_children = 1 $-$ has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
 
 \textbf{Distribución de la categoría dominante} (post-cómputo, k=5): GASTRO 34.727 clientes (54,6\%), NS 23.293 (36,7\%), CR 3.223 (5,1\%), OUT 2.308 (3,6\%).
 
@@ -434,7 +430,7 @@ Previo al agrupamiento \emph{(clustering)} se aplican transformaciones de escala
 
 \textbf{StandardScaler (z-score normalization).}
 
-\begin{lstlisting}[language=Python,caption={Escalado de las 50 características con StandardScaler (z-score).},label={lst:scaler}]
+\begin{lstlisting}[language=Python,caption={Escalado de las 47 características con StandardScaler (z-score).},label={lst:scaler}]
 from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X_raw)
@@ -443,7 +439,7 @@ X_scaled = scaler.fit_transform(X_raw)
 
 Justificación: K-means es sensible a escala. Por ejemplo, variables con rango {[}0. 1000{]} dominan sobre variables {[}0. 1{]}. Sin embargo, StandardScaler iguala la contribución.
 
-La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.551 $\times$ 50), es la matriz que entra al notebook 03. La reducción dimensional con \textbf{PCA(30)} se realiza dentro del \emph{pipeline} de \emph{clustering} (notebook 03), no aquí: pertenece a la decisión de modelo, no al preprocesamiento de datos. Su análisis exploratorio se encuentra en \S{}4.5 (varianza explicada acumulada y elección de 30 componentes) y su integración en el \emph{pipeline} final en \S{}5.3 (configuración de K-means) y \S{}5.7 (snippet del \emph{pipeline} completo).
+La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.551 $\times$ 47), es la matriz que entra al notebook 03. La reducción dimensional con \textbf{PCA(30)} se realiza dentro del \emph{pipeline} de \emph{clustering} (notebook 03), no aquí: pertenece a la decisión de modelo, no al preprocesamiento de datos. Su análisis exploratorio se encuentra en \S{}4.5 (varianza explicada acumulada y elección de 30 componentes) y su integración en el \emph{pipeline} final en \S{}5.3 (configuración de K-means) y \S{}5.7 (snippet del \emph{pipeline} completo).
 
 \section{Resumen del capítulo. De 83k clientes a features listas para clustering}
 
@@ -466,8 +462,8 @@ La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.
 \midrule
 \textbf{Input} & Dataset agregado por cliente (Antonio, Kaggle) & 83.590 registros \\
 \textbf{Limpieza} & Exclusión de cancelaciones, cero noches, capping P99 & 63.551 registros (76\% retención) \\
-\textbf{Feature engineering} & RFM + Temporal + Composición + Solicitudes + Canal + Proxy & 50 características \\
-\textbf{Normalización} & StandardScaler (z-score) & 63.551 $\times$ 50 matriz \\
+\textbf{Feature engineering} & RFM + Temporal + Composición + Solicitudes + Canal + Proxy & 47 características \\
+\textbf{Normalización} & StandardScaler (z-score) & 63.551 $\times$ 47 matriz \\
 \textbf{Reducción dimensional} & PCA (Notebook 03) & 91,1\% varianza con 30 componentes \\
 \bottomrule
 \end{tabular}

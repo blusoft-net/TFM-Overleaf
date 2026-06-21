@@ -125,7 +125,7 @@ labels = kmeans_final.predict(X_pca)
 
 \subsection{Por qué K-means vs.~alternativas}
 
-Se evaluaron empíricamente tres algoritmos sobre el mismo espacio PCA de 30 componentes (50 \emph{features} estandarizadas con \texttt{StandardScaler} y reducidas con PCA, 91,1\,\% de varianza retenida). K-means fue seleccionado por razones documentadas en Capítulo 2 (\S{}2.4). Aquí resumimos la justificación operativa:
+Se evaluaron empíricamente tres algoritmos sobre el mismo espacio PCA de 30 componentes (47 \emph{features} estandarizadas con \texttt{StandardScaler} y reducidas con PCA, 91,1\,\% de varianza retenida). K-means fue seleccionado por razones documentadas en Capítulo 2 (\S{}2.4). Aquí resumimos la justificación operativa:
 
 \textbf{vs.~Gaussian Mixture Models (GMM).}
 
@@ -255,7 +255,7 @@ La solución de \emph{clustering} produjo los siguientes tamaños de segmento:
 
 \subsection{Visualización \emph{t-SNE} 2D}
 
-Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton \cite{vandermaaten2008}) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos de 50 dimensiones a 2D preservando la estructura local de similitudes.
+Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton \cite{vandermaaten2008}) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos de 47 dimensiones a 2D preservando la estructura local de similitudes.
 
 \begin{figure}[H]
     \centering
