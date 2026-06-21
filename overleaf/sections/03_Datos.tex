@@ -96,7 +96,7 @@ Se aplica capado (\emph{capping}) al percentil 99 a variables con distribuciones
 \item
   RoomNights capped al percentil 99 (8 noches): evita que estancias extraordinarias largas dominen el bloque temporal.
 \item
-  avg\_persons\_per\_room capped a 4 (límite duro): el cociente PersonsNights / RoomNights ocasionalmente produce valores anómalos cuando el campo PersonsNights está mal codificado; el techo a 4 personas/habitación corresponde al máximo razonable para una habitación estándar de hotel urbano.
+  avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas de grupo, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas de familias o grupos pequeños) y se comprobó que tratar esos casos no altera la segmentación (índice de Rand ajustado de 0,998 y un 0,07\% de reasignación frente a la solución final), por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
 
 \textbf{Paso 5. Imputación de categóricas faltantes.}
@@ -238,7 +238,7 @@ Mediana = 3 noches; media = 6.1 noches. La categorización alimenta las \emph{fe
 
 persons\_per\_room\_score = normalize\_minmax(avg\_persons\_per\_room)
 
-donde \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} con techo duro de 4 personas/habitación (ver \S{}3.2).
+donde \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} (ver \S{}3.2).
 
 \textbf{Tasa de cancelación derivada.} No es una \emph{feature} directa del \emph{bookings-level} sino una construcción del notebook 02 a partir de las dos columnas de booking outcome:
 
