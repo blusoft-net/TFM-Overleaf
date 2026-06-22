@@ -54,7 +54,7 @@ El conjunto de datos original presenta varios problemas comunes de datos operati
 
 \textbf{Estancias con cero noches.} 19.921 registros (23,9\,\%) tienen PersonsNights == 0 o RoomNights == 0; se eliminan por ser físicamente imposibles. Este es, en la práctica, el filtro que más reduce la muestra.
 
-\textbf{Datos faltantes \emph{(missings)} limitados.} El conjunto de datos tiene cobertura excelente: 0 valores faltantes en variables críticas (RFM, solicitudes especiales, canal). Las categóricas Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown'.
+\textbf{Datos faltantes \emph{(missings)} limitados.} El conjunto de datos tiene cobertura excelente: 0 valores faltantes en las variables que alimentan el \emph{clustering} (RFM, solicitudes especiales, canal). La variable Age conserva 2.910 valores faltantes (4,6\,\%): quedan fuera de las 47 \emph{features} del modelo, pero deben tenerse en cuenta en el perfilado demográfico de los segmentos (\S{}5). Las categóricas Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown'.
 
 \subsection{Proceso \emph{(Pipeline)} de limpieza}\label{proceso-pipeline-de-limpieza}
 
@@ -95,6 +95,8 @@ Se aplica capado (\emph{capping}) al percentil 99 a variables con distribuciones
   AverageLeadTime capped en 365 días (límite duro: planificar con más de un año es atípico y suele indicar reservas corporativas o eventos especiales que distorsionan la métrica).
 \item
   RoomNights capped al percentil 99 (8 noches): evita que estancias extraordinarias largas dominen el bloque temporal.
+\item
+  adr (tarifa media diaria, derivada de LodgingRevenue / RoomNights) capped al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
 \item
   avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas de grupo, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas de familias o grupos pequeños) y se comprobó que tratar esos casos no altera la segmentación (índice de Rand ajustado de 0,998 y un 0,07\% de reasignación frente a la solución final), por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
@@ -163,7 +165,7 @@ df_clean['TotalRevenue'] = df_clean['LodgingRevenue'] + df_clean['OtherRevenue']
 \end{tabular}
 \end{table}
 
-\textbf{Conjunto de datos final validado:} 63.551 clientes, 34 variables (31 originales + 3 derivadas), y 0 datos faltantes \emph{(missings)} en características críticas.
+\textbf{Conjunto de datos final validado:} 63.551 clientes, 34 variables (31 originales + 3 derivadas), y 0 datos faltantes \emph{(missings)} en las características que entran al \emph{clustering} (la variable Age conserva 2.910 NaN, fuera de ese conjunto).
 
 La Figura~\ref{fig:dist_post_cleaning} muestra las distribuciones univariadas de las variables principales tras aplicar el \emph{pipeline} de limpieza. Las variables monetarias y temporales presentan ahora distribuciones acotadas, sin colas extremas, y la composición de grupo (\emph{persons per room}) queda dentro del rango razonable para una habitación de hotel urbano.
 
@@ -188,7 +190,7 @@ recency\_score = normalize\_minmax(recency\_days)
 
 donde recency\_days = DaysSinceLastStay con -1 reemplazado por 9999 (reemplazo sin efecto en este conjunto, al no quedar valores -1). Rango resultante: {[}0, 1{]}, donde 0 = visitó recientemente y 1 = visitó hace más tiempo.
 
-Distribución observada: mediana = 528 días; media = 530 días. Clientes recientes (recency\_score \textless{} 0.3) representan aproximadamente el 15 \% de la base.
+Distribución observada: mediana = 528 días; media = 527 días. Clientes recientes (recency\_score \textless{} 0.3) representan aproximadamente el 32 \% de la base.
 
 \textbf{Indicador de cliente nuevo (descartado).} En una versión inicial se añadió una variable binaria is\_new\_customer = 1 si DaysSinceLastStay == -1. Dado que esos registros (clientes sin estancia) se eliminan por completo en la limpieza, la variable resulta constante (siempre 0) y no aporta información a la segmentación, por lo que se excluye del conjunto de \emph{features}.
 
@@ -204,7 +206,7 @@ monetary\_score = normalize\_minmax(LodgingRevenue)
 
 Adicionalmente, se calcula \texttt{adr\_score\ =\ normalize\_minmax(adr)}, que se reserva como entrada al \emph{score} GASTRO del sistema proxy (\S{}3.3.7) y no entra en el bloque RFM para evitar redundancia con monetary\_score.
 
-Distribución de ADR: mediana = 108 €, media = 127 €, P95 = 242 €. Clientes \emph{premium} (ADR \textgreater{} 150 €) representan aproximadamente el 20 \%.
+Distribución de ADR: mediana = 108 €, media = 127 €, P95 = 291 €. Clientes \emph{premium} (ADR \textgreater{} 150 €) representan aproximadamente el 20 \%.
 
 \textbf{Antigüedad del cliente (variable auxiliar, no incluida en el bloque RFM).} Se calcula \texttt{customer\_lifetime\_score\ =\ normalize\_minmax(DaysSinceFirstStay\ con\ -1\ reemplazado\ por\ 0)}. Esta variable resume cuándo se vio al cliente por primera vez. Se utiliza para inspección manual de perfiles, pero no entra en el conjunto de \emph{features} del \emph{clustering}: el bloque RFM se compone de las tres variables anteriores (recency\_score, frequency\_score, monetary\_score), tal como queda registrado en \texttt{data/processed/features\_metadata.json}.
 
@@ -230,7 +232,7 @@ con categorización paralela:
 
 los\_cat = pd.cut(RoomNights, bins={[}0, 2, 5, 10, 100{]}, labels={[}`Short', `Medium', `Long', `Extended'{]}, include\_lowest=True)
 
-Mediana = 3 noches; media = 6.1 noches. La categorización alimenta las \emph{features} binarias \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long} que aparecen como entradas del sistema proxy (\S{}3.3.7).
+Mediana = 3 noches; media = 3,04 noches. La categorización alimenta las \emph{features} binarias \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long} que aparecen como entradas del sistema proxy (\S{}3.3.7).
 
 \textbf{Personas por habitación.} Proxy de composición de grupo:
 
@@ -285,19 +287,16 @@ SRHighFloor. SRAwayFromElevator: proxies de preferencia de vistas y reposo.
 
 \subsection{Bloque canal y mercado (one-hot encoding discretizado)}\label{bloque-canal-y-mercado-one-hot-encoding-discretizado}
 
-Se discretiza mediante puntuaciones continuas en lugar de \emph{``one-hot''} para evitar dimensionalidad excesiva.
+El canal de distribución (DistributionChannel) y el segmento de mercado (MarketSegment) son variables categóricas nominales de baja cardinalidad. Se codifican mediante \emph{one-hot encoding}: cada categoría se convierte en una variable binaria independiente (1 si el cliente pertenece a esa categoría, 0 en caso contrario), sin imponer un orden artificial entre categorías.
 
-\begin{lstlisting}[language=Python,caption={Discretización del canal de distribución y del segmento de mercado.},label={lst:canal_segmento}]
-channel_direct_score = 1 if DistributionChannel = 'Direct' else 0
-channel_agent_score = 1 if DistributionChannel in ['Travel Agent'. 'Operator'] else 0
-channel_corporate_score = 1 if DistributionChannel = 'Corporate' else 0
-channel_online_score = 1 if DistributionChannel = 'Electronic' else 0
-segment_leisure_score = 1 if MarketSegment = 'Leisure' else 0
-segment_corporate_score = 1 if MarketSegment = 'Corporate' else 0
-segment_others_score = 1 if MarketSegment in ['Airlines'. 'Complementary'] else 0
+\begin{lstlisting}[language=Python,caption={Codificación \emph{one-hot} del canal de distribución y del segmento de mercado.},label={lst:canal_segmento}]
+df_channels = pd.get_dummies(df['DistributionChannel'], prefix='channel', drop_first=False)
+df_segments = pd.get_dummies(df['MarketSegment'],      prefix='segment', drop_first=False)
 \end{lstlisting}
 
-Distribución de canales. Agente de Viaje (\emph{Travel Agent}) 82\%. Directo \emph{(Direct)} 13\%. Corporativo \emph{(Corporate)} 3\%. Electronico \emph{(Electronic)} 2\%.
+DistributionChannel genera cuatro indicadores (\texttt{channel\_Travel\ Agent/Operator}, \texttt{channel\_Direct}, \texttt{channel\_Corporate}, \texttt{channel\_Electronic\ Distribution}) y MarketSegment siete (\texttt{segment\_Travel\ Agent/Operator}, \texttt{segment\_Direct}, \texttt{segment\_Corporate}, \texttt{segment\_Groups}, \texttt{segment\_Aviation}, \texttt{segment\_Complementary}, \texttt{segment\_Other}). Sumados a las nueve regiones geográficas (descritas a continuación), este bloque aporta 20 de las 47 \emph{features}, el mayor de los ocho bloques.
+
+Distribución de canales. Agente de Viaje (\emph{Travel Agent/Operator}) 82\%. Directo \emph{(Direct)} 13\%. Corporativo \emph{(Corporate)} 4\%. Electrónico \emph{(Electronic Distribution)} 1\%.
 
 \textbf{Mapeo de Nationality a regiones agregadas.}
 
@@ -465,6 +464,31 @@ La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.
 \textbf{Feature engineering} & RFM + Temporal + Composición + Solicitudes + Canal + Proxy & 47 características \\
 \textbf{Normalización} & StandardScaler (z-score) & 63.551 $\times$ 47 matriz \\
 \textbf{Reducción dimensional} & PCA (Notebook 03) & 91,1\% varianza con 30 componentes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El conjunto final de 47 \emph{features} se reparte en ocho bloques temáticos, tal como queda registrado en \texttt{features\_metadata.json} (Tabla~\ref{tab:feature_blocks}).
+
+\begin{table}[H]
+\centering
+\caption[Desglose de las 47 \emph{features} por bloque]{Composición de las 47 \emph{features} del \emph{clustering} por bloque temático.}
+\label{tab:feature_blocks}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Bloque} & \textbf{N.º de \emph{features}} \\
+\midrule
+RFM (recencia, frecuencia, valor monetario) & 3 \\
+Temporal (\emph{lead time}, \emph{length of stay}) & 2 \\
+Composición de grupo & 5 \\
+Solicitudes especiales & 13 \\
+Canal de distribución (\emph{one-hot}) & 4 \\
+Segmento de mercado (\emph{one-hot}) & 7 \\
+Región geográfica (\emph{one-hot}) & 9 \\
+\emph{Scores} proxy de actividad (CR, NS, GASTRO, OUT) & 4 \\
+\midrule
+\textbf{Total} & \textbf{47} \\
 \bottomrule
 \end{tabular}
 \end{table}

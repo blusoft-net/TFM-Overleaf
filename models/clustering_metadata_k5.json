@@ -1,17 +1,21 @@
 {
-  "timestamp": "2026-05-13T20:58:13.922168",
+  "timestamp": "2026-06-22T18:32:55.170508",
   "selected_model": "KMeans",
   "k": 5,
   "random_seed": 42,
   "pca_components": 30,
-  "pca_variance_retained": 0.911132587816657,
+  "pca_variance_retained": 0.9111325878166571,
   "n_samples": 63551,
-  "n_features_original": 50,
+  "n_features_original": 47,
   "metrics": {
-    "silhouette": 0.18125407787237208,
-    "davies_bouldin": 1.8221603238748543,
-    "calinski_harabasz": 4862.381305333353,
-    "stability_ari": 0.9724500088891922
+    "silhouette": 0.18125407787252912,
+    "davies_bouldin": 1.822160323874855,
+    "calinski_harabasz": 4862.381305333355,
+    "stability_ari": 0.9724500088891922,
+    "stability_ari_median": 0.9984814164621416,
+    "stability_ari_std": 0.06666875884145838,
+    "stability_ari_min": 0.6338668097947808,
+    "stability_ari_max": 0.9995880104622236
   },
   "segment_sizes": {
     "0": 8149,

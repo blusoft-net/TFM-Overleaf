@@ -8,7 +8,7 @@ La industria hotelera se enfrenta al desafío permanente de ofrecer experiencias
 
 La segmentación tradicional en hospitalidad se basa en encuestas psicográficas y demográficas, herramientas valiosas pero costosas y difíciles de escalar. Con la proliferación de sistemas de gestión hotelera (PMS) y la digitalización del sector, surge la oportunidad de explotar datos de reservas y comportamientos observables para inferir preferencias de actividades turísticas. Sin embargo, la literatura presenta una brecha: escasos estudios validan cuantitativamente la efectividad de \emph{proxies} conductuales en contextos de turismo urbano español.
 
-Este estudio se propuso llenar esa brecha mediante un análisis riguroso de 63.551 reservas de un hotel urbano en Lisboa, aplicando técnicas de \emph{cluster}ing no supervisado y construyendo características proxy para cuatro categorías de actividades: Cultura \& Relax (CR), Nightlife \& Social (NS), Gastronomía (GASTRO) y Outdoor (OUT).
+Este estudio se propuso llenar esa brecha mediante un análisis riguroso de 63.551 clientes de un hotel urbano en Lisboa, aplicando técnicas de \emph{cluster}ing no supervisado y construyendo características proxy para cuatro categorías de actividades: Cultura \& Relax (CR), Nightlife \& Social (NS), Gastronomía (GASTRO) y Outdoor (OUT).
 
 \paragraph{Metodología Aplicada.}
 
@@ -326,7 +326,7 @@ Estas son hipótesis plausibles, pero sin validación causal (ej. experimentos, 
 
 \subsection{Implementación exclusiva del algoritmo K-means (Impacto Potencial: Medio)}\label{l5-solo-kmeans}
 
-\textbf{Naturaleza del problema:} Si bien en la fase metodológica se contempló la exploración de algoritmos como \textbf{HDBSCAN} y \textbf{Modelos de Mezcla Gaussiana (GMM)}, las restricciones en términos de recursos limitaron la ejecución final al algoritmo \emph{K-means}. Esta decisión deja interrogantes abiertas sobre la topología de los datos:
+\textbf{Naturaleza del problema:} En la fase metodológica se ejecutaron \textbf{HDBSCAN} y \textbf{Modelos de Mezcla Gaussiana (GMM)} como contraste (\S{}5.2), pero solo \emph{K-means} se seleccionó y persistió como modelo final operativo. Esta elección, respaldada por las métricas internas y la interpretabilidad de los segmentos, deja no obstante interrogantes abiertas sobre la topología de los datos:
 
 \begin{itemize}
 \item
@@ -362,7 +362,7 @@ Estas son hipótesis plausibles, pero sin validación causal (ej. experimentos, 
 
 \subsection{Temporal Scope Limitado}\label{l3-temporal-scope}
 
-\textbf{Problema}: El dataset cubre julio 2015 - agosto 2017. No sabemos:
+\textbf{Problema}: El dataset cubre el periodo 2015-2018. No sabemos:
 
 \begin{itemize}
 \item
@@ -402,7 +402,7 @@ Como se discutió en el capítulo de análisis de \emph{clusters}, C0 puede ser 
 
 Los nombres ``Romantic Couples'', ``Families'', etc., son \textbf{interpretaciones nuestras}, no salidas del algoritmo. K-means solo da ``Cluster 0, 1, 2, 3, 4''.
 
-\textbf{Riesgo}: Sesgo confirmatorio. Vemos ``95\% parejas'' y lo llamamos ``Romantic'', pero quizás son ``parejas de negocios'' o ``hermanos gemelos''.
+\textbf{Riesgo}: Sesgo confirmatorio. Vemos ``99\% parejas'' y lo llamamos ``Romantic'', pero quizás son ``parejas de negocios'' o ``hermanos gemelos''.
 
 \textbf{Mitigación}: Validamos con características múltiples (canal, special requests, scores) no solo con una variable. Pero reconocemos que los nombres son conveniencia interpretativa.
 
@@ -456,10 +456,10 @@ Actualmente, la variable distribution\_channel es un factor determinante (separa
 
 \textbf{Valor añadido}: Validaría la robustez de los resultados principales.
 
-\subsubsection{Implementación de GMM y HDBSCAN}\label{w2-gmm-hdbscan}
+\subsubsection{Profundización en GMM y HDBSCAN}\label{w2-gmm-hdbscan}
 \textbf{Esfuerzo}: 20 horas \textbar{} \textbf{Prioridad}: Media-Alta
 
-K-means es solo uno de muchos algoritmos de \emph{clustering}. Gaussian Mixture Models (GMM) permitirían:
+GMM y HDBSCAN se ejecutaron como contraste metodológico en \S{}5.2 para descartar que la partición fuera un artefacto de K-means, pero no se explotaron de forma operativa. Profundizar en ellos aprovecharía capacidades que K-means no ofrece. En particular, los Gaussian Mixture Models (GMM) habilitarían:
 
 \begin{itemize}
 \item
@@ -481,7 +481,7 @@ HDBSCAN permitiría:
 
 \begin{itemize}
 \item
-  Implementar ambos en notebook 03\_alternative\_methods.ipynb
+  Partir de la implementación ya disponible en el notebook de \emph{clustering} (\S{}5.2) y sistematizar la comparación
 \item
   Comparar con K-means usando ARI (agreement entre métodos)
 \item
