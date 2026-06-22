@@ -75,7 +75,7 @@ La selección de k=5 se basa en consenso multi-objetivo.
 
 \textbf{Silhouette.} k=5 (0.181) está cercano al máximo (k=4: 0.184). La diferencia de 0.003 es marginalmente superior, pero k=5 es mejor en otras métricas.
 
-\textbf{Davies-Bouldin (métrica principal).} k=5 alcanza el mínimo global (1.82). Esto es el indicador más fuerte de separación clara entre \emph{clusters}. k=4 (2.14) muestra solapamiento mayor. k=6+ son post-óptimo.
+\textbf{Davies-Bouldin (métrica principal).} k=5 alcanza el mejor Davies-Bouldin de la región interpretable (1.82). Esto es el indicador más fuerte de separación clara entre \emph{clusters}. k=4 (2.14) muestra solapamiento mayor. k=6+ son post-óptimo (descartados por silueta baja y fragmentación, pese a un DB numéricamente algo menor).
 
 \textbf{Calinski-Harabasz.} k=5 tiene valor elevadamente alto (4862,4), indicando que la varianza explicada es significativa. Después de k=5, el índice se estanca (k=6: 4484,0), sugerencia clásica de optimalidad.
 
