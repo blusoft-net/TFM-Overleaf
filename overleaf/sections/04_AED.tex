@@ -150,7 +150,7 @@ Frecuencia - Valor Monetario & +0.12 & Débil \\
 
 \subsection{Implicaciones para PCA}\label{implicaciones-para-pca}
 
-La ausencia de colinealidad extrema significa que PCA no colapsará las primeras componentes. Se espera que PC1 capture varianza de tamaño (monetaria), PC2 de temporalidad (lead time), y PC3 de lealtad (frecuencia). Esto es favorable para interpretabilidad.
+La ausencia de colinealidad extrema significa que PCA no colapsará la varianza en una o dos componentes dominantes, sino que la repartirá entre varias. La interpretación concreta de las primeras componentes (qué variables las cargan) se examina con sus cargas reales en el análisis de PCA de este capítulo.
 
 \section{Análisis de componentes principales (PCA)}
 
@@ -181,28 +181,41 @@ Se ejecuta PCA sobre los 47 valores normalizados los cuales retienen componentes
 
 \textbf{Decisión: n\_components = 30 (en otras palabras, mantener 30 componentes)}
 
-Justificación: Retienen el 91,1\% de la varianza total; a partir de la componente 31 cada una aporta menos del 1\%.
+Justificación: 30 componentes retienen el 91,1\,\% de la varianza total. La cifra es además \textbf{conservadora} frente a los criterios estadísticos habituales de selección, que recomiendan menos componentes: el criterio de Kaiser (conservar las componentes con autovalor mayor que 1) selecciona 22, y el criterio \emph{broken-stick} (conservar una componente solo si su varianza supera la esperada al repartir la total al azar) selecciona 20. Mantener 30 garantiza, por tanto, que no se descarta señal que esos criterios sí conservarían, a cambio de una reducción dimensional moderada (de 47 a 30 dimensiones).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{03_pca_variance}
-    \caption{Varianza explicada acumulada en función del número de componentes principales. La línea horizontal marca el umbral del 91\% retenido con 30 componentes; la pendiente se aplana visiblemente más allá de ese punto.}
-    \label{fig:pca_variance}
+    \includegraphics[width=\textwidth]{03b_pca_scree}
+    \caption{Izquierda: varianza explicada por cada componente (\emph{scree plot}), con la línea de Kaiser (autovalor = 1, equivalente al 2,13\,\% de varianza) y la curva \emph{broken-stick}; ambas cruzan la varianza por componente en torno a PC20-22. Derecha: varianza explicada acumulada, con los umbrales del 80, 85, 90 y 95\,\% y la marca en 30 componentes (91,1\,\%). La caída suave, sin un codo abrupto, indica que la varianza está repartida entre muchas componentes.}
+    \label{fig:pca_scree}
 \end{figure}
 
 \subsection{Gráfico de sedimentación e interpretabilidad}
 
-El gráfico de varianza explicada acumulada muestra el ``codo'' típico alrededor de PC15-20. Después de PC30, la curva se aplana casi horizontalmente, confirmando que los componentes posteriores aportan poco.
+A diferencia de lo que mostraría un \emph{scree plot} con un codo nítido, la varianza no se concentra en unas pocas componentes: la primera explica solo el 9,69\,\% y la curva decae de forma gradual (Figura~\ref{fig:pca_scree}). No existe, por tanto, un número ``natural'' de componentes señalado por un codo, lo que motiva apoyar la elección en criterios explícitos (umbral de varianza, Kaiser y \emph{broken-stick}). Aun así, más allá de 30 componentes la curva acumulada se aplana y cada componente adicional aporta menos del 1\,\%.
 
-\textbf{Componentes principales interpretables (selección):}
+\textbf{Componentes principales interpretables (selección), a partir de las cargas reales:}
 
-\textbf{PC1 (9,69\% varianza):} Cargas altas en monetary\_score, ADR, customer\_lifetime. Interpretación: ``Eje de capacidad de gasto''.
+\textbf{PC1 (9,69\,\% de varianza):} cargas altas en score\_GASTRO (+0,37), score\_CR (+0,34), is\_couple (+0,26) y el canal \emph{Travel Agent} (+0,27), frente a is\_solo ($-$0,30) y score\_NS ($-$0,25). Eje de ``pareja con consumo cultural y gastronómico frente a viajero solo''.
 
-\textbf{PC2 (6,92\% varianza adicional):} Cargas altas en lead\_time\_score, (1 - lead\_time). es\_planificador\_score. Interpretación: ``Eje de planificación vs.~espontaneidad''.
+\textbf{PC2 (6,92\,\%):} score\_OUT (+0,48), is\_group (+0,43), \emph{persons\_per\_room} (+0,40) y la reserva directa (+0,24). Eje de ``grupos y familias / actividad al aire libre''.
 
-\textbf{PC3 (5,89\% varianza adicional):} Cargas altas en frequency\_score, y recency\_score. Interpretación: ``Eje de lealtad/recencia''.
+\textbf{PC3 (5,89\,\%):} channel\_Direct (+0,45) y segment\_Direct (+0,44) frente al \emph{Travel Agent} ($-$0,40). Eje de ``canal de reserva''.
 
-Esta estructura es interpretable y coherente con el dominio (monetaria, temporal, y lealtad). Sugiere que PCA no ha destruido la semántica.
+\textbf{PC5 (4,15\,\%):} has\_children (+0,62) y SRCrib (+0,62). Eje de ``familias con niños'', que aísla el segmento minoritario (598 clientes) del Capítulo~\ref{cap:metodologia}.
+
+Las primeras componentes están estructuradas, pues, por los cuatro \emph{scores} proxy, la composición del grupo y el canal o segmento de reserva: precisamente los ejes que separan los cinco segmentos. La Figura~\ref{fig:pca_loadings} muestra las cargas de estas variables sobre las ocho primeras componentes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{03b_pca_loadings_heatmap}
+    \caption{Cargas de las variables que dominan las seis primeras componentes principales (filas) sobre las ocho primeras componentes (columnas). Cada componente tiene una lectura clara: PC1 contrapone pareja y actividad cultural-gastronómica frente al viajero solo; PC2 recoge grupos y actividad al aire libre; PC3 el canal de reserva; PC5 aísla a las familias con niños (has\_children y SRCrib).}
+    \label{fig:pca_loadings}
+\end{figure}
+
+\textbf{Robustez de la elección al número de componentes.} La cifra de 30 no condiciona el resultado del agrupamiento. Reejecutando el \emph{pipeline} comprometido (PCA con $m$ componentes seguido de K-means con $k=5$ y los mismos parámetros del Capítulo~\ref{cap:metodologia}) y variando $m$, la partición se mantiene prácticamente idéntica a la oficial: el ARI es mayor o igual que 0,95 para cualquier $m$ entre 15 y 47, y vale 1,0 con $m=30$ (reconstrucción exacta de \texttt{cluster\_labels\_k5.csv}). La elección es, por tanto, robusta y no un parámetro ajustado para favorecer una solución concreta, en coherencia con la política de no reoptimización del trabajo (\S{}3.3.7).
+
+Esta estructura es interpretable y coherente con el dominio (composición, actividad y canal de reserva), lo que indica que el PCA conserva la semántica de las variables originales.
 
 Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_clustering_projection} muestra la proyección 2D del dataset completo antes de aplicar cualquier algoritmo de \emph{clustering}, tanto vía PCA (componentes principales lineales) como vía UMAP (manifold no lineal \cite{mcinnes2018}, en su variante para visualización exploratoria). En ambas proyecciones se observan zonas de alta densidad y regiones de menor concentración, lo que sugiere la existencia de estructura interna no aleatoria que el algoritmo de \emph{clustering} podrá capturar en el Capítulo~\ref{cap:metodologia}.
 
@@ -229,7 +242,7 @@ Se estima la dimensionalidad intrínseca del conjunto a partir de la varianza ac
 
 Resultado: 30 componentes (de las 47 originales) retienen el 91,1\% de la varianza, y se necesitan 33 para alcanzar el 95\%. Es decir, alrededor de dos tercios de las dimensiones originales bastan para conservar la práctica totalidad de la información.
 
-Interpretación: Los datos son comprimibles, no ocupan ``posición general'' de alta dimensionalidad. Esto es favorable para el agrupamiento (maldición de dimensionalidad mitigada) y respalda el uso de 30 componentes en el \emph{clustering} (\S{}3.4).
+Interpretación: la varianza está repartida entre muchas componentes (no hay un subespacio de pocas dimensiones que la concentre), pero las últimas aportan muy poco, de modo que reducir de 47 a 30 conserva casi toda la información sin imponer una compresión agresiva. El PCA actúa así como decorrelación y reducción suave de ruido antes de K-means, lo que mitiga la maldición de la dimensionalidad y respalda el uso de 30 componentes en el \emph{clustering} (\S{}3.4).
 
 \section{Tratamiento de valores fuera de rango}
 
