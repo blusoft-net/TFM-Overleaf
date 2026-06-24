@@ -216,7 +216,7 @@ La solución de \emph{clustering} produjo los siguientes tamaños de segmento:
 
 \begin{table}[H]
 \centering
-\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta refleja la dimensión más discriminante (canal o composición demográfica), mientras que el perfil descriptivo recoge la actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0.9\%) es típico en el turismo urbano.}
+\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta refleja la dimensión más discriminante (canal o composición del grupo), mientras que el perfil descriptivo recoge la actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0.9\%) es típico en el turismo urbano.}
 \label{tab:cluster_sizes}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -326,7 +326,7 @@ El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados con 
 
 \begin{itemize}
 \item
-  Perfil demográfico: 62.4\% parejas, 21.0\% solos, 16.6\% grupos
+  Composición del grupo: 62.4\% parejas, 21.0\% solos, 16.6\% grupos
 \item
   Canal de reserva: 99.8\% Direct (casi discriminante perfecto)
 \item
@@ -341,7 +341,7 @@ El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados con 
 
 \begin{itemize}
 \item
-  Perfil demográfico: 99.2\% parejas (casi exclusivamente)
+  Composición del grupo: 99.2\% parejas (casi exclusivamente)
 \item
   Canal de reserva: 99.7\% Travel Agent (casi discriminante perfecto)
 \item
@@ -356,7 +356,7 @@ El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados con 
 
 \begin{itemize}
 \item
-  Perfil demográfico: 95.3\% viajeros solos
+  Composición del grupo: 95.3\% viajeros solos
 \item
   Canal de reserva: 78.2\% Agent + 17.4\% Corporate (único con presencia corp.)
 \item
@@ -371,7 +371,7 @@ El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados con 
 
 \begin{itemize}
 \item
-  Perfil demográfico: 59.9\% parejas + niños, 36.8\% grupos familiares
+  Composición del grupo: 59.9\% parejas + niños, 36.8\% grupos familiares
 \item
   Canal de reserva: mix 68.6\% Agent + 30.4\% Direct (único \emph{cluster} balanceado)
 \item
@@ -386,7 +386,7 @@ El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados con 
 
 \begin{itemize}
 \item
-  Perfil demográfico: 100\% grupos
+  Composición del grupo: 100\% grupos
 \item
   Canal de reserva: 97.8\% Travel Agent
 \item
@@ -421,7 +421,7 @@ Las variables binarias de composición (is\_solo, is\_couple, is\_group, has\_ch
   is\_solo alcanza 0,953 en C2 e is\_couple 0,992 en C1: separación casi pura, pero no completa.
 \end{itemize}
 
-La separación pura en C3 y C4 es trivial: el algoritmo agrupa los binarios extremos por geometría del espacio. La separación incompleta en C1 y C2 sí es informativa, porque indica que K-means decide mezclar aproximadamente un 5\,\% de no-solos en C2 y un 1\,\% de no-parejas en C1 cuando su perfil global (canal, \emph{lead time}, ADR) los acerca a esos segmentos. Las \emph{features} no demográficas también pesan en la partición.
+La separación pura en C3 y C4 es trivial: el algoritmo agrupa los binarios extremos por geometría del espacio. La separación incompleta en C1 y C2 sí es informativa, porque indica que K-means decide mezclar aproximadamente un 5\,\% de no-solos en C2 y un 1\,\% de no-parejas en C1 cuando su perfil global (canal, \emph{lead time}, ADR) los acerca a esos segmentos. Las \emph{features} de canal y de comportamiento de reserva también pesan en la partición.
 
 \textbf{B. Scores de actividades proxy (diferenciación moderada)}
 
@@ -562,7 +562,7 @@ El análisis de procedencia geográfica muestra que Southern Europe domina en to
   \textbf{Mercado asiático subrepresentado} (\textless2.3\% en todos los \emph{clusters}), indicando una oportunidad de desarrollo para expandir la base de clientes hacia mercados emergentes.
 \end{itemize}
 
-La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}, lo cual valida el enfoque del estudio de inferir preferencias mediante características comportamentales en lugar de segmentación puramente demográfica.
+La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}: la procedencia por sí sola no define los segmentos, que quedan determinados sobre todo por la composición del grupo y el canal de reserva.
 
 \subsection{Perfiles de actividad inferidos}\label{perfiles-de-actividad-inferidos}
 
@@ -616,7 +616,7 @@ La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~
 
 \textbf{Interpretación:}
 
-Cada \emph{cluster} muestra un perfil distintivo coherente con su composición demográfica:
+Cada \emph{cluster} muestra un perfil distintivo coherente con su composición de grupo:
 
 \begin{itemize}
 \item
@@ -665,7 +665,7 @@ C0 - Direct & Difícil predicción a priori & Perfil intermedio, diferenciado po
 \end{tabular}
 \end{table}
 
-El resultado es altamente positivo: 4 de 5 \emph{clusters} son perfectamente coherentes. El \emph{Cluster} 0, si bien menos intuitivo, se explica como un segmento definido principalmente por comportamiento de compra (canal directo) más que por perfil demográfico o de actividades homogéneo.
+El resultado es altamente positivo: 4 de 5 \emph{clusters} son perfectamente coherentes. El \emph{Cluster} 0, si bien menos intuitivo, se explica como un segmento definido principalmente por comportamiento de compra (canal directo) más que por una composición de grupo o un perfil de actividades homogéneo.
 
 \section{Reproducibilidad y disponibilidad de código}
 
