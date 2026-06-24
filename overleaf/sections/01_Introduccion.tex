@@ -81,38 +81,28 @@ Para la elaboración de este trabajo se ha utilizado el soporte de herramientas 
 
 Este trabajo opera bajo restricciones conscientes que es necesario especificar desde el principio. La honestidad metodológica sobre limitaciones es más valiosa que la simulación de certeza falsa.
 
-\textbf{No existe una verdad fundamental de las actividades.}
-
-Los proxy son inferencias razonables, no certezas. Tomando como referencia un ejemplo expuesto previamente, un cliente que solicita habitación tranquila podría estar interesado en cultura; no obstante, también podría simplemente ser sensible al ruido y planear trabajar todo el día.
+\textbf{No existe una verdad fundamental de las actividades.} Los proxy son inferencias razonables, no certezas. Tomando como referencia un ejemplo expuesto previamente, un cliente que solicita habitación tranquila podría estar interesado en cultura; no obstante, también podría simplemente ser sensible al ruido y planear trabajar todo el día.
 
 \emph{Validación implementada:} Comparamos nuestros resultados con perfiles de mercado conocidos desde la literatura. Aplicamos también chequeos de coherencia (por ejemplo, los segmentos de ``vida nocturna'' deberían concentrar estancias cortas y reservas de última hora con mayor frecuencia que el resto). Sin embargo, no podemos verificar empíricamente que las asignaciones sean correctas al 100\%.
 
 \emph{Implicación:} Las puntuaciones de las actividades representan ordenaciones plausibles, no mediciones exactas. Deben interpretarse como clasificaciones relativas dentro de cada segmento, no como probabilidades absolutas.
 
-\textbf{Un único conjunto de datos abierto.}
-
-Trabajamos con el conjunto de datos publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, agregación a nivel de cliente del dataset original de Antonio et al.~\cite{antonio2019}. Este contiene aproximadamente 83.000 clientes de un hotel urbano portugués correspondientes al periodo 2015-2018.
+\textbf{Un único conjunto de datos abierto.} Trabajamos con el conjunto de datos publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, agregación a nivel de cliente del dataset original de Antonio et al.~\cite{antonio2019}. Este contiene aproximadamente 83.000 clientes de un hotel urbano portugués correspondientes al periodo 2015-2018.
 
 \emph{Sesgos potenciales:} La muestra se concentra en hoteles de ciudad (no complejos turísticos), en una región específica (Portugal). También, existe un posible sesgo hacia canales de reserva en línea dominantes en ese período. Claramente, la estructura de mercado portuguesa no es necesariamente generalizable a otros países o regiones.
 
 \emph{Implicación:} No se plantea una validez universal, dado que los resultados son exploratorios y específicos al contexto. La generalización requeriría replicación en múltiples hoteles y geografías distintas.
 
-\textbf{Enfoque descriptivo, no predictivo.}
-
-El objetivo es describir segmentos actuales, no predecir comportamiento futuro de nuevos clientes (aunque el proceso podría extenderse a eso posteriormente).
+\textbf{Enfoque descriptivo, no predictivo.} El objetivo es describir segmentos actuales, no predecir comportamiento futuro de nuevos clientes (aunque el proceso podría extenderse a eso posteriormente).
 
 \emph{Implicación:} No se optimiza con el objetivo de maximizar conversiones o ingresos, ya que requeriría pruebas A/B y datos de resultados que no hay disponibles. Este trabajo es un primer paso descriptivo que debería anteceder cualquier optimización predictiva.
 
-\textbf{Complejidad cultural y psicografía reducida.}
-
-Las preferencias de actividades reales dependen de factores psicográficos complejos (valores personales, motivaciones intrínsecas, identidad social). Dichos factores no se han capturado en este estudio.
+\textbf{Complejidad cultural y psicografía reducida.} Las preferencias de actividades reales dependen de factores psicográficos complejos (valores personales, motivaciones intrínsecas, identidad social). Dichos factores no se han capturado en este estudio.
 
 \emph{Enfoque adoptado:} Se infieren patrones desde acciones observables (como días de reserva, solicitudes, composición grupo), sin tener en cuenta estados mentales o motivaciones declaradas. Esta es una simplificación explícita y consciente.
 
 \emph{Implicación:} Los perfiles describen patrones de comportamiento, no personalidades completas. Es decir, son útiles para operaciones de marketing y venta (recomendaciones, fijación de precios); sin embargo no son para la segmentación psicográfica profunda.
 
-\textbf{Ausencia de validación con expertos de dominio.}
-
-Los perfiles de segmentación y las recomendaciones de actividades se construyen mediante análisis cuantitativo y revisión bibliográfica. Aun así, no han sido validados con gestores hoteleros ni operadores turísticos reales.
+\textbf{Ausencia de validación con expertos de dominio.} Los perfiles de segmentación y las recomendaciones de actividades se construyen mediante análisis cuantitativo y revisión bibliográfica. Aun así, no han sido validados con gestores hoteleros ni operadores turísticos reales.
 
 \emph{Implicación:} Consecuentemente, una aplicación práctica debería incluir un ciclo de retroalimentación humana antes de su implementación. Sabemos que los agrupamientos identificados son matemáticamente válidos; no obstante, operativamente no han sido verificados por profesionales del sector.
