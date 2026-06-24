@@ -26,7 +26,7 @@ El problema que este trabajo aborda se puede aproximar de manera directa y formu
 
 De este planteamiento se desarrollan tres tareas concretas que estructuran el trabajo:
 
-\textbf{Segmentación.} Segmentar la base de clientes en grupos que sean homogéneos internamente pero diferenciados entre sí. Para ello se utilizan técnicas de agrupamiento (clustering) no supervisado (K-means, Gaussian Mixture Models, HDBSCAN)\cite{mcinnes2017}.
+\textbf{Segmentación.} Segmentar la base de clientes en grupos que sean homogéneos internamente pero diferenciados entre sí. Para ello se utilizan técnicas de agrupamiento (clustering) no supervisado (K-means \cite{macqueen1967}, Gaussian Mixture Models \cite{reynolds2009}, HDBSCAN \cite{mcinnes2017}).
 
 \textbf{Interpretación.} Deducir información a partir de cada segmento identificado. Para tal fin, se construyen perfiles basados en características discriminantes (RFM adaptado, patrones de reserva, estacionalidad, solicitudes especiales).
 
@@ -34,27 +34,18 @@ De este planteamiento se desarrollan tres tareas concretas que estructuran el tr
 
 \section{Las preguntas que guían el trabajo}
 
-La investigación se estructura en torno a cuatro Preguntas de Investigación (RQ), las cuales orientan el análisis y definen métricas de éxito explícitas.
+La investigación se estructura en torno a tres Preguntas de Investigación (RQ), las cuales orientan el análisis y definen métricas de éxito explícitas.
 
-\textbf{RQ1. Surgimiento de segmentos:} ¿Al analizar el comportamiento de reservas y solicitudes especiales, emergen segmentos coherentes y estables? En caso afirmativo, ¿cuáles son?
-
-\begin{itemize}
-\item
-  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad) que maximice la validez interna, la robustez temporal y la interpretabilidad gerencial (para la toma de decisiones prácticas).
-\item
-  \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index, Calinski-Harabasz Index, Adjusted Rand Index (ARI para evaluar estabilidad mediante bootstrap).
-\end{itemize}
-
-\textbf{RQ2. Poder discriminante:} ¿Qué características distinguen más claramente a los segmentos identificados?
+\textbf{RQ1. Emergencia y caracterización de segmentos:} ¿Al analizar el comportamiento de reserva y las solicitudes especiales, emergen segmentos coherentes y estables? En caso afirmativo, ¿cuáles son y qué características los distinguen?
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Determinar qué variables ejercen mayor poder discriminante entre clusters. Entre dichas variables consideramos RFM, patrones de reserva, composición de estancia, solicitudes especiales y estacionalidad.
+  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad) que maximice la validez interna y la interpretabilidad gerencial, y caracterizar cada segmento determinando las variables en las que resulta más distintivo.
 \item
-  \textbf{Herramientas:} ANOVA/eta$^2$, mutual information, permutation importance sobre un clasificador supervisado post-hoc.
+  \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index y Calinski-Harabasz Index para la calidad de la partición; Adjusted Rand Index (ARI) para la estabilidad ante remuestreo (\emph{bootstrap}) y semilla; comparación de prevalencias y medias por \emph{cluster} con normalización z-score para el poder discriminante de las variables.
 \end{itemize}
 
-\textbf{RQ3. Mapeo proxy-actividad:} ¿En qué manera se puede construir un mapeo desde características de reserva hasta categorías plausibles de preferencias de actividades (para hacer un ejemplo, cultura, vida nocturna, gastronomía, al aire libre)?
+\textbf{RQ2. Mapeo proxy-actividad:} ¿En qué manera se puede construir un mapeo desde características de reserva hasta categorías plausibles de preferencias de actividades (para hacer un ejemplo, cultura, vida nocturna, gastronomía, al aire libre)?
 
 \begin{itemize}
 \item
@@ -63,13 +54,13 @@ La investigación se estructura en torno a cuatro Preguntas de Investigación (R
   \textbf{Validación:} Consistencia con perfiles de mercado conocidos, robustez ante perturbaciones de pesos (análisis de sensibilidad $\pm$20\%).
 \end{itemize}
 
-\textbf{RQ4. Robustez temporal:} ¿Qué tan robustos son los segmentos identificados con respecto a variaciones de muestreo, semillas aleatorias y particiones temporales?
+\textbf{RQ3. Interpretabilidad y generalización:} ¿Hasta qué punto pueden interpretarse y generalizarse los segmentos y las preferencias inferidas, dados los límites de los datos y del enfoque \emph{proxy}?
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Evaluar la estabilidad de la solución de agrupamiento (clustering) mediante bootstrap con remuestreo y perturbaciones de la inicialización (semillas aleatorias). La validación \emph{out-of-time} con particiones por año queda planteada como línea de trabajo futuro (\S{}7).
+  \textbf{Objetivo:} Delimitar el alcance de las conclusiones: qué lectura admiten los perfiles y el mapeo proxy (clasificaciones relativas, no mediciones exactas) y en qué condiciones serían trasladables a otros hoteles, mercados o periodos. La validación \emph{out-of-time} con particiones por año queda planteada como línea de trabajo futuro (\S{}7).
 \item
-  \textbf{Métricas:} ARI entre remuestreos y entre semillas, consistencia de asignaciones.
+  \textbf{Evidencia:} Chequeos de coherencia con la literatura de mercado, análisis de sensibilidad de los pesos y explicitación de supuestos y limitaciones (cap. 6 y 7).
 \end{itemize}
 
 \section{Resultados y entregas}\label{resultados-y-entregas}
