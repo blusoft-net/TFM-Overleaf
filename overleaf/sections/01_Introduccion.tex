@@ -32,35 +32,35 @@ De este planteamiento se desarrollan tres tareas concretas que estructuran el tr
 
 \textbf{Mapeo proxy-actividad.} Se asocia cada segmento a posibles categorías de preferencias de actividades (para hacer un ejemplo, cultura y relajación, vida nocturna, gastronomía, actividades al aire libre). Dicho mapeo se realiza mediante un sistema de puntuación ponderada, construido sobre hipótesis razonables y validadas empíricamente en la literatura.
 
-\section{Las preguntas que guían el trabajo}
+\section{Las preguntas que guían el trabajo y su mapa conceptual}
 
-La investigación se estructura en torno a tres Preguntas de Investigación (RQ), las cuales orientan el análisis y definen métricas de éxito explícitas.
+La investigación se estructura en torno a tres Preguntas de Investigación (RQ), las cuales orientan el análisis y definen métricas de éxito explícitas. Cada métrica, método o técnica se enlaza a la sección donde se desarrolla, de modo que esta sección funciona como mapa conceptual del trabajo.
 
 \textbf{RQ1. Emergencia y caracterización de segmentos:} ¿Al analizar el comportamiento de reserva y las solicitudes especiales, emergen segmentos coherentes y estables? En caso afirmativo, ¿cuáles son y qué características los distinguen?
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad) que maximice la validez interna y la interpretabilidad gerencial, y caracterizar cada segmento determinando las variables en las que resulta más distintivo.
+  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad; \S{}\ref{sec:seleccion-k}) que maximice la validez interna y la interpretabilidad gerencial, y caracterizar cada segmento determinando las variables en las que resulta más distintivo (\S{}\ref{perfiles-detallados-por-cluster}).
 \item
-  \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index y Calinski-Harabasz Index para la calidad de la partición; Adjusted Rand Index (ARI) para la estabilidad ante remuestreo (\emph{bootstrap}) y semilla; comparación de prevalencias y medias por \emph{cluster} con normalización z-score para el poder discriminante de las variables.
+  \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index y Calinski-Harabasz Index para la calidad de la partición (\S{}\ref{sec:seleccion-k}); Adjusted Rand Index (ARI) para la estabilidad ante remuestreo (\emph{bootstrap}, \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}) y semilla (\S{}\ref{sec:estabilidad-semilla}); comparación de prevalencias y medias por \emph{cluster} con normalización z-score para el poder discriminante de las variables (Figura~\ref{fig:cluster_profiles_heatmap}).
 \end{itemize}
 
 \textbf{RQ2. Mapeo proxy-actividad:} ¿En qué manera se puede construir un mapeo desde características de reserva hasta categorías plausibles de preferencias de actividades (para hacer un ejemplo, cultura, vida nocturna, gastronomía, al aire libre)?
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Diseñar un sistema de puntuación ponderada que asigne a cada cliente (y, por ende, a cada segmento) puntuaciones normalizadas en cuatro macrocategorías de actividades. Dicho sistema se basa en señales indirectas interpretables.
+  \textbf{Objetivo:} Diseñar un sistema de puntuación ponderada (\S{}\ref{sec:proxy-actividad}) que asigne a cada cliente (y, por ende, a cada segmento) puntuaciones normalizadas en cuatro macrocategorías de actividades. Dicho sistema se basa en señales indirectas interpretables.
 \item
-  \textbf{Validación:} Consistencia con perfiles de mercado conocidos, robustez ante perturbaciones de los pesos de $\pm$0,2 (análisis de sensibilidad).
+  \textbf{Validación:} Consistencia con perfiles de mercado conocidos (Tabla~\ref{tab:alineacion_taxonomias}), robustez ante perturbaciones de los pesos de $\pm$0,2 (análisis de sensibilidad, Figura~\ref{fig:weight_sensitivity}).
 \end{itemize}
 
 \textbf{RQ3. Interpretabilidad y generalización:} ¿Hasta qué punto pueden interpretarse y generalizarse los segmentos y las preferencias inferidas, dados los límites de los datos y del enfoque \emph{proxy}?
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Delimitar el alcance de las conclusiones: qué lectura admiten los perfiles y el mapeo proxy (clasificaciones relativas, no mediciones exactas) y en qué condiciones serían trasladables a otros hoteles, mercados o periodos. La validación \emph{out-of-time} con particiones por año queda planteada como línea de trabajo futuro (\S{}7).
+  \textbf{Objetivo:} Delimitar el alcance de las conclusiones: qué lectura admiten los perfiles y el mapeo proxy (clasificaciones relativas, no mediciones exactas) y en qué condiciones serían trasladables a otros hoteles, mercados o periodos (\S{}\ref{limitaciones-principales}). La validación \emph{out-of-time} con particiones por año queda planteada como línea de trabajo futuro (\S{}\ref{w7-analisis-temporal}).
 \item
-  \textbf{Evidencia:} Chequeos de coherencia con la literatura de mercado, análisis de sensibilidad de los pesos y explicitación de supuestos y limitaciones (cap. 6 y 7).
+  \textbf{Evidencia:} Chequeos de coherencia con la literatura de mercado (\S{}\ref{coherencia-interna-de-los-perfiles}), análisis de sensibilidad de los pesos (Figura~\ref{fig:weight_sensitivity}) y explicitación de supuestos y limitaciones (capítulos~\ref{cap:discusion} y~\ref{cap:conclusiones}).
 \end{itemize}
 
 \section{Resultados y entregas}\label{resultados-y-entregas}
