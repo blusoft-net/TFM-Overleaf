@@ -66,7 +66,7 @@ El conjunto de datos original presenta varios problemas comunes de datos operati
 
 Se aplica la siguiente secuencia de transformaciones.
 
-\textbf{Paso 1. Exclusión de cancelaciones.}
+\textbf{1. Exclusión de cancelaciones.}
 
 \begin{lstlisting}[language=Python,numbers=none]
 df_clean = df[df['BookingsCanceled'] == 0]
@@ -74,7 +74,7 @@ df_clean = df[df['BookingsCanceled'] == 0]
 
 \textit{Resultado: 83.590 $\rightarrow$ 83.472 registros (118 eliminados, 0,1\,\%).}
 
-\textbf{Paso 2. Eliminación de estancias con cero noches.}
+\textbf{2. Eliminación de estancias con cero noches.}
 
 \begin{lstlisting}[language=Python,numbers=none]
 df_clean = df_clean[(df_clean['PersonsNights'] > 0)
@@ -83,11 +83,11 @@ df_clean = df_clean[(df_clean['PersonsNights'] > 0)
 
 \textit{Resultado: 83.472 $\rightarrow$ 63.551 registros (19.921 eliminados, 23,9\,\%).}
 
-\textbf{Paso 3. Eliminación de revenues negativos.}
+\textbf{3. Eliminación de revenues negativos.}
 
 Se filtran los registros con LodgingRevenue \textless{} 0 u OtherRevenue \textless{} 0 por considerarse errores de captura.
 
-\textbf{Paso 4. Capeo de valores fuera de rango extremos.}
+\textbf{4. Capeo de valores fuera de rango extremos.}
 
 Se aplica capado (\emph{capping}) al percentil 99 a variables con distribuciones muy sesgadas y se imponen límites duros a dos variables derivadas con dominio acotado por el negocio.
 
@@ -109,11 +109,11 @@ Se aplica capado (\emph{capping}) al percentil 99 a variables con distribuciones
 
 La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en avg\_persons\_per\_room es en buena medida un artefacto del winsorizado de RoomNights sobre reservas de grupo legítimas, que se prefiere documentar.
 
-\textbf{Paso 5. Imputación de categóricas faltantes.}
+\textbf{5. Imputación de categóricas faltantes.}
 
 Las variables Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown' para preservar el registro sin introducir sesgo numérico.
 
-\textbf{Paso 6. Variables derivadas.}
+\textbf{6. Variables derivadas.}
 
 Se crean tres variables nuevas a partir de las existentes.
 
