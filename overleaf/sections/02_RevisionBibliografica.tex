@@ -166,11 +166,11 @@ Identifica regiones de alta densidad en el espacio de características y las cla
 
 \textbf{Ventajas:}\nopagebreak
 
-Descubre agrupamientos de forma arbitraria (no solo esféricos). Robusto a valores fuera de rango \emph{(outliers)}. Es decir, puntos aislados se marcan como ``ruido''. No se necesita especificar k.
+Descubre agrupamientos de forma arbitraria (no solo esféricos). Robusto a valores fuera de rango \emph{(outliers)}. Es decir, puntos aislados se marcan como ruido. No se necesita especificar k.
 
 \textbf{Desventajas:}\nopagebreak
 
-Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir muchos puntos de ``ruido'' si la densidad es difusa. Además, tiene un menor estándar en la industria hotelera.
+Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir muchos puntos de ruido si la densidad es difusa. Además, tiene un menor estándar en la industria hotelera.
 
 Se utiliza HDBSCAN como validación cruzada. Si sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Si sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
 
@@ -197,7 +197,7 @@ La elección entre los tres se formaliza en la siguiente matriz de decisión, qu
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Criterio}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Peso}
+\textbf{Peso asignado}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{K-means}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
