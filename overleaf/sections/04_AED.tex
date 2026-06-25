@@ -84,9 +84,7 @@ NS & OUT & +0.01 & Prácticamente independientes, vida nocturna no implica activ
 
 \subsection{Colinealidad en variables RFM}\label{colinealidad-en-variables-rfm}
 
-Se evalúan correlaciones entre recency\_score. frequency\_score. monetary\_score.
-
-\textbf{Pearson Correlations:}
+Las correlaciones de Pearson entre las tres variables del bloque RFM (recency\_score, frequency\_score, monetary\_score) son todas débiles (Tabla~\ref{tab:correlaciones_rfm}).
 
 \begin{table}[H]
 \centering
@@ -103,7 +101,7 @@ Frecuencia - Valor Monetario & +0.12 & Débil \\
 \end{tabular}
 \end{table}
 
-\textbf{Conclusión:} No hay colinealidad excesiva. RFM mantiene tres dimensiones independientes suficientemente. La correlación Frecuencia-Valor Monetario (+0,12) es positiva pero débil, de modo que frecuencia y gasto aportan información en buena medida independiente.
+Las tres dimensiones se mantienen, por tanto, en buena medida independientes: frecuencia y valor monetario apenas se solapan (+0,12), de modo que la asiduidad y el gasto aportan señales separadas.
 
 \subsection{Implicaciones para PCA}\label{implicaciones-para-pca}
 
