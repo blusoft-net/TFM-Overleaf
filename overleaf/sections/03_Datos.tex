@@ -216,55 +216,25 @@ Se valoró además un bloque de estacionalidad (temporada alta/media/baja, ratio
 
 \subsection{Bloque de composición de grupo (4 features binarias)}\label{sec:composicion-grupo-binarios}
 
-Se crean variables binarias para el tipo de viajero derivadas de PersonsNights vs.~RoomNights.
+Cuatro binarias describen el tipo de viajero. Las tres primeras, mutuamente excluyentes, se derivan de \texttt{avg\_persons\_per\_room} (PersonsNights/RoomNights); la cuarta, de una solicitud especial.
 
-\begin{lstlisting}[language=Python,caption={Construcción de variables binarias de composición de grupo.},label={lst:composicion_grupo}]
-is_solo   = 1 if avg_persons_per_room <= 1.2 else 0                       # 21,8% de clientes
-is_couple = 1 if 1.2 < avg_persons_per_room <= 2.5 else 0                 # 64,1% de clientes
-is_group  = 1 if avg_persons_per_room > 2.5 else 0                        # 14,0% de clientes
-has_children = 1 if SRCrib == 1 else 0                                    # 0,9% de clientes
-\end{lstlisting}
+\textbf{is\_solo.} \texttt{avg\_persons\_per\_room} $\leq 1{,}2$ (21,8\,\% de clientes).
 
-Nota: estas categorías son mutuamente excluyentes para claridad; no obstante, un cliente puede caer entre límites.
+\textbf{is\_couple.} entre 1,2 y 2,5 (64,1\,\%).
+
+\textbf{is\_group.} $>2{,}5$ (14,0\,\%).
+
+\textbf{has\_children.} 1 si SRCrib; no deriva de la composición sino de la solicitud de cuna (0,9\,\%). Señal directa de familia con niños.
 
 \subsection{Bloque de solicitudes especiales (13 features)}\label{bloque-de-solicitudes-especiales-13-variables}
 
-Se usan directamente del conjunto de datos normalizados.
-
-SRQuietRoom. SRHighFloor. SRKingSizeBed. SRTwinBed. SRCrib.
-
-SRNearElevator. SRAwayFromElevator. SRBathtub. SRShower.
-
-SRAccessibleRoom. SRLowFloor. SRMediumFloor. SRNoAlcoholInMiniBar
-
-\textit{(Cada una de estas variables es binaria 0/1.)}
-
-Interpretación de solicitudes como proxies:
-
-SRQuietRoom (10.8\% clientes): asociado con búsqueda de tranquilidad (e.j. cultura, descanso).
-
-SRCrib (0.9\% clientes): indicador aproximadamente determinístico de una familia con niños.
-
-SRKingSizeBed (41.4\% parejas vs.~17.9\% otros): asociado con parejas románticas.
-
-SRHighFloor. SRAwayFromElevator: proxies de preferencia de vistas y reposo.
+Las 13 solicitudes especiales (SRQuietRoom, SRHighFloor, SRKingSizeBed, SRTwinBed, SRCrib, SRNearElevator, SRAwayFromElevator, SRBathtub, SRShower, SRAccessibleRoom, SRLowFloor, SRMediumFloor, SRNoAlcoholInMiniBar) se usan directamente como binarias 0/1. Algunas funcionan como \emph{proxy} de actividad: SRQuietRoom (10,8\,\%) apunta a tranquilidad (cultura, descanso); SRCrib (0,9\,\%) es indicador casi determinista de familia con niños; SRKingSizeBed (41,4\,\% en parejas vs.~17,9\,\% en el resto) sugiere parejas; SRHighFloor y SRAwayFromElevator, preferencia de vistas y reposo.
 
 \subsection{Bloque canal y mercado (20 features, one-hot)}\label{bloque-canal-y-mercado-one-hot-encoding-discretizado}
 
-El canal de distribución (DistributionChannel) y el segmento de mercado (MarketSegment) son variables categóricas nominales de baja cardinalidad. Se codifican mediante \emph{one-hot encoding}: cada categoría se convierte en una variable binaria independiente (1 si el cliente pertenece a esa categoría, 0 en caso contrario), sin imponer un orden artificial entre categorías.
+El canal (DistributionChannel) y el segmento de mercado (MarketSegment) se codifican con \emph{one-hot} (una binaria por categoría, sin orden artificial): 4 indicadores \texttt{channel\_*} y 7 \texttt{segment\_*}. Distribución de canales: Agencia 82\,\%, Directo 13\,\%, Corporativo 4\,\%, Electrónico 1\,\%.
 
-\begin{lstlisting}[language=Python,caption={Codificación \emph{one-hot} del canal de distribución y del segmento de mercado.},label={lst:canal_segmento}]
-df_channels = pd.get_dummies(df['DistributionChannel'], prefix='channel', drop_first=False)
-df_segments = pd.get_dummies(df['MarketSegment'],      prefix='segment', drop_first=False)
-\end{lstlisting}
-
-DistributionChannel genera cuatro indicadores (\texttt{channel\_Travel\ Agent/Operator}, \texttt{channel\_Direct}, \texttt{channel\_Corporate}, \texttt{channel\_Electronic\ Distribution}) y MarketSegment siete (\texttt{segment\_Travel\ Agent/Operator}, \texttt{segment\_Direct}, \texttt{segment\_Corporate}, \texttt{segment\_Groups}, \texttt{segment\_Aviation}, \texttt{segment\_Complementary}, \texttt{segment\_Other}). Sumados a las nueve regiones geográficas (descritas a continuación), este bloque aporta 20 de las 47 \emph{features}, el mayor de los ocho bloques.
-
-Distribución de canales. Agente de Viaje (\emph{Travel Agent/Operator}) 82\%. Directo \emph{(Direct)} 13\%. Corporativo \emph{(Corporate)} 4\%. Electrónico \emph{(Electronic Distribution)} 1\%.
-
-\textbf{Mapeo de Nationality a regiones agregadas.}
-
-La columna Nationality del dataset contiene códigos ISO-3 (PRT, ESP, USA, etc.) y presenta una distribución de cola muy larga: cientos de países con muy pocos clientes cada uno. Para que el bloque sea informativo en \emph{clustering} sin generar ruido por \emph{one-hot} extremo, se agregan los países en nueve regiones geográficas. El mapeo está hardcoded en el notebook 02 (ver \texttt{notebook/02\_feature\_engineering.ipynb}):
+\textbf{Mapeo de Nationality a regiones agregadas.} La nacionalidad (códigos ISO-3) tiene una cola muy larga: cientos de países con pocos clientes cada uno. Para que el bloque sea informativo sin generar ruido por \emph{one-hot} extremo, los países se agregan en nueve macro-regiones (mapeo fijado en el notebook 02):
 
 \begin{itemize}
 \tightlist
@@ -288,7 +258,7 @@ La columna Nationality del dataset contiene códigos ISO-3 (PRT, ESP, USA, etc.)
   \textbf{Other}: cualquier nacionalidad que no aparezca en las listas anteriores (incluye África, Oriente Medio, Oceanía y resto del mundo).
 \end{itemize}
 
-El mapeo se aplica con \texttt{df{[}\textquotesingle{}Nationality\textquotesingle{}{]}.map(region\_map).fillna(\textquotesingle{}Other\textquotesingle{})} y posteriormente se hace \emph{one-hot encoding} sobre la nueva columna \texttt{region}, generando 9 dummies que se incorporan al bloque de features.
+Sobre la columna \texttt{region} resultante se aplica \emph{one-hot} (9 \emph{dummies}). En total, canal (4) + segmento (7) + región (9) suman 20 de las 47 \emph{features}, el mayor grupo del modelo.
 
 \subsection{Sistema proxy-actividad: mapeo de características a categorías (4 features)}\label{sec:proxy-actividad}
 
