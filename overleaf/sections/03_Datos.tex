@@ -1,14 +1,28 @@
-\chapter{Datos y preparación}\label{cap:datos}
+\chapter{Datos y preparación para el análisis}\label{cap:datos}
 
 \section{Descripción del conjunto de datos}
 
-\subsection{Origen y características generales}
-
 Este trabajo utiliza \emph{A hotel's customers dataset}, un conjunto agregado a nivel de cliente publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, correspondiente a un único hotel urbano de Lisboa (Portugal); según la documentación del repositorio, cubre el período 2015-2018. El fichero contiene 83.590 registros en bruto y, tras la limpieza (\S{}3.2), se analizan 63.551 clientes, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
+
+El conjunto reúne 31 variables (un cliente por fila), organizadas en tres grupos.
+
+\textbf{Demografía y perfil.} IDs anónimos (NameHash, DocIDHash), nacionalidad, edad, antigüedad del cliente (DaysSinceCreation).
+
+\textbf{Comportamiento de reserva.}
+
+Canal de distribución: Directo \emph{(Direct)}, Agencia de Viaje \emph{(Travel Agent)}, Corporativo \emph{(Corporate)}, Electronico \emph{(Electronic)}, Offline.
+
+Segmento de mercado: Ocio \emph{(Leisure)}, Corporativo \emph{(Corporate)}, Aerolineas \emph{(Airlines)}, Estancia de cortesía \emph{(Complementary)}.
+
+Tiempo de anticipación de la reserva (Lead time): días entre reserva y llegada.
+
+Número de cancelaciones y ausencias de los clientes (\emph{no-show)} históricos.
+
+\textbf{Composición de estancia.} Número de personas, número de noches, ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias (SRQuietRoom. SRKingSizeBed. SRCrib. etc.).
 
 \textbf{Ventajas clave del conjunto de datos}
 
-Las solicitudes especiales se encuentran detalladas a diferencia de otros conjuntos de datos hoteleros públicos (e.j. Kaggle, UCI). Este conjunto de datos proporciona 13 tipos distintos de solicitudes especiales (habitación tranquila, cama king, cuna. etc.) que sirven como elemento crítico para construir proxies de preferencias de actividades.
+Las solicitudes especiales se encuentran detalladas a diferencia de otros conjuntos de datos hoteleros públicos (e.j. Kaggle, UCI), un elemento crítico para construir proxies de preferencias de actividades.
 
 RFM nativo incluye métricas de recencia (DaysSinceLastStay), frecuencia (BookingsCheckedIn) y valor monetario (LodgingRevenue) calculadas históricamente, no variables binarias simplificadas.
 
@@ -25,24 +39,6 @@ Los datos se recopilaron en el período pre-COVID, lo cual indica que los datos 
 Falta de datos de referencia (\emph{ground truth)} de las actividades realizadas por los clientes, ya que ningún cliente reportó explícitamente qué actividades realizó durante su estancia lo cual llevo a requirir el enfoque proxy.
 
 Sesgo de los canales. 82\% de las reservas fueron realizas a través de un agente de viajes u operador. Estos datos crean una subestimación del turismo actual independiente en linea.
-
-\subsection{Estructura del conjunto de datos original}\label{estructura-del-conjunto-de-datos-original}
-
-El dataset contiene 83.590 registros (filas, un cliente por fila) y 31 variables (columnas). Las variables se categorizan en tres grupos.
-
-\textbf{Demografía y perfil.} IDs anónimos (NameHash, DocIDHash), nacionalidad, edad, antigüedad del cliente (DaysSinceCreation).
-
-\textbf{Comportamiento de reserva.}
-
-Canal de distribución: Directo \emph{(Direct)}, Agencia de Viaje \emph{(Travel Agent)}, Corporativo \emph{(Corporate)}, Electronico \emph{(Electronic)}, Offline.
-
-Segmento de mercado: Ocio \emph{(Leisure)}, Corporativo \emph{(Corporate)}, Aerolineas \emph{(Airlines)}, Estancia de cortesía \emph{(Complementary)}.
-
-Tiempo de anticipación de la reserva (Lead time): días entre reserva y llegada.
-
-Número de cancelaciones y ausencias de los clientes (\emph{no-show)} históricos.
-
-\textbf{Composición de estancia.} Número de personas, número de noches, ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias (SRQuietRoom. SRKingSizeBed. SRCrib. etc.).
 
 \section{Limpieza y validación de datos}
 
