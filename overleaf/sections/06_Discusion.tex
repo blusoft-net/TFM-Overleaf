@@ -10,7 +10,7 @@ Los resultados presentados en el Capítulo 5 identificaron cinco segmentos con p
 
 Este cluster representa más de la mitad del dataset y muestra un perfil coherente: parejas que reservan exclusivamente a través de agencias de viaje (99.7\%) y presentan el score más alto en Gastronomy (0.531). Este hallazgo \textbf{se alinea perfectamente} con la literatura de segmentación turística urbana.
 
-\textbf{Lectura en clave de literatura:} la asociación parejas $\rightarrow$ gastronomía premium es coherente con el encuadre tipológico general de la segmentación turística urbana \cite{cohen2014,dolnicar2002}, que identifica a las parejas como un segmento con disposición elevada al gasto en restauración y experiencias culinarias. No se realiza, sin embargo, una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}.
+\textbf{Lectura en clave de literatura:} la asociación parejas $\rightarrow$ gastronomía encaja con el encuadre tipológico general de la literatura turística \cite{cohen2014,dolnicar2002}, si bien estas fuentes no establecen ese vínculo concreto como hallazgo empírico. No se realiza, sin embargo, una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}.
 
 \textbf{Interpretación profunda:} El hecho de que este segmento use casi exclusivamente agencias (99.7\% vs 0.0\% direct) no es trivial. Sugiere que las parejas que buscan experiencias románticas valoran la intermediación profesional y la ``curación'' de la experiencia. El canal de distribución, en este caso, \textbf{no es solo un medio de compra sino un proxy de expectativas de servicio}.
 
@@ -65,15 +65,15 @@ Este cluster se define casi exclusivamente por comportamiento de compra (99.8\% 
 
 \textbf{Dos interpretaciones posibles:}
 
-\textbf{Interpretación 1 (optimista)}: Direct bookers son un grupo \textbf{intencionalmente heterogéneo}. Son clientes que eligieron no usar intermediarios, independientemente de su perfil. El canal es su característica común, no sus preferencias. Esto sería consistente con literatura de e-commerce que muestra que ``direct purchasers'' cruzan todos los segmentos demográficos (Dolnicar \cite{dolnicar2008}).
+\textbf{Interpretación 1 (optimista)}: Direct bookers son un grupo \textbf{intencionalmente heterogéneo}. Son clientes que eligieron no usar intermediarios, independientemente de su perfil. El canal es su característica común, no sus preferencias. Esto encaja con la idea de que una base de segmentación conductual (aquí, el canal) puede agrupar a clientes heterogéneos en perfil, unidos por el mecanismo de compra y no por sus preferencias.
 
 \textbf{Interpretación 2 (crítica)}: C0 es un \textbf{artefacto algorítmico}. K-means forzó la separación porque el canal (feature fuertemente binario: 0 o 1) tiene alto peso en PCA/normalización. Si hubiéramos excluido ``channel'' del feature set, ¿C0 desaparecería y sus miembros se reasignarían a C1, C2, C4?
 
 \textbf{Sobre el re-clustering sin el canal}: Un re-clustering excluyendo el canal indicaría si C0 es separable sin esa variable, pero deliberadamente no lo empleamos para decidir la segmentación. Hacerlo confundiría dos preguntas distintas: si C0 es interpretable dentro del modelo comprometido (la que aquí discutimos) y cuál sería el conjunto óptimo de features (un estudio aparte). Reajustar las features a posteriori para perseguir una métrica interna es el tipo de \emph{double-dipping} que evitamos en todo el trabajo (cf. la justificación de robustez, no optimización, de los pesos en \S{}3.3.7), máxime cuando, sin verdad de terreno, un índice más alto no equivale a una segmentación más válida; el modelo se seleccionó a priori por criterio multiobjetivo, interpretabilidad gerencial incluida. Es más, que C0 resulte un segmento directamente accionable (por su margen y su valor relacional para CRM) corrobora la decisión de conservar el canal y esta segmentación: la utilidad gerencial era uno de los objetivos declarados, y excluir el canal para mejorar un índice descartaría un segmento con valor de negocio demostrable. La robustez de C0 a la exclusión del canal queda como línea de validación futura.
 
-\textbf{Comparación con literatura}: Dolnicar \& Grün \cite{dolnicarGrun2008} advierten que el canal de distribución \textbf{no debería usarse} como feature de segmentación sino como variable de outcome, precisamente porque puede crear ``pseudo-clusters'' basados en mecanismo de compra en lugar de preferencias subyacentes.
+\textbf{Comparación con literatura}: existe una objeción metodológica general a segmentar sobre una variable como el canal de distribución, que describe el mecanismo de compra más que las preferencias subyacentes y puede generar ``pseudo-clusters'' definidos por ese mecanismo en lugar de por el comportamiento de consumo.
 
-\textbf{Implicación práctica}: Para revenue management, C0 sigue siendo útil (podemos ofrecer incentivos específicos a direct bookers). Para inferencia de actividades, es problemático. Conviene precisar que la inclusión del canal en el conjunto de features fue una decisión consciente y no un descuido: asumimos el riesgo de pseudo-cluster que señalan Dolnicar \& Grün a cambio de aislar una población que, sea o no homogénea en preferencias, resulta directamente accionable para el negocio.
+\textbf{Implicación práctica}: Para revenue management, C0 sigue siendo útil (podemos ofrecer incentivos específicos a direct bookers). Para inferencia de actividades, es problemático. Conviene precisar que la inclusión del canal en el conjunto de features fue una decisión consciente y no un descuido: asumimos ese riesgo de pseudo-cluster a cambio de aislar una población que, sea o no homogénea en preferencias, resulta directamente accionable para el negocio.
 
 \textbf{Oportunidad y trabajo futuro}: El mismo rasgo que hace a C0 metodológicamente discutible es el que lo vuelve estratégicamente valioso, por tres motivos. Primero, margen: una reserva directa evita la comisión del intermediario (habitualmente entre el 15\% y el 25\% en agencias y plataformas en línea), de modo que C0 es por construcción el segmento de mayor margen por reserva. Segundo, relación en propiedad: el canal directo implica que el hotel conserva el dato de contacto y la relación con el cliente, lo que habilita acciones de CRM, fidelización y venta cruzada inviables con los segmentos que reservan entre el 95\% y el 99\% vía agencia. Tercero, ortogonalidad: precisamente porque C0 carece de demografía distintiva, el eje del canal es ortogonal a la segmentación por composición de grupo y atraviesa a parejas, solos y grupos, por lo que no es un cluster redundante sino una lente de segmentación complementaria. Ahora bien, debemos ser honestos sobre el alcance de esta lectura: con las features transaccionales disponibles, C0 es intermedio en todo, de manera que su distintividad es hoy relacional y de canal, no de comportamiento de consumo diferenciado. Que esa distintividad se traduzca en comportamientos diferenciados (mayor lealtad y repetición, mayor valor de vida del cliente, distinta sensibilidad al precio o mayor respuesta a campañas directas) es una hipótesis comprobable, no un resultado de este trabajo, y constituye una línea de investigación futura que requeriría datos longitudinales y de CRM ausentes en el dataset actual.
 
@@ -111,7 +111,7 @@ Los clientes hoteleros no son categorías discretas como ``especies biológicas'
   Un backpacker puede gastar como premium traveler en una ocasión especial
 \end{itemize}
 
-Dolnicar \& Grün \cite{dolnicarGrun2008}, en su crítico paper ``Challenging `Factor-Cluster Segmentation'\,'', argumentan que Silhouette \textless0.3 es \textbf{esperado y aceptable} en segmentación turística porque ``los límites entre segmentos son inherentemente borrosos en comportamiento humano''.
+En la segmentación de base conductual los límites entre segmentos son intrínsecamente difusos, pues un mismo cliente puede comportarse como varios perfiles según la ocasión; por ello cabe esperar valores de Silhouette moderados, y un Silhouette por debajo de 0,3 no implica, por sí solo, una partición inválida.
 
 \paragraph{Razón 2: Limitaciones de las Features Proxy.}
 
@@ -244,9 +244,9 @@ Nuestros cinco segmentos se comparan favorablemente con estudios previos en cuan
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Nuestro Estudio}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Aparicio et al. \cite{aparicio2022} - Burgos}
+\textbf{Aparicio et al. \cite{aparicio2022}: categoría de acompañante}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Arquetipos clásicos (Dolnicar \cite{dolnicar2002})}
+\textbf{Arquetipos clásicos de la literatura}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Alineación}
 \end{minipage} \\
@@ -296,7 +296,7 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 \textbf{Datos} & Transaccionales (PMS) & Encuestas directas \\
 \textbf{n} & 63.551 & 5.294 \\
 \textbf{Features} & Inferidas (proxy) & Declaradas \\
-\textbf{Algoritmo} & K-means & SVM + árboles de decisión + k-NN, con balanceo (SMOTE, ROS, RUS) \\
+\textbf{Algoritmo} & K-means & SVM + árboles de decisión + k-NN, con técnicas de balanceo (ROS, RUS) \\
 \textbf{Objetivo} & Segmentación no supervisada & Clasificación supervisada de intención de recomendación \\
 \textbf{Métrica principal} & Silhouette, Davies-Bouldin, ARI (estabilidad) & AUC (área bajo ROC) \\
 \bottomrule
@@ -377,7 +377,7 @@ Todo el código está en notebooks documentados (01-04). Cualquiera con el datas
 
 \textbf{Implicación}: La brecha entre investigación académica (que usa encuestas) e implementación industrial (que usa PMS data) puede reducirse. No necesitamos esperar a tener ``datos perfectos'' para hacer segmentación útil.
 
-\textbf{Pero con matiz}: Los segmentos reflejan la \textbf{estructura del viaje} (composición del grupo: parejas, solos, familias, grupos; y canal de reserva) y no la \textbf{motivación} (aventureros, culturales, gastronómicos). Esto valida la advertencia de Dolnicar \cite{dolnicar2002}: ``datos transaccionales capturan quién viaja, no por qué viaja''.
+\textbf{Pero con matiz}: Los segmentos reflejan la \textbf{estructura del viaje} (composición del grupo: parejas, solos, familias, grupos; y canal de reserva) y no la \textbf{motivación} (aventureros, culturales, gastronómicos). Esto es coherente con una limitación conocida del enfoque conductual: los datos transaccionales capturan quién viaja y cómo reserva, más que por qué viaja \cite{dolnicar2002}.
 
 \subsubsection{Para el Debate Proxy Features}\label{para-el-debate-proxy-features}
 
