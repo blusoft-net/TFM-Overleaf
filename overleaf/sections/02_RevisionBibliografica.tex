@@ -146,10 +146,6 @@ Rápido computacionalmente. O(n·k·i) donde i es número de iteraciones. Los ce
 
 Asume agrupamientos convexos e isotrópicos (puede llevar a sesgo geométrico). Sensible a la inicialización. Distintas semillas dan distintos resultados. Requiere especificar k a priori.
 
-En segmentación turística, K-means es el estándar industrial. Permite un punto de referencia interpretable y comunicable a grupos de interés \emph{(stakeholders)} no técnicos.
-
-
-
 \subsection{Gaussian Mixture Models (GMM)}
 
 GMM modela los datos como una mezcla de k distribuciones gaussianas multivariantes. Cada punto tiene una probabilidad de pertenecer a cada cluster\cite{reynolds2009}.
@@ -160,7 +156,7 @@ Asignaciones blandas. Esto es útil si un cliente está entre dos segmentos (70\
 
 \textbf{Desventajas:}\nopagebreak
 
-Menor eficacia a comparación de K-means. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
+Menor eficacia en comparación con K-means. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
 
 Se evalúa GMM para detectar clientes ``híbridos''. Si GMM con k=5 produce agrupamientos (\emph{clusters}) casi idénticos a K-means, sabemos que los segmentos son nítidos. Si divergen, hay solapamiento.
 
@@ -176,61 +172,9 @@ Descubre agrupamientos de forma arbitraria (no solo esféricos). Robusto a valor
 
 Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir muchos puntos de ``ruido'' si la densidad es difusa. Además, tiene un menor estándar en la industria hotelera.
 
-Se utiliza HDBSCAN como validación cruzada. Sí sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Sí sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
+Se utiliza HDBSCAN como validación cruzada. Si sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Si sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
 
-\begin{table}[H]
-\centering
-\caption[Comparación de algoritmos de clustering]{Comparación de algoritmos de clustering para segmentación turística.}
-\label{tab:comparacion_algoritmos}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\sloppy
-\emergencystretch=8em
-% Anchos de columna variables (suman 1.00): se da mas espacio a Ventajas,
-% Desventajas y Cuando usar (textos largos) y menos a Algoritmo, Tipo,
-% Complejidad e Interpretabilidad (textos cortos).
-\begin{tabular}{@{}
->{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.09}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.09}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.11}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.17}}@{}}
-\toprule
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Algoritmo}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Tipo}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Comple-}\\\textbf{jidad}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Forma Clusters}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Interpre-}\\\textbf{tabilidad}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Ventajas}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Desven-}\\\textbf{tajas}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Cuándo usar}
-\end{minipage} \\
-\midrule
-K-means & Partitivo & O(n·k·i) & Esféricos, convexos & Excelente & Rápido, escalable, centroides claros, estándar industria & Requiere k a priori, sensible inicialización, asume geometría específica & Segmentación de puntos de referencia, comunicación a grupos de interés \emph{(stakeholders)}, datos hoteleros \\
-Gaussian Mixture Models (GMM) & Probabilístico & O(n·k·i$^2$) & Elípticos, variables & Buena & Asignaciones blandas (probabilidades), agrupamientos \emph{(clusters)} elípticos, intervalos confianza & Menos eficacia que K-means, riesgo de sobreajuste, parámetros menos intuitivos & Detectar clientes ``híbridos'', validación cruzada K-means \\
-HDBSCAN & Basado en densidad & O(n log n) & Arbitrarios, irregulares & Buena & Auto-detecta k, maneja densidades variables, identifica valores fuera de rango como ruido & Sensible hiperparámetros (min\_clus\-ter\_size), puede fragmentar, menos estándar & Exploratorio, validación estructura, detección anomalías \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Notas sobre la Tabla~\ref{tab:comparacion_algoritmos}:}
-
-\textbf{Columna de ``Complejidad'':} n = número de observaciones, k = número clusters, i = iteraciones hasta convergencia. HDBSCAN usa O(n log n) pero con constante multiplicativa más alta que K-means.
-
-\textbf{Columna de ``Interpretabilidad'':} Medida subjetiva de facilidad para explicar a no técnicos. K-means gana porque el centroide es ``cliente promedio''.
-
-\textbf{Columna de ``Cuándo usar'':} En este trabajo usamos K-means como algoritmo principal por su balance entre velocidad, interpretabilidad y robustez en contexto hotelero.
+La elección entre los tres se formaliza en la siguiente matriz de decisión, que pondera cada criterio según la importancia que le asignamos en este contexto hotelero.
 
 \begin{table}[H]
 \centering
