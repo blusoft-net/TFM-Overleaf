@@ -190,33 +190,15 @@ El conjunto se arma por selección positiva: solo las columnas asignadas a algun
 
 \subsection{Bloque RFM adaptado a hotelería (3 features)}
 
-Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con la misma utilidad \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)}, definida en el notebook 02. Esta elección produce \emph{scores} en {[}0, 1{]}, preserva la lectura como ``porcentaje respecto al máximo observado'' y mantiene la fórmula de combinación lineal del sistema proxy (\S{}3.3.7) en una escala homogénea. Se valoraron transformaciones logarítmicas para variables muy sesgadas (frecuencia, \emph{length-of-stay}), pero el \emph{winsorizing} al P99 aplicado en \S{}3.2 ya mitiga el efecto de cola larga: la mejora marginal no compensaba la pérdida de interpretabilidad.
+Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)} (notebook 02), que produce \emph{scores} en {[}0, 1{]} legibles como ``porcentaje respecto al máximo observado''. Se valoraron transformaciones logarítmicas para las variables más sesgadas, pero el \emph{winsorizing} al P99 (\S{}3.2) ya mitiga la cola larga y la mejora no compensaba la pérdida de interpretabilidad.
 
-\textbf{Recencia (R).} Variable original DaysSinceLastStay. El dataset codifica con -1 a los clientes sin estancia registrada (solo cancelaciones o \emph{no-shows}, no clientes nuevos); la limpieza (\S{}3.2) los elimina por completo, de modo que en el conjunto de análisis no queda ningún valor -1. La reasignación al centinela 9999 se conserva en el código como salvaguarda, pero no llega a actuar sobre estos datos:
+\textbf{Recencia (R).} \texttt{recency\_score = normalize\_minmax(DaysSinceLastStay)}, con 0 = visita reciente y 1 = visita lejana. Tras la limpieza no queda ningún cliente sin estancia, así que el centinela previsto para esos casos ($-1 \rightarrow 9999$) no llega a actuar; por la misma razón, una variable binaria de cliente nuevo (\texttt{is\_new\_customer}) que se probó resulta constante y se descartó. Mediana 528 días; los clientes recientes (\emph{score} \textless{} 0,3) rondan el 32\,\%.
 
-recency\_score = normalize\_minmax(recency\_days)
+\textbf{Frecuencia (F).} \texttt{frequency\_score = normalize\_minmax(BookingsCheckedIn)}. El 97,8\,\% de los clientes tiene una sola estancia, reflejo de la alta rotación del turismo urbano (ninguna referencia revisada reporta esta cifra concreta sobre datos equivalentes).
 
-donde recency\_days = DaysSinceLastStay con -1 reemplazado por 9999 (reemplazo sin efecto en este conjunto, al no quedar valores -1). Rango resultante: {[}0, 1{]}, donde 0 = visitó recientemente y 1 = visitó hace más tiempo.
+\textbf{Valor monetario (M).} \texttt{monetary\_score = normalize\_minmax(LodgingRevenue)} (ya \emph{winsorized} al P99, \S{}3.2). El \texttt{adr\_score = normalize\_minmax(adr)} se reserva como entrada del \emph{score} GASTRO (\S{}3.3.7) y no se incluye aquí, para evitar redundancia con monetary\_score. ADR: mediana 108\,€, media 127\,€, P95 291\,€; los \emph{premium} (ADR \textgreater{} 150\,€) rondan el 20\,\%.
 
-Distribución observada: mediana = 528 días; media = 527 días. Clientes recientes (recency\_score \textless{} 0.3) representan aproximadamente el 32 \% de la base.
-
-\textbf{Indicador de cliente nuevo (descartado).} En una versión inicial se añadió una variable binaria is\_new\_customer = 1 si DaysSinceLastStay == -1. Dado que esos registros (clientes sin estancia) se eliminan por completo en la limpieza, la variable resulta constante (siempre 0) y no aporta información a la segmentación, por lo que se excluye del conjunto de \emph{features}.
-
-\textbf{Frecuencia (F).} Variable original BookingsCheckedIn:
-
-frequency\_score = normalize\_minmax(BookingsCheckedIn)
-
-Hallazgo crítico: 97.8 \% de los clientes tienen una sola estancia, reflejando baja lealtad a un hotel específico en el mercado urbano. Este patrón es coherente con el supuesto general de alta rotación característico del turismo urbano, aunque ninguna de las referencias revisadas reporta esta cifra concreta sobre datos equivalentes.
-
-\textbf{Valor monetario (M).} Variable original LodgingRevenue (ya \emph{winsorized} al P99 en \S{}3.2):
-
-monetary\_score = normalize\_minmax(LodgingRevenue)
-
-Adicionalmente, se calcula \texttt{adr\_score\ =\ normalize\_minmax(adr)}, que se reserva como entrada al \emph{score} GASTRO del sistema proxy (\S{}3.3.7) y no entra en el bloque RFM para evitar redundancia con monetary\_score.
-
-Distribución de ADR: mediana = 108 €, media = 127 €, P95 = 291 €. Clientes \emph{premium} (ADR \textgreater{} 150 €) representan aproximadamente el 20 \%.
-
-\textbf{Antigüedad del cliente (variable auxiliar, no incluida en el bloque RFM).} Se calcula \texttt{customer\_lifetime\_score\ =\ normalize\_minmax(DaysSinceFirstStay\ con\ -1\ reemplazado\ por\ 0)}. Esta variable resume cuándo se vio al cliente por primera vez. Se utiliza para inspección manual de perfiles, pero no entra en el conjunto de \emph{features} del \emph{clustering}: el bloque RFM se compone de las tres variables anteriores (recency\_score, frequency\_score, monetary\_score), tal como queda registrado en \texttt{data/processed/features\_metadata.json}.
+\textbf{Antigüedad (auxiliar).} \texttt{customer\_lifetime\_score = normalize\_minmax(DaysSinceFirstStay)} se usa solo para perfilar; el bloque RFM lo forman las tres anteriores (recency, frequency, monetary\_score), como registra \texttt{features\_metadata.json}.
 
 \subsection{Bloque temporal y composición (3 features)}
 
