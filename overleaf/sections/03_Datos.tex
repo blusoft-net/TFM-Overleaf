@@ -6,9 +6,9 @@ Este trabajo utiliza \emph{A hotel's customers dataset}, un conjunto agregado a 
 
 El conjunto reúne 31 variables (un cliente por fila), organizadas en tres grupos.
 
-\textbf{Demografía y perfil.} IDs anónimos (NameHash, DocIDHash), nacionalidad y edad.
+\textbf{Demografía y perfil (5).} Identificadores del cliente (ID, NameHash, DocIDHash), nacionalidad y edad.
 
-\textbf{Comportamiento de reserva (previo a la estancia).}
+\textbf{Comportamiento e historial de reserva (9).}
 
 Canal de distribución: Directo \emph{(Direct)}, Agencia de Viaje \emph{(Travel Agent)}, Corporativo \emph{(Corporate)}, Electronico \emph{(Electronic)}, Offline.
 
@@ -18,9 +18,15 @@ Tiempo de anticipación de la reserva (Lead time): días entre reserva y llegada
 
 Número de cancelaciones y ausencias de los clientes (\emph{no-show)} históricos.
 
+Número de estancias completadas (BookingsCheckedIn): frecuencia del cliente.
+
+Días desde la última estancia (DaysSinceLastStay): recencia.
+
+Días desde la primera estancia (DaysSinceFirstStay).
+
 Antigüedad del cliente (DaysSinceCreation): días desde el alta del registro, indicador de la duración de la relación con el hotel.
 
-\textbf{Composición de estancia.} Número de personas, número de noches, ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias (SRQuietRoom. SRKingSizeBed. SRCrib. etc.).
+\textbf{Composición de estancia (17).} Número de personas, número de noches, ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias (SRQuietRoom, SRKingSizeBed, SRCrib, etc.).
 
 \textbf{Ventajas clave del conjunto de datos}
 
