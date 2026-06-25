@@ -1,4 +1,4 @@
-\chapter{Revisión bibliográfica y fundamentos metodológicos}\label{cap:revision}
+\chapter{Fundamentos metodológicos y revisión bibliográfica}\label{cap:revision}
 
 % Patrones de silabacion para palabras (sin acentos) que aparecen en
 % celdas estrechas de la Tabla 2.1. pdfTeX no acepta caracteres
@@ -41,6 +41,8 @@
   Room-Nights
   Boo-kings-Can-ce-led
   Per-sons-Nights}
+
+Este trabajo propone inferir las preferencias de actividad de cada cliente mediante un sistema de \emph{scores} proxy construido únicamente a partir de variables observables de la reserva, sin recurrir a encuestas. Estos \emph{scores} constituyen una etapa de ingeniería de características que precede al agrupamiento: junto con las métricas RFM, la composición de la estancia y el canal de reserva, alimentan el \emph{clustering} del que emerge la segmentación final. Este capítulo establece los fundamentos en que se apoya ese enfoque (tipos de segmentación, métricas conductuales, algoritmos de agrupamiento y criterios de validación); la construcción detallada del sistema proxy se desarrolla en \S{}\ref{sec:proxy-actividad}.
 
 \section{Segmentación en turismo. De la teoría a la práctica con datos transaccionales}
 
@@ -245,51 +247,6 @@ Estas métricas tienden a favorecer agrupamientos pequeños; por ello no bastan 
 \subsection{Verificación cualitativa de consistencia de los segmentos}
 
 Los números no bastan: los segmentos deben ser interpretables y útiles para la gestión. Se comprueban tres aspectos: que cada agrupamiento admita un nombre con sentido, y no una etiqueta vacía como ``Cluster 3''; que las características que definen cada segmento sean coherentes con ese nombre; y que los segmentos se alineen con tipologías conocidas de la literatura turística. Estas comprobaciones se desarrollan sobre la segmentación final en los Capítulos 5 y 6.
-
-\section{Estado del arte y enfoque propuesto}
-
-\subsection{Literatura cercana al enfoque}
-
-\textbf{Aparicio et al. \cite{aparicio2022}.} Los autores realizan una encuesta a 5.294 turistas en Burgos, en la que se indaga de forma directa acerca de las actividades efectivamente llevadas a cabo (visita a museos, consumo gastronómico, compras, vida nocturna). Posteriormente, estos resultados se vinculan con información detallada sobre la duración de la estancia. El principal hallazgo es la existencia de una elevada correlación entre el perfil caracterizado por “estancias prolongadas + temporada media + viajes en pareja” y la combinación de actividades “cultura + gastronomía”. Asimismo, se observa que un bajo tiempo de anticipación en la reserva, las estancias en fines de semana y la pertenencia a grupos de menor edad se asocian de forma significativa con la preferencia por actividades de vida nocturna\cite{aparicio2022}.
-
-\textbf{Cohen et al. \cite{cohen2014}.} Revisión comprehensiva de comportamiento consumidor en turismo. Establece la distinción entre factores demográficos, psicográficos y comportamentales\cite{cohen2014}.
-
-\textbf{Plog \cite{plog1974}.} Propone el modelo alocéntrico-psicocéntrico, clasificando turistas por orientación psicológica. Aunque influyente, la evidencia empírica es mixta y la aplicación práctica sin datos psicográficos es limitada\cite{plog1974}.
-
-\subsection{La propuesta de este trabajo. Mapeo proxy basado en heurísticas interpretables}
-
-Se diseñó un sistema de puntuación donde cada cliente recibe una puntuación {[}0,1{]} en cuatro macro-categorías:
-
-\textbf{Cultura \& Relajación.} Museos, monumentos, spa, paseos urbanos.
-
-\textbf{Vida nocturna \& Social.} Bares, clubs, eventos, conciertos.
-
-\textbf{Gastronomía.} Restaurantes, tours de vino, mercados.
-
-\textbf{Actividades al aire libre \& Aventura.} Playa, senderismo, deportes, actividades familiares.
-
-Para cada categoría, se define un vector de pesos sobre las características. A modo de ejemplo, la categoría Cultura \& Relajación queda definida por el siguiente vector (Extracto~\ref{lst:proxy_cr_pesos}):
-
-\begin{lstlisting}[language=Python,caption={Vector de pesos del \emph{score} \emph{proxy} Cultura \& Relajación (CR).},label={lst:proxy_cr_pesos}]
-score_CR = normalize(
-    +1.0 * SRQuietRoom
-    +0.6 * SRHighFloor
-    +0.5 * lead_time_score
-    +0.4 * los_medium
-    +0.4 * is_couple
-    +0.3 * low_cancellation
-)
-\end{lstlisting}
-
-Se repite el mapeo para las otras tres categorías con pesos distintos. Se agregan por agrupamiento para obtener un ``perfil de actividad promedio'' del segmento.
-
-\textbf{Validación del mapeo:}
-
-\textbf{Consistencia interna.} ¿Los segmentos con alta puntuación en ``Cultura'' también tienen alta prevalencia de características culturales?
-
-\textbf{Comparación con puntos de referencia.} ¿Se parecen los perfiles a los de Aparicio et al.~los cuales se habian realizado con encuestas?
-
-\textbf{Análisis de sensibilidad.} Si se perturban los pesos en $\pm$0,2, ¿las clasificaciones permanecen estables?
 
 \section{Consideraciones éticas en la segmentación automatizada}
 
