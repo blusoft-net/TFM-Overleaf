@@ -109,9 +109,7 @@ Esta ausencia de colinealidad extrema implica que el PCA repartirá la varianza 
 
 \subsection{Varianza explicada acumulada}\label{varianza-explicada-acumulada}
 
-Se ejecuta PCA sobre los 47 valores normalizados los cuales retienen componentes progresivamente.
-
-\textbf{Varianza explicada por n componentes:}
+Se aplica PCA sobre las 47 \emph{features} escaladas; la varianza acumulada que retiene cada número de componentes se recoge en la Tabla~\ref{tab:pca_varianza}.
 
 \begin{table}[H]
 \centering
@@ -132,7 +130,7 @@ Se ejecuta PCA sobre los 47 valores normalizados los cuales retienen componentes
 \end{tabular}
 \end{table}
 
-\textbf{Decisión: n\_components = 30 (en otras palabras, mantener 30 componentes)}
+\textbf{Decisión: n\_components = 30.}
 
 Justificación: 30 componentes retienen el 91,1\,\% de la varianza total. La cifra es además \textbf{conservadora} frente a los criterios estadísticos habituales de selección, que recomiendan menos componentes: el criterio de Kaiser (conservar las componentes con autovalor mayor que 1) selecciona 22, y el criterio \emph{broken-stick} (conservar una componente solo si su varianza supera la esperada al repartir la total al azar) selecciona 20. Mantener 30 garantiza, por tanto, que no se descarta señal que esos criterios sí conservarían, a cambio de una reducción dimensional moderada (de 47 a 30 dimensiones).
 
