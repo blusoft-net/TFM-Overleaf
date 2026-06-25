@@ -10,9 +10,9 @@ Este capítulo documenta el proceso de selección del algoritmo de \emph{cluster
 
 Se evalúan valores de k en el rango {[}3, 8{]} usando cuatro métricas complementarias. Cada métrica captura un aspecto distinto de calidad de \emph{clustering}.
 
-\textbf{Silhouette Score (Rousseeuw \cite{rousseeuw1987}).} Compacidad interna vs.~separación externa. Rango {[}-1, +1{]}, valores \textgreater{} 0.5 indican buena estructura.
+\textbf{Silhouette Score (Rousseeuw \cite{rousseeuw1987}).} Compacidad interna vs.~separación externa. Rango {[}-1, +1{]}, valores \textgreater{} 0,5 indican buena estructura.
 
-\textbf{Davies-Bouldin Index} \cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Rango {[}0, $\infty$), valores bajos mejores. DBI \textless{} 1.5 sugiere separación clara.
+\textbf{Davies-Bouldin Index} \cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Rango {[}0, $\infty$), valores bajos mejores. DBI \textless{} 1,5 sugiere separación clara.
 
 \textbf{Calinski-Harabasz Index} \cite{calinski1974}. Varianza \emph{between-cluster} / \emph{within-cluster}. Rango {[}0, $\infty$), valores altos son preferibles.
 
@@ -24,7 +24,7 @@ Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_sta
 
 \begin{table}[H]
 \centering
-\caption[Métricas de clustering por valor de $k$]{Métricas de \emph{clustering} para $k \in [3, 8]$. Valores en negrita indican el resultado óptimo. $\uparrow$ = mayor es mejor, $\downarrow$ = menor es mejor.}
+\caption[Métricas de clustering por valor de $k$]{Métricas de \emph{clustering} para $k \in [3, 8]$. La fila en negrita es la configuración seleccionada ($k=5$); no marca el óptimo de cada métrica por separado. $\uparrow$ = mayor es mejor, $\downarrow$ = menor es mejor.}
 \label{tab:kmeans_metricas}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -73,13 +73,13 @@ La Figura~\ref{fig:kmeans_selection} representa gráficamente las cuatro métric
 
 La selección de k=5 se basa en consenso multiobjetivo.
 
-\textbf{Silhouette.} k=5 (0.181) está cercano al máximo (k=4: 0.184). La diferencia de 0.003 es marginalmente superior, pero k=5 es mejor en otras métricas.
+\textbf{Silhouette.} k=5 (0,181) queda apenas por debajo del máximo (k=4: 0,184). La diferencia (0,003) es marginal, y k=5 compensa con holgura en las demás métricas.
 
-\textbf{Davies-Bouldin (métrica principal).} k=5 alcanza el mejor Davies-Bouldin de la región interpretable (1.82). Esto es el indicador más fuerte de separación clara entre \emph{clusters}. k=4 (2.14) muestra solapamiento mayor. k=6+ son post-óptimo (descartados por silueta baja y fragmentación, pese a un DB numéricamente algo menor).
+\textbf{Davies-Bouldin (métrica principal).} k=5 alcanza el mejor Davies-Bouldin de la región interpretable (1,82). Esto es el indicador más fuerte de separación clara entre \emph{clusters}. k=4 (2,14) muestra solapamiento mayor. k=6+ son post-óptimo (descartados por silueta baja y fragmentación, pese a un DB numéricamente algo menor).
 
-\textbf{Calinski-Harabasz.} k=5 tiene valor elevadamente alto (4862,4), indicando que la varianza explicada es significativa. Después de k=5, el índice se estanca (k=6: 4484,0), sugerencia clásica de optimalidad.
+\textbf{Calinski-Harabasz.} El índice decrece de forma suave de k=3 a k=5 (de 5009 a 4862) y cae con más fuerza a partir de k=6 (4484). Por construcción tiende a favorecer particiones con pocos grupos, de modo que no singulariza k=5; lo relevante es que en k=5 se mantiene muy próximo a los valores de k=3 y k=4: la mayor granularidad de k=5 no se paga con una pérdida apreciable de este índice.
 
-\textbf{Método del Codo.} El gráfico de inercia muestra caída abrupta hasta k=5 (reducción -5.6\% de k=4 a k=5). Después de k=5, la pendiente se ralentiza (k=5 a k=6: -3.5\%). Esto es el ``codo'' clásico.
+\textbf{Método del Codo.} El gráfico de inercia muestra caída abrupta hasta k=5 (reducción -5,6\% de k=4 a k=5). Después de k=5, la pendiente se ralentiza (k=5 a k=6: -3,5\%). Esto es el ``codo'' clásico.
 
 \textbf{Interpretabilidad.} k=5 produce segmentos conceptualmente distintos (5 arquetipos de viajeros) que son comunicables a grupos de interés no técnicos. k=4 fuerza fusión de perfiles que preferimos mantener separados. k=6+ produce fragmentación excesiva.
 
@@ -96,7 +96,7 @@ from sklearn.cluster import KMeans
 kmeans_final = KMeans(
     n_clusters=5,
     init='k-means++',           # Inicializacion inteligente
-    n_init=20,                  # 20 ejecuciones con semillas distintas
+    n_init=20,                  # 20 inicializaciones de centroides (misma semilla)
     max_iter=500,               # Maximo iteraciones
     tol=1e-4,                   # Tolerancia convergencia
     random_state=42,            # Reproducibilidad
@@ -112,11 +112,11 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{init=`k-means++':} Inicialización inteligente que distribuye centroides iniciales maximizando distancia. Mejora la convergencia significativamente vs.~inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
 
-\textbf{n\_init=20:} Ejecuta K-means 20 veces con semillas diferentes, y se selecciona la mejor. Mitigamos la dependencia de la inicialización aleatoria. Produce una solución robusta.
+\textbf{n\_init=20:} Repite el ajuste con 20 inicializaciones distintas de los centroides (todas a partir de la misma \texttt{random\_state}) y se queda con la de menor inercia. Mitiga la dependencia de una inicialización concreta y produce una solución robusta.
 
 \textbf{max\_iter=500:} Suficiente para convergencia. En práctica, se converge típicamente en 50-80 iteraciones.
 
-\textbf{tol=1e-4:} Criterio de parada. Si hay cambio en inertia entre iteraciones \textless{} 0.0001, se detiene.
+\textbf{tol=1e-4:} Criterio de parada. Si hay cambio en inertia entre iteraciones \textless{} 0,0001, se detiene.
 
 \textbf{random\_state=42:} Se utiliza una semilla fija para reproducibilidad exacta.
 
@@ -136,7 +136,7 @@ GMM es más flexible (permite \emph{clusters} elípticos, asignaciones flexibles
 \item
   Produce asignaciones probabilísticas, no asignaciones rígidas requeridas en CRM operativo.
 \item
-  Más lento. GMM requiere O(n·k·i$^2$) vs.~K-means O(n·k·i).
+  Más lento: el paso de actualización con covarianza completa escala con el cuadrado de la dimensión ($O(n\,k\,d^2)$ por iteración) frente al coste lineal de K-means ($O(n\,k\,d)$).
 \item
   Parámetros menos intuitivos (matrices de covarianza vs.~centroides simples).
 \end{itemize}
@@ -145,7 +145,7 @@ En la práctica, GMM con $k=5$ produjo Silhouette = 0,146 y Davies-Bouldin = 3,3
 
 \textbf{vs.~HDBSCAN.}
 
-HDBSCAN no requiere fijar $k$ a priori, lo que en teoría podría revelar una ``verdadera'' estructura del dataset sin imposición externa. En la práctica, sobre el mismo espacio PCA identificó \textbf{46 \emph{clusters}} y marcó \textbf{10.578 clientes (16,6\,\%) como ruido}. Ambos resultados son incompatibles con el objetivo del trabajo:
+HDBSCAN no requiere fijar $k$ a priori, lo que en teoría podría revelar una ``verdadera'' estructura del dataset sin imposición externa. En la práctica, sobre el mismo espacio PCA identificó \textbf{46 \emph{clusters}} y marcó \textbf{10.576 clientes (16,6\,\%) como ruido}. Ambos resultados son incompatibles con el objetivo del trabajo:
 
 \begin{itemize}
 \item
@@ -183,16 +183,16 @@ Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se pert
 \toprule
 \textbf{Métrica} & \textbf{k = 4} & \textbf{k = 5} \\
 \midrule
-ARI mediana & 0.999 & 0.998 \\
-ARI media & 0.999 & 0.972 \\
-Std & 0.001 & 0.067 \\
-Mín & 0.997 & 0.634 \\
-Máx & 1.000 & 1.000 \\
+ARI mediana & 0,999 & 0,998 \\
+ARI media & 0,999 & 0,972 \\
+Std & 0,001 & 0,067 \\
+Mín & 0,997 & 0,634 \\
+Máx & 1,000 & 1,000 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana ARI \textgreater{} 0.99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. K=4 es marginalmente más uniforme (std = 0.001) que k=5 (std = 0.067), porque el segmento minoritario de k=5 (n = 598, 0,9 \%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese cluster (mín ARI = 0.634). Por tanto la elección entre k=4 y k=5 no se decide por estabilidad ---ambos son excelentes--- sino por el Davies-Bouldin más bajo (\S{}5.2.2) y la mayor granularidad interpretativa de k=5.
+\textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana ARI \textgreater{} 0,99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. K=4 es marginalmente más uniforme (std = 0,001) que k=5 (std = 0,067), porque el segmento minoritario de k=5 (n = 598, 0,9 \%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese cluster (mín ARI = 0,634). Por tanto la elección entre k=4 y k=5 no se decide por estabilidad (ambos son excelentes) sino por el Davies-Bouldin más bajo (\S{}\ref{sec:seleccion-k}) y la mayor granularidad interpretativa de k=5.
 
 \subsection{Estabilidad ante la semilla de inicialización}\label{sec:estabilidad-semilla}
 
@@ -221,10 +221,9 @@ from sklearn.cluster import KMeans
 pipeline = Pipeline([
     ('scaler', StandardScaler()),
     ('pca', PCA(n_components=30, random_state=42)),
-    ('kmeans', KMeans(n_clusters=5, random_state=42, n_init=20, max_iter=500))
+    ('kmeans', KMeans(n_clusters=5, random_state=42, n_init=20, max_iter=500)),
+])
 \end{lstlisting}
-
-{]})
 
 \begin{lstlisting}[language=Python,caption={Uso del pipeline: ajuste y asignación de \emph{clusters}.},label={lst:pipeline_fit_predict}]
 # Fit
