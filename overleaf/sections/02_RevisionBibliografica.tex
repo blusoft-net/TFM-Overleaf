@@ -72,7 +72,7 @@ Primero, no se necesitan etiquetas de actividades predefinidas (las cuales no es
 
 \textbf{Desafíos que deben abordarse:}
 
-Hay infinitas soluciones posibles lo cual crea desafios. Por ejemplo, ¿cuántos agrupamientos \emph{(clusters)} tiene sentido usar? Por ello, se requieren criterios de selección multi-objetivo (Capítulo 4). Adicionalemente, los agrupamientos no vienen con etiquetas semánticas: ``Cluster 2'' no significa nada por si mismo. Consecuentemente, es necesario interpretarlos manualmente, ya que la estabilidad constituye otro factor crítico: un algoritmo podría generar agrupamientos distintos si se cambia la semilla aleatoria o el orden de los datos. Por ello, se requiere de una validación rigurosa.
+Hay infinitas soluciones posibles lo cual crea desafios. Por ejemplo, ¿cuántos agrupamientos \emph{(clusters)} tiene sentido usar? Por ello, se requieren criterios de selección multiobjetivo (\S{}\ref{sec:seleccion-k}). Adicionalemente, los agrupamientos no vienen con etiquetas semánticas: ``Cluster 2'' no significa nada por si mismo. Consecuentemente, es necesario interpretarlos manualmente, ya que la estabilidad constituye otro factor crítico: un algoritmo podría generar agrupamientos distintos si se cambia la semilla aleatoria o el orden de los datos. Por ello, se requiere de una validación rigurosa.
 
 La conexión con la práctica aplicada la proporciona Aparicio Castillo et al.~\cite{aparicio2022}, que trabajan con 5.294 encuestas recogidas en la provincia de Burgos y aplican clasificadores supervisados (SVM, árboles de decisión, k-NN) sobre variables de perfil, motivación y comportamiento de viaje. Su aportación clave, más allá de los resultados de clasificación en sí, es la demostración de que variables conductuales binarizadas, como el tipo de alojamiento utilizado, el gasto diario o la motivación declarada, tienen capacidad discriminante real sobre la intención de recomendación. Trasladado a nuestro contexto: si esas variables funcionan en un entorno supervisado con ground truth, variables de comportamiento de reserva análogas deberían contener señal útil también en un entorno no supervisado. Es decir, la señal existe en los datos transaccionales. Lo que añadimos en este trabajo es el paso de inferirla sin etiquetas.
 
@@ -128,7 +128,7 @@ Este es el elemento más innovador del enfoque de este trabajo. La hipótesis in
 
 \textbf{Entrada anticipada (\emph{early check-in}) / salida tardía \emph{(late check-out)}.} Optimizadores de tiempo, agendas apretadas, posiblemente turismo intensivo cultural.
 
-\textbf{Advertencia crítica.} Estos proxies son heurísticos, no causales. Alguien que pide habitación tranquila podría simplemente ser sensible al ruido, y no necesariamente un aficionado de museos. La validación vendrá de la consistencia interna; es decir, ¿los agrupamientos (\emph{clusters}) con alta prevalencia de ``habitación tranquila'' tienen también alta proporción (\emph{ratio}) de reservaciones ``entre semana'' y ``temporada media''? Esta validación se compara también con literatura para verificar sí tiene etiquetas directas.
+\textbf{Advertencia crítica.} Estos proxies son heurísticos, no causales. Alguien que pide habitación tranquila podría simplemente ser sensible al ruido, y no necesariamente un aficionado de museos. Por ello su validez no se da por supuesta, sino que se evalúa a posteriori mediante la consistencia interna de los segmentos resultantes y su contraste con tipologías de la literatura (Capítulos 5 y 6).
 
 \section{Algoritmos de agrupamiento considerados}\label{sec:algoritmos-agrupamiento}
 
@@ -174,7 +174,7 @@ Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir m
 
 Se utiliza HDBSCAN como validación cruzada. Si sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Si sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
 
-La elección entre los tres se formaliza en la siguiente matriz de decisión, que pondera cada criterio según la importancia que le asignamos en este contexto hotelero.
+La elección entre los tres se formaliza en la siguiente matriz de decisión multiobjetivo, que pondera cada criterio según la importancia que le asignamos en este contexto hotelero.
 
 \begin{table}[H]
 \centering
