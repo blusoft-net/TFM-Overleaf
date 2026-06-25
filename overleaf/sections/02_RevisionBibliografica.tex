@@ -80,6 +80,8 @@ En la misma línea de evidencia aplicada, Kongpeng y Hanskunatai \cite{kongpeng2
 
 \section{Introducción de RFM y métricas conductuales adaptadas al contexto}
 
+\subsection{RFM adaptado a nuestro contexto}
+
 RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conductual originalmente diseñado para el comercio minorista directo\cite{hughes1994}. Combinar estas tres dimensiones permite segmentar clientes de forma interpretable: por ejemplo, un cliente con baja R, alta F y alta M es un ``cliente leal de alto valor que no hemos visto recientemente'' (riesgo de pérdida de cliente), mientras que un perfil con alta R, baja F y baja M es un ``nuevo cliente de bajo gasto'' (oportunidad de desarrollo). En hotelería, cada dimensión se adapta con ajustes contextuales\cite{hughes1994}:
 
 \textbf{Recencia (R).} ¿Cuándo fue la última compra? Los clientes recientes son más propensos a volver. En nuestro contexto, días desde la última reserva o la última estancia. Elegimos la última estancia porque refleja comportamiento efectivo, no intenciones canceladas.
@@ -87,8 +89,6 @@ RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conduc
 \textbf{Frecuencia (F).} ¿Cuántas veces ha comprado? Alta frecuencia indica lealtad. Puede medirse por el número de estancias o el número total de noches: no es lo mismo cinco estancias de una noche que una estancia de cinco noches. Elegimos el número de noches porque mide mejor el compromiso temporal.
 
 \textbf{Valor Monetario (M).} ¿Cuánto ha gastado? Alto valor monetario identifica clientes de alta gama. Puede tomarse como ingreso total (sum(ADR $\times$ noches)) o como Tarifa Media Diaria (ADR) promedio. Elegimos TMD promedio ponderado, porque un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo.
-
-\section{Características complementarias. Composición de estancia, estacionalidad y solicitudes especiales}
 
 RFM es insuficiente por sí solo, ya que captura valor transaccional pero no preferencias. Dos clientes con el mismo RFM podrían tener perfiles completamente distintos. Para hacer un ejemplo, un cliente con familia de vacaciones en verano tiene interés en actividades al aire libre; en contraste, un cliente que decide viajar en otoño sólo está más interesado por la cultura.
 
