@@ -267,12 +267,12 @@ Este es el elemento más innovador y frágil del enfoque. Siguiendo la lógica d
 \textbf{Cultura \& Relajación (CR).}
 
 score\_CR = normalize(
-+1.0 $\times$ SRQuietRoom
-+0.6 $\times$ SRHighFloor \# vistas, tranquilidad
-+0.5 $\times$ lead\_time\_score \# alta antelación, planificadores
-+0.4 $\times$ los\_medium \# estancias medias (3-5 noches)
-+0.4 $\times$ is\_couple \# parejas, perfil cultural típico
-+0.3 $\times$ low\_cancellation \# 1 $-$ cancellation\_rate, comprometidos
++1.0 $\times$ SRQuietRoom \# SR · tranquilidad
++0.6 $\times$ SRHighFloor \# SR · vistas
++0.5 $\times$ lead\_time\_score \# Temporal · alta antelación
++0.4 $\times$ los\_medium \# aux (LOS) · estancia media (3-5 noches)
++0.4 $\times$ is\_couple \# Composición · pareja
++0.3 $\times$ low\_cancellation \# aux (1 $-$ cancellation\_rate)
 )
 
 Interpretación: cliente que reserva con antelación una estancia de varias noches en habitación tranquila, en pareja y sin historial de cancelaciones, plausiblemente orientado a turismo cultural pausado.
@@ -280,12 +280,12 @@ Interpretación: cliente que reserva con antelación una estancia de varias noch
 \textbf{Vida nocturna (\emph{Nightlife}) \& Social (NS).}
 
 score\_NS = normalize(
-+1.0 $\times$ los\_short \# estancias cortas (1-2 noches)
-+0.8 $\times$ lead\_lastminute \# reserva a última hora
-+0.7 $\times$ SRTwinBed \# camas separadas, grupos de amigos
-+0.6 $\times$ is\_group \# \textgreater2.5 personas/habitación
-+0.5 $\times$ no\_children \# 1 $-$ has\_children
-+0.4 $\times$ adr\_below\_median \# ADR por debajo de la mediana
++1.0 $\times$ los\_short \# aux (LOS) · estancia corta (1-2 noches)
++0.8 $\times$ lead\_lastminute \# aux (lead time) · última hora
++0.7 $\times$ SRTwinBed \# SR · camas separadas, grupos
++0.6 $\times$ is\_group \# Composición · \textgreater2,5 pers./hab.
++0.5 $\times$ no\_children \# aux (1 $-$ has\_children)
++0.4 $\times$ adr\_below\_median \# aux (ADR \textless{} mediana)
 )
 
 Interpretación: estancia corta a última hora en grupo, sin niños, con ADR por debajo de la mediana sugiere ocio nocturno y espontaneidad.
@@ -293,12 +293,12 @@ Interpretación: estancia corta a última hora en grupo, sin niños, con ADR por
 \textbf{Gastronomía (GASTRO).}
 
 score\_GASTRO = normalize(
-+1.0 $\times$ adr\_score \# ADR alto, capacidad de pago
-+0.8 $\times$ is\_couple \# perfil gastronómico típico
-+0.7 $\times$ SRKingSizeBed \# cama king, parejas románticas
-+0.6 $\times$ los\_medium \# tiempo para explorar restaurantes
-+0.5 $\times$ lead\_time\_score \# planifican reservas
-+0.4 $\times$ frequency\_score \# repeat customers
++1.0 $\times$ adr\_score \# aux (ADR) · capacidad de pago
++0.8 $\times$ is\_couple \# Composición · pareja
++0.7 $\times$ SRKingSizeBed \# SR · parejas románticas
++0.6 $\times$ los\_medium \# aux (LOS) · estancia media
++0.5 $\times$ lead\_time\_score \# Temporal · planifican
++0.4 $\times$ frequency\_score \# RFM · repeat customers
 )
 
 Interpretación: parejas con capacidad de pago, estancia media planificada, posiblemente repeat customers que conocen la oferta gastronómica local.
@@ -306,14 +306,16 @@ Interpretación: parejas con capacidad de pago, estancia media planificada, posi
 \textbf{Actividades al aire libre \& Aventura (OUT).}
 
 score\_OUT = normalize(
-+1.0 $\times$ has\_children \# SRCrib, discriminante casi perfecto
-+0.8 $\times$ los\_long \# estancias largas (6+ noches)
-+0.7 $\times$ is\_group
-+0.6 $\times$ persons\_per\_room\_score \# familias numerosas
-+0.4 $\times$ frequency\_score
++1.0 $\times$ has\_children \# Composición (=SRCrib) · discriminante casi perfecto
++0.8 $\times$ los\_long \# aux (LOS) · estancia larga (6+ noches)
++0.7 $\times$ is\_group \# Composición · grupo
++0.6 $\times$ persons\_per\_room\_score \# Composición · familias numerosas
++0.4 $\times$ frequency\_score \# RFM · repeat customers
 )
 
 Interpretación: familias con niños o grupos en estancias largas, perfil orientado a ocio familiar y al aire libre.
+
+\textbf{Origen de las entradas.} Los cuatro \emph{scores} se nutren de los bloques de solicitudes especiales, temporal, composición y RFM, más variables auxiliares (categorizaciones de LOS y \emph{lead time}, complementos $1-x$ y derivadas de ADR). Ninguno emplea los bloques de canal, segmento o región: la preferencia de actividad se infiere solo de señales de comportamiento y composición, no de la procedencia ni del canal de reserva.
 
 \textbf{Variables auxiliares.} El criterio para no incluirlas en el conjunto de \emph{clustering} es la no redundancia: cada señal subyacente entra una sola vez, en su forma canónica (habitualmente la continua), de modo que las discretizaciones y los complementos del tipo $1-x$ se reservan como entradas intermedias de los \emph{scores} pero no se añaden a las 47 \emph{features}, para evitar la colinealidad y el doble recuento de una misma variable. Algunas se derivan en el propio notebook 02 antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 $-$ cancellation\_rate, no\_children = 1 $-$ has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
 
@@ -328,7 +330,7 @@ La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro scores p
     \label{fig:proxy_scores}
 \end{figure}
 
-\textbf{Análisis de sensibilidad de los pesos.} Para comprobar que la elección de los pesos no condiciona los resultados se realizó un análisis de sensibilidad (\emph{Notebook} 02b). Antes de perturbar ningún peso se verificó que la reimplementación del \emph{pipeline} en ese notebook reproduce exactamente la partición comprometida: las \emph{features} escaladas reconstruidas difieren de las originales en menos de $1{,}5\times10^{-14}$ y el ARI frente a las etiquetas finales, con los pesos nominales, es 1,0. Esta precondición garantiza que las variaciones medidas a continuación reflejan el efecto real de los pesos y no un artefacto de la reconstrucción. Tomando como referencia inmóvil la partición de k=5 ya obtenida, se perturbó cada uno de los 23 pesos en $\pm$0,1 y $\pm$0,2 y se midió el índice de Rand ajustado (ARI) de la nueva segmentación frente a la original. Como referencia de ruido se fijó previamente, con la misma configuración del algoritmo, el suelo de reproducibilidad del propio \emph{K-means}: reinicializarlo sobre las mismas variables ya produce un ARI en torno a 0,95, de modo que cualquier variación por encima de ese valor es indistinguible del ruido de inicialización. La mayoría de los pesos resultaron insensibles: trece de los veintitrés mantienen el ARI en el suelo o por encima al perturbarlos, y entre ellos el peso de has\_children, identificado como la decisión más débil, se mantiene robusto. La influencia real se concentra en un grupo reducido y claramente separado del resto: cinco pesos (el de frequency\_score, que interviene tanto en el score OUT como en el GASTRO, junto con los\_medium, SRQuietRoom y los\_short) hunden el ARI hasta el rango 0,52 a 0,86, mientras que el sexto peso por orden de influencia ya queda en 0,95. Ese hueco de casi 0,09, sin ningún peso intermedio, separa de forma natural el núcleo influyente del resto y hace que la conclusión no dependa del valor exacto del umbral (Figura~\ref{fig:weight_sensitivity}). Bajo perturbación simultánea de todos los pesos (200 configuraciones, método de Montecarlo) el ARI mediano es 0,99, por encima del suelo de ruido: una perturbación conjunta típica apenas altera la segmentación. No se trata, con todo, de una invariancia universal: veinte de las doscientas configuraciones caen por debajo del suelo y la cola inferior llega a 0,35, de modo que combinaciones adversas concretas sí la reorganizan (Figura~\ref{fig:weight_montecarlo}). El análisis no pretende, por tanto, que estos valores sean los únicos correctos, sino mostrar que la segmentación es robusta a la mayoría de ellos e identificar el subconjunto que realmente la sostiene.
+\textbf{Análisis de sensibilidad de los pesos.} Para comprobar que la elección de los pesos no condiciona los resultados se realizó un análisis de sensibilidad (\emph{Notebook} 02b). Antes de perturbar ningún peso se verificó que la reimplementación del \emph{pipeline} en ese notebook reproduce exactamente la partición comprometida: las \emph{features} escaladas reconstruidas difieren de las originales en menos de $1{,}5\times10^{-14}$ y el ARI frente a las etiquetas finales, con los pesos nominales, es 1,0. Esta precondición garantiza que las variaciones medidas a continuación reflejan el efecto real de los pesos y no un artefacto de la reconstrucción. Tomando como referencia inmóvil la partición de k=5 ya obtenida, se perturbó cada uno de los 23 pesos en $\pm$0,1 y $\pm$0,2 y se midió el índice de Rand ajustado (ARI) de la nueva segmentación frente a la original. Como referencia de ruido se fijó previamente, con la misma configuración del algoritmo, el suelo de reproducibilidad del propio \emph{K-means}: reinicializarlo sobre las mismas variables ya produce un ARI en torno a 0,95, de modo que cualquier variación por encima de ese valor es indistinguible del ruido de inicialización. La mayoría de los pesos resultaron insensibles: trece de los veintitrés mantienen el ARI en el suelo o por encima al perturbarlos, y entre ellos el peso de has\_children, identificado como la decisión más débil, se mantiene robusto. La influencia real se concentra en un grupo reducido y claramente separado del resto: cinco pesos (el de frequency\_score, que aparece con un término distinto en los \emph{scores} OUT y GASTRO y cuenta por tanto como dos, junto con los\_medium, SRQuietRoom y los\_short) hunden el ARI hasta el rango 0,52 a 0,86, mientras que el sexto peso por orden de influencia ya queda en 0,95. Ese hueco de casi 0,09, sin ningún peso intermedio, separa de forma natural el núcleo influyente del resto y hace que la conclusión no dependa del valor exacto del umbral (Figura~\ref{fig:weight_sensitivity}). Bajo perturbación simultánea de todos los pesos (200 configuraciones, método de Montecarlo) el ARI mediano es 0,99, por encima del suelo de ruido: una perturbación conjunta típica apenas altera la segmentación. No se trata, con todo, de una invariancia universal: veinte de las doscientas configuraciones caen por debajo del suelo y la cola inferior llega a 0,35, de modo que combinaciones adversas concretas sí la reorganizan (Figura~\ref{fig:weight_montecarlo}). El análisis no pretende, por tanto, que estos valores sean los únicos correctos, sino mostrar que la segmentación es robusta a la mayoría de ellos e identificar el subconjunto que realmente la sostiene.
 
 \begin{figure}[H]
     \centering
