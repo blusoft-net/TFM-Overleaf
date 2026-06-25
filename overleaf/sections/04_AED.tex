@@ -183,7 +183,7 @@ Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_c
 
 K-means asume agrupamientos aproximadamente esféricos y de tamaño comparable. Los datos reales rara vez satisfacen este supuesto de forma estricta, por lo que conviene valorar el grado de desviación y sus consecuencias.
 
-En lugar de una prueba formal de esfericidad, la robustez frente a este supuesto se aborda de forma empírica en el Capítulo~\ref{cap:metodologia}: la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar agrupamientos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma (\S{}5.2). La coincidencia sustancial entre los tres enfoques indica que la estructura recuperada no es un artefacto de la geometría esférica que impone K-means.
+En lugar de una prueba formal de esfericidad, la robustez frente a este supuesto se aborda de forma empírica en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}: la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar agrupamientos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Ninguna de las dos alternativas mejora la solución: el GMM no supera a K-means en calidad interna, y HDBSCAN, al no imponer una forma, fragmenta los datos en decenas de grupos con una proporción notable de ruido. Ese contraste indica que la estructura es de tipo particional (grupos convexos en el espacio PCA), bien capturada por K-means, y no un artefacto de su geometría esférica.
 
 Se mantiene K-means como modelo final por su velocidad, su carácter de estándar industrial y la interpretabilidad de sus centroides, asumiendo de forma explícita que captura agrupamientos convexos.
 
@@ -193,7 +193,7 @@ Se estima la dimensionalidad intrínseca del conjunto a partir de la varianza ac
 
 Resultado: 30 componentes (de las 47 originales) retienen el 91,1\% de la varianza, y se necesitan 33 para alcanzar el 95\%. Es decir, alrededor de dos tercios de las dimensiones originales bastan para conservar la práctica totalidad de la información.
 
-Interpretación: la varianza está repartida entre muchas componentes (no hay un subespacio de pocas dimensiones que la concentre), pero las últimas aportan muy poco, de modo que reducir de 47 a 30 conserva casi toda la información sin imponer una compresión agresiva. El PCA actúa así como decorrelación y reducción suave de ruido antes de K-means, lo que mitiga la maldición de la dimensionalidad y respalda el uso de 30 componentes en el \emph{clustering} (\S{}3.4).
+Interpretación: la varianza está repartida entre muchas componentes (no hay un subespacio de pocas dimensiones que la concentre), pero las últimas aportan muy poco, de modo que reducir de 47 a 30 conserva casi toda la información sin imponer una compresión agresiva. El PCA actúa así como decorrelación y reducción suave de ruido antes de K-means, lo que mitiga la maldición de la dimensionalidad y respalda el uso de 30 componentes en el \emph{clustering}.
 
 \section{Tratamiento de valores fuera de rango}
 
