@@ -90,11 +90,13 @@ RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conduc
 
 \textbf{Valor Monetario (M).} ¿Cuánto ha gastado? Alto valor monetario identifica clientes de alta gama. Puede tomarse como ingreso total (sum(ADR $\times$ noches)) o como Tarifa Media Diaria (ADR) promedio. Elegimos TMD promedio ponderado, porque un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo.
 
+\subsection{Otras métricas conductuales}
+
 RFM es insuficiente por sí solo, ya que captura valor transaccional pero no preferencias. Dos clientes con el mismo RFM podrían tener perfiles completamente distintos. Para hacer un ejemplo, un cliente con familia de vacaciones en verano tiene interés en actividades al aire libre; en contraste, un cliente que decide viajar en otoño sólo está más interesado por la cultura.
 
 Más allá de RFM, la literatura identifica tres bloques adicionales de características conductuales que mejoran la segmentación hotelera.
 
-\subsection{Patrones de composición temporal de la estancia}
+\subsubsection{Patrones de composición temporal de la estancia}
 
 No es lo mismo reservar cinco noches de lunes a viernes que cinco noches de viernes a martes. Las variables clave incluyen:
 
@@ -104,7 +106,7 @@ No es lo mismo reservar cinco noches de lunes a viernes que cinco noches de vier
 
 \textbf{Tiempo de anticipación de la reserva \emph{(Lead time)}.} Días entre la reserva y la llegada. Bajo tiempo de anticipo (\textless7 días) indica espontaneidad (potencialmente vida nocturna, eventos). Alto tiempo de anticipo (\textgreater60 días) indica planificación (familias, grupos culturales).
 
-\subsection{Estacionalidad y temporalidad}
+\subsubsection{Estacionalidad y temporalidad}
 
 La fecha en la que una persona decide viajar suele reflejar el motivo de su viaje.
 
@@ -112,7 +114,7 @@ La fecha en la que una persona decide viajar suele reflejar el motivo de su viaj
 
 \textbf{Mes de llegada.} Julio-agosto (playa/al aire libre), noviembre-febrero (viajes urbanos \emph{``city breaks''}, cultura), abril-mayo (temporada media \emph{``shoulder season''}, gastronomía).
 
-\subsection{Solicitudes especiales como proxy de preferencias}\label{sec:solicitudes-proxy}
+\subsubsection{Solicitudes especiales como proxy de preferencias}\label{sec:solicitudes-proxy}
 
 Este es el elemento más innovador del enfoque de este trabajo. La hipótesis indica que las solicitudes especiales que un cliente hace al reservar contienen señales sobre sus prioridades y estilo de viaje.
 
