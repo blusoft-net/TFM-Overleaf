@@ -60,7 +60,7 @@ El conjunto de datos original presenta varios problemas comunes de datos operati
 
 \textbf{Datos faltantes limitados.} La cobertura es prácticamente completa en las variables del modelo: 0 valores faltantes en las variables que alimentan el \emph{clustering} (RFM, solicitudes especiales, canal). La variable Age conserva 2.910 valores faltantes (4,6\,\%). Las categóricas Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown'.
 
-\textbf{Exclusión de la edad del \emph{clustering}.} La variable Age no se incorpora a las 47 \emph{features} del modelo por tres razones convergentes. Conceptual: el enfoque infiere preferencias del comportamiento, no de atributos sociodemográficos individuales, predictores débiles del beneficio buscado (\S{}2.1.1, \cite{dolnicar2008}); la región se retiene únicamente como contexto de origen, no por su capacidad discriminante. Empírica: la edad apenas difiere entre segmentos (media de 45 a 48 años en cuatro de los cinco \emph{clusters}, y su única excepción, las familias más jóvenes, ya queda identificada por SRCrib), y un \emph{clustering} de prueba que la incorpora empeora la calidad interna en los tres índices estándar (Silhouette, Davies-Bouldin y Calinski-Harabasz), sin mejora en ningún espacio de evaluación.\footnote{Silhouette de 0,184 a 0,166; Davies-Bouldin de 1,82 a 1,96; Calinski-Harabasz de 4862 a 4455.} Práctica: ese 4,6\,\% de valores faltantes obligaría a imputar datos demográficos artificiales o a descartar esas instancias; excluirla conserva la muestra completa. La variable se mantiene en los datos para el perfilado demográfico de los segmentos (\S{}5).
+\textbf{Exclusión de la edad del \emph{clustering}.} La variable Age no se incorpora a las 47 \emph{features} del modelo por tres razones convergentes. Conceptual: el enfoque infiere preferencias del comportamiento, no de atributos sociodemográficos individuales como la edad, predictores débiles del beneficio buscado (\S{}2.1.1, \cite{dolnicar2008}). La nacionalidad, en cambio, no entra como rasgo individual sino agregada en regiones, en calidad de contexto sociocultural de origen: una dimensión de segmentación habitual en turismo, dado que la procedencia estructura el comportamiento de reserva (anticipación, duración, canal). Se conserva por ese motivo, como descriptor del mercado de cada segmento, no como predictor psicológico individual. Empírica: la edad apenas difiere entre segmentos (media de 45 a 48 años en cuatro de los cinco \emph{clusters}, y su única excepción, las familias más jóvenes, ya queda identificada por SRCrib), y un \emph{clustering} de prueba que la incorpora empeora la calidad interna en los tres índices estándar (Silhouette, Davies-Bouldin y Calinski-Harabasz), sin mejora en ningún espacio de evaluación.\footnote{Silhouette de 0,184 a 0,166; Davies-Bouldin de 1,82 a 1,96; Calinski-Harabasz de 4862 a 4455.} Práctica: ese 4,6\,\% de valores faltantes obligaría a imputar datos demográficos artificiales o a descartar esas instancias; excluirla conserva la muestra completa. La variable se mantiene en los datos para el perfilado demográfico de los segmentos (\S{}5).
 
 \subsection{Proceso de limpieza}\label{proceso-pipeline-de-limpieza}
 
@@ -182,13 +182,13 @@ La Figura~\ref{fig:dist_post_cleaning} muestra las distribuciones univariadas de
     \label{fig:dist_post_cleaning}
 \end{figure}
 
-\section{\emph{Feature Engineering.} Construcción de bloques interpretativos}
+\section{\emph{Feature Engineering}: construcción de bloques interpretativos}
 
 Se transforman las 34 variables del conjunto datos limpio en \textbf{47 características} específicamente diseñadas para el clustering de clientes. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación.
 
 El conjunto se arma por selección positiva: solo las columnas asignadas a alguno de los bloques entran en la matriz de \emph{clustering}. Las variables originales que no se mapean a ningún bloque, señaladamente la edad (Age), permanecen en el conjunto de datos para el perfilado a posteriori (\S{}5) pero quedan fuera del modelo, según se justificó en \S{}3.2.1.
 
-\subsection{Bloque RFM adaptado a hotelería}
+\subsection{Bloque RFM adaptado a hotelería (3 features)}
 
 Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con la misma utilidad \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)}, definida en el notebook 02. Esta elección produce \emph{scores} en {[}0, 1{]}, preserva la lectura como ``porcentaje respecto al máximo observado'' y mantiene la fórmula de combinación lineal del sistema proxy (\S{}3.3.7) en una escala homogénea. Se valoraron transformaciones logarítmicas para variables muy sesgadas (frecuencia, \emph{length-of-stay}), pero el \emph{winsorizing} al P99 aplicado en \S{}3.2 ya mitiga el efecto de cola larga: la mejora marginal no compensaba la pérdida de interpretabilidad.
 
@@ -218,7 +218,7 @@ Distribución de ADR: mediana = 108 €, media = 127 €, P95 = 291 €. Cliente
 
 \textbf{Antigüedad del cliente (variable auxiliar, no incluida en el bloque RFM).} Se calcula \texttt{customer\_lifetime\_score\ =\ normalize\_minmax(DaysSinceFirstStay\ con\ -1\ reemplazado\ por\ 0)}. Esta variable resume cuándo se vio al cliente por primera vez. Se utiliza para inspección manual de perfiles, pero no entra en el conjunto de \emph{features} del \emph{clustering}: el bloque RFM se compone de las tres variables anteriores (recency\_score, frequency\_score, monetary\_score), tal como queda registrado en \texttt{data/processed/features\_metadata.json}.
 
-\subsection{Bloque temporal y composición}
+\subsection{Bloque temporal y composición (3 features)}
 
 Sigue la misma convención: \texttt{normalize\_minmax} para variables continuas y categorización en \emph{bins} para variables que tienen una lectura natural por tramos.
 
@@ -254,7 +254,7 @@ cancellation\_rate = BookingsCanceled / (BookingsCheckedIn + BookingsCanceled)
 
 Se utiliza para alimentar el \emph{score} CR del sistema proxy mediante \texttt{low\_cancellation\ =\ 1\ -\ cancellation\_rate}. La fórmula con denominador agregado evita inflar el ratio cuando un cliente solo tiene una reserva.
 
-\subsection{Bloque de composición de grupo (binarios)}\label{sec:composicion-grupo-binarios}
+\subsection{Bloque de composición de grupo (4 features binarias)}\label{sec:composicion-grupo-binarios}
 
 Se crean variables binarias para el tipo de viajero derivadas de PersonsNights vs.~RoomNights.
 
@@ -267,11 +267,11 @@ has_children = 1 if SRCrib == 1 else 0                                    # 0,9%
 
 Nota: estas categorías son mutuamente excluyentes para claridad; no obstante, un cliente puede caer entre límites.
 
-\subsection{Bloque de estacionalidad (omitido)}\label{bloque-de-estacionalidad-omitido}
+\subsection{Bloque de estacionalidad (omitido, 0 features)}\label{bloque-de-estacionalidad-omitido}
 
 Originalmente este bloque preveía variables de estacionalidad (is\_peak\_summer, is\_shoulder, is\_low\_season, weekend\_night\_ratio). Sin embargo, el dataset agregado por cliente de Antonio en Kaggle \cite{antonio2020kaggle} no conserva la fecha de llegada ni el desglose de noches en fin de semana frente a entre semana, por lo que estas variables no son computables a partir de hotel\_cleaned.csv. La inclusión exigiría reagregar desde un conjunto a nivel de reserva que conservara la fecha de llegada, como el descrito por Antonio et al.~\cite{antonio2019}, fuera del alcance del presente trabajo. El bloque queda omitido y la numeración mantiene la secuencia original (\S{}3.3.5 sigue siendo solicitudes especiales).
 
-\subsection{Bloque de solicitudes especiales (13 variables)}\label{bloque-de-solicitudes-especiales-13-variables}
+\subsection{Bloque de solicitudes especiales (13 features)}\label{bloque-de-solicitudes-especiales-13-variables}
 
 Se usan directamente del conjunto de datos normalizados.
 
@@ -293,7 +293,7 @@ SRKingSizeBed (41.4\% parejas vs.~17.9\% otros): asociado con parejas romántica
 
 SRHighFloor. SRAwayFromElevator: proxies de preferencia de vistas y reposo.
 
-\subsection{Bloque canal y mercado (one-hot encoding discretizado)}\label{bloque-canal-y-mercado-one-hot-encoding-discretizado}
+\subsection{Bloque canal y mercado (20 features, one-hot)}\label{bloque-canal-y-mercado-one-hot-encoding-discretizado}
 
 El canal de distribución (DistributionChannel) y el segmento de mercado (MarketSegment) son variables categóricas nominales de baja cardinalidad. Se codifican mediante \emph{one-hot encoding}: cada categoría se convierte en una variable binaria independiente (1 si el cliente pertenece a esa categoría, 0 en caso contrario), sin imponer un orden artificial entre categorías.
 
@@ -334,7 +334,7 @@ La columna Nationality del dataset contiene códigos ISO-3 (PRT, ESP, USA, etc.)
 
 El mapeo se aplica con \texttt{df{[}\textquotesingle{}Nationality\textquotesingle{}{]}.map(region\_map).fillna(\textquotesingle{}Other\textquotesingle{})} y posteriormente se hace \emph{one-hot encoding} sobre la nueva columna \texttt{region}, generando 9 dummies que se incorporan al bloque de features.
 
-\subsection{Sistema proxy-actividad. Mapeo de características a categorías}\label{sec:proxy-actividad}
+\subsection{Sistema proxy-actividad: mapeo de características a categorías (4 features)}\label{sec:proxy-actividad}
 
 Este es el elemento más innovador y frágil del enfoque. Siguiendo la lógica de la segmentación por beneficios \cite{frochot2000,kastenholz1999}, que infiere el beneficio buscado por el cliente a partir de variables de comportamiento observables, se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades \cite{cohen2014}. Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02.
 
