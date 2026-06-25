@@ -222,9 +222,13 @@ Reproducibilidad & 15\% & 5/5 & 4/5 & 2/5 & K-means \\
 
 K-means es la opción óptima para este contexto. Ofrece mejor balance entre velocidad, interpretabilidad, estándar industrial y reproducibilidad. GMM se usa para validación cruzada (detectar solapamiento). HDBSCAN como exploración alternativa.
 
-\section{Métricas internas de validación}
+\section{Métricas internas de validación utilizadas}
 
-Encontrar agrupamientos es sencillo, sin embargo, evaluar si son adecuados es la parte complicada; por lo tanto se tiene que utilizar una aproximación multi-capa.
+\subsection{Estabilidad mediante el Índice de Rand Ajustado (ARI)}
+
+Un agrupamiento adecuado debería aparecer de forma consistente aunque se perturben ligeramente los datos o la inicialización\cite{hennig2007}. El Índice de Rand Ajustado (ARI) mide el grado de acuerdo entre dos asignaciones de \emph{clusters}: ARI = 1 indica asignaciones idénticas y ARI \textgreater{} 0,8, un acuerdo alto.
+
+\textbf{Método de estabilidad por \emph{bootstrap}.} Remuestreo con reemplazo, reentrenamiento del modelo y comparación de las asignaciones resultantes con las originales mediante el ARI\cite{hubert1985}. El procedimiento se repite n veces y se reporta la mediana del ARI; en este trabajo se aplica con n = 50 iteraciones (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
 
 \subsection{Métricas de calidad interna}
 
@@ -234,19 +238,11 @@ Encontrar agrupamientos es sencillo, sin embargo, evaluar si son adecuados es la
 
 \textbf{Índice Calinski-Harabasz.} Ratio de varianza between vs.~within-cluster. Los valores altos indican un mejor resultado. Se usa para comparar distintas k's.
 
-Estas métricas tienden a favorecer agrupamientos pequeños; por ello, se requieren criterios adicionales (estabilidad, interpretabilidad).
+Estas métricas tienden a favorecer agrupamientos pequeños; por ello no bastan por sí solas y se interpretan junto con la estabilidad y la verificación cualitativa de consistencia.
 
-\subsection{Estabilidad}
+\subsection{Verificación cualitativa de consistencia de los segmentos}
 
-Un agrupamiento adecuado debería aparecer consistentemente aunque se perturben ligeramente los datos o la inicialización\cite{hennig2007}.
-
-\textbf{Método de estabilidad por \emph{bootstrap}.} Remuestreo con reemplazo, reentrenamiento del modelo y comparación de asignaciones con el Índice de Rand Ajustado (ARI)\cite{hubert1985}. ARI = 1 indica asignaciones idénticas; ARI \textgreater{} 0,8 indica estabilidad alta. El procedimiento se repite n veces y se reporta la mediana del ARI sobre las iteraciones. En el presente trabajo se aplica este método con n = 50 iteraciones (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
-
-\subsection{Verificaciones cualitativas de consistencia}
-
-Los números no son suficientes, ya que se requiere que los segmentos tengan sentido gerencial.
-
-¿Los clusters tienen nombres interpretables? ``Turistas de fin de semana de alto ADR'' suena razonable, sin embargo, ``Cluster 3'' no dice nada por si solo. ¿Las características discriminantes son coherentes? (Si un segmento tiene alta proporción (\emph{ratio}) de ``habitación tranquila'' pero también alta proporción (\emph{ratio)} de fines de semana nocturnos, indica un resultado incorrecto) ¿Los perfiles se alinean con arquetipos conocidos? (Familias en verano, viajes culturales urbanos en otoño, viajeros de negocios entre semana.)
+Los números no bastan: los segmentos deben ser interpretables y útiles para la gestión. Se comprueban tres aspectos: que cada agrupamiento admita un nombre con sentido, y no una etiqueta vacía como ``Cluster 3''; que las características que definen cada segmento sean coherentes con ese nombre; y que los segmentos se alineen con tipologías conocidas de la literatura turística. Estas comprobaciones se desarrollan sobre la segmentación final en los Capítulos 5 y 6.
 
 \section{Estado del arte y enfoque propuesto}
 
