@@ -213,7 +213,7 @@ Las primeras componentes recogen, pues, los cuatro \emph{scores} proxy junto con
     \label{fig:pca_loadings}
 \end{figure}
 
-\textbf{Robustez de la elección al número de componentes.} La cifra de 30 no condiciona el resultado del agrupamiento. Reejecutando el \emph{pipeline} comprometido (PCA con $m$ componentes seguido de K-means con $k=5$ y los mismos parámetros del Capítulo~\ref{cap:metodologia}) y variando $m$, la partición se mantiene prácticamente idéntica a la oficial: el ARI es mayor o igual que 0,95 para cualquier $m$ entre 15 y 47, y vale 1,0 con $m=30$ (reconstrucción exacta de \texttt{cluster\_labels\_k5.csv}). La elección es, por tanto, robusta y no un parámetro ajustado para favorecer una solución concreta, en coherencia con la política de no reoptimización del trabajo (\S{}\ref{sec:proxy-actividad}).
+\textbf{Robustez de la elección al número de componentes.} La cifra de 30 no condiciona el resultado del agrupamiento. Reejecutando el \emph{pipeline} comprometido (PCA con $m$ componentes seguido de K-means con $k=5$ y los mismos parámetros del Capítulo~\ref{cap:metodologia}) y variando $m$, la partición se mantiene prácticamente idéntica a la oficial: el ARI es mayor o igual que 0,95 para cualquier $m$ entre 15 y 47, y vale 1,0 con $m=30$ (reconstrucción exacta de \texttt{cluster\_labels\_k5.csv}). La elección es, por tanto, robusta y no un parámetro ajustado para favorecer una solución concreta, en coherencia con la política de no reoptimización del trabajo (\S{}\ref{sec:robustez-pesos}).
 
 Esta estructura es interpretable y coherente con el dominio (composición, actividad y canal de reserva), lo que indica que el PCA conserva la semántica de las variables originales.
 
