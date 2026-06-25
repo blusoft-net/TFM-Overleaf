@@ -56,11 +56,11 @@ El conjunto de datos original presenta varios problemas comunes de datos operati
 
 \textbf{Registros con cancelaciones.} 118 registros (0,1\,\%) tienen BookingsCanceled \textgreater{} 0, indicando al menos una reserva cancelada en el histórico del cliente. Estos registros se excluyen para centrar la segmentación en el comportamiento \emph{in-stay} del cliente.
 
-\textbf{Estancias con cero noches.} 19.921 registros (23,9\,\%) tienen PersonsNights == 0 o RoomNights == 0; se eliminan por ser físicamente imposibles. Este es, en la práctica, el filtro que más reduce la muestra.
+\textbf{Estancias con cero noches.} 19.921 registros (23,9\,\%) tienen PersonsNights == 0 o RoomNights == 0; se eliminan por ser físicamente imposibles.
 
-\textbf{Datos faltantes \emph{(missings)} limitados.} El conjunto de datos tiene cobertura excelente: 0 valores faltantes en las variables que alimentan el \emph{clustering} (RFM, solicitudes especiales, canal). La variable Age conserva 2.910 valores faltantes (4,6\,\%). Las categóricas Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown'.
+\textbf{Datos faltantes \emph{(missings)} limitados.} La cobertura es prácticamente completa en las variables del modelo: 0 valores faltantes en las variables que alimentan el \emph{clustering} (RFM, solicitudes especiales, canal). La variable Age conserva 2.910 valores faltantes (4,6\,\%). Las categóricas Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown'.
 
-\textbf{Exclusión de la edad del \emph{clustering}.} La variable Age se excluye de las 47 \emph{features} del modelo por tres razones convergentes. Conceptual: el enfoque infiere preferencias del comportamiento, no de atributos sociodemográficos individuales, predictores débiles del beneficio buscado (\S{}2.1.1, \cite{dolnicar2008}); la región se retiene únicamente como contexto de origen, no por su capacidad discriminante. Empírica: la edad apenas difiere entre segmentos (media de 45 a 48 años en cuatro de los cinco \emph{clusters}, y su única excepción, las familias más jóvenes, ya queda identificada por SRCrib), y un \emph{clustering} de prueba que la incorpora empeora la calidad interna en los tres índices estándar (Silhouette, Davies-Bouldin y Calinski-Harabasz), sin mejora en ningún espacio de evaluación.\footnote{Silhouette de 0,184 a 0,166; Davies-Bouldin de 1,82 a 1,96; Calinski-Harabasz de 4862 a 4455.} Práctica: el 4,6\,\% de valores faltantes (2.910 instancias) obligaría a imputar datos demográficos artificiales o a descartar esas instancias; excluirla conserva la muestra completa. La variable se mantiene en los datos para el perfilado demográfico de los segmentos (\S{}5).
+\textbf{Exclusión de la edad del \emph{clustering}.} La variable Age se excluye de las 47 \emph{features} del modelo por tres razones convergentes. Conceptual: el enfoque infiere preferencias del comportamiento, no de atributos sociodemográficos individuales, predictores débiles del beneficio buscado (\S{}2.1.1, \cite{dolnicar2008}); la región se retiene únicamente como contexto de origen, no por su capacidad discriminante. Empírica: la edad apenas difiere entre segmentos (media de 45 a 48 años en cuatro de los cinco \emph{clusters}, y su única excepción, las familias más jóvenes, ya queda identificada por SRCrib), y un \emph{clustering} de prueba que la incorpora empeora la calidad interna en los tres índices estándar (Silhouette, Davies-Bouldin y Calinski-Harabasz), sin mejora en ningún espacio de evaluación.\footnote{Silhouette de 0,184 a 0,166; Davies-Bouldin de 1,82 a 1,96; Calinski-Harabasz de 4862 a 4455.} Práctica: ese 4,6\,\% de valores faltantes obligaría a imputar datos demográficos artificiales o a descartar esas instancias; excluirla conserva la muestra completa. La variable se mantiene en los datos para el perfilado demográfico de los segmentos (\S{}5).
 
 \subsection{Proceso \emph{(Pipeline)} de limpieza}\label{proceso-pipeline-de-limpieza}
 
@@ -85,7 +85,7 @@ df_clean = df_clean[(df_clean['PersonsNights'] > 0)
 
 \textbf{Paso 3. Eliminación de revenues negativos.}
 
-Se filtran los registros con LodgingRevenue \textless{} 0 u OtherRevenue \textless{} 0 por considerarse errores de datos (no representan operaciones contables válidas en el ámbito hotelero estándar).
+Se filtran los registros con LodgingRevenue \textless{} 0 u OtherRevenue \textless{} 0 por considerarse errores de captura.
 
 \textbf{Paso 4. Capeo de valores fuera de rango extremos.}
 
@@ -107,7 +107,7 @@ Se aplica capado (\emph{capping}) al percentil 99 a variables con distribuciones
   avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas de grupo, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas de familias o grupos pequeños) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
 
-Conviene precisar el criterio que separa ambos tratamientos. No es la proporción de registros afectados: el winsorizado al P99 actúa sobre el 1\% superior, una intervención mayor que la cola del 0,26\% de personas por habitación. La diferencia está en la naturaleza de los valores extremos. En las variables monetarias y de estancia esos extremos son reales (suites, eventos o estancias muy largas), forman una cola pesada genuina y se acotan en la limpieza, antes de construir las \emph{features}, para que unos pocos registros no dominen la normalización posterior. En avg\_persons\_per\_room, en cambio, los valores altos son en buena medida un artefacto del propio winsorizado de RoomNights, que recorta el denominador del cociente pero no el numerador, y corresponden a reservas de grupo legítimas; por ello se opta por documentar la cola en lugar de recortarla.
+La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en avg\_persons\_per\_room es en buena medida un artefacto del winsorizado de RoomNights sobre reservas de grupo legítimas, que se prefiere documentar.
 
 \textbf{Paso 5. Imputación de categóricas faltantes.}
 
