@@ -6,7 +6,7 @@ Este trabajo utiliza \emph{A hotel's customers dataset}, un conjunto agregado a 
 
 El conjunto reúne 31 variables (un cliente por fila), organizadas en tres grupos.
 
-\textbf{Demografía y perfil.} IDs anónimos (NameHash, DocIDHash), nacionalidad, edad, antigüedad del cliente (DaysSinceCreation).
+\textbf{Demografía y perfil.} IDs anónimos (NameHash, DocIDHash), nacionalidad y edad.
 
 \textbf{Comportamiento de reserva.}
 
@@ -18,13 +18,15 @@ Tiempo de anticipación de la reserva (Lead time): días entre reserva y llegada
 
 Número de cancelaciones y ausencias de los clientes (\emph{no-show)} históricos.
 
+Antigüedad del cliente (DaysSinceCreation): días desde el alta del registro, indicador de la duración de la relación con el hotel.
+
 \textbf{Composición de estancia.} Número de personas, número de noches, ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias (SRQuietRoom. SRKingSizeBed. SRCrib. etc.).
 
 \textbf{Ventajas clave del conjunto de datos}
 
 Las solicitudes especiales se encuentran detalladas a diferencia de otros conjuntos de datos hoteleros públicos (e.j. Kaggle, UCI), un elemento crítico para construir proxies de preferencias de actividades.
 
-RFM nativo incluye métricas de recencia (DaysSinceLastStay), frecuencia (BookingsCheckedIn) y valor monetario (LodgingRevenue) calculadas históricamente, no variables binarias simplificadas.
+El RFM nativo incluye métricas de recencia (DaysSinceLastStay), frecuencia (BookingsCheckedIn) y valor monetario (LodgingRevenue) calculadas históricamente, no variables binarias simplificadas.
 
 Datos transaccionales reales: registros de operaciones hoteleras reales. no encuestas. lo cual reduce sesgos de self-report.
 
@@ -38,7 +40,7 @@ Los datos se recopilaron en el período pre-COVID, lo cual indica que los datos 
 
 Falta de datos de referencia (\emph{ground truth)} de las actividades realizadas por los clientes, ya que ningún cliente reportó explícitamente qué actividades realizó durante su estancia lo cual llevo a requirir el enfoque proxy.
 
-Sesgo de los canales. 82\% de las reservas fueron realizas a través de un agente de viajes u operador. Estos datos crean una subestimación del turismo actual independiente en linea.
+Sesgo de los canales. Aunque es habitual que la mayoría de las reservas lleguen a través de agencias de viaje u operadores, que aquí lo haga el 82\% puede introducir un sesgo: el conjunto subestima el turismo independiente que reserva en línea.
 
 \section{Limpieza y validación de datos}
 
