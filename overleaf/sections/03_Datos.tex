@@ -188,7 +188,7 @@ Se transforman las 34 variables del conjunto datos limpio en \textbf{47 caracter
 
 El conjunto se arma por selección positiva: solo las columnas asignadas a alguno de los bloques entran en la matriz de \emph{clustering}. Las variables originales que no se mapean a ningún bloque, señaladamente la edad (Age), permanecen en el conjunto de datos para el perfilado a posteriori (\S{}5) pero quedan fuera del modelo, según se justificó en \S{}3.2.1.
 
-\subsection{Bloque RFM adaptado a hotelería (3 features)}
+\subsection{Bloque RFM adaptado al contexto (3 features)}
 
 Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)} (notebook 02), que produce \emph{scores} en {[}0, 1{]} legibles como ``porcentaje respecto al máximo observado''. Se valoraron transformaciones logarítmicas para las variables más sesgadas, pero el \emph{winsorizing} al P99 (\S{}3.2) ya mitiga la cola larga y la mejora no compensaba la pérdida de interpretabilidad.
 
@@ -196,45 +196,23 @@ Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, 
 
 \textbf{Frecuencia (F).} \texttt{frequency\_score = normalize\_minmax(BookingsCheckedIn)}. El 97,8\,\% de los clientes tiene una sola estancia, reflejo de la alta rotación del turismo urbano (ninguna referencia revisada reporta esta cifra concreta sobre datos equivalentes).
 
-\textbf{Valor monetario (M).} \texttt{monetary\_score = normalize\_minmax(LodgingRevenue)} (ya \emph{winsorized} al P99, \S{}3.2). El \texttt{adr\_score = normalize\_minmax(adr)} se reserva como entrada del \emph{score} GASTRO (\S{}3.3.7) y no se incluye aquí, para evitar redundancia con monetary\_score. ADR: mediana 108\,€, media 127\,€, P95 291\,€; los \emph{premium} (ADR \textgreater{} 150\,€) rondan el 20\,\%.
+\textbf{Valor monetario (M).} \texttt{monetary\_score = normalize\_minmax(LodgingRevenue)} (ya \emph{winsorized} al P99, \S{}3.2). El \texttt{adr\_score = normalize\_minmax(adr)} se reserva como entrada del \emph{score} GASTRO (\S{}\ref{sec:proxy-actividad}) y no se incluye aquí, para evitar redundancia con monetary\_score. ADR: mediana 108\,€, media 127\,€, P95 291\,€; los \emph{premium} (ADR \textgreater{} 150\,€) rondan el 20\,\%.
 
 \textbf{Antigüedad (auxiliar).} \texttt{customer\_lifetime\_score = normalize\_minmax(DaysSinceFirstStay)} se usa solo para perfilar; el bloque RFM lo forman las tres anteriores (recency, frequency, monetary\_score), como registra \texttt{features\_metadata.json}.
 
 \subsection{Bloque temporal y composición (3 features)}
 
-Sigue la misma convención: \texttt{normalize\_minmax} para variables continuas y categorización en \emph{bins} para variables que tienen una lectura natural por tramos.
+Sigue la misma convención: \texttt{normalize\_minmax} para las variables continuas, con categorización en tramos cuando alimentan el sistema proxy (\S{}\ref{sec:proxy-actividad}).
 
-\textbf{Tiempo de anticipación \emph{(lead time)}.} Captura espontaneidad frente a planificación. Sobre la variable AverageLeadTime, ya capada a 365 días en \S{}3.2:
+\textbf{Tiempo de anticipación \emph{(lead time)}.} \texttt{lead\_time\_score = normalize\_minmax(AverageLeadTime)} (ya capado a 365 días, \S{}3.2), 0 = última hora, 1 = planificador máximo. Se categoriza además en cuatro tramos (cortes en 7, 30 y 90 días: LastMinute/ShortTerm/MediumTerm/LongTerm), entradas del proxy: el último momento apunta a vida nocturna y eventos; la planificación larga, a familias o turismo cultural.
 
-lead\_time\_score = normalize\_minmax(AverageLeadTime)
+\textbf{Duración de la estancia (LOS).} \texttt{los\_score = normalize\_minmax(RoomNights)} (ya \emph{winsorized} al P99, \S{}3.2); mediana 3 noches. Su categorización paralela (cortes en 2, 5 y 10 noches: Short/Medium/Long/Extended) genera \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long}, entradas del proxy.
 
-donde 0 = última hora y 1 = planificador máximo (un año por delante). Adicionalmente se categoriza en cuatro tramos:
+\textbf{Personas por habitación.} \texttt{persons\_per\_room\_score = normalize\_minmax(avg\_persons\_per\_room)}, con \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} (\S{}3.2); proxy de composición de grupo.
 
-lead\_time\_cat = pd.cut(AverageLeadTime, bins={[}0, 7, 30, 90, 365{]}, labels={[}`LastMinute', `ShortTerm', `MediumTerm', `LongTerm'{]}, include\_lowest=True)
+\textbf{Tasa de cancelación (auxiliar).} \texttt{cancellation\_rate = BookingsCanceled / (BookingsCheckedIn + BookingsCanceled)} no es \emph{feature}: alimenta el \emph{score} CR vía \texttt{low\_cancellation\ =\ 1\ -\ cancellation\_rate}. El denominador agregado evita inflar el ratio en clientes con una sola reserva.
 
-\emph{Lead time} bajo (\textless{} 7 días) sugiere reservas de último momento (potencial interés en vida nocturna y eventos). \emph{Lead time} alto (\textgreater{} 90 días) sugiere planificadores (potencialmente familias o turismo cultural).
-
-\textbf{Duración de la estancia (LOS).} Sobre RoomNights, ya \emph{winsorized} al P99 en \S{}3.2:
-
-los\_score = normalize\_minmax(RoomNights)
-
-con categorización paralela:
-
-los\_cat = pd.cut(RoomNights, bins={[}0, 2, 5, 10, 100{]}, labels={[}`Short', `Medium', `Long', `Extended'{]}, include\_lowest=True)
-
-Mediana = 3 noches; media = 3,04 noches. La categorización alimenta las \emph{features} binarias \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long} que aparecen como entradas del sistema proxy (\S{}3.3.7).
-
-\textbf{Personas por habitación.} Proxy de composición de grupo:
-
-persons\_per\_room\_score = normalize\_minmax(avg\_persons\_per\_room)
-
-donde \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} (ver \S{}3.2).
-
-\textbf{Tasa de cancelación derivada.} No es una \emph{feature} directa del \emph{bookings-level} sino una construcción del notebook 02 a partir de las dos columnas de booking outcome:
-
-cancellation\_rate = BookingsCanceled / (BookingsCheckedIn + BookingsCanceled)
-
-Se utiliza para alimentar el \emph{score} CR del sistema proxy mediante \texttt{low\_cancellation\ =\ 1\ -\ cancellation\_rate}. La fórmula con denominador agregado evita inflar el ratio cuando un cliente solo tiene una reserva.
+Se valoró además un bloque de estacionalidad (temporada alta/media/baja, ratio de noches en fin de semana), pero el dataset agregado por cliente no conserva la fecha de llegada ni el desglose de fin de semana, por lo que no es computable a partir de \texttt{hotel\_cleaned.csv} y se propone como línea de trabajo futuro.
 
 \subsection{Bloque de composición de grupo (4 features binarias)}\label{sec:composicion-grupo-binarios}
 
@@ -248,10 +226,6 @@ has_children = 1 if SRCrib == 1 else 0                                    # 0,9%
 \end{lstlisting}
 
 Nota: estas categorías son mutuamente excluyentes para claridad; no obstante, un cliente puede caer entre límites.
-
-\subsection{Bloque de estacionalidad (omitido, 0 features)}\label{bloque-de-estacionalidad-omitido}
-
-Originalmente este bloque preveía variables de estacionalidad (is\_peak\_summer, is\_shoulder, is\_low\_season, weekend\_night\_ratio). Sin embargo, el dataset agregado por cliente de Antonio en Kaggle \cite{antonio2020kaggle} no conserva la fecha de llegada ni el desglose de noches en fin de semana frente a entre semana, por lo que estas variables no son computables a partir de hotel\_cleaned.csv. La inclusión exigiría reagregar desde un conjunto a nivel de reserva que conservara la fecha de llegada, como el descrito por Antonio et al.~\cite{antonio2019}, fuera del alcance del presente trabajo. El bloque queda omitido y la numeración mantiene la secuencia original (\S{}3.3.5 sigue siendo solicitudes especiales).
 
 \subsection{Bloque de solicitudes especiales (13 features)}\label{bloque-de-solicitudes-especiales-13-variables}
 
