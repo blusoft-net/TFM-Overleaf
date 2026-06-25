@@ -80,7 +80,7 @@ La conexión con la práctica aplicada la proporciona Aparicio Castillo et al.~\
 
 En la misma línea de evidencia aplicada, Kongpeng y Hanskunatai \cite{kongpeng2024} construyen un sistema de recomendación de destinos turísticos en Tailandia comparando árboles de decisión, \emph{Random Forest}, k-NN y un perceptrón multicapa: muestran que un conjunto de atributos declarados por el turista (actividad, mes de viaje, presupuesto y edad) tiene poder predictivo suficiente para alimentar un \emph{recommender}, si bien su enfoque parte de etiquetas declaradas y no aborda el problema no supervisado. Por su parte, Alsahafi, Mehmood y Alqahtany \cite{alsahafi2025} realizan un análisis basado en aprendizaje automático sobre sistemas de recomendación turística existentes y catalogan una taxonomía de parámetros en la que la personalización (\emph{Personalized Tourism}) figura como uno de los cuatro macro-parámetros, lo que refuerza que los atributos del usuario y sus preferencias son un eje diferenciador habitual en la práctica aplicada. Ambos trabajos consolidan el contexto en el que se inserta esta tesis: la pregunta abierta no es si las variables transaccionales contienen señal, sino cómo extraerla sin un \emph{ground truth} directo.
 
-\section{Adaptación de RFM y otras métricas conductuales al contexto}
+\section{Adaptación de RFM y otras métricas conductuales: base del proxy de actividades}
 
 \subsection{RFM adaptado a nuestro contexto}
 
@@ -131,6 +131,10 @@ Este es el elemento más innovador del enfoque de este trabajo. La hipótesis in
 \textbf{Entrada anticipada (\emph{early check-in}) / salida tardía \emph{(late check-out)}.} Optimizadores de tiempo, agendas apretadas, posiblemente turismo intensivo cultural.
 
 \textbf{Advertencia crítica.} Estos proxies son heurísticos, no causales. Alguien que pide habitación tranquila podría simplemente ser sensible al ruido, y no necesariamente un aficionado de museos. Por ello su validez no se da por supuesta, sino que se evalúa a posteriori mediante la consistencia interna de los segmentos resultantes y su contraste con tipologías de la literatura (Capítulos 5 y 6).
+
+\subsection{De las métricas conductuales al proxy de actividades}
+
+Estas métricas no son solo descriptores: son las variables observables a partir de las cuales se infieren las preferencias de actividad de cada cliente. Siguiendo la lógica de la segmentación por beneficios, el sistema de \emph{scores} proxy combina subconjuntos de ellas (la duración y la antelación de la reserva, la composición del grupo y las solicitudes especiales) en cuatro puntuaciones de actividad en el rango {[}0,1{]}; su construcción detallada se desarrolla en \S{}\ref{sec:proxy-actividad}. Es ese paso de inferencia heurística, y no las métricas por separado, lo que distingue metodológicamente este trabajo.
 
 \section{Algoritmos de agrupamiento considerados}\label{sec:algoritmos-agrupamiento}
 
