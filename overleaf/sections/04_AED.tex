@@ -14,75 +14,27 @@ El análisis exploratorio comprueba que las 47 \emph{features} tienen variabilid
 
 \subsection{Variables monetarias y temporales}\label{variables-monetarias-y-temporales}
 
-Se analizan las distribuciones de las tres variables RFM principales, así como el tiempo de anticipación de la reserva ``\emph{lead time''} y la duración de la estancia \emph{``length of stay''}.
+Se analizan ADR, \emph{lead time}, noches de estancia y edad.
 
-\textbf{Tarifa Media Diaria \emph{(ADR)}}
+\textbf{Tarifa media diaria (ADR).} Mediana de 108\,€ y media de 127\,€ (rango {[}0, 459,45\,€{]}, acotado al P99). La distribución está sesgada a la derecha: la mayoría paga entre 80 y 120\,€, pero una cola de clientes \emph{premium} (200\,€ o más) aporta una amplitud útil para separar perfiles económicos y de lujo.
 
-Mediana: €108 Media: €127. Rango: {[}€0, €459,45 capped{]}
+\textbf{Antelación de la reserva (\emph{lead time}).} Mediana de 58 días y media de 85,6 (rango {[}-1, 365{]}, donde -1 es un valor centinela de \emph{lead time} no registrado, presente en apenas 10 clientes). La distribución es bimodal, con un pico de reservas de última hora (menos de 7 días) y otro de planificadores (60-90 días); esa dualidad actúa como indicador indirecto del estilo de viaje, del ocio más espontáneo al turismo más planificado.
 
-Distribución: Sesgada a derecha (cola larga en clientes de alto gasto ``\emph{premium''})
+\textbf{Noches de estancia (\emph{room nights}).} Mediana de 3 noches y media de 3,04 (rango {[}1, 8{]}, acotado al P99), con sesgo positivo: predominan las estancias cortas (escapadas urbanas) frente a unas pocas prolongadas, típicamente corporativas.
 
-Interpretación: La mayor parte de la clientesla paga entre 80 y 120 euros, aunque existe un segmento de clientes de lujo (€200+). Esta amplitud es valiosa para la agrupación, pues permite diferenciar de forma clara entre perfiles económicos y premium.
-
-\textbf{Antelación de la reserva \emph{(Lead Time)}}
-
-Mediana: 58 días. Media: 85.6 días. Rango: {[}-1, 365 capped{]} (-1 es un centinela de cliente sin estancia registrada).
-
-Distribución: Bimodal (Pico cercano a 0 para ``último memento''. Pico en 60-90 para `planificadores'').
-
-Interpretación: Se distinguen dos patrones: reservas de última hora (\textless7 días) y reservas planificadas con antelación (\textgreater60 días). Este comportamiento influirá en el agrupamiento, actuando como indicador indirecto del estilo de viaje (ocio nocturno más espontáneo frente a turismo cultural más planificado).
-
-\textbf{Noches de estancia (Room Nights)}
-
-Mediana: 3 noches. Media: 3,04 noches. Rango: {[}1, 8 noches{]} (acotado al P99).
-
-Distribución: Sesgo positivo pronunciado (mayoría son estancias cortas, algunos huéspedes son corporativos con estancias largas).
-
-Interpretación: Las estancias son mayoritariamente cortas (viajes de fin de semana o escapadas urbanas), mientras que las prolongadas corresponden a perfiles corporativos o desplazamientos temporales. Variable útil para distinguir patrones de viaje.
-
-\textbf{Edad (Age)}
-
-Mediana: 47 años. Media: 47.3 años. Rango: {[}-11, 114{]}.
-
-Distribución: cercana a la normal (ligeramente sesgada: concentrada 35-55).
-
-Interpretación: La clientela es fundamentalmente adulta. Los valores extremadamente bajos probablemente reflejan errores no depurados. Su capacidad discriminante entre actividades es limitada.
+\textbf{Edad.} Mediana y media en torno a 47 años (rango {[}-11, 114{]}), con una distribución casi normal concentrada entre los 35 y los 55. Los valores negativos son errores residuales no depurados; su capacidad para discriminar actividades es limitada, motivo por el que no entra en el \emph{clustering} (\S{}3.2.1).
 
 \subsection{Distribuciones de puntuaciones proxy}\label{distribuciones-de-puntuaciones-proxy}
 
-Se evalúan las distribuciones de las cuatro puntuaciones de actividades (CR, NS, GASTRO, OUT).
+Las cuatro puntuaciones de actividad (todas en {[}0, 1{]}) presentan perfiles muy distintos.
 
-\subsubsection{Puntuación Gastronomía (GASTRO)}
+\textbf{Gastronomía (GASTRO).} La más centrada (mediana 0,458, media 0,425), con ligera asimetría a la izquierda y heterogeneidad suficiente para aportar valor al \emph{clustering}.
 
-Mediana: 0,458. Media: 0,425. Rango: {[}0, 1{]}
+\textbf{Vida nocturna y social (NS).} Inclinada hacia valores bajos (mediana 0,325): el ocio nocturno se concentra en grupos, estancias cortas y reservas de última hora.
 
-Distribución: relativamente centrada, con ligera asimetría a la izquierda (mediana superior a la media).
+\textbf{Cultura y relajación (CR).} Sesgada a la derecha, con la masa en valores bajos-medios (mediana 0,218); solo una minoría exhibe el perfil de cultura y relax planificado.
 
-Interpretación: Aunque la gastronomía es un interés frecuente, existe suficiente heterogeneidad para aportar valor al análisis de agrupamiento.
-
-\subsubsection{Puntuación Vida Nocturna \emph{(Nightlife)} \& Social (NS)}
-
-Mediana: 0,325. Media: 0,352. Rango: {[}0, 1{]}
-
-Distribución: Sesgo hacia valores bajos.
-
-Interpretación: La actividad de ocio nocturno aparece especialmente concentrada en grupos, estancias cortas y reservas de última hora, lo que justifica su rareza relativa en la muestra global.
-
-\subsubsection{Puntuación Cultura \& Relajación (CR)}
-
-Mediana: 0,218. Media: 0,242. Rango: {[}0, 1{]}.
-
-Distribución: sesgada a la derecha, con la masa concentrada en valores bajos-medios.
-
-Interpretación: Solo una minoría (0-15\%) presenta un perfil de cultura y relax planificado (mayor antelación, habitación tranquila en planta alta, estancias de duración media en pareja). Refleja un comportamiento efectivamente minoritario.
-
-\subsubsection{Puntuación Actividades al Aire Libre \& Aventura (OUT)}
-
-Mediana: 0,023. Media: 0,084. Rango: {[}0,1{]}.
-
-Distribución: Sesgo hacia izquierda con pico en 0 (0.9\% con niños son mayoría de OUT alto)
-
-Interpretación: Se trata de un indicador débil, condicionado por la baja presencia de familias con niños. La mayoría presenta OUT \textless{} 0,3.
+\textbf{Actividades al aire libre y aventura (OUT).} La más extrema (mediana 0,023, pico en 0): indicador débil, condicionado por la escasa presencia de familias con niños (0,9\,\%); la mayoría queda por debajo de 0,3.
 
 \section{Correlaciones y colinealidad}\label{correlaciones-y-colinealidad}
 
