@@ -104,7 +104,7 @@ Se aplica capado (\emph{capping}) al percentil 99 a variables con distribuciones
 \item
   adr (tarifa media diaria, derivada de LodgingRevenue / RoomNights) capped al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
 \item
-  avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas de grupo, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas de familias o grupos pequeños) y se comprobó que tratar esos casos no altera la segmentación (índice de Rand ajustado de 0,998 y un 0,07\% de reasignación frente a la solución final), por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
+  avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas de grupo, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas de familias o grupos pequeños) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
 
 Conviene precisar el criterio que separa ambos tratamientos. No es la proporción de registros afectados: el winsorizado al P99 actúa sobre el 1\% superior, una intervención mayor que la cola del 0,26\% de personas por habitación. La diferencia está en la naturaleza de los valores extremos. En las variables monetarias y de estancia esos extremos son reales (suites, eventos o estancias muy largas), forman una cola pesada genuina y se acotan en la limpieza, antes de construir las \emph{features}, para que unos pocos registros no dominen la normalización posterior. En avg\_persons\_per\_room, en cambio, los valores altos son en buena medida un artefacto del propio winsorizado de RoomNights, que recorta el denominador del cociente pero no el numerador, y corresponden a reservas de grupo legítimas; por ello se opta por documentar la cola en lugar de recortarla.
@@ -164,7 +164,7 @@ df_clean['TotalRevenue'] = df_clean['LodgingRevenue'] + df_clean['OtherRevenue']
 \textbf{1. Cancelaciones} & BookingsCanceled \textgreater{} 0 & 118 (0,1\%) & 83.472 \\
 \textbf{2. Cero noches} & PersonsNights == 0 o RoomNights == 0 & 19.921 (23,9\%) & 63.551 \\
 \textbf{3. Revenues negativos} & LodgingRevenue \textless{} 0 o OtherRevenue \textless{} 0 & 0 & 63.551 \\
-\textbf{4. Capeo P99 y límites duros} & LodgingRevenue, OtherRevenue, AverageLeadTime, RoomNights, avg\_persons\_per\_room & 0 (winsorización, no eliminación) & 63.551 \\
+\textbf{4. Capeo P99 y límites duros} & LodgingRevenue, OtherRevenue, AverageLeadTime, RoomNights, adr & 0 (winsorización, no eliminación) & 63.551 \\
 \textbf{5. Imputaciones} & Nationality, DocIDHash, NameHash \textgreater{} `Unknown' & 0 & 63.551 \\
 \textbf{6. Variables derivadas} & TotalRevenue, adr, avg\_persons\_per\_room & 0 & \textbf{63.551} \\
 \bottomrule
