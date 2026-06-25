@@ -130,7 +130,7 @@ Se aplica PCA sobre las 47 \emph{features} escaladas; la varianza acumulada que 
 \end{tabular}
 \end{table}
 
-Se eligen 30 componentes principales (\texttt{n\_components = 30}). Los criterios estadísticos más estrictos recomiendan menos: el de Kaiser (conservar las componentes con autovalor mayor que 1) selecciona 22, y el \emph{broken-stick} (conservar una componente solo si su varianza supera la esperada al repartir la total al azar) selecciona 20. Ahora bien, la segmentación resultante es prácticamente la misma para cualquier número de componentes entre 15 y 47 (índice de Rand ajustado mayor o igual que 0,95, como se detalla al final de esta sección), de modo que el valor exacto no condiciona el resultado. Sabiendo esto, se prioriza el criterio más habitual en la literatura, retener en torno al 90\,\% de la varianza, que en este conjunto corresponde a 30 componentes (91,1\,\%).
+Se eligen 30 componentes principales (\texttt{n\_components = 30}). Los criterios estadísticos más estrictos recomiendan menos: el de Kaiser (conservar las componentes con autovalor mayor que 1) selecciona 22, y el \emph{broken-stick} (conservar una componente solo si su varianza supera la esperada al repartir la total al azar) selecciona 20. Ahora bien, la segmentación resultante es prácticamente la misma para cualquier número de componentes entre 15 y 47 (el índice de Rand ajustado no baja de 0,94, y vale 1,0 con $m=30$; se detalla al final de esta sección), de modo que el valor exacto no condiciona el resultado. Puesto que la elección de un umbral de varianza concreto es en buena medida convencional y el resultado es robusto, se adopta uno de los valores de uso habitual, retener en torno al 90\,\% de la varianza, que en este conjunto corresponde a 30 componentes (91,1\,\%).
 
 \begin{figure}[H]
     \centering
@@ -162,7 +162,7 @@ Las primeras componentes recogen, pues, los cuatro \emph{scores} proxy junto con
     \label{fig:pca_loadings}
 \end{figure}
 
-\textbf{Robustez de la elección al número de componentes.} La cifra de 30 no condiciona el resultado del agrupamiento. Reejecutando el \emph{pipeline} comprometido (PCA con $m$ componentes seguido de K-means con $k=5$ y los mismos parámetros del Capítulo~\ref{cap:metodologia}) y variando $m$, la partición se mantiene prácticamente idéntica a la oficial: el ARI es mayor o igual que 0,95 para cualquier $m$ entre 15 y 47, y vale 1,0 con $m=30$ (reconstrucción exacta de \texttt{cluster\_labels\_k5.csv}). La elección es, por tanto, robusta y no un parámetro ajustado para favorecer una solución concreta, en coherencia con la política de no reoptimización del trabajo (\S{}\ref{sec:robustez-pesos}).
+\textbf{Robustez de la elección al número de componentes.} La cifra de 30 no condiciona el resultado del agrupamiento. Reejecutando el \emph{pipeline} comprometido (PCA con $m$ componentes seguido de K-means con $k=5$ y los mismos parámetros del Capítulo~\ref{cap:metodologia}) y variando $m$, la partición se mantiene prácticamente idéntica a la oficial: el ARI no baja de 0,94 para ningún $m$ entre 15 y 47 (con mediana en torno a 0,99) y vale 1,0 con $m=30$ (reconstrucción exacta de \texttt{cluster\_labels\_k5.csv}). La elección es, por tanto, robusta y no un parámetro ajustado para favorecer una solución concreta, en coherencia con la política de no reoptimización del trabajo (\S{}\ref{sec:robustez-pesos}).
 
 Esta estructura es interpretable y coherente con el dominio (composición, actividad y canal de reserva), lo que indica que el PCA conserva la semántica de las variables originales.
 
