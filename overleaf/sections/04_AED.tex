@@ -130,7 +130,7 @@ Se aplica PCA sobre las 47 \emph{features} escaladas; la varianza acumulada que 
 \end{tabular}
 \end{table}
 
-Se eligen 30 componentes principales (\texttt{n\_components = 30}). La justificación reside en que retienen el 91,1\,\% de la varianza total y en que, además, la cifra es \textbf{conservadora} frente a los criterios estadísticos habituales de selección, que recomiendan menos componentes: el criterio de Kaiser (conservar las componentes con autovalor mayor que 1) selecciona 22, y el criterio \emph{broken-stick} (conservar una componente solo si su varianza supera la esperada al repartir la total al azar) selecciona 20. Mantener 30 garantiza, por tanto, que no se descarta señal que esos criterios sí conservarían, a cambio de una reducción dimensional moderada (de 47 a 30 dimensiones).
+Se eligen 30 componentes principales (\texttt{n\_components = 30}). Los criterios estadísticos más estrictos recomiendan menos: el de Kaiser (conservar las componentes con autovalor mayor que 1) selecciona 22, y el \emph{broken-stick} (conservar una componente solo si su varianza supera la esperada al repartir la total al azar) selecciona 20. Ahora bien, la segmentación resultante es prácticamente la misma para cualquier número de componentes entre 15 y 47 (índice de Rand ajustado mayor o igual que 0,95, como se detalla al final de esta sección), de modo que el valor exacto no condiciona el resultado. Sabiendo esto, se prioriza el criterio más habitual en la literatura, retener en torno al 90\,\% de la varianza, que en este conjunto corresponde a 30 componentes (91,1\,\%).
 
 \begin{figure}[H]
     \centering
