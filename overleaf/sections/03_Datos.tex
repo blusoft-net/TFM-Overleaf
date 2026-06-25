@@ -374,7 +374,7 @@ X_scaled = scaler.fit_transform(X_raw)
 # Resultado: media = 0, std = 1 para cada feature
 \end{lstlisting}
 
-Justificación: K-means es sensible a escala. Por ejemplo, variables con rango {[}0, 1000{]} dominan sobre variables {[}0, 1{]}. Sin embargo, StandardScaler iguala la contribución.
+La motivación es que K-means es sensible a la escala: sin estandarizar, una variable con rango {[}0, 1000{]} dominaría sobre otra acotada en {[}0, 1{]}, de modo que StandardScaler iguala la contribución de todas.
 
 La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.551 $\times$ 47), es la matriz que entra al notebook 03. La reducción dimensional con \textbf{PCA(30)} se realiza dentro del \emph{pipeline} de \emph{clustering} (notebook 03), no aquí: pertenece a la decisión de modelo, no al preprocesamiento de datos. Su análisis exploratorio se encuentra en \S{}4.5 (varianza explicada acumulada y elección de 30 componentes) y su integración en el \emph{pipeline} final en \S{}5.3 (configuración de K-means) y \S{}5.7 (snippet del \emph{pipeline} completo).
 

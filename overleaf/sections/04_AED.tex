@@ -2,15 +2,13 @@
 
 \section{Introducción y objetivos}
 
-El Análisis Exploratorio de Datos (AED) es el puente entre limpieza (Capítulo 3) y clustering (Capítulo 5). Su objetivo es verificar que las 47 variables generadas presentan variabilidad suficiente, mantienen patrones de correlación coherentes y no vulneran supuestos fundamentales de los algoritmos de agrupamiento \cite{tukey1977,james2013}.
+El análisis exploratorio comprueba que las 47 \emph{features} tienen variabilidad suficiente, que su correlación no es excesiva y que no vulneran de forma extrema los supuestos de K-means \cite{tukey1977,james2013}. Tres comprobaciones concretas:
 
-Este capítulo aborda tres cuestiones operativas:
+\textbf{Variabilidad.} Una variable casi constante (como score\_OUT, casi nulo para la mayoría de clientes) no discrimina y no aporta al \emph{clustering}.
 
-\textbf{¿Muestran las variables una variabilidad adecuada?} Si una variable es casi constante (e.j. 95\% de clientes score\_OUT = 0.1) no aportará información discriminante al agrupamiento.
+\textbf{Colinealidad.} Las variables muy correlacionadas redundan información; el PCA posterior la mitiga, pero se documenta.
 
-\textbf{¿Existe colinealidad excesiva entre ellas?} Si score\_CR y score\_GASTRO correlacionan perfectamente (+0.99) redundan información. PCA lo mitiga pero lo documentamos.
-
-\textbf{¿Son los datos compatibles con K-means?} K-means asume distribuciones aproximadamente esféricas. Se valida si los datos violan este supuesto de forma extrema.
+\textbf{Compatibilidad con K-means.} El algoritmo asume agrupaciones aproximadamente esféricas; se comprueba que los datos no lo vulneren de forma extrema.
 
 \section{Distribuciones univariadas post-limpieza}\label{distribuciones-univariadas-post-limpieza}
 
