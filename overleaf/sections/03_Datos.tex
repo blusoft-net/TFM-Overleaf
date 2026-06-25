@@ -72,7 +72,7 @@ Se aplica la siguiente secuencia de transformaciones.
 df_clean = df[df['BookingsCanceled'] == 0]
 \end{lstlisting}
 
-\textit{Resultado: 83.590 $\rightarrow$ 83.472 registros (118 eliminados, 0,1\,\%).}
+\textit{Resultado: de 83.590 a 83.472 registros (118 eliminados, 0,1\,\%).}
 
 \textbf{2. Eliminación de estancias con cero noches.}
 
@@ -81,28 +81,28 @@ df_clean = df_clean[(df_clean['PersonsNights'] > 0)
                   & (df_clean['RoomNights']    > 0)]
 \end{lstlisting}
 
-\textit{Resultado: 83.472 $\rightarrow$ 63.551 registros (19.921 eliminados, 23,9\,\%).}
+\textit{Resultado: de 83.472 a 63.551 registros (19.921 eliminados, 23,9\,\%).}
 
 \textbf{3. Eliminación de revenues negativos.}
 
 Se filtran los registros con LodgingRevenue \textless{} 0 u OtherRevenue \textless{} 0 por considerarse errores de captura.
 
-\textbf{4. Capeo de valores fuera de rango extremos.}
+\textbf{4. Cap de valores fuera de rango extremos.}
 
-Se aplica capado (\emph{capping}) al percentil 99 a variables con distribuciones muy sesgadas y se imponen límites duros a dos variables derivadas con dominio acotado por el negocio.
+Se aplica un \emph{cap} al percentil 99 a variables con distribuciones muy sesgadas y se imponen límites duros a dos variables derivadas con dominio acotado por el negocio.
 
 \begin{itemize}
 \tightlist
 \item
-  LodgingRevenue capped en €1.740 (percentil 99).
+  LodgingRevenue con cap en €1.740 (percentil 99).
 \item
-  OtherRevenue capped en €473 (percentil 99).
+  OtherRevenue con cap en €473 (percentil 99).
 \item
-  AverageLeadTime capped en 365 días (límite duro: planificar con más de un año es atípico y suele indicar reservas corporativas o eventos especiales que distorsionan la métrica).
+  AverageLeadTime con cap en 365 días (límite duro: planificar con más de un año es atípico y suele indicar reservas corporativas o eventos especiales que distorsionan la métrica).
 \item
-  RoomNights capped al percentil 99 (8 noches): evita que estancias extraordinarias largas dominen el bloque temporal.
+  RoomNights con cap al percentil 99 (8 noches): evita que estancias extraordinarias largas dominen el bloque temporal.
 \item
-  adr (tarifa media diaria, derivada de LodgingRevenue / RoomNights) capped al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
+  adr (tarifa media diaria, derivada de LodgingRevenue / RoomNights) con cap al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
 \item
   avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas de grupo, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas de familias o grupos pequeños) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
@@ -140,7 +140,7 @@ df_clean['TotalRevenue'] = df_clean['LodgingRevenue'] + df_clean['OtherRevenue']
 
 \begin{table}[H]
 \centering
-\caption[Resultado del pipeline de limpieza]{Resultado del proceso de limpieza paso a paso, con registros eliminados y conteo acumulado tras cada acción.}
+\caption[Recapitulación del proceso de limpieza]{Recapitulación del proceso de limpieza paso a paso, con los registros eliminados y el conteo acumulado tras cada acción.}
 \label{tab:limpieza_pasos}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -164,7 +164,7 @@ df_clean['TotalRevenue'] = df_clean['LodgingRevenue'] + df_clean['OtherRevenue']
 \textbf{1. Cancelaciones} & BookingsCanceled \textgreater{} 0 & 118 (0,1\%) & 83.472 \\
 \textbf{2. Cero noches} & PersonsNights == 0 o RoomNights == 0 & 19.921 (23,9\%) & 63.551 \\
 \textbf{3. Revenues negativos} & LodgingRevenue \textless{} 0 o OtherRevenue \textless{} 0 & 0 & 63.551 \\
-\textbf{4. Capeo P99 y límites duros} & LodgingRevenue, OtherRevenue, AverageLeadTime, RoomNights, adr & 0 (winsorización, no eliminación) & 63.551 \\
+\textbf{4. Cap P99 y límites duros} & LodgingRevenue, OtherRevenue, AverageLeadTime, RoomNights, adr & 0 (winsorización, no eliminación) & 63.551 \\
 \textbf{5. Imputaciones} & Nationality, DocIDHash, NameHash \textgreater{} `Unknown' & 0 & 63.551 \\
 \textbf{6. Variables derivadas} & TotalRevenue, adr, avg\_persons\_per\_room & 0 & \textbf{63.551} \\
 \bottomrule
@@ -466,7 +466,7 @@ La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.
 \end{minipage} \\
 \midrule
 \textbf{Input} & Dataset agregado por cliente (Antonio, Kaggle) & 83.590 registros \\
-\textbf{Limpieza} & Exclusión de cancelaciones, cero noches, capping P99 & 63.551 registros (76\% retención) \\
+\textbf{Limpieza} & Exclusión de cancelaciones, cero noches, cap P99 & 63.551 registros (76\% retención) \\
 \textbf{Feature engineering} & RFM + Temporal + Composición + Solicitudes + Canal + Proxy & 47 características \\
 \textbf{Normalización} & StandardScaler (z-score) & 63.551 $\times$ 47 matriz \\
 \textbf{Reducción dimensional} & PCA (Notebook 03) & 91,1\% varianza con 30 componentes \\
