@@ -116,81 +116,19 @@ A modo complementario, la Figura~\ref{fig:clusters_k5_projection} muestra la mis
 
 \section{Perfiles detallados por \emph{cluster}}\label{perfiles-detallados-por-cluster}
 
-El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados con tamaños que oscilan entre 598 clientes (0,9\%) y 35.038 clientes (55,1\%). A continuación, se describen las características distintivas de cada \emph{cluster}.
-
-\textbf{\emph{Cluster}} \textbf{0: Direct Bookers (12,8\%, n=8.149)}
+El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados, con tamaños entre 598 clientes (0,9\%) y 35.038 clientes (55,1\%). Cada uno queda definido por un rasgo dominante, que se resume a continuación; el detalle cuantitativo de cada dimensión (canal de reserva, \emph{special requests}, procedencia geográfica y \emph{scores} de actividad) se desarrolla en las secciones siguientes.
 
 \begin{itemize}
 \item
-  Composición del grupo: 62,4\% parejas, 21,0\% solos, 16,6\% grupos
+  \textbf{C0: Direct Bookers (12,8\%).} Definido sobre todo por el canal directo, con una composición de grupo mixta y un perfil de actividad intermedio.
 \item
-  Canal de reserva: 99,8\% Direct (casi discriminante perfecto)
+  \textbf{C1: Romantic Couples (55,1\%).} Segmento dominante; parejas que reservan casi en exclusiva a través de agencia, con la actividad inferida más orientada a la gastronomía.
 \item
-  Geografía: dominancia de Southern Europe (34,6\%)
+  \textbf{C2: Solo Travelers (19,6\%).} Viajeros que se desplazan solos y único segmento con presencia corporativa apreciable; \emph{scores} de actividad bajos en todas las categorías.
 \item
-  Scores de actividades: Nightlife-Gastro orientado (NS=0,392, GASTRO=0,370)
+  \textbf{C3: Families with Kids (0,9\%).} Familias con menores, identificadas sin ambigüedad por la solicitud de cuna (SRCrib), con el perfil más orientado a actividades al aire libre.
 \item
-  \emph{Special requests}: menor frecuencia de King Bed (17,9\%) comparado con otros \emph{clusters}
-\end{itemize}
-
-\textbf{\emph{Cluster}} \textbf{1: Romantic Couples (55,1\%, n=35.038)}
-
-\begin{itemize}
-\item
-  Composición del grupo: 99,2\% parejas (casi exclusivamente)
-\item
-  Canal de reserva: 99,7\% Travel Agent (casi discriminante perfecto)
-\item
-  Geografía: más internacionalizado (balance W/S/C Europe)
-\item
-  Scores de actividades: máximo en Gastronomy (0,531), balance en CR/NS
-\item
-  \emph{Special requests}: alto King Bed (41,4\%), Quiet Room (10,8\%) indica \emph{premium}
-\end{itemize}
-
-\textbf{\emph{Cluster}} \textbf{2: Solo Travelers (19,6\%, n=12.445)}
-
-\begin{itemize}
-\item
-  Composición del grupo: 95,3\% viajeros solos
-\item
-  Canal de reserva: 78,2\% Agent + 17,4\% Corporate (único con presencia corp.)
-\item
-  Geografía: mayor representación de Southern Europe (35,0\%)
-\item
-  Scores de actividades: bajos en todas las categorías (posible \emph{business travel})
-\item
-  \emph{Special requests}: menor demanda de \emph{amenities}
-\end{itemize}
-
-\textbf{\emph{Cluster}} \textbf{3: Families with Kids (0,9\%, n=598)}
-
-\begin{itemize}
-\item
-  Composición del grupo: 59,9\% parejas + niños, 36,8\% grupos familiares
-\item
-  Canal de reserva: mix 68,6\% Agent + 30,4\% Direct (único \emph{cluster} balanceado)
-\item
-  Geografía: balance entre S. Europe y W. Europe
-\item
-  Scores de actividades: máximo en Outdoor (0,519), alto en Gastro (0,436)
-\item
-  \emph{Special requests}: \textbf{SRCrib al 100\%} (discriminante perfecta), King Bed (45,7\%)
-\end{itemize}
-
-\textbf{\emph{Cluster}} \textbf{4: Large Groups (11,5\%, n=7.321)}
-
-\begin{itemize}
-\item
-  Composición del grupo: 100\% grupos
-\item
-  Canal de reserva: 97,8\% Travel Agent
-\item
-  Geografía: diversificada
-\item
-  Scores de actividades: máximo en Nightlife/Social (0,428), alto en Outdoor (0,333)
-\item
-  \emph{Special requests}: King Bed (37,8\%), Quiet Room (10,4\%)
+  \textbf{C4: Large Groups (11,5\%).} Grupos que reservan a través de agencia, con la orientación social la más marcada de los cinco.
 \end{itemize}
 
 Para visualizar los perfiles diferenciados de cada segmento, se construyó un mapa de calor con las características más discriminantes normalizadas (Figura~\ref{fig:cluster_profiles_heatmap}). La intensidad de color revela patrones claros en tres categorías de variables: (i) scores de actividades proxy (CR, NS, GASTRO, OUT), (ii) tipo de viajero (solo, pareja, grupo, con niños), y (iii) \emph{special requests}.
@@ -202,9 +140,7 @@ Para visualizar los perfiles diferenciados de cada segmento, se construyó un ma
     \label{fig:cluster_profiles_heatmap}
 \end{figure}
 
-\textbf{Hallazgos clave del análisis de perfiles:}
-
-\textbf{A. Diferenciación estructural por tipo de viajero}
+\textbf{Diferenciación estructural por tipo de viajero.}
 
 Las variables binarias de composición (is\_solo, is\_couple, is\_group, has\_children) forman parte del feature set del \emph{clustering} (\S\ref{sec:composicion-grupo-binarios}). Por construcción, K-means tiende a particionar los clientes según ellas, así que la separación entre tipos de viajero no es un hallazgo emergente sino un efecto esperado. Lo relevante no es la separación en sí, sino su forma:
 
@@ -218,36 +154,6 @@ Las variables binarias de composición (is\_solo, is\_couple, is\_group, has\_ch
 \end{itemize}
 
 La separación pura en C3 y C4 es trivial: el algoritmo agrupa los binarios extremos por geometría del espacio. La separación incompleta en C1 y C2 sí es informativa, porque indica que K-means decide mezclar aproximadamente un 5\,\% de no-solos en C2 y un 1\,\% de no-parejas en C1 cuando su perfil global (canal, \emph{lead time}, ADR) los acerca a esos segmentos. Las \emph{features} de canal y de comportamiento de reserva también pesan en la partición.
-
-\textbf{B. Scores de actividades proxy (diferenciación moderada)}
-
-Los scores inferidos mediante características proxy muestran patrones coherentes con la teoría:
-
-\begin{itemize}
-\item
-  \textbf{score\_GASTRO}: máximo en C1 (Parejas, 0,531), seguido de C3 (Familias, 0,436). Mínimo en C2 (Solos, 0,228).
-\item
-  \textbf{score\_OUT}: claramente dominado por C3 (Familias, 0,519), alineándose con la expectativa de que familias priorizan actividades al aire libre.
-\item
-  \textbf{score\_NS}: liderado por C4 (Grupos, 0,428), coherente con orientación social de reservas grupales.
-\item
-  \textbf{score\_CR}: valores más homogéneos entre \emph{clusters}, sugiriendo que cultura/relajación es transversal.
-\end{itemize}
-
-Conviene matizar el caso de \emph{score\_CR}: su escasa variación entre segmentos lo convierte en el menos discriminante de los cuatro \emph{scores}, una limitación del proxy de cultura/relajación que se retoma con más detalle en el Capítulo~\ref{cap:discusion}.
-
-\textbf{C. \emph{Special requests} como proxy de preferencias}
-
-Ciertos \emph{special requests} actúan como indicadores efectivos:
-
-\begin{itemize}
-\item
-  \textbf{SRCrib}: discriminante perfecto de C3 (100\% vs 0\% en resto)
-\item
-  \textbf{SRKingSizeBed}: indicador de segmentos orientados a confort (C1: 41,4\%, C3: 45,7\%)
-\item
-  \textbf{SRQuietRoom}: proxy de valor del cliente (C1: 10,8\%, C4: 10,4\% vs C0: 3,9\%)
-\end{itemize}
 
 \section{Análisis de \emph{Special requests}}
 
@@ -423,6 +329,8 @@ Cada \emph{cluster} muestra un perfil distintivo coherente con su composición d
   \textbf{C4 (Grupos)} presenta el NS más alto (0,428), coherente con orientación a eventos sociales y vida nocturna de reservas grupales (MICE, despedidas, etc.).
 \item
   \textbf{C2 (Solos)} muestra scores bajos en todas las categorías, sugiriendo dos interpretaciones posibles: (i) viajeros de negocios con limitada actividad recreativa, o (ii) viajeros independientes que realizan actividades no capturadas por nuestras \emph{proxies}.
+\item
+  \textbf{score\_CR} no domina en ningún segmento y apenas varía entre \emph{clusters}: es el menos discriminante de los cuatro, indicio de que el interés por cultura y relajación es transversal a todos los perfiles. Esta limitación del proxy se retoma en el Capítulo~\ref{cap:discusion}.
 \end{itemize}
 
 La diferenciación moderada en scores (no son valores binarios) refleja la limitación inherente a la inferencia mediante \emph{proxies}: capturan tendencias del segmento, pero no preferencias individuales precisas.
