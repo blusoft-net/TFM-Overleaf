@@ -131,11 +131,11 @@ Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se pert
 
 \begin{itemize}
 \item
-  Fit K-means base sobre X\_pca $\rightarrow$ labels\_base.
+  Se ajusta K-means sobre la matriz PCA completa (\texttt{X\_pca}) y se obtienen las etiquetas de referencia (\texttt{labels\_base}).
 \item
-  Para cada iteración i $\in$ {[}1, 50{]}: remuestrear índices con reemplazo (\texttt{indices\ =\ np.random.choice(n,\ n,\ replace=True)}); reentrenar K-means sobre X\_pca{[}indices{]} $\rightarrow$ labels\_boot; obtener los índices originales únicos que aparecen en el bootstrap (\texttt{np.unique(indices,\ return\_index=True)}); comparar \texttt{labels\_base} y \texttt{labels\_boot} para esos puntos vía ARI.
+  En cada iteración $i \in [1, 50]$ se remuestrean los índices con reemplazo (\texttt{indices\ =\ np.random.choice(n,\ n,\ replace=True)}) y se reentrena K-means sobre \texttt{X\_pca[indices]}, de donde resultan las etiquetas del remuestreo (\texttt{labels\_boot}); a continuación se identifican los índices originales únicos presentes en el remuestreo (\texttt{np.unique(indices,\ return\_index=True)}) y se comparan, para esos puntos, las etiquetas de referencia con las del remuestreo mediante el ARI.
 \item
-  Calcular mediana, media, desviación típica y rango (mín, máx) del ARI sobre las 50 iteraciones.
+  Cálculo de la mediana, la media, la desviación típica y el rango (mínimo, máximo) del ARI sobre las 50 iteraciones.
 \end{itemize}
 
 \textbf{Resultados.}
