@@ -43,7 +43,7 @@ La Tabla~\ref{tab:cluster_sizes} resume los cinco segmentos resultantes, ordenad
 \end{tabular}
 \end{table}
 
-Las denominaciones de la Tabla~\ref{tab:cluster_sizes} se asignan \emph{a posteriori}, a partir de los resultados, y no son una entrada del algoritmo. La etiqueta corta (por ejemplo, \emph{Romantic Couples} o \emph{Direct Bookers}) recoge el rasgo estructural más discriminante de cada segmento, esto es, la composición del grupo de viaje o el canal de reserva; el perfil descriptivo resume, en cambio, su actividad inferida dominante a partir de los \emph{scores proxy}. Ambas denominaciones siguen la misma lógica interpretativa adoptada a lo largo del trabajo, que combina la fundamentación conceptual y de la literatura del sistema \emph{proxy} con la evidencia empírica de los propios perfiles, detallada en la sección de perfiles por \emph{cluster} (\S{}\ref{perfiles-detallados-por-cluster}) y en los perfiles de actividad inferidos (\S{}\ref{perfiles-de-actividad-inferidos}).
+Las denominaciones de la Tabla~\ref{tab:cluster_sizes} se asignan \emph{a posteriori}, a partir de los resultados, y no son una entrada del algoritmo. La etiqueta corta (por ejemplo, \emph{Romantic Couples} o \emph{Direct Bookers}) recoge el rasgo estructural más discriminante de cada segmento, esto es, la composición del grupo de viaje o el canal de reserva; el perfil descriptivo resume, en cambio, su actividad inferida dominante a partir de los \emph{scores proxy}. Ambas denominaciones siguen la misma lógica interpretativa adoptada a lo largo del trabajo, que combina la fundamentación conceptual y de la literatura del sistema \emph{proxy} con la evidencia empírica de los propios perfiles, detallada en la caracterización de los segmentos (\S{}\ref{perfiles-detallados-por-cluster}).
 
 \begin{figure}[H]
     \centering
@@ -52,71 +52,9 @@ Las denominaciones de la Tabla~\ref{tab:cluster_sizes} se asignan \emph{a poster
     \label{fig:distribution_k5}
 \end{figure}
 
-\section{Perfil cuantitativo por segmento}
+\section{Caracterización de los segmentos}\label{perfiles-detallados-por-cluster}
 
-Más allá de los tamaños, la Tabla~\ref{tab:cluster_profiles_quant} resume el perfil medio de cada segmento en cuatro dimensiones de negocio: tarifa media diaria (ADR), ingreso por alojamiento, antelación de la reserva (\emph{lead time}) y composición de grupo.
-
-\begin{table}[H]
-\centering
-\caption[Perfil cuantitativo por segmento]{Perfil cuantitativo medio por segmento (k=5): ADR, ingreso por alojamiento, \emph{lead time} y composición de grupo. Medias por \emph{cluster} sobre el conjunto limpio (n=63.551).}
-\label{tab:cluster_profiles_quant}
-\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-\textbf{Cluster} & \textbf{ADR (€)} & \textbf{Ingreso aloj. (€)} & \textbf{Lead time (d)} & \textbf{\% parejas} & \textbf{\% solos} \\
-\midrule
-0 -- Direct Bookers   & 142,6 & 394 & 59  & 62,4 & 21,0 \\
-1 -- Romantic Couples & 117,0 & 369 & 101 & 99,2 & 0,8  \\
-2 -- Solo Travelers   & 123,1 & 316 & 58  & 4,6  & 95,3 \\
-3 -- Families w/ Kids & 140,3 & 428 & 66  & 59,9 & 3,3  \\
-4 -- Large Groups     & 164,5 & 540 & 92  & 0,0  & 0,0  \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Conviene matizar una lectura intuitiva: el segmento de parejas (C1), pese a ser el mayoritario (55\%), presenta el ADR medio más bajo (117 €), mientras que la tarifa más alta corresponde a los grupos (C4, 164 €), que además concentran el mayor ingreso medio por alojamiento (540 €). La prioridad de C1 en las estrategias de \emph{yield management} se justifica, por tanto, por su volumen y no por su tarifa. En el plano temporal, las parejas (C1) y los grupos (C4) reservan con mayor antelación (101 y 92 días de media), frente a los perfiles \emph{solo} y de reserva directa, más cercanos a la última hora (58-59 días).
-
-\section{Visualización \emph{t-SNE} 2D}
-
-Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton \cite{vandermaaten2008}) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos (las 27 \emph{features} numéricas, excluidas las 20 variables binarias \emph{one-hot} de canal, mercado y región) a 2D preservando la estructura local de similitudes.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]{04_tsne_2d_clusters}
-    \caption{Proyección t-SNE 2D de los clusters identificados (n=10.000 submuestra). Cada punto representa un cliente, coloreado según su cluster asignado. La visualización muestra (i) dominancia del Cluster 1 (verde, 55,1\% del dataset), (ii) compacidad del Cluster 2 (marrón, \emph{solo travelers}), y (iii) dispersión del Cluster 4 (cian, \emph{large groups}).}
-    \label{fig:tsne_clusters}
-\end{figure}
-
-La Figura~\ref{fig:tsne_clusters} revela varios patrones importantes:
-
-\begin{itemize}
-\item
-  \textbf{\emph{Cluster}} \textbf{1 (Romantic Couples, verde)} domina el espacio visual, coherente con su peso del 55,1\%. Muestra dispersión moderada, sugiriendo heterogeneidad interna dentro del segmento de parejas.
-\item
-  \textbf{\emph{Cluster}} \textbf{2 (Solo Travelers, marrón)} forma agrupaciones compactas bien diferenciadas en la zona izquierda-inferior, indicando homogeneidad comportamental.
-\item
-  \textbf{\emph{Cluster}} \textbf{4 (Large Groups, cian)} presenta varios \emph{sub-clusters} dispersos, sugiriendo diferentes tipologías de grupos (corporativos, turísticos, eventos).
-\item
-  \textbf{\emph{Cluster}} \textbf{3 (Families, gris)} es apenas visible debido a su pequeño tamaño (0,9\%), pero cuando aparece forma grupos ultra-compactos, confirmando un perfil muy específico.
-\item
-  \textbf{\emph{Cluster}} \textbf{0 (Direct Bookers, azul)} muestra compacidad moderada con cierto solapamiento con \emph{Cluster} 1.
-\end{itemize}
-
-El solapamiento parcial observado es consistente con el valor moderado del Silhouette (0,181), reflejando que los clientes hoteleros no se segregan en categorías perfectamente aisladas, sino que forman distribuciones con cierta continuidad en el espacio comportamental.
-
-A modo complementario, la Figura~\ref{fig:clusters_k5_projection} muestra la misma asignación de \emph{cluster} proyectada sobre PCA y UMAP. La proyección lineal (PCA) y la no lineal (UMAP) se interpretan en conjunto: si un grupo es coherente en ambas, la estructura es robusta; si solo aparece en UMAP, puede estar alimentada por relaciones no lineales captadas por la reducción de variedad.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{03_clusters_k5_projection}
-    \caption{Proyección de los 63.551 clientes en PCA (izquierda) y UMAP (derecha) coloreados por su asignación de \emph{cluster} (k=5). Complementa la visualización t-SNE de la Figura~\ref{fig:tsne_clusters} mostrando la misma estructura desde dos enfoques de reducción dimensional.}
-    \label{fig:clusters_k5_projection}
-\end{figure}
-
-\section{Perfiles detallados por \emph{cluster}}\label{perfiles-detallados-por-cluster}
-
-El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados, con tamaños entre 598 clientes (0,9\%) y 35.038 clientes (55,1\%). Cada uno queda definido por un rasgo dominante, que se resume a continuación; el detalle cuantitativo de cada dimensión (canal de reserva, \emph{special requests}, procedencia geográfica y \emph{scores} de actividad) se desarrolla en las secciones siguientes.
+El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados, con tamaños entre 598 clientes (0,9\%) y 35.038 clientes (55,1\%). Cada uno queda definido por un rasgo dominante, que se resume a continuación. Esta sección los caracteriza en sus dos capas, la estructural (composición del grupo) y la motivacional (los \emph{scores} de actividad inferidos); el resto de dimensiones (perfil cuantitativo, \emph{special requests}, canal y procedencia) se desarrolla en las secciones siguientes.
 
 \begin{itemize}
 \item
@@ -154,6 +92,100 @@ Las variables binarias de composición (is\_solo, is\_couple, is\_group, has\_ch
 \end{itemize}
 
 La separación pura en C3 y C4 es trivial: el algoritmo agrupa los binarios extremos por geometría del espacio. La separación incompleta en C1 y C2 sí es informativa, porque indica que K-means decide mezclar aproximadamente un 5\,\% de no-solos en C2 y un 1\,\% de no-parejas en C1 cuando su perfil global (canal, \emph{lead time}, ADR) los acerca a esos segmentos. Las \emph{features} de canal y de comportamiento de reserva también pesan en la partición.
+
+\textbf{Perfil de actividad inferido.}
+
+Los scores proxy de actividades (CR, NS, GASTRO, OUT) construidos en el Capítulo 4 permiten inferir preferencias latentes. La Tabla~\ref{tab:cluster_scores} resume los scores medios por \emph{cluster}. Datos canónicos en \texttt{reports/tables/segment\_profiles\_k5.csv}.
+
+\begin{table}[H]
+\centering
+\caption[Scores medios por cluster]{\emph{Scores} medios de actividades \emph{proxy} por \emph{cluster}. Valores en negrita indican el máximo por \emph{cluster}.}
+\label{tab:cluster_scores}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\emph{Cluster}}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{CR}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{NS}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{GASTRO}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{OUT}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Perfil dominante}
+\end{minipage} \\
+\midrule
+C0 - Direct Bookers & 0,198 & \textbf{0,392} & 0,370 & 0,086 & Nightlife-Gastro \\
+C1 - Romantic Couples & 0,316 & 0,317 & \textbf{0,531} & 0,046 & Gastronomy Premium \\
+C2 - Solo Travelers & 0,107 & \textbf{0,383} & 0,228 & 0,023 & Nightlife Low-budget \\
+C3 - Families & 0,224 & 0,237 & 0,436 & \textbf{0,519} & Family Outdoor \\
+C4 - Large Groups & 0,165 & \textbf{0,428} & 0,311 & 0,333 & Group Social \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~\ref{tab:cluster_scores} como gráficos radar, una vista que facilita identificar visualmente la actividad dominante y la diferenciación entre segmentos. Cada eje corresponde a una de las cuatro categorías proxy (CR, NS, GASTRO, OUT), y el área del polígono refleja el balance multidimensional del perfil.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{03_profiles_radar_k5}
+    \caption{Perfiles de actividad por segmento (k=5) representados como gráficos radar sobre las cuatro categorías proxy (CR, NS, GASTRO, OUT). Cada panel corresponde a un \emph{cluster}, con su tamaño absoluto y porcentaje sobre el dataset.}
+    \label{fig:profiles_radar_k5}
+\end{figure}
+
+\textbf{Interpretación:}
+
+Cada \emph{cluster} muestra un perfil distintivo coherente con su composición de grupo:
+
+\begin{itemize}
+\item
+  \textbf{C1 (Parejas)} lidera en GASTRO (0,531), reflejando búsqueda de experiencias culinarias de calidad como componente central del viaje romántico.
+\item
+  \textbf{C3 (Familias)} domina OUT (0,519), alineándose con la expectativa de que familias con niños priorizan actividades al aire libre (parques, playas, zoos).
+\item
+  \textbf{C4 (Grupos)} presenta el NS más alto (0,428), coherente con orientación a eventos sociales y vida nocturna de reservas grupales (MICE, despedidas, etc.).
+\item
+  \textbf{C2 (Solos)} muestra scores bajos en todas las categorías, sugiriendo dos interpretaciones posibles: (i) viajeros de negocios con limitada actividad recreativa, o (ii) viajeros independientes que realizan actividades no capturadas por nuestras \emph{proxies}.
+\item
+  \textbf{score\_CR} no domina en ningún segmento y apenas varía entre \emph{clusters}: es el menos discriminante de los cuatro, indicio de que el interés por cultura y relajación es transversal a todos los perfiles. Esta limitación del proxy se retoma en el Capítulo~\ref{cap:discusion}.
+\end{itemize}
+
+La diferenciación moderada en scores (no son valores binarios) refleja la limitación inherente a la inferencia mediante \emph{proxies}: capturan tendencias del segmento, pero no preferencias individuales precisas.
+
+\section{Perfil cuantitativo por segmento}
+
+Más allá de los tamaños, la Tabla~\ref{tab:cluster_profiles_quant} resume el perfil medio de cada segmento en cuatro dimensiones de negocio: tarifa media diaria (ADR), ingreso por alojamiento, antelación de la reserva (\emph{lead time}) y composición de grupo.
+
+\begin{table}[H]
+\centering
+\caption[Perfil cuantitativo por segmento]{Perfil cuantitativo medio por segmento (k=5): ADR, ingreso por alojamiento, \emph{lead time} y composición de grupo. Medias por \emph{cluster} sobre el conjunto limpio (n=63.551).}
+\label{tab:cluster_profiles_quant}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Cluster} & \textbf{ADR (€)} & \textbf{Ingreso aloj. (€)} & \textbf{Lead time (d)} & \textbf{\% parejas} & \textbf{\% solos} \\
+\midrule
+0 -- Direct Bookers   & 142,6 & 394 & 59  & 62,4 & 21,0 \\
+1 -- Romantic Couples & 117,0 & 369 & 101 & 99,2 & 0,8  \\
+2 -- Solo Travelers   & 123,1 & 316 & 58  & 4,6  & 95,3 \\
+3 -- Families w/ Kids & 140,3 & 428 & 66  & 59,9 & 3,3  \\
+4 -- Large Groups     & 164,5 & 540 & 92  & 0,0  & 0,0  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conviene matizar una lectura intuitiva: el segmento de parejas (C1), pese a ser el mayoritario (55\%), presenta el ADR medio más bajo (117 €), mientras que la tarifa más alta corresponde a los grupos (C4, 164 €), que además concentran el mayor ingreso medio por alojamiento (540 €). La prioridad de C1 en las estrategias de \emph{yield management} se justifica, por tanto, por su volumen y no por su tarifa. En el plano temporal, las parejas (C1) y los grupos (C4) reservan con mayor antelación (101 y 92 días de media), frente a los perfiles \emph{solo} y de reserva directa, más cercanos a la última hora (58-59 días).
 
 \section{Análisis de \emph{Special requests}}
 
@@ -266,74 +298,42 @@ El análisis de procedencia geográfica muestra que Southern Europe domina en to
 
 La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}: la procedencia por sí sola no define los segmentos, que quedan determinados sobre todo por la composición del grupo y el canal de reserva.
 
-\section{Perfiles de actividad inferidos}\label{perfiles-de-actividad-inferidos}
+\section{Visualización \emph{t-SNE} 2D}
 
-Los scores proxy de actividades (CR, NS, GASTRO, OUT) construidos en el Capítulo 4 permiten inferir preferencias latentes. La Tabla~\ref{tab:cluster_scores} resume los scores medios por \emph{cluster}. Datos canónicos en \texttt{reports/tables/segment\_profiles\_k5.csv}.
-
-\begin{table}[H]
-\centering
-\caption[Scores medios por cluster]{\emph{Scores} medios de actividades \emph{proxy} por \emph{cluster}. Valores en negrita indican el máximo por \emph{cluster}.}
-\label{tab:cluster_scores}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}
->{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\toprule
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{\emph{Cluster}}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{CR}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{NS}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{GASTRO}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{OUT}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Perfil dominante}
-\end{minipage} \\
-\midrule
-C0 - Direct Bookers & 0,198 & \textbf{0,392} & 0,370 & 0,086 & Nightlife-Gastro \\
-C1 - Romantic Couples & 0,316 & 0,317 & \textbf{0,531} & 0,046 & Gastronomy Premium \\
-C2 - Solo Travelers & 0,107 & \textbf{0,383} & 0,228 & 0,023 & Nightlife Low-budget \\
-C3 - Families & 0,224 & 0,237 & 0,436 & \textbf{0,519} & Family Outdoor \\
-C4 - Large Groups & 0,165 & \textbf{0,428} & 0,311 & 0,333 & Group Social \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~\ref{tab:cluster_scores} como gráficos radar, una vista que facilita identificar visualmente la actividad dominante y la diferenciación entre segmentos. Cada eje corresponde a una de las cuatro categorías proxy (CR, NS, GASTRO, OUT), y el área del polígono refleja el balance multidimensional del perfil.
+Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton \cite{vandermaaten2008}) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos (las 27 \emph{features} numéricas, excluidas las 20 variables binarias \emph{one-hot} de canal, mercado y región) a 2D preservando la estructura local de similitudes.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{03_profiles_radar_k5}
-    \caption{Perfiles de actividad por segmento (k=5) representados como gráficos radar sobre las cuatro categorías proxy (CR, NS, GASTRO, OUT). Cada panel corresponde a un \emph{cluster}, con su tamaño absoluto y porcentaje sobre el dataset.}
-    \label{fig:profiles_radar_k5}
+    \includegraphics[width=0.85\textwidth]{04_tsne_2d_clusters}
+    \caption{Proyección t-SNE 2D de los clusters identificados (n=10.000 submuestra). Cada punto representa un cliente, coloreado según su cluster asignado. La visualización muestra (i) dominancia del Cluster 1 (verde, 55,1\% del dataset), (ii) compacidad del Cluster 2 (marrón, \emph{solo travelers}), y (iii) dispersión del Cluster 4 (cian, \emph{large groups}).}
+    \label{fig:tsne_clusters}
 \end{figure}
 
-\textbf{Interpretación:}
-
-Cada \emph{cluster} muestra un perfil distintivo coherente con su composición de grupo:
+La Figura~\ref{fig:tsne_clusters} revela varios patrones importantes:
 
 \begin{itemize}
 \item
-  \textbf{C1 (Parejas)} lidera en GASTRO (0,531), reflejando búsqueda de experiencias culinarias de calidad como componente central del viaje romántico.
+  \textbf{\emph{Cluster}} \textbf{1 (Romantic Couples, verde)} domina el espacio visual, coherente con su peso del 55,1\%. Muestra dispersión moderada, sugiriendo heterogeneidad interna dentro del segmento de parejas.
 \item
-  \textbf{C3 (Familias)} domina OUT (0,519), alineándose con la expectativa de que familias con niños priorizan actividades al aire libre (parques, playas, zoos).
+  \textbf{\emph{Cluster}} \textbf{2 (Solo Travelers, marrón)} forma agrupaciones compactas bien diferenciadas en la zona izquierda-inferior, indicando homogeneidad comportamental.
 \item
-  \textbf{C4 (Grupos)} presenta el NS más alto (0,428), coherente con orientación a eventos sociales y vida nocturna de reservas grupales (MICE, despedidas, etc.).
+  \textbf{\emph{Cluster}} \textbf{4 (Large Groups, cian)} presenta varios \emph{sub-clusters} dispersos, sugiriendo diferentes tipologías de grupos (corporativos, turísticos, eventos).
 \item
-  \textbf{C2 (Solos)} muestra scores bajos en todas las categorías, sugiriendo dos interpretaciones posibles: (i) viajeros de negocios con limitada actividad recreativa, o (ii) viajeros independientes que realizan actividades no capturadas por nuestras \emph{proxies}.
+  \textbf{\emph{Cluster}} \textbf{3 (Families, gris)} es apenas visible debido a su pequeño tamaño (0,9\%), pero cuando aparece forma grupos ultra-compactos, confirmando un perfil muy específico.
 \item
-  \textbf{score\_CR} no domina en ningún segmento y apenas varía entre \emph{clusters}: es el menos discriminante de los cuatro, indicio de que el interés por cultura y relajación es transversal a todos los perfiles. Esta limitación del proxy se retoma en el Capítulo~\ref{cap:discusion}.
+  \textbf{\emph{Cluster}} \textbf{0 (Direct Bookers, azul)} muestra compacidad moderada con cierto solapamiento con \emph{Cluster} 1.
 \end{itemize}
 
-La diferenciación moderada en scores (no son valores binarios) refleja la limitación inherente a la inferencia mediante \emph{proxies}: capturan tendencias del segmento, pero no preferencias individuales precisas.
+El solapamiento parcial observado es consistente con el valor moderado del Silhouette (0,181), reflejando que los clientes hoteleros no se segregan en categorías perfectamente aisladas, sino que forman distribuciones con cierta continuidad en el espacio comportamental.
+
+A modo complementario, la Figura~\ref{fig:clusters_k5_projection} muestra la misma asignación de \emph{cluster} proyectada sobre PCA y UMAP. La proyección lineal (PCA) y la no lineal (UMAP) se interpretan en conjunto: si un grupo es coherente en ambas, la estructura es robusta; si solo aparece en UMAP, puede estar alimentada por relaciones no lineales captadas por la reducción de variedad.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{03_clusters_k5_projection}
+    \caption{Proyección de los 63.551 clientes en PCA (izquierda) y UMAP (derecha) coloreados por su asignación de \emph{cluster} (k=5). Complementa la visualización t-SNE de la Figura~\ref{fig:tsne_clusters} mostrando la misma estructura desde dos enfoques de reducción dimensional.}
+    \label{fig:clusters_k5_projection}
+\end{figure}
 
 \section{Coherencia interna de los perfiles}\label{coherencia-interna-de-los-perfiles}
 
