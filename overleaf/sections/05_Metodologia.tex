@@ -177,7 +177,7 @@ Hasta donde alcanza nuestra revisión, no se ha identificado ningún trabajo pub
 
 \section{Reproducibilidad y disponibilidad de código}
 
-\subsection{Proceso (\emph{Pipeline}) completo}\label{proceso-pipeline-completo}
+\subsection{Proceso completo}\label{proceso-pipeline-completo}
 
 \begin{lstlisting}[language=Python,caption={Pipeline reproducible de clustering: StandardScaler + PCA(30) + K-means($k=5$).},label={lst:pipeline}]
 from sklearn.pipeline import Pipeline
@@ -199,13 +199,13 @@ pipeline.fit(X_raw)
 cluster_labels = pipeline.predict(X_raw)
 \end{lstlisting}
 
-\textbf{Reproducibilidad.}
+\textbf{Reproducibilidad en el estado actual.}
 
 \begin{itemize}
 \item
-  Todos los parámetros aleatorios deben ser fijados con random\_state=42.
+  Todos los componentes con aleatoriedad se fijan con random\_state=42.
 \item
-  Código disponible (se proporciona en Apéndice B, GitHub del proyecto).
+  El código completo está disponible en el repositorio público del proyecto: \textbf{[URL pendiente: insertar el enlace de GitHub o el DOI de Zenodo antes de la entrega]}.% TODO codigo: sustituir el marcador por la URL/DOI real del repositorio
 \item
-  Cualquier investigador puede ejecutar el proceso (\emph{pipeline}) exacto y obtener \emph{clusters} idénticos.
+  A partir del proceso especificado y de ese repositorio, cualquier investigador puede reproducir la segmentación exacta y obtener \emph{clusters} idénticos.
 \end{itemize}
