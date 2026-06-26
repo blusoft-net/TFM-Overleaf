@@ -12,9 +12,9 @@ La búsqueda de k se plantea como una exploración: se evalúa una familia de so
 
 \textbf{Silhouette Score} \cite{rousseeuw1987}. Compara la compacidad interna con la separación externa; rango {[}-1, +1{]}, donde un valor más alto indica mejor estructura. Los valores de referencia altos (en torno a 0,5) corresponden a grupos muy separados; en datos conductuales de alta dimensión, con segmentos que se solapan parcialmente, son esperables valores más moderados.
 
-\textbf{Davies-Bouldin Index} \cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Rango {[}0, $\infty$), valores bajos mejores. DBI \textless{} 1,5 sugiere separación clara.
+\textbf{Davies-Bouldin Index} \cite{davies1979}. Razón entre la dispersión dentro de los clusters y la separación entre clusters. Rango {[}0, $\infty$), valores bajos mejores. DBI \textless{} 1,5 sugiere separación clara.
 
-\textbf{Calinski-Harabasz Index} \cite{calinski1974}. Varianza entre clusters / dentro de los clusters. Rango {[}0, $\infty$), valores altos son preferibles.
+\textbf{Calinski-Harabasz Index} \cite{calinski1974}. Razón entre la varianza entre clusters y la varianza dentro de los clusters. Rango {[}0, $\infty$), valores altos son preferibles.
 
 \textbf{Método del Codo.} Representar la inercia (suma de distancias al cuadrado) frente a k y localizar el punto donde el decrecimiento se ralentiza.
 
