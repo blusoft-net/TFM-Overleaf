@@ -106,7 +106,7 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{random\_state=42:} Se utiliza una semilla fija para reproducibilidad exacta.
 
-\textbf{algorithm=`lloyd':} Algoritmo K-means clásico (frente a `elkan'). Es más estable con datos de alta dimensionalidad.
+\textbf{algorithm=`lloyd':} Implementación clásica de K-means y opción por defecto de scikit-learn. La variante `elkan' solo acelera el cálculo mediante la desigualdad triangular y, con la misma inicialización, produce una partición idéntica, lo que se comprobó sobre estos datos (ARI = 1 e igual inercia); la elección no altera el resultado y se fija por reproducibilidad.
 
 \subsection{Soporte empírico a la elección de K-means}
 
