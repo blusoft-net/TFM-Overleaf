@@ -296,42 +296,18 @@ El análisis de procedencia geográfica muestra que Southern Europe domina en to
 
 La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}: pese a que la región figura entre las \emph{features} del \emph{clustering}, la procedencia por sí sola no define los segmentos, que quedan determinados sobre todo por la composición del grupo y el canal de reserva.
 
-\section{Visualización \emph{t-SNE} 2D}
+\section{Proyección de los segmentos en dos dimensiones}
 
-Para visualizar la distribución espacial de los clientes, se aplicó t-SNE (Van der Maaten \& Hinton \cite{vandermaaten2008}) sobre una submuestra aleatoria de 10.000 clientes. Esta técnica de reducción dimensional no lineal proyecta los datos (las 27 \emph{features} numéricas, excluidas las 20 variables binarias \emph{one-hot} de canal, mercado y región) a 2D preservando la estructura local de similitudes.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]{04_tsne_2d_clusters}
-    \caption{Proyección t-SNE 2D de los clusters identificados (n=10.000 submuestra). Cada punto representa un cliente, coloreado según su cluster asignado. La visualización muestra (i) dominancia del Cluster 1 (verde, 55,1\% del dataset), (ii) compacidad del Cluster 2 (marrón, \emph{solo travelers}), y (iii) dispersión del Cluster 4 (cian, \emph{large groups}).}
-    \label{fig:tsne_clusters}
-\end{figure}
-
-La Figura~\ref{fig:tsne_clusters} revela varios patrones importantes:
-
-\begin{itemize}
-\item
-  \textbf{\emph{Cluster}} \textbf{1 (Romantic Couples, verde)} domina el espacio visual, coherente con su peso del 55,1\%. Muestra dispersión moderada, sugiriendo heterogeneidad interna dentro del segmento de parejas.
-\item
-  \textbf{\emph{Cluster}} \textbf{2 (Solo Travelers, marrón)} forma agrupaciones compactas bien diferenciadas en la zona izquierda-inferior, indicando homogeneidad comportamental.
-\item
-  \textbf{\emph{Cluster}} \textbf{4 (Large Groups, cian)} presenta varios \emph{sub-clusters} dispersos, sugiriendo diferentes tipologías de grupos (corporativos, turísticos, eventos).
-\item
-  \textbf{\emph{Cluster}} \textbf{3 (Families, gris)} es apenas visible debido a su pequeño tamaño (0,9\%), pero cuando aparece forma grupos ultra-compactos, confirmando un perfil muy específico.
-\item
-  \textbf{\emph{Cluster}} \textbf{0 (Direct Bookers, azul)} muestra compacidad moderada con cierto solapamiento con \emph{Cluster} 1.
-\end{itemize}
-
-El solapamiento parcial observado es consistente con el valor moderado del Silhouette (0,181), reflejando que los clientes hoteleros no se segregan en categorías perfectamente aisladas, sino que forman distribuciones con cierta continuidad en el espacio comportamental.
-
-A modo complementario, la Figura~\ref{fig:clusters_k5_projection} muestra la misma asignación de \emph{cluster} proyectada sobre PCA y UMAP. La proyección lineal (PCA) y la no lineal (UMAP) se interpretan en conjunto: si un grupo es coherente en ambas, la estructura es robusta; si solo aparece en UMAP, puede estar alimentada por relaciones no lineales captadas por la reducción de variedad.
+Para inspeccionar visualmente la separación de los segmentos, se proyecta la asignación de \emph{cluster} de los 63.551 clientes a un espacio bidimensional mediante dos técnicas complementarias: PCA, una proyección lineal sobre las dos primeras componentes principales, y UMAP, una proyección no lineal sobre el \emph{manifold} de los datos \cite{mcinnes2018}. Ambas se interpretan en conjunto: si un grupo aparece coherente en las dos, la estructura es robusta; si solo se separa en UMAP, puede estar sostenida por relaciones no lineales que la proyección lineal no captura.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{03_clusters_k5_projection}
-    \caption{Proyección de los 63.551 clientes en PCA (izquierda) y UMAP (derecha) coloreados por su asignación de \emph{cluster} (k=5). Complementa la visualización t-SNE de la Figura~\ref{fig:tsne_clusters} mostrando la misma estructura desde dos enfoques de reducción dimensional.}
+    \caption{Proyección de los 63.551 clientes en PCA (izquierda) y UMAP (derecha), coloreados por su asignación de \emph{cluster} (k=5).}
     \label{fig:clusters_k5_projection}
 \end{figure}
+
+El solapamiento parcial visible en ambas proyecciones es consistente con el valor moderado del Silhouette (0,181): los clientes hoteleros no se segregan en categorías perfectamente aisladas, sino que forman distribuciones con cierta continuidad en el espacio comportamental.
 
 \section{Validez aparente: coherencia de los perfiles con la lógica de negocio}\label{coherencia-interna-de-los-perfiles}
 
