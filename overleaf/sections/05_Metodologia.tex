@@ -71,7 +71,7 @@ Ninguna de las cuatro métricas, representadas frente a $k$ en la Figura~\ref{fi
 
 En el plano interpretativo, k=5 produce cinco arquetipos de viajero diferenciados y comunicables, frente a la fusión de perfiles que impone k=4 o la fragmentación que aparece a partir de k=6. Es, por tanto, el mejor compromiso entre calidad métrica, interpretabilidad y practicidad operativa; su estabilidad se confirma además por remuestreo (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
 
-\section{Algoritmo de \emph{clustering} seleccionado: K-means}\label{algoritmo-de-clustering-seleccionado-k-means}
+\section{Configuración y justificación del algoritmo seleccionado frente a las alternativas evaluadas}\label{algoritmo-de-clustering-seleccionado-k-means}
 
 K-means \cite{macqueen1967} es el algoritmo de \emph{clustering} particional más utilizado en la práctica, tanto por su sencillez conceptual como por su eficiencia computacional sobre datasets de decenas de miles de muestras. La inicialización se realiza con la heurística \emph{k-means++} \cite{arthur2007}, que selecciona los centroides iniciales maximizando la distancia entre ellos para acelerar la convergencia y reducir la varianza entre ejecuciones con distintas semillas.
 
