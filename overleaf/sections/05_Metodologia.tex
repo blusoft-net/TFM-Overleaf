@@ -18,7 +18,7 @@ La búsqueda de k se plantea como una exploración: se evalúa una familia de so
 
 \textbf{Método del Codo.} Representar la inercia (suma de distancias al cuadrado) frente a k y localizar el punto donde el decrecimiento se ralentiza.
 
-\subsection{Resultados observados con las cuatro métricas}\label{resultados-observados}
+\subsection{Resultados y elección de k=5}\label{resultados-observados}
 
 Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_state=42, n\_init=20, max\_iter=500, init=`k-means++').
 
@@ -108,39 +108,18 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{algorithm=`lloyd':} Algoritmo K-means clásico (vs.~`elkan'). Es más estable con datos de alta dimensionalidad.
 
-\subsection{Por qué K-means vs.~alternativas}
+\subsection{Soporte empírico a la elección de K-means}
 
-Se evaluaron empíricamente tres algoritmos sobre el mismo espacio PCA de 30 componentes (47 \emph{features} estandarizadas con \texttt{StandardScaler} y reducidas con PCA, 91,1\,\% de varianza retenida). K-means fue seleccionado por razones documentadas en Capítulo 2 (\S{}2.4). Aquí resumimos la justificación operativa:
-
-\textbf{vs.~Gaussian Mixture Models (GMM).}
-
-GMM es más flexible (permite \emph{clusters} elípticos, asignaciones flexibles), pero:
+Como se explicó en el Capítulo~2 (\S{}2.4), la elección de K-means se apoya en razones teóricas y de practicidad ya expuestas allí. Para contrastarla, se evaluaron empíricamente los tres algoritmos sobre el mismo espacio PCA de 30 componentes (47 \emph{features} estandarizadas y reducidas, 91,1\,\% de varianza retenida); los resultados respaldan la decisión:
 
 \begin{itemize}
 \item
-  Requiere supuesto de gaussianidad en características, las cuales son mixtas (binarios, continuos, valores sesgados).
+  \textbf{GMM} ($k=5$): Silhouette = 0,146 y Davies-Bouldin = 3,33, peores que K-means (0,181 y 1,82) en ambas métricas.
 \item
-  Produce asignaciones probabilísticas, no asignaciones rígidas requeridas en CRM operativo.
-\item
-  Más lento: el paso de actualización con covarianza completa escala con el cuadrado de la dimensión ($O(n\,k\,d^2)$ por iteración) frente al coste lineal de K-means ($O(n\,k\,d)$).
-\item
-  Parámetros menos intuitivos (matrices de covarianza vs.~centroides simples).
+  \textbf{HDBSCAN}: identifica 46 \emph{clusters} y marca 10.576 clientes (16,6\,\%) como ruido. Una partición de 46 grupos no es operable para una comunicación diferenciada, y uno de cada seis clientes quedaría sin segmento asignado, inaceptable en un CRM.
 \end{itemize}
 
-En la práctica, GMM con $k=5$ produjo Silhouette = 0,146 y Davies-Bouldin = 3,33, peores que K-means en ambas métricas (0,181 y 1,82 respectivamente). Decisión: K-means es el mejor balance entre efectividad y practicidad.
-
-\textbf{vs.~HDBSCAN.}
-
-HDBSCAN no requiere fijar $k$ a priori, lo que en teoría podría revelar una ``verdadera'' estructura del dataset sin imposición externa. En la práctica, sobre el mismo espacio PCA identificó \textbf{46 \emph{clusters}} y marcó \textbf{10.576 clientes (16,6\,\%) como ruido}. Ambos resultados son incompatibles con el objetivo del trabajo:
-
-\begin{itemize}
-\item
-  Una segmentación con 46 grupos pierde toda capacidad explicativa y operativa: no se puede diseñar comunicación diferenciada para 46 perfiles.
-\item
-  El 16,6\,\% de ruido implica que uno de cada seis clientes quedaría sin asignar a ningún segmento, inaceptable en un CRM donde cada cliente debe poder recibir tratamiento.
-\end{itemize}
-
-Estos resultados sugieren que la estructura del dataset es de tipo \textbf{particional} (\emph{clusters} convexos en el espacio PCA), no jerárquica ni basada en densidad. K-means es el algoritmo adecuado para esta estructura.
+Ambos resultados indican que la estructura del conjunto es de tipo particional, no jerárquica ni basada en densidad, y confirman a K-means como el algoritmo adecuado.
 
 \section{Validación de estabilidad}
 
