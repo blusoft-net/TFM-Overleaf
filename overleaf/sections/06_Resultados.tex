@@ -215,7 +215,7 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
 
 \section{Patrones de canal de reserva}\label{patrones-de-canal-de-reserva}
 
-El análisis de canales de distribución revela un hallazgo notable: el canal actúa como proxy casi perfecto para ciertos segmentos (Tabla~\ref{tab:canales_por_cluster}). Datos completos en \texttt{reports/tables/04\_channels\_by\_cluster.csv}.
+El canal de reserva es una de las variables de entrada del \emph{clustering} (las \emph{features} \texttt{channel\_*}); por ello, igual que ocurre con la composición del grupo (\S{}\ref{perfiles-detallados-por-cluster}), su correspondencia con los segmentos es en parte un efecto esperado por construcción. Aun así, su forma es informativa: el canal es casi puro en varios segmentos y, en particular, aísla un segmento (C0) sin demografía distintiva (Tabla~\ref{tab:canales_por_cluster}). Datos completos en \texttt{reports/tables/04\_channels\_by\_cluster.csv}.
 
 \begin{table}[H]
 \centering
@@ -255,18 +255,14 @@ C4 - Large Groups & 1,5\% & \textbf{97,8\%} & 0,6\% & 0,1\% \\
 
 \begin{itemize}
 \item
-  \textbf{C0 y C1 son discriminables con \textgreater{}99\% de precisión solo por canal}, sugiriendo que la elección de canal refleja comportamientos subyacentes diferenciados:
+  \textbf{El canal aísla con nitidez a C0 (99,8\% Direct).} En cambio, C1 (99,7\% agencia) comparte el canal de agencia con C4 (97,8\%) y, en menor medida, con C2 (78,2\%) y C3 (68,6\%), de modo que el canal por sí solo identifica a C0 pero no separa a C1 del resto de segmentos de agencia. La lectura cualitativa de cada canal apunta a comportamientos distintos: el cliente de canal directo (C0) es más independiente, con posible mayor conocimiento del destino o fidelización, mientras que el de agencia valora el asesoramiento y los paquetes organizados.
 \item
-  C0 (Direct bookers): clientes más independientes, posiblemente con mayor conocimiento del destino o fidelizados.
+  \textbf{C2 (Solo Travelers) es el único con presencia \emph{Corporate} significativa (17,4\%)}, lo que sugiere que este segmento incluye viajeros de negocios, hipótesis reforzada por sus \emph{scores} bajos en todas las categorías de actividades recreativas.
 \item
-  C1 (Agent clients): clientes que valoran asesoramiento y paquetes organizados.
-\item
-  \textbf{C2 (Solo Travelers) es el único con presencia \emph{Corporate} significativa (17,4\%)}, sugiriendo que este segmento incluye viajeros de negocios. Esta hipótesis se refuerza por sus scores bajos en todas las categorías de actividades recreativas.
-\item
-  \textbf{C3 (Families) combina Direct (30,4\%) y Agent (68,6\%)}, indicando dos sub-perfiles: (i) familias que reservan directamente para asegurar necesidades especiales (cuna, habitaciones conectadas), y (ii) familias que confían en agencias especializadas en viajes familiares.
+  \textbf{C3 (Families) combina Direct (30,4\%) y Agent (68,6\%)}, lo que indica dos sub-perfiles: (i) familias que reservan directamente para asegurar necesidades especiales (cuna, habitaciones conectadas), y (ii) familias que confían en agencias especializadas en viajes familiares.
 \end{itemize}
 
-Este \emph{finding} tiene implicaciones importantes para gestión de ingresos: estrategias de precios y promoción deben diferenciarse no solo por segmento sino también por canal, dado que capturan poblaciones distintas.
+Este resultado tiene implicaciones para la gestión de ingresos: las estrategias de precio y promoción deberían diferenciarse no solo por segmento sino también por canal, dado que capturan poblaciones distintas.
 
 \section{Patrones geográficos}
 
@@ -295,10 +291,10 @@ El análisis de procedencia geográfica muestra que Southern Europe domina en to
 \item
   \textbf{C0 y C2 son más ``locales''}: con $>$34\,\% procedente de Southern Europe, sugiriendo mayor penetración regional en canales directos y viajeros individuales.
 \item
-  \textbf{Mercado asiático subrepresentado} (\textless2,3\% en todos los \emph{clusters}), indicando una oportunidad de desarrollo para expandir la base de clientes hacia mercados emergentes.
+  \textbf{Mercado asiático subrepresentado} (no supera el 2,3\% en ningún \emph{cluster}), lo que apunta a un margen de desarrollo hacia mercados emergentes.
 \end{itemize}
 
-La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}: la procedencia por sí sola no define los segmentos, que quedan determinados sobre todo por la composición del grupo y el canal de reserva.
+La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}: pese a que la región figura entre las \emph{features} del \emph{clustering}, la procedencia por sí sola no define los segmentos, que quedan determinados sobre todo por la composición del grupo y el canal de reserva.
 
 \section{Visualización \emph{t-SNE} 2D}
 
