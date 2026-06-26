@@ -98,7 +98,7 @@ La Figura~\ref{fig:tsne_clusters} revela varios patrones importantes:
 \item
   \textbf{\emph{Cluster}} \textbf{3 (Families, gris)} es apenas visible debido a su pequeño tamaño (0,9\%), pero cuando aparece forma grupos ultra-compactos, confirmando un perfil muy específico.
 \item
-  \textbf{\emph{Cluster}} \textbf{0 (Direct Bookers, azul claro)} muestra compacidad moderada con cierto solapamiento con \emph{Cluster} 1.
+  \textbf{\emph{Cluster}} \textbf{0 (Direct Bookers, azul)} muestra compacidad moderada con cierto solapamiento con \emph{Cluster} 1.
 \end{itemize}
 
 El solapamiento parcial observado es consistente con el valor moderado del Silhouette (0,181), reflejando que los clientes hoteleros no se segregan en categorías perfectamente aisladas, sino que forman distribuciones con cierta continuidad en el espacio comportamental.
@@ -258,13 +258,13 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
     \label{fig:special_requests_heatmap}
 \end{figure}
 
-\textbf{Top findings:}
+\textbf{Hallazgos principales:}
 
 \begin{itemize}
 \item
   \textbf{SRKingSizeBed es la solicitud más común} (prevalencia bruta: 34,8\%), especialmente en \emph{clusters} orientados a parejas y familias (C1: 41,4\%, C3: 45,7\%), mientras que \emph{solo travelers} muestran menor demanda (C2: 24,9\%).
 \item
-  \textbf{SRCrib actúa como \emph{golden standard}}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta, validando la calidad del \emph{clustering}.
+  \textbf{SRCrib actúa como patrón de referencia}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta, validando la calidad del \emph{clustering}.
 \item
   \textbf{SRQuietRoom indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10,8\%, C4: 10,4\%) versus \emph{direct bookers} (C0: 3,9\%). Esto sugiere que clientes que usan agencias están mejor informados sobre opciones disponibles y priorizan comodidad.
 \item
