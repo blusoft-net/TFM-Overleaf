@@ -96,7 +96,7 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{Justificación de hiperparámetros \cite{arthur2007}.}
 
-\textbf{init=`k-means++':} Inicialización inteligente que distribuye centroides iniciales maximizando distancia. Mejora la convergencia significativamente vs.~inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
+\textbf{init=`k-means++':} Inicialización inteligente que distribuye centroides iniciales maximizando distancia. Mejora la convergencia significativamente frente a la inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
 
 \textbf{n\_init=20:} Repite el ajuste con 20 inicializaciones distintas de los centroides (todas a partir de la misma \texttt{random\_state}) y se queda con la de menor inercia. Mitiga la dependencia de una inicialización concreta y produce una solución robusta.
 
@@ -106,7 +106,7 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{random\_state=42:} Se utiliza una semilla fija para reproducibilidad exacta.
 
-\textbf{algorithm=`lloyd':} Algoritmo K-means clásico (vs.~`elkan'). Es más estable con datos de alta dimensionalidad.
+\textbf{algorithm=`lloyd':} Algoritmo K-means clásico (frente a `elkan'). Es más estable con datos de alta dimensionalidad.
 
 \subsection{Soporte empírico a la elección de K-means}
 
