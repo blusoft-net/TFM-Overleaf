@@ -71,7 +71,7 @@ La Figura~\ref{fig:kmeans_selection} representa gráficamente las cuatro métric
 
 \subsection{Justificación de k=5}
 
-La selección de k=5 se basa en consenso multiobjetivo.
+La selección de k=5 responde a un compromiso multiobjetivo: las cuatro métricas no dan su mejor resultado en el mismo valor de k, pero en conjunto k=5 es el que mejores resultados ofrece.
 
 \textbf{Silhouette.} k=5 (0,181) queda apenas por debajo del máximo (k=4: 0,184). La diferencia (0,003) es marginal, y k=5 compensa con holgura en las demás métricas.
 
@@ -81,9 +81,11 @@ La selección de k=5 se basa en consenso multiobjetivo.
 
 \textbf{Método del Codo.} El gráfico de inercia muestra caída abrupta hasta k=5 (reducción -5,6\% de k=4 a k=5). Después de k=5, la pendiente se ralentiza (k=5 a k=6: -3,5\%). Esto es el ``codo'' clásico.
 
+\textbf{Índice compuesto.} Las tres métricas internas (silueta, Davies-Bouldin y Calinski-Harabasz) se normalizan a una escala común de 0 a 1 y se promedian en un único índice. En esa lectura agregada, k=5 obtiene la puntuación más alta del barrido (0,867), claramente por encima de k=4 (0,755). La inercia no entra en ese promedio (decrece de forma monótona, sin máximo), pero su codo coincide en k=5. Es la síntesis cuantitativa del compromiso: ninguna métrica aislada señala k=5 por sí sola, pero su combinación sí.
+
 \textbf{Interpretabilidad.} k=5 produce segmentos conceptualmente distintos (5 arquetipos de viajeros) que son comunicables a grupos de interés no técnicos. k=4 fuerza fusión de perfiles que preferimos mantener separados. k=6+ produce fragmentación excesiva.
 
-\textbf{Conclusión.} k=5 es punto de equilibrio óptimo entre calidad estadística, interpretabilidad, y practicidad operacional.
+\textbf{Conclusión.} k=5 es el mejor compromiso entre calidad métrica, interpretabilidad y practicidad operacional.
 
 \section{Algoritmo de \emph{clustering} seleccionado: K-means}\label{algoritmo-de-clustering-seleccionado-k-means}
 
