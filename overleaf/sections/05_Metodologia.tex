@@ -18,13 +18,13 @@ La búsqueda de k se plantea como una exploración: se evalúa una familia de so
 
 \textbf{Método del Codo.} Representar la inercia (suma de distancias al cuadrado) frente a k y localizar el punto donde el decrecimiento se ralentiza.
 
-\subsection{Resultados observados}\label{resultados-observados}
+\subsection{Resultados observados con las cuatro métricas}\label{resultados-observados}
 
 Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_state=42, n\_init=20, max\_iter=500, init=`k-means++').
 
 \begin{table}[H]
 \centering
-\caption[Métricas de clustering por valor de $k$]{Métricas de \emph{clustering} para $k \in [3, 8]$. La fila en negrita es la configuración seleccionada ($k=5$); no marca el óptimo de cada métrica por separado. $\uparrow$ = mayor es mejor, $\downarrow$ = menor es mejor.}
+\caption[Métricas de clustering por valor de $k$]{Métricas de \emph{clustering} para $k \in [3, 8]$. La fila en negrita es la configuración seleccionada ($k=5$); no marca el óptimo de cada métrica por separado.}
 \label{tab:kmeans_metricas}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -60,8 +60,6 @@ Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_sta
 \end{tabular}
 \end{table}
 
-La Figura~\ref{fig:kmeans_selection} representa gráficamente las cuatro métricas de la Tabla~\ref{tab:kmeans_metricas} frente a $k$. La inflexión clara en el método del codo (Inercia), el mínimo de Davies-Bouldin y la combinación con un Calinski-Harabasz aún competitivo y un Silhouette muy próximo al máximo configuran visualmente el argumento de la sección anterior: $k=5$ es el punto que mejor balancea los cuatro criterios.
-
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{03_kmeans_selection}
@@ -69,23 +67,9 @@ La Figura~\ref{fig:kmeans_selection} representa gráficamente las cuatro métric
     \label{fig:kmeans_selection}
 \end{figure}
 
-\subsection{Justificación de k=5}
+Ninguna de las cuatro métricas, representadas frente a $k$ en la Figura~\ref{fig:kmeans_selection}, alcanza su mejor valor en el mismo número de grupos: la silueta es máxima en k=4, el Calinski-Harabasz en k=3 y el Davies-Bouldin (sobre todo el rango) en k=8. La fortaleza de k=5 es el equilibrio: es el único valor fuerte en las tres a la vez (silueta casi máxima, el mejor Davies-Bouldin de la región interpretable y un Calinski-Harabasz próximo a su máximo), sin el punto débil que penaliza a las alternativas, pues k=4 se hunde en Davies-Bouldin y k=8 en Calinski-Harabasz. A ello se suma la inflexión del codo de la inercia en k=5: la caída se ralentiza del 5,6\,\% entre k=4 y k=5 al 3,5\,\% entre k=5 y k=6.
 
-La selección de k=5 responde a un compromiso multiobjetivo: las cuatro métricas no dan su mejor resultado en el mismo valor de k, pero en conjunto k=5 es el más equilibrado.
-
-\textbf{Silhouette.} k=5 (0,181) queda apenas por debajo del máximo (k=4: 0,184). La diferencia (0,003) es marginal, y k=5 compensa con holgura en las demás métricas.
-
-\textbf{Davies-Bouldin (métrica principal).} k=5 alcanza el mejor Davies-Bouldin de la región interpretable (1,82). Esto es el indicador más fuerte de separación clara entre \emph{clusters}. k=4 (2,14) muestra solapamiento mayor. k=6+ son post-óptimo (descartados por silueta baja y fragmentación, pese a un DB numéricamente algo menor).
-
-\textbf{Calinski-Harabasz.} El índice decrece de forma suave de k=3 a k=5 (de 5009 a 4862) y cae con más fuerza a partir de k=6 (4484). Por construcción tiende a favorecer particiones con pocos grupos, de modo que no singulariza k=5; lo relevante es que en k=5 se mantiene muy próximo a los valores de k=3 y k=4: la mayor granularidad de k=5 no se paga con una pérdida apreciable de este índice.
-
-\textbf{Método del Codo.} El gráfico de inercia muestra caída abrupta hasta k=5 (reducción -5,6\% de k=4 a k=5). Después de k=5, la pendiente se ralentiza (k=5 a k=6: -3,5\%). Esto es el ``codo'' clásico.
-
-\textbf{Balance entre métricas.} La clave no es qué k lidera cada índice por separado (la silueta es máxima en k=4, el Calinski-Harabasz en k=3 y el Davies-Bouldin, sobre todo el rango, en k=8), sino cuál es fuerte en los tres a la vez. k=5 es el único sin un punto débil claro: silueta casi máxima, el mejor Davies-Bouldin de la región interpretable y un Calinski-Harabasz próximo a su máximo. Las alternativas flojean en algún índice: k=4 empeora de forma marcada en Davies-Bouldin y k=8 en Calinski-Harabasz. Por eso k=5 no se elige por ganar una métrica aislada, sino por ser el de menor punto débil en el conjunto, y el codo de la inercia lo refuerza.
-
-\textbf{Interpretabilidad.} k=5 produce segmentos conceptualmente distintos (5 arquetipos de viajeros) que son comunicables a grupos de interés no técnicos. k=4 fuerza fusión de perfiles que preferimos mantener separados. k=6+ produce fragmentación excesiva.
-
-\textbf{Conclusión.} k=5 es el mejor compromiso entre calidad métrica, interpretabilidad y practicidad operacional.
+En el plano interpretativo, k=5 produce cinco arquetipos de viajero diferenciados y comunicables, frente a la fusión de perfiles que impone k=4 o la fragmentación que aparece a partir de k=6. Es, por tanto, el mejor compromiso entre calidad métrica, interpretabilidad y practicidad operativa; su estabilidad se confirma además por remuestreo (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
 
 \section{Algoritmo de \emph{clustering} seleccionado: K-means}\label{algoritmo-de-clustering-seleccionado-k-means}
 
