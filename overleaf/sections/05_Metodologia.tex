@@ -125,7 +125,7 @@ Ambos resultados indican que la estructura del conjunto es de tipo particional, 
 
 \subsection{Estabilidad por remuestreo (\emph{bootstrap}) con el \emph{Adjusted Rand Index} (ARI)}\label{bootstrap-stability-con-adjusted-rand-index-ari}
 
-Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo (n = 50 iteraciones) sobre la matriz PCA (63.551 $\times$ 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en ambos (out-of-bag indexing). El ARI medio sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI $\approx$ 0 indica reasignación esencialmente aleatoria.
+Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo (n = 50 iteraciones) sobre la matriz PCA (63.551 $\times$ 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en el remuestreo (los efectivamente muestreados, identificados con \texttt{np.unique}). El ARI medio sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI $\approx$ 0 indica reasignación esencialmente aleatoria.
 
 \textbf{Procedimiento.}
 
