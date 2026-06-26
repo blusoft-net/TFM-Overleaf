@@ -333,13 +333,13 @@ A modo complementario, la Figura~\ref{fig:clusters_k5_projection} muestra la mis
     \label{fig:clusters_k5_projection}
 \end{figure}
 
-\section{Coherencia interna de los perfiles}\label{coherencia-interna-de-los-perfiles}
+\section{Validez aparente: coherencia de los perfiles con la lógica de negocio}\label{coherencia-interna-de-los-perfiles}
 
-Una prueba crítica de validez es evaluar si los perfiles identificados son coherentes desde una perspectiva de lógica de negocio. La Tabla~\ref{tab:coherencia_interna} contrasta expectativas teóricas con evidencia empírica.
+Como complemento a las métricas internas (silueta, Davies-Bouldin) y a la estabilidad por remuestreo, conviene comprobar la \emph{validez aparente} de los segmentos: si sus perfiles son coherentes con lo que cabría esperar desde la lógica de negocio. Esta perspectiva tiene respaldo metodológico, pues Dolnicar, Grün y Leisch~\cite{dolnicar2018msa} señalan que la correcta interpretación de los segmentos es la base de las decisiones estratégicas y que el perfilado ayuda a valorar la utilidad de una solución de segmentación; así, la interpretabilidad de una partición, y no solo sus métricas estadísticas internas, forma parte de su evaluación. La Tabla~\ref{tab:coherencia_interna} contrasta la expectativa para cada tipo de viajero con la evidencia empírica.
 
 \begin{table}[H]
 \centering
-\caption[Test de coherencia interna por cluster]{Test de coherencia interna. Cuatro de cinco \emph{clusters} muestran alineación perfecta entre la expectativa teórica y la evidencia empírica.}
+\caption[Validez aparente por cluster]{Comprobación de validez aparente: contraste entre la expectativa (según el tipo de viajero) y la evidencia empírica por \emph{cluster}. Cuatro de los cinco segmentos resultan consistentes con lo esperado.}
 \label{tab:coherencia_interna}
 \renewcommand{\arraystretch}{1,4}
 \begin{tabular}{@{}
@@ -367,4 +367,4 @@ C0 - Direct & Difícil predicción a priori & Perfil intermedio, diferenciado po
 \end{tabular}
 \end{table}
 
-El resultado es altamente positivo: 4 de 5 \emph{clusters} son perfectamente coherentes. El \emph{Cluster} 0, si bien menos intuitivo, se explica como un segmento definido principalmente por comportamiento de compra (canal directo) más que por una composición de grupo o un perfil de actividades homogéneo.
+Cuatro de los cinco segmentos resultan consistentes con lo esperado; el \emph{Cluster} 0, menos intuitivo, se explica como un segmento definido por el comportamiento de compra (canal directo) más que por una composición de grupo o un perfil de actividad homogéneo. Conviene precisar el alcance de esta comprobación: las expectativas se apoyan en parte en la propia caracterización de los segmentos, de modo que se trata de una validación \emph{aparente}, complementaria a las métricas internas y a la estabilidad, y no de una prueba independiente.
