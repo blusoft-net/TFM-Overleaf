@@ -10,11 +10,11 @@ A continuación se documenta de manera sistemática el proceso de selección del
 
 La búsqueda de k se plantea como una exploración: se evalúa una familia de soluciones en un rango reducido y se retiene la más útil y estable, práctica habitual en segmentación \cite{dolnicar2018msa}. El rango se fija en $k \in [3, 8]$. La cota inferior descarta la bipartición ($k=2$), demasiado gruesa para diferenciar el mercado y coherente con que las segmentaciones turísticas publicadas se concentren en tres a cinco grupos \cite{dolnicar2002} (la silueta, además, no está definida en $k=1$ \cite{rousseeuw1987}). La cota superior responde a la substancialidad y accionabilidad de la segmentación efectiva \cite{kotlerKeller2016, wedelKamakura2000}: al multiplicar los segmentos, cada uno pierde el tamaño suficiente para justificar un \emph{marketing mix} propio, y el óptimo puramente estadístico suele resultar demasiado fino para fines de marketing \cite{vanHattumHoijtink2010}. Dentro de esa ventana, la decisión sobre k la cierran las cuatro métricas complementarias que se describen a continuación, cada una sensible a un aspecto distinto de la calidad del \emph{clustering}.
 
-\textbf{Silhouette Score (Rousseeuw \cite{rousseeuw1987}).} Compara la compacidad interna con la separación externa; rango {[}-1, +1{]}, donde un valor más alto indica mejor estructura. Los valores de referencia altos (en torno a 0,5) corresponden a grupos muy separados; en datos conductuales de alta dimensión, con segmentos que se solapan parcialmente, son esperables valores más moderados.
+\textbf{Silhouette Score} \cite{rousseeuw1987}. Compara la compacidad interna con la separación externa; rango {[}-1, +1{]}, donde un valor más alto indica mejor estructura. Los valores de referencia altos (en torno a 0,5) corresponden a grupos muy separados; en datos conductuales de alta dimensión, con segmentos que se solapan parcialmente, son esperables valores más moderados.
 
 \textbf{Davies-Bouldin Index} \cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Rango {[}0, $\infty$), valores bajos mejores. DBI \textless{} 1,5 sugiere separación clara.
 
-\textbf{Calinski-Harabasz Index} \cite{calinski1974}. Varianza \emph{between-cluster} / \emph{within-cluster}. Rango {[}0, $\infty$), valores altos son preferibles.
+\textbf{Calinski-Harabasz Index} \cite{calinski1974}. Varianza entre clusters / dentro de los clusters. Rango {[}0, $\infty$), valores altos son preferibles.
 
 \textbf{Método del Codo.} Representar la inercia (suma de distancias al cuadrado) frente a k y localizar el punto donde el decrecimiento se ralentiza.
 
