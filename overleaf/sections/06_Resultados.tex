@@ -38,7 +38,7 @@ La Tabla~\ref{tab:cluster_sizes} resume los cinco segmentos resultantes, ordenad
 2 & 12.445 & 19,6\% & Solo Travelers & Vida nocturna \emph{low-budget}, presencia \emph{corporate} \\
 3 & 598 & 0,9\% & Families with Kids & Familias con menores, perfil \emph{outdoor} \\
 4 & 7.321 & 11,5\% & Large Groups & Grupos sociales, perfil NS-OUT mixto \\
-\textbf{TOTAL} & \textbf{63.551} & \textbf{100\%} & : & : \\
+\textbf{TOTAL} & \textbf{63.551} & \textbf{100\%} & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -159,7 +159,7 @@ Cada \emph{cluster} muestra un perfil distintivo coherente con su composición d
 \item
   \textbf{C0 (Direct Bookers)} no encabeza ninguna categoría: sus valores más altos son NS (0,392) y GASTRO (0,370), un perfil mixto de ocio nocturno y gastronomía sin destacar en nada, coherente con un segmento definido por el canal de reserva más que por una orientación de actividad marcada.
 \item
-  \textbf{score\_CR} no domina en ningún segmento y apenas varía entre \emph{clusters}: es el menos discriminante de los cuatro, indicio de que el interés por cultura y relajación es transversal a todos los perfiles. Esta limitación del proxy se retoma en el Capítulo~\ref{cap:discusion}.
+  \textbf{score\_CR} no domina en ningún segmento (no es la categoría máxima en ningún \emph{cluster}) y su rango entre \emph{clusters} es estrecho (0,21, similar al de NS), indicio de que el interés por cultura y relajación es relativamente transversal a los perfiles. Esta limitación del proxy se retoma en el Capítulo~\ref{cap:discusion}.
 \end{itemize}
 
 La diferenciación moderada en scores (no son valores binarios) refleja la limitación inherente a la inferencia mediante \emph{proxies}: capturan tendencias del segmento, pero no preferencias individuales precisas.
@@ -191,12 +191,12 @@ Conviene matizar una lectura intuitiva: el segmento de parejas (C1), pese a ser 
 
 \section{Análisis de \emph{Special requests}}
 
-El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_requests_heatmap}) proporciona \emph{insights} adicionales sobre las preferencias latentes de cada segmento.
+El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_requests_heatmap}) proporciona información adicional sobre las preferencias latentes de cada segmento.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{04_special_requests_heatmap}
-    \caption{Prevalencia (\%) de \emph{special requests} por cluster. Los valores representan el porcentaje de clientes en cada cluster que solicitaron cada \emph{amenity}. SRCrib destaca con 100\% en el Cluster 3, actuando como identificador perfecto del segmento familiar.}
+    \caption{Prevalencia (\%) de \emph{special requests} por cluster. Los valores representan el porcentaje de clientes en cada cluster que solicitaron cada servicio. SRCrib destaca con 100\% en el Cluster 3, actuando como identificador perfecto del segmento familiar.}
     \label{fig:special_requests_heatmap}
 \end{figure}
 
@@ -244,8 +244,8 @@ El canal de reserva es una de las variables de entrada del \emph{clustering} (la
 \midrule
 C0 - Direct Bookers & \textbf{99,8\%} & 0,1\% & 0,0\% & 0,0\% \\
 C1 - Romantic Couples & 0,0\% & \textbf{99,7\%} & 0,2\% & 0,1\% \\
-C2 - Solo Travelers & 0,7\% & 78,2\% & \textbf{17,4\%} & 3,7\% \\
-C3 - Families & 30,4\% & 68,6\% & 0,8\% & 0,2\% \\
+C2 - Solo Travelers & 0,7\% & \textbf{78,2\%} & 17,4\% & 3,7\% \\
+C3 - Families & 30,4\% & \textbf{68,6\%} & 0,8\% & 0,2\% \\
 C4 - Large Groups & 1,5\% & \textbf{97,8\%} & 0,6\% & 0,1\% \\
 \bottomrule
 \end{tabular}
@@ -266,7 +266,7 @@ Este resultado tiene implicaciones para la gestión de ingresos: las estrategias
 
 \section{Patrones geográficos}
 
-El análisis de procedencia geográfica muestra que Southern Europe domina en todos los \emph{clusters} (rango: 19,4\% a 35,0\%), reflejo de la proximidad geográfica a Lisboa y la integración del mercado europeo. Datos completos en \texttt{reports/tables/04\_geography\_by\_cluster.csv}.
+El análisis de procedencia geográfica muestra que Southern Europe es el mercado mayoritario en cuatro de los cinco \emph{clusters} (entre el 24,6\% y el 35,0\%), reflejo de la proximidad geográfica a Lisboa y de la integración del mercado europeo. La excepción es C1 (Romantic Couples), el segmento más internacionalizado, donde Western Europe encabeza con el 24,5\% por delante del 19,4\% de Southern Europe. Datos completos en \texttt{reports/tables/04\_geography\_by\_cluster.csv}.
 
 \textbf{Top 3 regiones por \emph{cluster}:}
 
@@ -317,7 +317,7 @@ Como complemento a las métricas internas (silueta, Davies-Bouldin) y a la estab
 \centering
 \caption[Validez aparente por cluster]{Comprobación de validez aparente: contraste entre la expectativa (según el tipo de viajero) y la evidencia empírica por \emph{cluster}. Cuatro de los cinco segmentos resultan consistentes con lo esperado.}
 \label{tab:coherencia_interna}
-\renewcommand{\arraystretch}{1,4}
+\renewcommand{\arraystretch}{1.4}
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
