@@ -4,7 +4,7 @@
 
 Este trabajo utiliza \emph{A hotel's customers dataset}, un conjunto agregado a nivel de cliente publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, correspondiente a un único hotel urbano de Lisboa (Portugal); según la documentación del repositorio, cubre el período 2015-2018. El fichero contiene 83.590 registros en bruto y, tras la limpieza (\S{}3.2), se analizan 63.551 clientes, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
 
-El conjunto reúne 31 variables (un cliente por fila), organizadas en tres grupos.
+El conjunto reúne 31 variables (un cliente por fila), organizadas en tres grupos. La unidad de análisis es el cliente entendido como la identidad documental titular de la reserva (ID, NameHash, DocIDHash), no necesariamente una sola persona física: una misma reserva puede alojar a varios acompañantes que no generan fila propia pero sí cuentan en las variables de personas-noche. Por eso la composición del grupo (solo, pareja, grupo) no se mide directamente, sino que se infiere de la densidad de ocupación por habitación (avg\_persons\_per\_room = PersonsNights/RoomNights).
 
 \textbf{Demografía y perfil (5).} Identificadores del cliente (ID, NameHash, DocIDHash), nacionalidad y edad.
 
@@ -26,7 +26,7 @@ Días desde la primera estancia (DaysSinceFirstStay).
 
 Antigüedad del cliente (DaysSinceCreation): días desde el alta del registro, indicador de la duración de la relación con el hotel.
 
-\textbf{Composición de estancia (17).} Número de personas, número de noches, ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias (SRQuietRoom, SRKingSizeBed, SRCrib, etc.).
+\textbf{Composición de estancia (17).} Personas-noche y noches-habitación (PersonsNights, RoomNights), ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias (SRQuietRoom, SRKingSizeBed, SRCrib, etc.).
 
 \textbf{Ventajas clave del conjunto de datos}
 
@@ -104,10 +104,10 @@ Se distinguen dos tratamientos: un \emph{cap} al percentil 99 (umbral dependient
 \item
   adr (tarifa media diaria, derivada de LodgingRevenue / RoomNights) con cap al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
 \item
-  avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas de grupo, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas de familias o grupos pequeños) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
+  avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en clientes con ocupación por habitación elevada, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas con ocupación alta, plausiblemente grupos o familias) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
 
-La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en avg\_persons\_per\_room es en buena medida un artefacto del winsorizado de RoomNights sobre reservas de grupo legítimas, que se prefiere documentar.
+La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en avg\_persons\_per\_room es en buena medida un artefacto del winsorizado de RoomNights sobre clientes con ocupación por habitación alta (inferida como grupos), que se prefiere documentar.
 
 \textbf{5. Imputación de categóricas faltantes.}
 
@@ -309,7 +309,7 @@ score\_OUT = normalize(
 +1.0 $\times$ has\_children \# Composición (=SRCrib) · discriminante casi perfecto
 +0.8 $\times$ los\_long \# aux (LOS) · estancia larga (6+ noches)
 +0.7 $\times$ is\_group \# Composición · grupo
-+0.6 $\times$ persons\_per\_room\_score \# Composición · familias numerosas
++0.6 $\times$ persons\_per\_room\_score \# Composición · alta densidad de ocupación por habitación
 +0.4 $\times$ frequency\_score \# RFM · repeat customers
 )
 

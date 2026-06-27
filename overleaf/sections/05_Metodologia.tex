@@ -69,7 +69,7 @@ Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_sta
 
 Ninguna de las cuatro métricas, representadas frente a $k$ en la Figura~\ref{fig:kmeans_selection}, alcanza su mejor valor en el mismo número de grupos: la silueta es máxima en k=4, el Calinski-Harabasz en k=3 y el Davies-Bouldin (sobre todo el rango) en k=8. La fortaleza de k=5 es el equilibrio: es el único valor fuerte en las tres a la vez (silueta casi máxima, el mejor Davies-Bouldin de la región interpretable y un Calinski-Harabasz próximo a su máximo), sin el punto débil que penaliza a las alternativas, pues k=4 se hunde en Davies-Bouldin y k=8 en Calinski-Harabasz. A ello se suma la inflexión del codo de la inercia en k=5: la caída se ralentiza del 5,6\,\% entre k=4 y k=5 al 3,5\,\% entre k=5 y k=6.
 
-En el plano interpretativo, k=5 produce cinco arquetipos de viajero diferenciados y comunicables, frente a la fusión de perfiles que impone k=4 o la fragmentación que aparece a partir de k=6. Es, por tanto, el mejor compromiso entre calidad métrica, interpretabilidad y practicidad operativa; su estabilidad se confirma además por remuestreo (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
+En el plano interpretativo, k=5 produce cinco arquetipos de cliente diferenciados y comunicables, frente a la fusión de perfiles que impone k=4 o la fragmentación que aparece a partir de k=6. Es, por tanto, el mejor compromiso entre calidad métrica, interpretabilidad y practicidad operativa; su estabilidad se confirma además por remuestreo (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
 
 \section{Configuración y justificación del algoritmo seleccionado frente a las alternativas evaluadas}\label{algoritmo-de-clustering-seleccionado-k-means}
 

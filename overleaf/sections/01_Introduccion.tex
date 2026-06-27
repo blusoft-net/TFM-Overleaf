@@ -12,7 +12,7 @@ Ejemplo 1. Un cliente que solicita una habitación tranquila en planta alta, res
 
 Ejemplo 2. Una reserva para estancias cortas, de poca antelación (\emph{lead time}), en grupo y con un precio por noche por debajo de la mediana, podría encajar en un perfil de un cliente que busca la vida nocturna y ocio social.
 
-Ejemplo 3. Otro perfil que tiene estancias largas, viaja en grupo y con presencia de niños podría orientarse hacia actividades al aire libre y familiares.
+Ejemplo 3. Otro perfil con estancias largas, que viaja en grupo y solicita una cuna (SRCrib), podría orientarse hacia actividades al aire libre y familiares.
 
 Claramente estas inferencias no son verdades absolutas. Son aproximaciones basadas en correlaciones observables, ya que no se dispone de un dominio ad hoc sobre qué inferir con cierta seguridad comprobada. Aún así, pueden ser suficientemente útiles como para guiar decisiones operativas si se validan adecuadamente y se interpretan con transparencia.
 
@@ -87,7 +87,7 @@ Este trabajo opera bajo restricciones conscientes que es necesario especificar d
 
 \emph{Implicación:} Las puntuaciones de las actividades representan ordenaciones plausibles, no mediciones exactas. Deben interpretarse como clasificaciones relativas dentro de cada segmento, no como probabilidades absolutas.
 
-\textbf{Un único conjunto de datos abierto.} Trabajamos con el conjunto de datos de clientes publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, agregado a nivel de cliente y referido a un único hotel urbano portugués. Contiene aproximadamente 83.000 clientes correspondientes al periodo 2015-2018.
+\textbf{Un único conjunto de datos abierto.} Trabajamos con el conjunto de datos de clientes publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, agregado a nivel de cliente y referido a un único hotel urbano portugués. Contiene 83.590 registros de cliente en bruto, de los que tras la limpieza se analizan 63.551; según la documentación del conjunto, corresponden al periodo 2015-2018.
 
 \emph{Sesgos potenciales:} La muestra se concentra en hoteles de ciudad (no complejos turísticos), en una región específica (Portugal). También, existe un posible sesgo hacia canales de reserva en línea dominantes en ese período. Claramente, la estructura de mercado portuguesa no es necesariamente generalizable a otros países o regiones.
 

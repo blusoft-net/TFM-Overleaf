@@ -37,7 +37,7 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
 
 \begin{itemize}
 \item
-  \textbf{Discriminantes perfectas:} La variable SRCrib (solicitud de cuna) actúa como un proxy infalible para identificar familias con niños pequeños. Su presencia garantiza la asignación al Cluster 3 (Familias) con una precisión del 100\%.
+  \textbf{Discriminantes perfectas:} La variable SRCrib (solicitud de cuna) identifica con total fiabilidad a los clientes que reservan con cuna, que interpretamos como el segmento familiar: su presencia garantiza la asignación al Cluster 3 (Familias) con una precisión del 100\%.
 \item
   \textbf{Discriminantes moderados}: El canal directo aísla al grupo C0 con una precisión superior al 99\%; la reserva vía agencia, en cambio, la comparten varios segmentos y no individualiza a C1 con esa misma fiabilidad. Además, este factor refleja el origen de la reserva y no necesariamente las preferencias de consumo o actividad del cliente.
 \item
@@ -206,7 +206,7 @@ ELIF (score_GASTRO > 0.4) THEN Cluster = "C1_Romantic_Couples"
 ELSE Cluster = "C2_Solo_Travelers"
 \end{lstlisting}
 
-Este es un entregable accionable inmediato.
+La regla \texttt{persons\_per\_room >= 2.5} opera sobre la ocupación media por habitación (PersonsNights/RoomNights), un proxy de composición y no un recuento directo de viajeros. Este es un entregable accionable inmediato.
 
 \subsubsection{Guía estratégica de marketing diferenciado (\emph{Playbook})}\label{cp2-playbook-marketing}
 
@@ -326,7 +326,7 @@ Estas son hipótesis plausibles, pero sin validación causal (por ejemplo, exper
 
 \begin{itemize}
 \item
-  \textbf{Sensibilidad a atípicos:} Un número reducido de reservas inusuales podría distorsionar el perfil promedio del segmento.
+  \textbf{Sensibilidad a atípicos:} Un número reducido de clientes atípicos podría distorsionar el perfil promedio del segmento.
 \item
   \textbf{Incertidumbre estadística:} Menor potencia en las caracterizaciones del grupo debido al tamaño muestral reducido.
 \item
