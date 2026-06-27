@@ -8,7 +8,7 @@ Los resultados presentados en el Capítulo~\ref{cap:resultados} identificaron ci
 
 \subsubsection{Cluster 1 (Romantic Couples, 55,1\%): el segmento dominante}\label{cluster-1-romantic-couples-55.1-el-segmento-dominante}
 
-Este cluster representa más de la mitad del dataset y muestra un perfil coherente: parejas que reservan exclusivamente a través de agencias de viaje (99,7\%) y presentan el score más alto en Gastronomy (0,531). Este hallazgo \textbf{se alinea perfectamente} con la literatura de segmentación turística urbana.
+Este cluster representa más de la mitad del dataset y muestra un perfil coherente: parejas que reservan exclusivamente a través de agencias de viaje (99,7\%) y presentan el score más alto en Gastronomy (0,531). Este hallazgo es coherente con el encuadre tipológico general de la literatura de segmentación turística urbana.
 
 \textbf{Lectura en clave de literatura:} la asociación entre parejas y gastronomía encaja con el encuadre tipológico general de la literatura turística \cite{cohen2014,dolnicar2002}, si bien estas fuentes no establecen ese vínculo concreto como hallazgo empírico. No se realiza, sin embargo, una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}.
 
@@ -57,7 +57,7 @@ Este cluster muestra scores bajos en todas las categorías de actividades (CR, N
 
 \textbf{Limitación metodológica}: K-means asume que cada cluster es una distribución unimodal. Si C2 es realmente bimodal (negocios + mochileros), un algoritmo más flexible como GMM (que permite mezclas) o HDBSCAN (que encuentra sub-clusters) podría capturarlo. Aunque ambos algoritmos se evaluaron como validación cruzada (\S\ref{sec:algoritmos-agrupamiento}), \textbf{no se utilizaron para extraer una segmentación alternativa de C2}, lo que deja la hipótesis bimodal sin contrastar formalmente.
 
-\textbf{Validación futura necesaria}: Analizar DayOfWeek de llegada: si el sub-grupo Corporate llega mayoritariamente lunes-martes y el sub-grupo leisure llega viernes-domingo, confirmaríamos la hipótesis bimodal.
+\textbf{Validación futura necesaria}: con un conjunto de datos que registrara el día de llegada (ausente en el actual, donde solo constan medidas temporales relativas), podría comprobarse si el subgrupo Corporate llega mayoritariamente entre semana y el de ocio en fin de semana, lo que confirmaría la hipótesis bimodal.
 
 \subsubsection{Cluster 0 (Direct Bookers, 12,8\%): el más difícil de interpretar}\label{cluster-0-direct-bookers-12.8-el-mas-dificil-de-interpretar}
 
@@ -85,20 +85,20 @@ Grupos que usan agencias (97,8\%), con el score NS más alto (0,428). Coherente 
 
 \begin{itemize}
 \item
-  MICE: Lunes-viernes, ADR medio-alto, meeting rooms
+  MICE: Lunes-viernes, ADR medio-alto, salas de reuniones
 \item
-  Eventos: Fines de semana, ADR variable, party requests
+  Eventos: Fines de semana, ADR variable, solicitudes de evento/fiesta
 \item
-  Tours: Cualquier día, ADR medio, lead time alto
+  Tours: Cualquier día, ADR medio, antelación de reserva alta
 \end{itemize}
 
 No tenemos \emph{features} para distinguirlos. Con las variables disponibles, C4 es homogéneo en su rasgo definitorio (alta ocupación por habitación, indicativa de viaje en grupo), pero opaco en su composición funcional: es plausible que agrupe sub-tipos con comportamientos distintos (MICE, eventos sociales, tours organizados y familias con hijos mayores que no solicitan cuna): de hecho, el 84\% de los clientes sin cuna con ocupación de grupo (más de 2,5 personas por habitación) se concentra en C4, donde los grupos sociales y esas familias quedan mezclados e indistinguibles. Distinguirlos es una conjetura que el conjunto de datos actual no permite verificar y que queda como línea de trabajo futura (por ejemplo, a través del día de la semana de llegada).
 
 \subsection{El Silhouette moderado: ¿problema o realidad?}\label{el-silhouette-moderado-problema-o-realidad}
 
-El coeficiente de Silhouette obtenido (0,181) está en el rango ``moderado'' según los criterios de Rousseeuw \cite{rousseeuw1987}. En contextos académicos puros, valores \textgreater0,5 son deseables. ¿Por qué el nuestro es más bajo?
+El coeficiente de Silhouette obtenido (0,181) se sitúa, en la escala de interpretación de Kaufman \& Rousseeuw \cite{kaufman1990}, por debajo del umbral de 0,25 que esa referencia asocia a una estructura poco marcada; lo calificamos aquí de moderado no por esa tabla, sino porque, como argumentamos más adelante, la partición se sostiene por su estabilidad (ARI) pese a unas fronteras difusas propias de la segmentación conductual. En contextos académicos puros, valores \textgreater0,5 son deseables. ¿Por qué el nuestro es más bajo?
 
-\paragraph{Razón 1: Naturaleza del Comportamiento Humano.}
+\paragraph{Razón 1: Naturaleza del comportamiento humano.}
 
 Los clientes hoteleros no son categorías discretas como ``especies biológicas'' o ``documentos de texto''. Existe continuidad:
 
@@ -106,14 +106,14 @@ Los clientes hoteleros no son categorías discretas como ``especies biológicas'
 \item
   Una pareja puede comportarse como grupo si viaja con amigos
 \item
-  Un business traveler puede actuar como leisure traveler el fin de semana
+  Un viajero de negocios puede comportarse como viajero de ocio el fin de semana
 \item
   Un mochilero puede gastar como un viajero premium en una ocasión especial
 \end{itemize}
 
 En la segmentación de base conductual los límites entre segmentos son intrínsecamente difusos, pues un mismo cliente puede comportarse como varios perfiles según la ocasión; por ello cabe esperar valores de Silhouette moderados, y un Silhouette por debajo de 0,3 no implica, por sí solo, una partición inválida.
 
-\paragraph{Razón 2: Limitaciones de las Features Proxy.}
+\paragraph{Razón 2: Limitaciones de las features proxy.}
 
 Nuestros scores de actividades (CR, NS, GASTRO, OUT) son inferencias indirectas, no mediciones directas. Esto añade ruido:
 
@@ -121,20 +121,20 @@ Nuestros scores de actividades (CR, NS, GASTRO, OUT) son inferencias indirectas,
 \item
   Un cliente con ADR alto puede pagar por vista al mar, no por gastronomía
 \item
-  Un cliente en temporada alta puede estar por playa, no por outdoor genérico
+  Un cliente que viaje en temporada de playa puede pagar por la ubicación costera, no por outdoor genérico (algo que, al no registrar este dataset la fecha de llegada, no podemos medir ni descartar)
 \item
   Dos clientes con mismo special request pueden tener motivaciones distintas
 \end{itemize}
 
 El propio valor de 0,181 refleja que estamos infiriendo preferencias desde proxies conductuales, no midiéndolas directamente. No es posible un \emph{benchmark} cuantitativo con estudios de segmentación turística clásicos porque, según lo expuesto en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, los trabajos basados en encuestas no reportan métricas internas de \emph{clustering}.
 
-\paragraph{Razón 3: Desbalanceo de Clusters.}
+\paragraph{Razón 3: Desbalanceo de clusters.}
 
-C1 tiene 55,1\% de los datos. Cuando un cluster es dominante, el Silhouette promedio se ve afectado porque muchos puntos de C1 están cerca del límite con otros clusters. Si hubiéramos tenido distribución uniforme (20\% cada cluster), el Silhouette probablemente sería \textgreater0,25.
+C1 tiene 55,1\% de los datos. Cuando un cluster es dominante, el Silhouette promedio se ve afectado porque muchos puntos de C1 están cerca del límite con otros clusters. De hecho, al recalcular la métrica sobre submuestras con los cinco clusters equilibrados (20\% cada uno) el Silhouette medio sube de 0,181 a aproximadamente 0,23, una mejora consistente en todas las submuestras evaluadas; conviene tomarlo como orden de magnitud ilustrativo y no como un valor de la partición comprometida, pues se obtiene reduciendo artificialmente el peso del cluster mayoritario.
 
 \textbf{Contraste con Estabilidad (ARI=0,998)}
 
-El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide reproducibilidad}. Nuestro ARI=0,998 es excelente (\textgreater0,9 según Hubert \& Arabie \cite{hubert1985}). Esto significa:
+El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide reproducibilidad}. Nuestro ARI=0,998 es muy elevado: por convención habitual en la validación de \emph{clustering}, valores de ARI por encima de 0,9 suelen considerarse excelentes, sobre el índice de Rand ajustado propuesto por Hubert y Arabie \cite{hubert1985}. Esto significa:
 
 \begin{itemize}
 \item
@@ -145,7 +145,7 @@ El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide repr
   Los clusters son \textbf{útiles}: capturan estructura consistente en los datos
 \end{itemize}
 
-\textbf{Conclusión}: Overlap moderado + estabilidad alta = \textbf{Segmentos válidos pero con fronteras difusas}, exactamente lo que esperamos en segmentación comportamental.
+\textbf{Conclusión}: solapamiento moderado + estabilidad alta = \textbf{Segmentos válidos pero con fronteras difusas}, exactamente lo que esperamos en segmentación comportamental.
 
 \subsection{Los scores proxy: qué funcionó y qué no}
 
@@ -189,7 +189,7 @@ Componentes (pesos reales en NB02): has\_children, is\_group, los\_long, persons
 
 \begin{itemize}
 \item
-  Parejas pueden hacer outdoor en temporada baja (senderismo en primavera)
+  Las parejas pueden hacer actividades al aire libre (p.ej. senderismo) sin que ello se refleje en nuestras proxies, que vinculan outdoor a familias, grupos y estancias largas
 \item
   Solos pueden hacer outdoor entre semana (visitas guiadas gratuitas)
 \end{itemize}
@@ -264,7 +264,7 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 
 \begin{itemize}
 \item
-  \textbf{Parejas como mayoría absoluta}: el 55\% de C1 es coherente con el encuadre tipológico de la literatura turística urbana, que identifica sistemáticamente a las parejas como segmento dominante. Las taxonomías citadas incluyen \emph{Partner} (Aparicio) y \emph{Couples} (Dolnicar) como categoría, sin reportar prevalencias comparables sobre datasets de CRM hotelero.
+  \textbf{Parejas como mayoría absoluta}: el 55\% de C1 es coherente con el encuadre tipológico de la literatura turística urbana, que identifica sistemáticamente a las parejas como segmento dominante. La categoría \emph{Partner} aparece en Aparicio et al.~\cite{aparicio2022} y las parejas figuran como arquetipo recurrente en el encuadre tipológico de la literatura de segmentación turística \cite{dolnicar2002}, si bien ninguna de estas fuentes reporta prevalencias comparables sobre datasets de CRM hotelero.
 \item
   \textbf{Familias subrepresentadas}: el 0,9\% de C3 es bajo para un dataset hotelero generalista. Posibles explicaciones:
 \item
@@ -272,7 +272,7 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 \item
   Sesgo de solicitud de cuna: familias con niños \textgreater3 años no la solicitan
 \item
-  Estacionalidad del dataset: si está sobrerrepresentado en temporada no escolar
+  Posible estacionalidad de la muestra, no verificable con estos datos (que no registran la fecha de llegada): una sobrerrepresentación de la temporada no escolar reduciría la presencia de familias
 \item
   \textbf{Cluster 0 (Direct Bookers) no tiene equivalente}: Ningún estudio de referencia segmenta por canal de distribución. Esto refuerza la sospecha de \S\ref{cluster-0-direct-bookers-12.8-el-mas-dificil-de-interpretar}: C0 puede ser artefacto metodológico.
 \end{itemize}
@@ -305,7 +305,7 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 
 \textbf{Ventaja de Aparicio}: Disponen de verdad de referencia (encuestas). Saben que alguien quiere ``cultura'' porque lo dijo explícitamente.
 
-\textbf{Ventaja nuestra}: 10x más datos, escalabilidad a millones de clientes, reproducible sin recolección adicional.
+\textbf{Ventaja nuestra}: 12x más datos, escalabilidad a millones de clientes, reproducible sin recolección adicional.
 
 \textbf{Compromiso fundamental}: Nuestro enfoque es más práctico pero menos preciso. Es el compromiso pragmático mencionado en \S\ref{sec:bases-clasicas-segmentacion}: ``segmentación conductual es menos rica que psicográfica, pero factible con datos existentes''.
 
@@ -353,7 +353,7 @@ Reportar conjuntamente la separación geométrica (Silhouette) y la reproducibil
 
 \subsection{Implicaciones prácticas}
 
-La traducción operativa de los segmentos es directa en aquello que los discriminantes respaldan: los \emph{clusters} 0, 1 y 4 se separan por canal de reserva con más del 97\% de precisión y C3 se identifica con total fiabilidad por la solicitud de cuna, de modo que un hotel puede clasificar una reserva en tiempo real sin un modelo predictivo. El desarrollo de estas reglas en acciones concretas de gestión de ingresos, comunicación y recomendación se detalla, a modo ilustrativo, en la guía estratégica de marketing (\S\ref{cp2-playbook-marketing}) y en el clasificador por reglas (\S\ref{cp1-clasificador-reglas}) de las Conclusiones. Conviene subrayar que esa traducción es propositiva: las palancas que dependerían de magnitudes no medidas en este trabajo (tasas de incomparecencia o \emph{no-show} por segmento, elasticidad al precio o respuesta a campañas) quedan como hipótesis sujetas a validación, no como resultados.
+La traducción operativa de los segmentos es directa en aquello que los discriminantes respaldan: el canal directo aísla a C0 con una precisión cercana al 95\% y la solicitud de cuna (SRCrib) identifica a C3 con total fiabilidad (precisión del 100\%), de modo que un hotel puede clasificar esas reservas en tiempo real sin un modelo predictivo. El canal de agencia, en cambio, mayoritario en C1, C2 y C4, es compartido por los tres y no individualiza a ninguno. El desarrollo de estas reglas en acciones concretas de gestión de ingresos, comunicación y recomendación se detalla, a modo ilustrativo, en la guía estratégica de marketing (\S\ref{cp2-playbook-marketing}) y en el clasificador por reglas (\S\ref{cp1-clasificador-reglas}) de las Conclusiones. Conviene subrayar que esa traducción es propositiva: las palancas que dependerían de magnitudes no medidas en este trabajo (tasas de incomparecencia o \emph{no-show} por segmento, elasticidad al precio o respuesta a campañas) quedan como hipótesis sujetas a validación, no como resultados.
 
 \subsection{Implicaciones metodológicas}
 
