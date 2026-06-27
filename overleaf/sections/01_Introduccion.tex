@@ -18,40 +18,30 @@ Claramente estas inferencias no son verdades absolutas. Son aproximaciones basad
 
 De hecho, la industria ya utiliza técnicas similares en otros dominios. Amazon no sabe explícitamente por qué uno compra ciertos libros, pero infiere patrones de co-compra. Netflix no pregunta qué tipo de contenido quiere ver uno esta noche, pero aprende del historial de visualización. Este trabajo traslada esa lógica al turismo, un dominio donde la recomendación basada en aprendizaje automático es ya un área activa \cite{nunez2024, kongpeng2024}. Si no están disponibles las etiquetas ideales, se trabaja con las señales que sí hay disponibles con sentido común a partir de experiencias previas análogas en otros entornos, pero de forma honesta y metodológicamente lo más rigurosa posible.
 
-\section{Planteamiento del problema. Qué vamos a hacer}
+\section{Planteamiento del problema y preguntas de investigación}
 
-El problema que este trabajo aborda se puede aproximar de manera directa y formularlo de la siguiente manera:
+El problema que este trabajo aborda se puede formular de manera directa:
 
 ¿De qué manera se puede segmentar los clientes de hoteles y afines para aproximar sus preferencias de actividades turísticas utilizando únicamente datos de comportamiento de reserva y solicitudes especiales, no teniendo etiquetas directas de preferencias?
 
-De este planteamiento se desarrollan tres tareas concretas que estructuran el trabajo:
+La investigación se estructura en torno a tres Preguntas de Investigación (RQ), las cuales orientan el análisis y definen métricas de éxito explícitas. Cada método, métrica o técnica se enlaza a la sección donde se desarrolla, de modo que esta sección funciona también como mapa conceptual del trabajo.
 
-\textbf{Segmentación.} Segmentar la base de clientes en grupos que sean homogéneos internamente pero diferenciados entre sí. Para ello se utilizan técnicas de agrupamiento (clustering) no supervisado (K-means \cite{macqueen1967}, Gaussian Mixture Models \cite{reynolds2009}, HDBSCAN \cite{mcinnes2017}).
-
-\textbf{Interpretación.} Deducir información a partir de cada segmento identificado. Para tal fin, se construyen perfiles basados en características discriminantes (RFM adaptado, patrones de reserva, estacionalidad, solicitudes especiales).
-
-\textbf{Mapeo proxy-actividad.} Se asocia cada segmento a posibles categorías de preferencias de actividades (para hacer un ejemplo, cultura y relajación, vida nocturna, gastronomía, actividades al aire libre). Dicho mapeo se realiza mediante un sistema de puntuación ponderada, construido sobre hipótesis razonables y validadas empíricamente en la literatura.
-
-\section{Las preguntas que guían el trabajo y su mapa conceptual}
-
-La investigación se estructura en torno a tres Preguntas de Investigación (RQ), las cuales orientan el análisis y definen métricas de éxito explícitas. Cada métrica, método o técnica se enlaza a la sección donde se desarrolla, de modo que esta sección funciona como mapa conceptual del trabajo.
-
-\textbf{RQ1. Emergencia y caracterización de segmentos:} ¿Al analizar el comportamiento de reserva y las solicitudes especiales, emergen segmentos coherentes y estables? En caso afirmativo, ¿cuáles son y qué características los distinguen?
+\textbf{RQ1. Mapeo proxy-actividad:} ¿De qué manera se puede construir un mapeo desde las características de reserva hasta categorías plausibles de preferencias de actividades (por ejemplo, cultura, vida nocturna, gastronomía, actividades al aire libre)?
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad; \S{}\ref{sec:seleccion-k}) que maximice la validez interna y la interpretabilidad gerencial, y caracterizar cada segmento determinando las variables en las que resulta más distintivo (\S{}\ref{perfiles-detallados-por-cluster}).
+  \textbf{Objetivo:} Diseñar un sistema de puntuación ponderada (\S{}\ref{sec:proxy-actividad}) que asigne a cada cliente puntuaciones normalizadas en cuatro macrocategorías de actividades, a partir de señales indirectas interpretables de la reserva.
 \item
-  \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index y Calinski-Harabasz Index para la calidad de la partición (\S{}\ref{sec:seleccion-k}); Adjusted Rand Index (ARI) para la estabilidad ante remuestreo (\emph{bootstrap}, \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}) y semilla (\S{}\ref{sec:estabilidad-semilla}); comparación de prevalencias y medias por \emph{cluster} con normalización z-score para el poder discriminante de las variables (Figura~\ref{fig:cluster_profiles_heatmap}).
+  \textbf{Validación:} Consistencia con perfiles de mercado conocidos (Tabla~\ref{tab:alineacion_taxonomias}) y robustez ante perturbaciones de los pesos de $\pm$0,2 (análisis de sensibilidad, Figura~\ref{fig:weight_sensitivity}).
 \end{itemize}
 
-\textbf{RQ2. Mapeo proxy-actividad:} ¿En qué manera se puede construir un mapeo desde características de reserva hasta categorías plausibles de preferencias de actividades (para hacer un ejemplo, cultura, vida nocturna, gastronomía, al aire libre)?
+\textbf{RQ2. Emergencia y caracterización de segmentos:} ¿Al analizar el comportamiento de reserva y las solicitudes especiales, emergen segmentos coherentes y estables? En caso afirmativo, ¿cuáles son y qué características los distinguen?
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Diseñar un sistema de puntuación ponderada (\S{}\ref{sec:proxy-actividad}) que asigne a cada cliente (y, por ende, a cada segmento) puntuaciones normalizadas en cuatro macrocategorías de actividades. Dicho sistema se basa en señales indirectas interpretables.
+  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad; \S{}\ref{sec:seleccion-k}) que maximice la validez interna y la interpretabilidad gerencial, y caracterizar cada segmento determinando las variables en las que resulta más distintivo (\S{}\ref{perfiles-detallados-por-cluster}). Las técnicas empleadas son de agrupamiento (clustering) no supervisado (K-means \cite{macqueen1967}, Gaussian Mixture Models \cite{reynolds2009}, HDBSCAN \cite{mcinnes2017}).
 \item
-  \textbf{Validación:} Consistencia con perfiles de mercado conocidos (Tabla~\ref{tab:alineacion_taxonomias}), robustez ante perturbaciones de los pesos de $\pm$0,2 (análisis de sensibilidad, Figura~\ref{fig:weight_sensitivity}).
+  \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index y Calinski-Harabasz Index para la calidad de la partición (\S{}\ref{sec:seleccion-k}); Adjusted Rand Index (ARI) para la estabilidad ante remuestreo (\emph{bootstrap}, \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}) y semilla (\S{}\ref{sec:estabilidad-semilla}); comparación de prevalencias y medias por \emph{cluster} con normalización z-score para el poder discriminante de las variables (Figura~\ref{fig:cluster_profiles_heatmap}).
 \end{itemize}
 
 \textbf{RQ3. Interpretabilidad y generalización:} ¿Hasta qué punto pueden interpretarse y generalizarse los segmentos y las preferencias inferidas, dados los límites de los datos y del enfoque \emph{proxy}?
