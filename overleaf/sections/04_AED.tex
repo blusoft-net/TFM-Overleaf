@@ -4,7 +4,7 @@
 
 El análisis exploratorio comprueba que las 47 \emph{features} tienen variabilidad suficiente, que su correlación no es excesiva y que no vulneran de forma extrema los supuestos de K-means \cite{tukey1977,james2013}. Tres comprobaciones concretas:
 
-\textbf{Variabilidad.} Una variable casi constante (como score\_OUT, casi nulo para la mayoría de clientes) no discrimina y no aporta al \emph{clustering}.
+\textbf{Variabilidad.} Una variable prácticamente constante apenas discrimina entre clientes y aporta poco al \emph{clustering}. El caso más extremo es score\_OUT (casi nulo para la mayoría: mediana 0,023 y el 79,5\,\% por debajo de 0,05); aun así conserva una cola con suficiente recorrido para mantenerse en el análisis, donde llega a cargar con fuerza en una componente principal (PC2).
 
 \textbf{Colinealidad.} Las variables muy correlacionadas redundan información; el PCA posterior la mitiga, pero se documenta.
 
@@ -18,7 +18,7 @@ Se analizan ADR, \emph{lead time}, noches de estancia y edad.
 
 \textbf{Tarifa media diaria (ADR).} Mediana de 108\,€ y media de 127\,€ (rango {[}0, 459,45\,€{]}, acotado al P99). La distribución está sesgada a la derecha: la mayoría paga entre 80 y 120\,€, pero una cola de clientes \emph{premium} (200\,€ o más) aporta una amplitud útil para separar perfiles económicos y de lujo.
 
-\textbf{Antelación de la reserva (\emph{lead time}).} Mediana de 58 días y media de 85,6 (rango {[}-1, 365{]}, donde -1 es un valor centinela de \emph{lead time} no registrado, presente en apenas 10 clientes). La distribución es bimodal, con un pico de reservas de última hora (menos de 7 días) y otro de planificadores (60-90 días); esa dualidad actúa como indicador indirecto del estilo de viaje, del ocio más espontáneo al turismo más planificado.
+\textbf{Antelación de la reserva (\emph{lead time}).} Mediana de 58 días y media de 85,6 (rango {[}-1, 365{]}, donde -1 es un valor centinela de \emph{lead time} no registrado, presente en apenas 10 clientes). La distribución está fuertemente sesgada a la derecha (asimetría +1,27): un pico marcado de reservas de última hora (menos de 7 días) y una cola larga de planificadores que decae de forma gradual hacia los 90 días y más allá. Ese gradiente actúa como indicador indirecto del estilo de viaje, del ocio más espontáneo al turismo más planificado.
 
 \textbf{Noches de estancia (\emph{room nights}).} Mediana de 3 noches y media de 3,04 (rango {[}1, 8{]}, acotado al P99), con sesgo positivo: predominan las estancias cortas (escapadas urbanas) frente a unas pocas prolongadas, típicamente corporativas.
 
@@ -70,17 +70,17 @@ La Figura~\ref{fig:proxy_correlation} muestra la matriz de correlaciones de Pear
 \textbf{Interpretación}
 \end{minipage} \\
 \midrule
-CR & GASTRO & +0.67 & Correlación fuerte, ambos requieren capacidad de pago + planificación. \\
-CR & NS & -0.48 & Correlación negativa moderada, opuestos en espontaneidad. \\
-CR & OUT & -0.18 & Correlación negativa débil entre cultura y actividades al aire libre. \\
-GASTRO & NS & -0.56 & Correlación negativa moderada, trade-off entre planificación y espontaneidad. \\
-GASTRO & OUT & -0.21 & Correlación negativa débil entre gastronomía y outdoor. \\
-NS & OUT & +0.01 & Prácticamente independientes, vida nocturna no implica actividades al aire libre. \\
+CR & GASTRO & +0,67 & Correlación fuerte, ambos requieren capacidad de pago + planificación. \\
+CR & NS & -0,48 & Correlación negativa moderada, opuestos en espontaneidad. \\
+CR & OUT & -0,18 & Correlación negativa débil entre cultura y actividades al aire libre. \\
+GASTRO & NS & -0,56 & Correlación negativa moderada, compromiso entre planificación y espontaneidad. \\
+GASTRO & OUT & -0,21 & Correlación negativa débil entre gastronomía y outdoor. \\
+NS & OUT & +0,01 & Prácticamente independientes, vida nocturna no implica actividades al aire libre. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Hallazgo clave:} Las correlaciones son moderadas, sugiriendo que los valores capturan dimensiones distintas (no redundancia). Sin embargo, CR-GASTRO (+0.67) indica cierto solapamiento, lo cual es aceptable y esperado (ambos capturan ``turismo planificado'' vs.~espontáneo).
+\textbf{Hallazgo clave:} Las correlaciones son moderadas, sugiriendo que los valores capturan dimensiones distintas (no redundancia). Sin embargo, CR-GASTRO (+0,67) indica cierto solapamiento, lo cual es aceptable y esperado (ambos capturan ``turismo planificado'' vs.~espontáneo).
 
 \subsection{Colinealidad en variables RFM}\label{colinealidad-en-variables-rfm}
 
@@ -94,9 +94,9 @@ Las correlaciones de Pearson entre las tres variables del bloque RFM (recency\_s
 \toprule
 \textbf{Pares} & \textbf{Correlación} & \textbf{Observación} \\
 \midrule
-Recencia - Frecuencia & -0.06 & Independientes \\
-Recencia - Valor Monetario & -0.15 & Débil (signo negativo) \\
-Frecuencia - Valor Monetario & +0.12 & Débil \\
+Recencia - Frecuencia & -0,06 & Independientes \\
+Recencia - Valor Monetario & -0,15 & Débil (signo negativo) \\
+Frecuencia - Valor Monetario & +0,12 & Débil \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -119,7 +119,7 @@ Se aplica PCA sobre las 47 \emph{features} escaladas; la varianza acumulada que 
 \toprule
 \textbf{n Componentes} & \textbf{Varianza Acumulada} & \textbf{Delta acumulado} \\
 \midrule
-1 & 9,69\% & --- \\
+1 & 9,69\% & - \\
 5 & 31,27\% & +21,58\% (PC2-5) \\
 10 & 47,49\% & +16,22\% (PC6-10) \\
 15 & 59,67\% & +12,18\% (PC11-15) \\
@@ -153,7 +153,7 @@ A diferencia de lo que mostraría un \emph{scree plot} con un codo nítido, la v
 
 \textbf{PC3 (5,89\,\%):} channel\_Direct (+0,45) y segment\_Direct (+0,44) frente al \emph{Travel Agent} ($-$0,40). Eje de ``canal de reserva''.
 
-\textbf{PC5 (4,15\,\%):} has\_children (+0,62) y SRCrib (+0,62). Eje de ``familias con niños'', que aísla el segmento minoritario (598 clientes) del Capítulo~\ref{cap:metodologia}.
+\textbf{PC5 (4,15\,\%):} has\_children (+0,62) y SRCrib (+0,62). Eje de ``familias con niños'', que aísla el segmento minoritario (598 clientes) del Capítulo~\ref{cap:resultados}.
 
 Las primeras componentes recogen, pues, los cuatro \emph{scores} proxy junto con la composición del grupo y el canal o segmento de reserva. Ahora bien, aunque los \emph{scores} proxy cargan en estas componentes, los cinco segmentos se separan sobre todo por la composición del grupo y el canal de reserva; los \emph{scores} de actividad aportan poca capacidad discriminante. La Figura~\ref{fig:pca_loadings} muestra las cargas de estas variables sobre las ocho primeras componentes.
 
@@ -168,7 +168,7 @@ Las primeras componentes recogen, pues, los cuatro \emph{scores} proxy junto con
 
 Esta estructura es interpretable y coherente con el dominio (composición, actividad y canal de reserva), lo que indica que el PCA conserva la semántica de las variables originales.
 
-Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_clustering_projection} muestra la proyección 2D del dataset completo antes de aplicar cualquier algoritmo de \emph{clustering}, tanto vía PCA (componentes principales lineales) como vía UMAP (manifold no lineal \cite{mcinnes2018}, en su variante para visualización exploratoria). En ambas proyecciones se observan zonas de alta densidad y regiones de menor concentración, lo que sugiere la existencia de estructura interna no aleatoria que el algoritmo de \emph{clustering} podrá capturar en el Capítulo~\ref{cap:metodologia}.
+Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_clustering_projection} muestra la proyección 2D del dataset completo antes de aplicar cualquier algoritmo de \emph{clustering}, tanto vía PCA (componentes principales lineales) como vía UMAP (\emph{manifold} no lineal \cite{mcinnes2018}, en su variante para visualización exploratoria). En ambas proyecciones se observan zonas de alta densidad y regiones de menor concentración, lo que sugiere la existencia de estructura interna no aleatoria que el algoritmo de \emph{clustering} podrá capturar en el Capítulo~\ref{cap:metodologia}.
 
 \begin{figure}[H]
     \centering
@@ -193,7 +193,7 @@ Se estima la dimensionalidad intrínseca del conjunto a partir de la varianza ac
 
 Resultado: 30 componentes (de las 47 originales) retienen el 91,1\% de la varianza, y se necesitan 33 para alcanzar el 95\%. Es decir, alrededor de dos tercios de las dimensiones originales bastan para conservar la práctica totalidad de la información.
 
-Interpretación: la varianza está repartida entre muchas componentes (no hay un subespacio de pocas dimensiones que la concentre), pero las últimas aportan muy poco, de modo que reducir de 47 a 30 conserva casi toda la información sin imponer una compresión agresiva. El PCA actúa así como decorrelación y reducción suave de ruido antes de K-means, lo que mitiga la maldición de la dimensionalidad y respalda el uso de 30 componentes en el \emph{clustering}.
+Interpretación: las últimas componentes aportan muy poco (cada una de la 31 a la 47 suma de media un 0,52\,\% de varianza), de modo que reducir de 47 a 30 conserva casi toda la información (91,1\,\%) sin imponer una compresión agresiva. El PCA actúa así como decorrelación y reducción suave de ruido antes de K-means, lo que mitiga la maldición de la dimensionalidad y respalda el uso de 30 componentes en el \emph{clustering}.
 
 \subsection{Robustez frente a atípicos}
 
