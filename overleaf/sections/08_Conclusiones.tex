@@ -22,7 +22,7 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
 \item
   Los cinco perfiles identificados guardan coherencia con las taxonomías de segmentación turística (parejas románticas, familias, viajeros sociales, clientes directos y grupos).
 \item
-  La aplicabilidad práctica se validó mediante reglas de clasificación basadas en variables discriminantes: la solicitud de cuna (SRCrib) permitió identificar al segmento de familias (\textbf{C3}) con una precisión del \textbf{100\%}, mientras que el canal directo aísla a los clientes directos (\textbf{C0}) con una fiabilidad superior al \textbf{99\%} (la reserva vía agencia, en cambio, la comparten varios segmentos y no individualiza a \textbf{C1} con esa misma fiabilidad).
+  La aplicabilidad práctica se validó mediante reglas de clasificación basadas en variables discriminantes: la solicitud de cuna (SRCrib) permitió identificar al segmento de familias (\textbf{C3}) con una precisión del \textbf{100\%}, mientras que prácticamente todo \textbf{C0} reserva por canal directo (\textbf{99,8\%}), de modo que el canal lo aísla con nitidez (la reserva vía agencia, en cambio, la comparten varios segmentos y no individualiza a \textbf{C1} de igual modo).
 \end{itemize}
 
 \textbf{Implicación}: Los hoteles no necesitan invertir en encuestas costosas como punto de partida para la segmentación. Los datos que ya poseen en sus sistemas PMS son suficientes para aplicaciones prácticas de personalización, como marketing diferenciado, recomendaciones de experiencias y asignación estratégica de habitaciones.
@@ -39,9 +39,9 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
 \item
   \textbf{Discriminantes perfectas:} La variable SRCrib (solicitud de cuna) identifica con total fiabilidad a los clientes que reservan con cuna, que interpretamos como el segmento familiar: su presencia garantiza la asignación al Cluster 3 (Familias) con una precisión del 100\%.
 \item
-  \textbf{Discriminantes moderados}: El canal directo aísla al grupo C0 con una precisión superior al 99\%; la reserva vía agencia, en cambio, la comparten varios segmentos y no individualiza a C1 con esa misma fiabilidad. Además, este factor refleja el origen de la reserva y no necesariamente las preferencias de consumo o actividad del cliente.
+  \textbf{Discriminantes moderados}: El canal aísla con nitidez al grupo C0, ya que el 99,8\% de C0 reserva por canal directo; la reserva vía agencia, en cambio, la comparten varios segmentos y no individualiza a C1 con esa misma nitidez. Además, este factor refleja el origen de la reserva y no necesariamente las preferencias de consumo o actividad del cliente.
 \item
-  \textbf{Proxies débiles}: Las métricas agregadas como score\_GASTRO y score\_OUT presentan una correlación moderada con los perfiles, pero carecen de poder discriminante sólido. Por ejemplo, el notable solapamiento (overlap) entre los valores de C1 (0,531) y C2 (0,228) impide una clasificación inequívoca.
+  \textbf{Proxies débiles}: Las métricas agregadas como score\_GASTRO y score\_OUT presentan una correlación moderada con los perfiles, pero carecen de poder discriminante sólido. Por ejemplo, aunque score\_GASTRO separa con claridad a las parejas (C1, 0,531) de los viajeros independientes (C2, 0,228), su valor se solapa de forma notable entre el resto de segmentos (C0 0,370, C3 0,436 y C4 0,311), lo que impide una clasificación inequívoca a partir de esta única métrica.
 \item
   \textbf{Proxies no validados}: Debido a la falta de un \emph{ground truth} (datos reales de consumo o actividades in situ), no fue posible validar estadísticamente las inferencias sobre preferencias culturales o de actividades al aire libre (outdoor).
 \end{itemize}
@@ -73,7 +73,7 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
 
 \subsection{Aplicabilidad práctica inmediata y escalable}\label{c4-aplicabilidad}
 
-\textbf{Conclusión}: Los resultados del estudio son directamente implementables en operaciones hoteleras reales, con un path-to-production claro que no requiere infraestructura de ML compleja.
+\textbf{Conclusión}: Los resultados del estudio son directamente implementables en operaciones hoteleras reales, con una ruta de puesta en producción clara que no requiere infraestructura de ML compleja.
 
 \textbf{Evidencia}:
 
@@ -81,16 +81,16 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
 \item
   \textbf{Clasificación por reglas}: Se identificaron reglas simples tipo if-then para asignar nuevos clientes a segmentos, formalizadas en el clasificador de §\ref{cp1-clasificador-reglas}.
 \item
-  \textbf{Playbook de marketing}: Cada \emph{cluster} tiene un perfil accionable con estrategias diferenciadas documentadas (ej. C1 recibe ofertas de restaurantes gourmet, C3 paquetes familiares con parques temáticos).
+  \textbf{Playbook de marketing}: Cada \emph{cluster} tiene un perfil accionable con estrategias diferenciadas documentadas (ej. C1 recibe ofertas de restaurantes gourmet, C3 paquetes familiares con servicios pensados para viajar con bebé).
 \item
   \textbf{Escalabilidad}: La asignación de nuevos clientes con el modelo K-means entrenado es prácticamente inmediata (se reduce a compararlos con los cinco centroides) y no requiere GPU ni infraestructura especializada.
 \item
-  \textbf{Integración con CRM}: Los segmentos pueden exportarse como etiquetas al Salesforce/HubSpot existente del hotel para automatización de campañas.
+  \textbf{Integración con CRM}: Los segmentos pueden exportarse como etiquetas al CRM existente del hotel para automatización de campañas.
 \end{itemize}
 
 \textbf{Implicación}: El gap entre la investigación académica y la aplicación práctica es mínimo. Un hotel puede comenzar a personalizar experiencias \textbf{desde mañana} con los resultados (\emph{outputs}) de este estudio, sin inversión en software adicional. La barrera no es técnica sino organizacional (cambio de procesos, entrenamiento del personal de trabajo).
 
-\textbf{Matiz crítico}: La implementación exitosa requiere más que código. Se necesita: (1) buy-in directivo, (2) procesos operativos rediseñados (ej. recepcionistas capacitados para personalizar según segmento), (3) medición de impacto en métricas de negocio (conversión, satisfaction scores, ADR uplift), (4) retroalimentación continua para el refinamiento. La tecnología es el 20\%; la gestión del cambio es el 80\%.
+\textbf{Matiz crítico}: La implementación exitosa requiere más que código. Se necesita: (1) respaldo directivo, (2) procesos operativos rediseñados (ej. recepcionistas capacitados para personalizar según segmento), (3) medición de impacto en métricas de negocio (conversión, índices de satisfacción, incremento del ADR), (4) retroalimentación continua para el refinamiento. El componente técnico es solo una parte; el factor decisivo para el éxito es la gestión del cambio.
 
 \section{Contribuciones del trabajo}\label{contribuciones-del-tfm}
 
@@ -108,7 +108,7 @@ Este trabajo es, hasta donde alcanza nuestra revisión, uno de los primeros en c
 \item
   SRCrib: \textasciitilde100\% de precisión para familias (n=598)
 \item
-  Canal directo: \textgreater99\% de precisión para identificar a C0 (la reserva vía agencia, compartida, no individualiza a C1)
+  Canal directo: el 99,8\% de C0 reserva por este canal, lo que lo aísla con nitidez (la reserva vía agencia, compartida, no individualiza a C1)
 \item
   score\_GASTRO: Se identifica una correlación moderada, aunque carente de un poder discriminante robusto por sí misma.
 \end{itemize}
@@ -265,7 +265,7 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
 
 \subsection{Conjunto de datos correspondiente a un único establecimiento hotelero (impacto potencial: alto)}\label{l1-single-hotel}
 
-\textbf{Naturaleza del problema:} Los hallazgos de esta investigación se derivan de 63.551 registros de un único hotel urbano de categoría media (\emph{mid-scale}) ubicado en Lisboa, correspondientes al periodo 2015-2018. Por tanto, la \textbf{capacidad de generalización} de los resultados a otros contextos no está garantizada. Surgen interrogantes críticas sobre la transferibilidad del modelo:
+\textbf{Naturaleza del problema:} Los hallazgos de esta investigación se derivan de 63.551 registros de un único hotel urbano de Lisboa, cuyo ADR mediano de 108\,€ lo sitúa en una gama media por tarifa (véase Cap.~\ref{cap:datos}), correspondientes al periodo 2015-2018. Por tanto, la \textbf{capacidad de generalización} de los resultados a otros contextos no está garantizada. Surgen interrogantes críticas sobre la transferibilidad del modelo:
 
 \begin{itemize}
 \item
@@ -278,7 +278,7 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
 
 \textbf{Consecuencia metodológica:} La validez externa (\emph{external validity}) del modelo es limitada. Otros establecimientos que repliquen esta metodología podrían identificar estructuras de agrupamiento significativamente distintas debido a variables de entorno, categoría o ubicación.
 
-\textbf{Mitigación aplicada:} Se ha realizado una documentación exhaustiva del contexto de estudio (entorno urbano, categoría media, alta estacionalidad), lo que permite a los profesionales del sector (\emph{practitioners}) evaluar el grado de similitud con sus propios activos antes de aplicar el modelo.
+\textbf{Mitigación aplicada:} Se ha realizado una documentación exhaustiva del contexto de estudio (entorno urbano de Lisboa, gama media por tarifa según el ADR mediano), lo que permite a los profesionales del sector (\emph{practitioners}) evaluar el grado de similitud con sus propios activos antes de aplicar el modelo.
 
 \textbf{Línea de solución futura:} Desarrollo de una \textbf{validación multi-hotel} que incluya entre tres y cinco establecimientos de diversas tipologías. Este enfoque permitiría discernir si los segmentos identificados tienen un carácter universal o si son dependientes del contexto operativo y geográfico.
 
