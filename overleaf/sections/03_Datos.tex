@@ -104,10 +104,10 @@ Se distinguen dos tratamientos: un \emph{cap} al percentil 99 (umbral dependient
 \item
   adr (tarifa media diaria, derivada de LodgingRevenue / RoomNights) con cap al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
 \item
-  avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en clientes con ocupación por habitación elevada, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas con ocupación alta, plausiblemente grupos o familias) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
+  avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas con ocupación por habitación elevada, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas con ocupación alta, plausiblemente grupos o familias) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
 
-La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en avg\_persons\_per\_room es en buena medida un artefacto del winsorizado de RoomNights sobre clientes con ocupación por habitación alta (inferida como grupos), que se prefiere documentar.
+La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en avg\_persons\_per\_room es en buena medida un artefacto del winsorizado de RoomNights sobre reservas con ocupación por habitación alta (inferida como grupos), que se prefiere documentar.
 
 \textbf{5. Imputación de categóricas faltantes.}
 
