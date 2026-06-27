@@ -56,7 +56,7 @@ La segmentación de clientes en turismo no es un concepto nuevo. Desde los años
 
 \textbf{Segmentación de comportamiento o conductual (behavioural).} Qué hacen los clientes, no quiénes son o qué dicen que quieren. Incluye patrones de compra, frecuencia de viaje, gastos, estacionalidad, lealtad y la composición del grupo de viaje, que la literatura trata como un descriptor del viaje y no como un rasgo sociodemográfico estable \cite{hsu2007}. Esta suele ser la más práctica cuando se trabaja con datos operativos reales.
 
-Este trabajo parte conceptualmente del tercer grupo, ya que no hay acceso a encuestas psicográficas, ni posibilidad de recopilarlas. No obstante, existen registros completos del comportamiento de las reservas, lo que lleva a plantear que la pregunta no es ``qué tipo de turista es uno según su personalidad'' sino más bien ``qué patrones de reserva muestra uno y qué se puede inferir de ellos''. Ese paso de inferencia es precisamente lo que distingue el enfoque: el comportamiento de reserva se emplea como sustrato para aproximar el beneficio buscado mediante el sistema de \emph{scores} proxy de actividades (\S{}\ref{sec:proxy-actividad}). La inferencia es enteramente conductual en su método: los \emph{scores} proxy se calculan solo a partir de variables observables de la reserva, no de encuestas de actitudes o valores, y recuperan así una dimensión de preferencia que de otro modo exigiría instrumentos psicográficos. A este sustrato conductual se añade un único atributo de corte demográfico, la nacionalidad recodificada en macro-regiones, en calidad de contexto de origen del cliente.
+Este trabajo parte conceptualmente del tercer grupo, ya que no hay acceso a encuestas psicográficas, ni posibilidad de recopilarlas. No obstante, existen registros completos del comportamiento de las reservas, lo que lleva a plantear que la pregunta no es ``qué tipo de turista es uno según su personalidad'' sino más bien ``qué patrones de reserva muestra uno y qué se puede inferir de ellos''. En ese paso de inferencia se apoya el enfoque: el comportamiento de reserva se emplea como sustrato para aproximar el beneficio buscado mediante el sistema de \emph{scores} proxy de actividades (\S{}\ref{sec:proxy-actividad}). La inferencia es enteramente conductual en su método: los \emph{scores} proxy se calculan solo a partir de variables observables de la reserva, no de encuestas de actitudes o valores, y recuperan así una dimensión de preferencia que de otro modo exigiría instrumentos psicográficos. A este sustrato conductual se añade un único atributo de corte demográfico, la nacionalidad recodificada en macro-regiones, en calidad de contexto de origen del cliente.
 
 La literatura más reciente avala con claridad el enfoque que adoptamos. La revisión sistemática de Sancho Núñez et al.~\cite{nunez2024}, que abarca 397 trabajos publicados entre 2018 y 2023, sitúa el agrupamiento, y K-means en particular, entre los recursos habituales de la investigación turística aplicada. Normalmente la razón de fondo es práctica: los datos de comportamiento ya existen en los sistemas CRM y PMS\footnote{CRM (\emph{Customer Relationship Management}): sistema de gestión de la relación con el cliente, que centraliza perfiles, datos de contacto y preferencias. PMS (\emph{Property Management System}): sistema de gestión hotelera que registra reservas, entradas y salidas y facturación.} de cualquier establecimiento hotelero, mientras que los datos psicográficos hay que generarlos desde cero mediante encuestas costosas de diseñar, administrar y mantener actualizadas.
 
@@ -90,11 +90,11 @@ RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conduc
 
 \textbf{Frecuencia (F).} ¿Cuántas veces ha comprado? Alta frecuencia indica lealtad. Puede medirse por el número de estancias o el número total de noches: no es lo mismo cinco estancias de una noche que una estancia de cinco noches. Elegimos el número de estancias completadas (BookingsCheckedIn) porque la recurrencia, cuántas veces vuelve el cliente, es lo propio de la frecuencia; las noches totales miden la duración, que se recoge aparte en el bloque de \emph{length of stay}.
 
-\textbf{Valor Monetario (M).} ¿Cuánto ha gastado? Alto valor monetario identifica clientes de alta gama. Puede tomarse como ingreso total de alojamiento o como Tarifa Media Diaria (ADR) promedio: un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo. Elegimos el ingreso total de alojamiento (LodgingRevenue) como eje monetario del bloque RFM; el ADR, que captura precisamente esa diferencia de gama por noche, se reserva como entrada del \emph{score} GASTRO (\S{}\ref{sec:proxy-actividad}), evitando duplicar la misma señal en dos bloques.
+\textbf{Valor Monetario (M).} ¿Cuánto ha gastado? Alto valor monetario identifica clientes de alta gama. Puede tomarse como ingreso total de alojamiento o como Tarifa Media Diaria (ADR) promedio: un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo. Elegimos el ingreso total de alojamiento (LodgingRevenue) como eje monetario del bloque RFM; el ADR, que captura precisamente esa diferencia de gama por noche, se reserva como entrada del \emph{score} GASTRO (\S{}\ref{sec:proxy-actividad}).
 
 \subsection{Otras métricas conductuales}
 
-RFM es insuficiente por sí solo, ya que captura valor transaccional pero no preferencias. Dos clientes con el mismo RFM podrían tener perfiles completamente distintos. Para hacer un ejemplo, un cliente con familia de vacaciones en verano tiene interés en actividades al aire libre; en contraste, un cliente que decide viajar en otoño sólo está más interesado por la cultura.
+RFM es insuficiente por sí solo, ya que captura valor transaccional pero no preferencias. Dos clientes con el mismo RFM podrían tener perfiles completamente distintos. Para hacer un ejemplo, un cliente que reserva con mucha antelación y viaja con niños (cuna) se orienta a actividades al aire libre y familiares; en contraste, otro que reserva a última hora y en grupo encaja mejor con la vida nocturna y el ocio social.
 
 Más allá de RFM, la literatura identifica tres bloques adicionales de características conductuales que mejoran la segmentación hotelera.
 
@@ -102,7 +102,7 @@ Más allá de RFM, la literatura identifica tres bloques adicionales de caracter
 
 No es lo mismo reservar cinco noches de lunes a viernes que cinco noches de viernes a martes. Las variables clave incluyen:
 
-\textbf{Noches en fin de semana \emph{(weekend nights)} vs.~Noches entre semana \emph{(weekday nights)}.} Se refiere a las proporciones de noches que el cliente reserva para determinar la actividad. Una alta proporción (\emph{ratio}) de noches en fin de semana sugiere ocio, mientras que una alta proporción entre semana sugiere negocios o turismo cultural urbano.
+\textbf{Noches en fin de semana \emph{(weekend nights)} vs.~Noches entre semana \emph{(weekday nights)}.} Se refiere a las proporciones de noches que el cliente reserva para determinar la actividad. Una alta proporción (\emph{ratio}) de noches en fin de semana sugiere ocio, mientras que una alta proporción entre semana sugiere negocios o turismo cultural urbano. No obstante, el conjunto agregado por cliente empleado en este trabajo no conserva el desglose de noches por día de la semana, de modo que esta señal no es computable aquí y queda como línea de trabajo futuro (Cap.~\ref{cap:datos}).
 
 \textbf{Duración de la estancia \emph{(LOS)}.} Estancias cortas (1-2 noches) vs.~medias (3-5) vs.~largas (6+). Patrones distintos pueden reflejar turistas de fin de semana vs.~vacaciones familiares.
 
@@ -116,6 +116,8 @@ La fecha en la que una persona decide viajar suele reflejar el motivo de su viaj
 
 \textbf{Mes de llegada.} Julio-agosto (playa/al aire libre), noviembre-febrero (viajes urbanos \emph{``city breaks''}, cultura), abril-mayo (temporada media \emph{``shoulder season''}, gastronomía).
 
+Como ocurre con el desglose de fin de semana, el conjunto agregado por cliente no conserva la fecha de llegada, de modo que la estacionalidad y el mes de llegada no son computables aquí y quedan igualmente como línea de trabajo futuro (Cap.~\ref{cap:datos}).
+
 \subsubsection{Solicitudes especiales como proxy de preferencias}\label{sec:solicitudes-proxy}
 
 Este es el elemento más innovador del enfoque de este trabajo. La hipótesis indica que las solicitudes especiales que un cliente hace al reservar contienen señales sobre sus prioridades y estilo de viaje.
@@ -124,11 +126,9 @@ Este es el elemento más innovador del enfoque de este trabajo. La hipótesis in
 
 \textbf{Habitación tranquila / piso alto.} Posible proxy de preferencia por descanso, trabajo, o turismo cultural pausado (no discotecas).
 
-\textbf{Cama king / cama doble.} Parejas vs.~individuos/grupos. Parejas gastronómicas vs.~grupos de amigos nocturnos.
+\textbf{Cama king / camas separadas (twin).} Parejas vs.~grupos. Parejas gastronómicas vs.~grupos de amigos nocturnos.
 
-\textbf{Cuna de bebé / aparcamiento.} Familias, actividades al aire libre/familiares.
-
-\textbf{Entrada anticipada (\emph{early check-in}) / salida tardía \emph{(late check-out)}.} Optimizadores de tiempo, agendas apretadas, posiblemente turismo intensivo cultural.
+\textbf{Cuna de bebé.} Familias, actividades al aire libre/familiares.
 
 \textbf{Advertencia crítica.} Estos proxies son heurísticos, no causales. Alguien que pide habitación tranquila podría simplemente ser sensible al ruido, y no necesariamente un aficionado de museos. Por ello su validez no se da por supuesta, sino que se evalúa a posteriori mediante la consistencia interna de los segmentos resultantes y su contraste con tipologías de la literatura (Capítulos 5 y 6).
 

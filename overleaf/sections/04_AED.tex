@@ -185,7 +185,7 @@ K-means asume agrupamientos aproximadamente esféricos y de tamaño comparable. 
 
 En lugar de una prueba formal de esfericidad, la robustez frente a este supuesto se aborda de forma empírica en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}: la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar agrupamientos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Ninguna de las dos alternativas mejora la solución: el GMM no supera a K-means en calidad interna, y HDBSCAN, al no imponer una forma, fragmenta los datos en decenas de grupos con una proporción notable de ruido. Ese contraste indica que la estructura es de tipo particional (grupos convexos en el espacio PCA), bien capturada por K-means, y no un artefacto de su geometría esférica.
 
-Se mantiene K-means como modelo final por su velocidad, su carácter de estándar industrial y la interpretabilidad de sus centroides, asumiendo de forma explícita que captura agrupamientos convexos.
+Se mantiene K-means como modelo final por los motivos ya ponderados en \S{}\ref{sec:algoritmos-agrupamiento} y confirmados empíricamente en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}, asumiendo de forma explícita que captura agrupamientos convexos.
 
 \subsection{Número de dimensiones efectivas}
 
