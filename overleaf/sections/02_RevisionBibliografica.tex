@@ -238,13 +238,13 @@ Un agrupamiento adecuado debería aparecer de forma consistente aunque se pertur
 
 \textbf{Método de estabilidad por \emph{bootstrap}.} Remuestreo con reemplazo, reentrenamiento del modelo y comparación de las asignaciones resultantes con las originales mediante el ARI\cite{hubert1985}. El procedimiento se repite n veces y se reporta la mediana del ARI; en este trabajo se aplica con n = 50 iteraciones (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
 
-\subsection{Métricas de calidad interna}
+\subsection{Métricas de calidad interna}\label{sec:metricas-calidad-interna}
 
 \textbf{Silhouette Score}\cite{rousseeuw1987}. Rango {[}-1, +1{]}. Valores cercanos a +1 indican buena asignación. \textgreater{} 0.5 es ``bueno'', \textgreater{} 0.7 es ``excelente'', \textless{} 0.25 indica clusters débiles.
 
-\textbf{Índice Davies-Bouldin.} Ratio intra-cluster vs.~inter-cluster. Los valores bajos indican mejores resultados. DBI \textless{} 1 sugiere una separación clara. DBI \textgreater{} 2 indica solapamiento.
+\textbf{Índice Davies-Bouldin}\cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Los valores bajos indican mejores resultados. DBI \textless{} 1 sugiere una separación clara. DBI \textgreater{} 2 indica solapamiento.
 
-\textbf{Índice Calinski-Harabasz.} Ratio de varianza between vs.~within-cluster. Los valores altos indican un mejor resultado. Se usa para comparar distintas k's.
+\textbf{Índice Calinski-Harabasz}\cite{calinski1974}. Ratio de varianza between vs.~within-cluster. Los valores altos indican un mejor resultado. Se usa para comparar distintas k's.
 
 Estas métricas tienden a favorecer agrupamientos pequeños; por ello no bastan por sí solas y se interpretan junto con la estabilidad y la verificación cualitativa de consistencia.
 
@@ -256,12 +256,12 @@ Los números no bastan: los segmentos deben ser interpretables y útiles para la
 
 Como se utilizan técnicas de ML no supervisadas en este trabajo, es necesario mencionar brevemente los siguientes aspectos éticos.
 
-\textbf{Sesgo en los datos.} El conjunto de datos de un hotel urbano de Lisboa (según la documentación de origen, periodo 2015-2018) no es generalizable sin verificación previa. Posibles sesgos de mercado en sobrerrepresentación de canales, nacionalidades, temporadas.
+\textbf{Sesgo en los datos.} El conjunto procede de un único establecimiento (limitación de validez externa tratada en \S{}\ref{l1-single-hotel}) y puede arrastrar sesgos de representatividad, por sobrerrepresentación de ciertos canales, nacionalidades o temporadas, con el consiguiente riesgo para la equidad del trato a los segmentos minoritarios.
 
 \textbf{Transparencia vs.~caja negra.} Se prioriza modelos interpretables (K-means con centroides claros) sobre aprendizaje profundo \emph{(deep learning)} incomprensible. El mapeo proxy-actividad es totalmente auditable.
 
 \textbf{Uso responsable.} Los segmentos reflejan patrones pasados, no predicciones exactas. No deben utilizarse para discriminación injusta. Requieren supervisión humana antes de la implementación.
 
-\textbf{Reproducibilidad.} Código versionado, semillas fijas, documentación completa. Cualquier investigador debería poder replicar la segmentación exactamente.
+\textbf{Reproducibilidad.} Como compromiso de transparencia metodológica, todo el proceso (código, semillas y documentación) se publica para su verificación independiente; los detalles operativos se desarrollan en \S{}\ref{sec:reproducibilidad}.
 
 Este sistema no pretende predecir preferencias de un cliente. Lo que hace es inferir cuáles podrían ser las preferencias basadas en patrones históricos. Previo a su implementación, se recomienda a establecimientos hoteleros que recopilen retroalimentación de clientes reales, incluyan opciones de exclusión, y eviten discriminación involuntaria.

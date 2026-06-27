@@ -10,13 +10,7 @@ A continuación se documenta de manera sistemática el proceso de selección del
 
 La búsqueda de k se plantea como una exploración: se evalúa una familia de soluciones en un rango reducido y se retiene la más útil y estable, práctica habitual en segmentación \cite{dolnicar2018msa}. El rango se fija en $k \in [3, 8]$. La cota inferior descarta la bipartición ($k=2$), demasiado gruesa para diferenciar el mercado y coherente con que las segmentaciones turísticas publicadas se concentren en tres a cinco grupos \cite{dolnicar2002} (la silueta, además, no está definida en $k=1$ \cite{rousseeuw1987}). La cota superior responde a la substancialidad y accionabilidad de la segmentación efectiva \cite{kotlerKeller2016, wedelKamakura2000}: al multiplicar los segmentos, cada uno pierde el tamaño suficiente para justificar un \emph{marketing mix} propio, y el óptimo puramente estadístico suele resultar demasiado fino para fines de marketing \cite{vanHattumHoijtink2010}. Dentro de esa ventana, la decisión sobre k la cierran las cuatro métricas complementarias que se describen a continuación, cada una sensible a un aspecto distinto de la calidad del \emph{clustering}.
 
-\textbf{Silhouette Score} \cite{rousseeuw1987}. Compara la compacidad interna con la separación externa; rango {[}-1, +1{]}, donde un valor más alto indica mejor estructura. Los valores de referencia altos (en torno a 0,5) corresponden a grupos muy separados; en datos conductuales de alta dimensión, con segmentos que se solapan parcialmente, son esperables valores más moderados.
-
-\textbf{Davies-Bouldin Index} \cite{davies1979}. Razón entre la dispersión dentro de los clusters y la separación entre clusters. Rango {[}0, $\infty$), valores bajos mejores. DBI \textless{} 1,5 sugiere separación clara.
-
-\textbf{Calinski-Harabasz Index} \cite{calinski1974}. Razón entre la varianza entre clusters y la varianza dentro de los clusters. Rango {[}0, $\infty$), valores altos son preferibles.
-
-\textbf{Método del Codo.} Representar la inercia (suma de distancias al cuadrado) frente a k y localizar el punto donde el decrecimiento se ralentiza.
+El \emph{Silhouette} \cite{rousseeuw1987}, el índice de Davies-Bouldin \cite{davies1979} y el de Calinski-Harabasz \cite{calinski1974}, definidos en \S{}\ref{sec:metricas-calidad-interna}, miden la calidad geométrica de la partición (cohesión interna frente a separación); a ellos se añade el método del codo, que localiza la k donde el descenso de la inercia se ralentiza. Conviene recordar que un \emph{Silhouette} de referencia alto (en torno a 0,5) corresponde a grupos muy separados: en datos conductuales de alta dimensión, con segmentos que se solapan parcialmente, son esperables valores más moderados.
 
 \subsection{Resultados y elección de k=5}\label{resultados-observados}
 
@@ -175,7 +169,7 @@ Hasta donde alcanza nuestra revisión, no se ha identificado ningún trabajo pub
 
 \textbf{Conclusión.} La elección de $k=5$ se justifica internamente mediante los criterios multiobjetivo descritos en \S{}\ref{sec:seleccion-k} (Silhouette, Davies-Bouldin, Calinski-Harabasz e interpretabilidad de los perfiles). Asimismo, la estabilidad (mediana del ARI = 0{,}998) reportada en \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari} caracteriza la robustez interna del \emph{pipeline} frente al remuestreo. Ambas magnitudes se interpretan en términos absolutos sobre este conjunto de datos, sin asumir equivalencia con \emph{benchmarks} externos que, según el estado actual de la literatura revisada, no se encuentran disponibles. En esta misma línea, los pesos del sistema proxy (\S{}\ref{sec:robustez-pesos}) se fijaron a priori por su fundamento teórico y se sometieron a un análisis de robustez, no a una optimización contra la propia segmentación: ajustarlos para mejorar una métrica interna de \emph{clustering} incurriría en una validación circular, pues esa métrica dejaría de ser evidencia independiente de la calidad del agrupamiento al validar los pesos con el mismo agrupamiento que contribuyen a generar.
 
-\section{Reproducibilidad y disponibilidad de código}
+\section{Reproducibilidad y disponibilidad de código}\label{sec:reproducibilidad}
 
 \subsection{Proceso completo}\label{proceso-pipeline-completo}
 
