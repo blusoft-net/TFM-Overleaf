@@ -48,7 +48,7 @@ Un coeficiente de Silhouette moderado (0,181) no descarta la validez de los segm
 
 El Silhouette obtenido (0,181) queda por debajo del umbral convencional de separación robusta (\textgreater 0,5), lo que refleja un solapamiento significativo entre grupos; sin embargo, el ARI mediano de 0,998 muestra que los segmentos son altamente reproducibles y no fruto del ruido, y los índices de Davies-Bouldin (1,822) y Calinski-Harabasz (4862,4) confirman una estructura subyacente identificable. El detalle de por qué un Silhouette moderado es esperable en datos conductuales, y por qué la estabilidad bajo remuestreo prima sobre la separación geométrica, se desarrolla en \S\ref{el-silhouette-moderado-problema-o-realidad}.
 
-La implicación para el profesional es que no debe descartar una solución de \emph{clustering} por un Silhouette moderado sin considerar métricas complementarias: en ciencias sociales y comportamiento humano el solapamiento es natural, y lo relevante es que los segmentos sean \textbf{estables} (ARI), \textbf{interpretables} (coherencia teórica) y \textbf{útiles} (aplicabilidad práctica). Esta defensa no es, sin embargo, universal: en otros contextos (por ejemplo, productos manufacturados con características físicas bien definidas) un Silhouette bajo sí podría indicar un \emph{clustering} pobre. La clave es contextualizar, pues los datos de comportamiento humano casi nunca generan \emph{clusters} perfectamente separados.
+La implicación para el profesional es que no debe descartar una solución de \emph{clustering} por un Silhouette moderado sin considerar métricas complementarias: en ciencias sociales y comportamiento humano el solapamiento es natural, y lo relevante es que los segmentos sean \textbf{estables} (ARI), \textbf{interpretables} (coherencia teórica) y \textbf{útiles} (aplicabilidad práctica). Esta defensa no es, sin embargo, universal: en otros contextos (por ejemplo, productos manufacturados con características físicas bien definidas) un Silhouette bajo sí podría indicar un \emph{clustering} pobre.
 
 \subsection{Aplicabilidad práctica inmediata y escalable}\label{c4-aplicabilidad}
 
@@ -99,7 +99,7 @@ ELIF (score_GASTRO > 0.4) THEN Cluster = "C1_Romantic_Couples"
 ELSE Cluster = "C2_Solo_Travelers"
 \end{lstlisting}
 
-La regla \texttt{persons\_per\_room >= 2.5} opera sobre la ocupación media por habitación (PersonsNights/RoomNights), un proxy de composición y no un recuento directo de viajeros. Es un entregable accionable inmediato.
+La regla \texttt{persons\_per\_room >= 2.5} opera sobre la ocupación media por habitación (PersonsNights/RoomNights), un proxy de composición y no un recuento directo de viajeros.
 
 \textbf{Una guía estratégica de marketing diferenciado (\emph{playbook}).}\label{cp2-playbook-marketing} Se definen estrategias de personalización y maximización de ingresos adaptadas a cada segmento. A modo ilustrativo, para el \textbf{C1} (parejas románticas, 55,1\% de la muestra) se proponen comunicaciones previas a la estancia (\emph{pre-arrival emails}) con recomendaciones curadas de restauración local, protocolos de mejora de categoría (\emph{upselling}) a habitaciones con atributos románticos y alianzas con restaurantes de prestigio; para el \textbf{C3} (familias, 0,9\%), paquetes ``experiencia familiar'' con servicios complementarios, recibimientos (\emph{welcome kits}) orientados al público infantil y una asignación de inventario que priorice la proximidad a los servicios del hotel. Los segmentos restantes (C0, C2 y C4) siguen el mismo esquema, ajustando canal, mensaje y propuesta de valor a su perfil.
 
@@ -128,7 +128,7 @@ Los hallazgos de esta investigación se derivan de 63.551 registros de un único
   ¿Ha alterado el contexto post-pandemia (2022+) los patrones conductuales aquí identificados?
 \end{itemize}
 
-La validez externa del modelo es, en suma, limitada: otros establecimientos que repliquen esta metodología podrían identificar estructuras de agrupamiento significativamente distintas debido a variables de entorno, categoría o ubicación. Para acotarlo se ha documentado con detalle el contexto de estudio (entorno urbano de Lisboa, gama media por tarifa según el ADR mediano), de modo que los profesionales del sector puedan evaluar el grado de similitud con sus propios activos antes de aplicar el modelo. Se recomienda una validación multi-hotel con tres a cinco establecimientos de diversas tipologías (\S\ref{wf-multihotel}), que permitiría discernir si los segmentos tienen carácter universal o dependen del contexto operativo y geográfico.
+La validez externa del modelo es, en suma, limitada: otros establecimientos que repliquen esta metodología podrían identificar estructuras de agrupamiento significativamente distintas debido a variables de entorno, categoría o ubicación. Para acotarlo se ha documentado con detalle el contexto de estudio, de modo que los profesionales del sector puedan evaluar el grado de similitud con sus propios activos antes de aplicar el modelo. Se recomienda una validación multi-hotel con tres a cinco establecimientos de diversas tipologías (\S\ref{wf-multihotel}), que permitiría discernir si los segmentos tienen carácter universal o dependen del contexto operativo y geográfico.
 
 \subsection{\emph{Proxies} sin validación causal}\label{l6-proxies-no-causales}
 
