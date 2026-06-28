@@ -8,13 +8,11 @@ Para responderla se analizaron 63.551 clientes de un hotel urbano de Lisboa medi
 
 \section{Conclusiones principales}\label{conclusiones-principales}
 
-A continuación, se presentan las cuatro conclusiones principales del estudio, cada una fundamentada en evidencia empírica y contextualizada con sus implicaciones y matices críticos.
+A continuación se desarrollan las cuatro conclusiones principales del estudio, cada una apoyada en la evidencia empírica y acompañada de sus implicaciones prácticas y sus matices.
 
 \subsection{Validez de la segmentación conductual sin encuestas}\label{c1-validez}
 
-\textbf{Conclusión}: Es posible identificar segmentos de clientes hoteleros interpretables y estadísticamente estables utilizando exclusivamente datos transaccionales, sin necesidad de encuestas directas.
-
-\textbf{Evidencia}:
+Es posible identificar segmentos de clientes hoteleros interpretables y estadísticamente estables utilizando exclusivamente datos transaccionales, sin necesidad de encuestas directas. La evidencia es triple:
 
 \begin{itemize}
 \item
@@ -22,18 +20,14 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
 \item
   Los cinco perfiles identificados guardan coherencia con las taxonomías de segmentación turística (parejas románticas, familias, viajeros sociales, clientes directos y grupos).
 \item
-  La aplicabilidad práctica se validó mediante reglas de clasificación basadas en variables discriminantes: la solicitud de cuna (SRCrib) permitió identificar al segmento de familias (\textbf{C3}) con una precisión del \textbf{100\%}, mientras que prácticamente todo \textbf{C0} reserva por canal directo (\textbf{99,8\%}), de modo que el canal lo aísla con nitidez.
+  La aplicabilidad práctica se validó mediante reglas de clasificación basadas en variables discriminantes: la solicitud de cuna (SRCrib) identifica al segmento de familias (\textbf{C3}) con una precisión del \textbf{100\%}, mientras que prácticamente todo \textbf{C0} reserva por canal directo (\textbf{99,8\%}), de modo que el canal lo aísla con nitidez.
 \end{itemize}
 
-\textbf{Implicación}: Los hoteles no necesitan invertir en encuestas costosas como punto de partida para la segmentación. Los datos que ya poseen en sus sistemas PMS son suficientes para aplicaciones prácticas de personalización, como marketing diferenciado, recomendaciones de experiencias y asignación estratégica de habitaciones.
-
-\textbf{Matiz crítico}: Los segmentos capturan principalmente la estructura del viaje y el comportamiento de reserva (``con quién se viaja y cómo se reserva'') más que las motivaciones profundas (``por qué viaja''). Para acceder a dimensiones psicográficas verdaderas (valores, personalidad, estilo de vida), las encuestas siguen siendo necesarias. Los datos transaccionales ofrecen una aproximación valiosa pero parcial de las preferencias de actividades.
+La implicación es que los hoteles no necesitan invertir en encuestas costosas como punto de partida para la segmentación: los datos que ya poseen en sus sistemas PMS bastan para aplicaciones prácticas de personalización, como marketing diferenciado, recomendaciones de experiencias y asignación estratégica de habitaciones. Ahora bien, estos segmentos capturan sobre todo la estructura del viaje y el comportamiento de reserva (``con quién se viaja y cómo se reserva'') más que las motivaciones profundas (``por qué viaja''): el alcance de esa lectura, y la consiguiente necesidad de encuestas para acceder a las dimensiones psicográficas verdaderas, se trata como limitación en \S\ref{l2-ground-truth}.
 
 \subsection{Efectividad variable de los \emph{proxies} conductuales}\label{c2-efectividad}
 
-\textbf{Conclusión}: La capacidad predictiva de las características proxy varía drásticamente según la categoría de actividad, siendo las señales estructurales explícitas (composición del grupo, solicitudes especiales) mucho más confiables que los intentos de inferir preferencias recreativas.
-
-\textbf{Evidencia}:
+La capacidad predictiva de las características proxy varía drásticamente según la categoría de actividad: las señales estructurales explícitas (composición del grupo, solicitudes especiales) son mucho más confiables que los intentos de inferir preferencias recreativas. La evidencia ordena los proxies en una jerarquía clara:
 
 \begin{itemize}
 \item
@@ -46,15 +40,11 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
   \textbf{Proxies no validados}: Debido a la falta de un \emph{ground truth} (datos reales de consumo o actividades in situ), no fue posible validar estadísticamente las inferencias sobre preferencias culturales o de actividades al aire libre (outdoor).
 \end{itemize}
 
-\textbf{Implicación}: Al diseñar sistemas de segmentación conductual, se debe priorizar la inversión en características estructurales observables y de alta señal interpretable (composición del grupo, \emph{special requests} categóricos) sobre intentos sofisticados de inducir preferencias abstractas que requieran validación externa.
-
-\textbf{Matiz crítico}: Esta jerarquía de confiabilidad obliga a una gestión cuidadosa de las expectativas. Un sistema de personalización basado en estos datos puede categorizar con confianza ``familia con niños'' pero debe ser cauteloso al recomendar ``probablemente le gusta senderismo'' sin validación adicional.
+De aquí se sigue una recomendación de diseño: al construir sistemas de segmentación conductual conviene priorizar la inversión en características estructurales observables y de alta señal interpretable (composición del grupo, \emph{special requests} categóricos) sobre intentos sofisticados de inducir preferencias abstractas que requieran validación externa. Esta jerarquía obliga además a gestionar las expectativas con cuidado: un sistema basado en estos datos puede categorizar con confianza ``familia con niños'', pero debe ser cauteloso al recomendar ``probablemente le gusta el senderismo'' sin la validación causal que se discute en \S\ref{l6-proxies-no-causales}.
 
 \subsection{El Silhouette moderado no invalida el valor práctico}\label{c3-silhouette}
 
-\textbf{Conclusión}: Un coeficiente de Silhouette moderado (0,181) no descarta la validez de los segmentos cuando se observa alta estabilidad (ARI=0,998) y coherencia conceptual con la teoría. La métrica debe interpretarse en contexto, no de forma absoluta.
-
-\textbf{Evidencia}:
+Un coeficiente de Silhouette moderado (0,181) no descarta la validez de los segmentos cuando se observa alta estabilidad (ARI=0,998) y coherencia conceptual con la teoría; la métrica debe interpretarse en contexto, no de forma absoluta. La evidencia lo respalda:
 
 \begin{itemize}
 \item
@@ -67,30 +57,24 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
   Los perfiles obtenidos son accionables. Por ejemplo, el \textbf{Cluster 1 (Parejas románticas)} presenta rasgos distintivos claros que permiten su explotación comercial pese a la proximidad estadística con otros grupos.
 \end{itemize}
 
-\textbf{Implicación}: Los practicantes no deben descartar soluciones de \emph{cluster}ing por Silhouette moderado sin considerar métricas complementarias. En dominios de ciencias sociales y comportamiento humano, solapamiento es natural. Lo relevante es si los segmentos son \textbf{estables} (ARI), \textbf{interpretables} (coherencia teórica) y \textbf{útiles} (aplicabilidad práctica).
-
-\textbf{Matiz crítico}: Esta defensa del Silhouette moderado no es una justificación universal. En otros contextos (ej. segmentación de productos manufacturados con características físicas bien definidas), un Silhouette bajo podría realmente indicar \emph{cluster}ing pobre. La clave es contextualizar: datos de comportamiento humano casi nunca generan \emph{clusters} perfectamente separados.
+La implicación para el profesional es que no debe descartar una solución de \emph{clustering} por un Silhouette moderado sin considerar métricas complementarias: en ciencias sociales y comportamiento humano el solapamiento es natural, y lo relevante es que los segmentos sean \textbf{estables} (ARI), \textbf{interpretables} (coherencia teórica) y \textbf{útiles} (aplicabilidad práctica). Esta defensa no es, sin embargo, universal: en otros contextos (por ejemplo, productos manufacturados con características físicas bien definidas) un Silhouette bajo sí podría indicar un \emph{clustering} pobre. La clave es contextualizar, pues los datos de comportamiento humano casi nunca generan \emph{clusters} perfectamente separados.
 
 \subsection{Aplicabilidad práctica inmediata y escalable}\label{c4-aplicabilidad}
 
-\textbf{Conclusión}: Los resultados del estudio son directamente implementables en operaciones hoteleras reales, con una ruta de puesta en producción clara que no requiere infraestructura de ML compleja.
-
-\textbf{Evidencia}:
+Los resultados del estudio son directamente implementables en operaciones hoteleras reales, con una ruta de puesta en producción clara que no requiere infraestructura de aprendizaje automático compleja. Cuatro elementos lo sostienen:
 
 \begin{itemize}
 \item
-  \textbf{Clasificación por reglas}: Se identificaron reglas simples tipo if-then para asignar nuevos clientes a segmentos, formalizadas en el clasificador de §\ref{cp1-clasificador-reglas}.
+  \textbf{Clasificación por reglas}: reglas simples tipo if-then asignan nuevos clientes a segmentos, formalizadas en el clasificador de §\ref{cp1-clasificador-reglas}.
 \item
-  \textbf{Playbook de marketing}: Cada \emph{cluster} admite estrategias diferenciadas y accionables, desarrolladas en la guía de marketing de §\ref{cp2-playbook-marketing}.
+  \textbf{Playbook de marketing}: cada \emph{cluster} admite estrategias diferenciadas y accionables, desarrolladas en la guía de marketing de §\ref{cp2-playbook-marketing}.
 \item
-  \textbf{Escalabilidad}: La asignación de nuevos clientes con el modelo K-means entrenado es prácticamente inmediata (se reduce a compararlos con los cinco centroides) y no requiere GPU ni infraestructura especializada.
+  \textbf{Escalabilidad}: la asignación de nuevos clientes con el modelo K-means entrenado es prácticamente inmediata (se reduce a compararlos con los cinco centroides) y no requiere GPU ni infraestructura especializada.
 \item
-  \textbf{Integración con CRM}: Los segmentos pueden exportarse como etiquetas al CRM existente del hotel para automatización de campañas (véase el panel de §\ref{cp3-dashboard}).
+  \textbf{Integración con CRM}: los segmentos pueden exportarse como etiquetas al CRM existente del hotel para automatizar campañas (véase el panel de §\ref{cp3-dashboard}).
 \end{itemize}
 
-\textbf{Implicación}: El gap entre la investigación académica y la aplicación práctica es mínimo. Un hotel puede comenzar a personalizar experiencias \textbf{desde mañana} con los resultados (\emph{outputs}) de este estudio, sin inversión en software adicional. La barrera no es técnica sino organizacional (cambio de procesos, entrenamiento del personal de trabajo).
-
-\textbf{Matiz crítico}: La implementación exitosa requiere más que código. Se necesita: (1) respaldo directivo, (2) procesos operativos rediseñados (ej. recepcionistas capacitados para personalizar según segmento), (3) medición de impacto en métricas de negocio (conversión, índices de satisfacción, incremento del ADR), (4) retroalimentación continua para el refinamiento. Estas barreras no técnicas (organizativas, culturales y éticas) se desarrollan en \S\ref{reflexiones-finales}.
+La brecha entre la investigación académica y la aplicación práctica es, por tanto, mínima: un hotel puede empezar a personalizar experiencias con estos resultados sin inversión en software adicional. La barrera no es técnica sino organizacional, y la implementación exitosa requiere más que código: respaldo directivo, procesos operativos rediseñados, medición de impacto en métricas de negocio (conversión, satisfacción, ADR) y retroalimentación continua. Estas barreras no técnicas (organizativas, culturales y éticas) se desarrollan en \S\ref{reflexiones-finales}.
 
 \section{Contribuciones del trabajo}\label{contribuciones-del-tfm}
 
@@ -98,85 +82,23 @@ Este estudio realiza tres tipos de contribuciones: teóricas (avance del conocim
 
 \subsection{Contribuciones teóricas}
 
-\subsubsection{Marco de referencia (\emph{benchmark}) cuantificado sobre la efectividad de variables \emph{proxy}}\label{ct1-benchmark-proxy}
+\textbf{Un marco de referencia (\emph{benchmark}) cuantificado sobre la efectividad de variables \emph{proxy}.}\label{ct1-benchmark-proxy} Este trabajo es, hasta donde alcanza nuestra revisión, uno de los primeros en cuantificar de manera explícita la capacidad discriminante de características \emph{proxy} específicas en segmentación hotelera sobre datos transaccionales. Aunque investigaciones previas aplican aprendizaje automático a variables turísticas (por ejemplo, Aparicio et al. \cite{aparicio2022}, sobre datos de encuesta), no reportan métricas de precisión por variable. La jerarquía cuantificada que sustenta este marco (SRCrib como discriminante perfecto de las familias, n=598; el canal directo como aislante de C0; los \emph{scores} agregados como proxies débiles) se detalla en \S\ref{c2-efectividad}, y permite a futuros investigadores contrastar sus resultados y jerarquizar qué variables requieren una investigación más profunda.
 
-Este trabajo es, hasta donde alcanza nuestra revisión, uno de los primeros en cuantificar de manera explícita la \textbf{capacidad discriminante} de características \emph{proxy} específicas en segmentación hotelera sobre datos transaccionales. Aunque investigaciones previas aplican aprendizaje automático a variables turísticas (por ejemplo, Aparicio et al. \cite{aparicio2022}, sobre datos de encuesta), no reportan métricas de precisión por variable. La jerarquía cuantificada que sustenta este marco (SRCrib como discriminante perfecto de las familias, n=598; el canal directo como aislante de C0; los \emph{scores} agregados como proxies débiles) se detalla en \S\ref{c2-efectividad}.
+\textbf{La validación de la paradoja ``Silhouette-Estabilidad''.}\label{ct2-silhouette-estabilidad} Más allá de su lectura como conclusión metodológica (\S\ref{c3-silhouette}), la divergencia entre un \emph{Silhouette} moderado y un ARI elevado constituye una aportación al debate de la literatura: resuelve la tensión entre los estudios que reportan métricas ``ideales'' (asociadas a menudo al sobreajuste o \emph{overfitting} de datos sintéticos) y aquellos que presentan métricas moderadas. Nuestros resultados sugieren que un desempeño moderado en la cohesión, siempre que esté respaldado por una alta estabilidad, representa con mayor fidelidad la naturaleza estocástica del comportamiento humano real.
 
-Este marco de referencia permite a futuros investigadores contrastar sus resultados y jerarquizar qué variables requieren una investigación más profunda según su potencial de clasificación.
-
-\subsubsection{Validación de la paradoja ``Silhouette-Estabilidad''}\label{ct2-silhouette-estabilidad}
-
-Más allá de su lectura como conclusión metodológica (\S\ref{c3-silhouette}), la divergencia entre un \emph{Silhouette} moderado y un ARI elevado constituye una aportación al debate de la literatura: resuelve la tensión entre los estudios que reportan métricas ``ideales'' (asociadas a menudo al sobreajuste o \emph{overfitting} de datos sintéticos) y aquellos que presentan métricas moderadas. Nuestros resultados sugieren que un desempeño moderado en la cohesión, siempre que esté respaldado por una alta estabilidad, representa con mayor fidelidad la naturaleza estocástica del comportamiento humano real.
-
-\subsubsection{Comparación directa entre datos transaccionales y encuestas}\label{ct3-transaccional-vs-encuestas}
-
-A pesar de que el presente estudio no incluye el levantamiento de encuestas, los resultados establecen un \textbf{punto de partida (\emph{baseline})} nítido para futuras comparaciones. Las investigaciones posteriores que recolecten datos psicográficos en este mismo establecimiento podrán:
-
-\begin{itemize}
-\item
-  Contrastar los segmentos inducidos mediante este modelo transaccional con aquellos derivados de encuestas tradicionales.
-\item
-  Cuantificar el grado de concordancia (\emph{agreement}); por ejemplo, validar qué porcentaje de clientes asignados al \textbf{C1} (parejas) se autoidentifican como ``perfil gastronómico''.
-\item
-  Evaluar el equilibrio (\emph{trade-off}) entre el coste operativo de realizar encuestas y la pérdida marginal de precisión al utilizar variables \emph{proxy}.
-\end{itemize}
-
-Hasta donde alcanza nuestra revisión, esta línea de comparación sistemática apenas se ha explorado en la literatura hotelera basada en datos transaccionales.
+\textbf{Una comparación directa entre datos transaccionales y encuestas.}\label{ct3-transaccional-vs-encuestas} Aunque el presente estudio no incluye el levantamiento de encuestas, sus resultados establecen un punto de partida (\emph{baseline}) nítido para futuras comparaciones: las investigaciones que recolecten datos psicográficos en este mismo establecimiento podrán contrastar los segmentos inducidos por el modelo transaccional con los derivados de encuestas tradicionales, cuantificar el grado de concordancia (por ejemplo, qué porcentaje de los clientes asignados a C1 se autoidentifican como ``perfil gastronómico'') y evaluar el equilibrio entre el coste de encuestar y la pérdida marginal de precisión de los proxies. Hasta donde alcanza nuestra revisión, esta línea de comparación sistemática apenas se ha explorado en la literatura hotelera basada en datos transaccionales.
 
 \subsection{Contribuciones metodológicas}
 
-\subsubsection{Flujo reproducible de principio a fin}\label{cm1-pipeline}
+\textbf{Un flujo reproducible de principio a fin.}\label{cm1-pipeline} Se aporta un flujo de trabajo (\emph{workflow}) completo, estructurado en cuatro fases secuenciales (limpieza de datos, ingeniería de características, agrupamiento y perfilado de segmentos), con código documentado línea por línea, decisiones metodológicas justificadas, salidas intermedias versionadas (CSV, JSON, PKL) y visualizaciones en alta resolución. Esta sistematización facilita la reutilización del flujo en futuras investigaciones o Trabajos de Fin de Máster, al evitar reconstruir la configuración inicial desde cero.
 
-Se aporta un flujo de trabajo (\emph{workflow}) completo estructurado en cuatro fases secuenciales (limpieza de datos ingeniería de características agrupamiento perfilado de segmentos), el cual incluye:
+\textbf{Un marco (\emph{framework}) de indicadores \emph{proxy} para actividades turísticas.}\label{cm2-framework-proxy} Se ha sistematizado la construcción de índices de valor (\emph{scores}) basados en variables \emph{proxy}, divididos en cuatro categorías funcionales (CR, NS, GASTRO, OUT); para cada una se proporciona su fundamentación teórica (la relevancia de cada característica según la literatura), su implementación técnica (la metodología de cálculo del índice) y la documentación de sus limitaciones (los supuestos asumidos). Este marco es transferible a otros contextos de turismo urbano con características similares (p.~ej., destinos como Madrid, Barcelona u Oporto).
 
-\begin{itemize}
-\item
-  Código documentado línea por línea
-\item
-  Decisiones metodológicas justificadas
-\item
-  Outputs intermedios versionados (CSV, JSON, PKL)
-\item
-  Visualizaciones en alta resolución
-\end{itemize}
-
-Esta sistematización facilita la reutilización del flujo en futuras investigaciones o Trabajos de Fin de Máster (TFM), al evitar reconstruir desde cero la configuración inicial.
-
-\subsubsection{Marco de trabajo (\emph{framework}) de indicadores \emph{proxy} para actividades turísticas}\label{cm2-framework-proxy}
-
-Se ha sistematizado la construcción de índices de valor (\emph{scores}) basados en variables \emph{proxy} divididos en cuatro categorías funcionales (CR, NS, GASTRO, OUT). Para cada categoría se proporciona:
-
-\begin{itemize}
-\item
-  \textbf{Fundamentación teórica:} Justificación de la relevancia de cada característica según la literatura.
-\item
-  \textbf{Implementación técnica:} Metodología de cálculo para cada índice.
-\item
-  \textbf{Documentación de limitaciones:} Análisis crítico de los supuestos y asunciones realizadas.
-\end{itemize}
-
-Este marco es plenamente transferible y reutilizable en otros contextos de turismo urbano con características similares (p.~ej., destinos como Madrid, Barcelona u Oporto).
-
-\subsubsection{Jerarquía de importancia de las características (\emph{features})}\label{cm3-jerarquia-features}
-
-A partir de los resultados empíricos discutidos en \S\ref{c2-efectividad}, se ha establecido una jerarquía de relevancia que clasifica las variables según su capacidad predictiva y fiabilidad:
-
-\begin{itemize}
-\item
-  \textbf{Nivel 1 (confianza alta):} Variables binarias discriminantes: la solicitud de cuna (SRCrib) y el canal de distribución.
-\item
-  \textbf{Nivel 2 (confianza moderada):} Composición observable del grupo y variables agregadas validadas de la reserva (tarifa media diaria, duración de la estancia).
-\item
-  \textbf{Nivel 3 (confianza baja):} Índices \emph{proxy} inferidos sobre preferencias abstractas, sin validación directa.
-\end{itemize}
-
-Esta taxonomía constituye una guía estratégica para la priorización en procesos de ingeniería de variables en proyectos futuros de analítica turística.
+\textbf{Una jerarquía de importancia de las características (\emph{features}).}\label{cm3-jerarquia-features} A partir de los resultados empíricos discutidos en \S\ref{c2-efectividad}, las variables se ordenan en tres niveles de fiabilidad: en el nivel alto, las binarias discriminantes (la solicitud de cuna y el canal de distribución); en el intermedio, la composición observable del grupo y las variables agregadas validadas de la reserva (tarifa media diaria, duración de la estancia); y en el bajo, los índices \emph{proxy} inferidos sobre preferencias abstractas, sin validación directa. Esta taxonomía sirve de guía para priorizar la ingeniería de variables en futuros proyectos de analítica turística.
 
 \subsection{Contribuciones prácticas}
 
-\subsubsection{Clasificador de reglas simples (sin aprendizaje automático complejo)}\label{cp1-clasificador-reglas}
-
-Se aporta un sistema de reglas de decisión (\emph{if-then}) diseñado para su implementación inmediata en entornos operativos convencionales, como hojas de cálculo (Excel) o sistemas de gestión hotelera (\textbf{PMS}), sin requerir perfiles especializados en ciencia de datos:
+\textbf{Un clasificador de reglas simples, sin aprendizaje automático complejo.}\label{cp1-clasificador-reglas} Se aporta un sistema de reglas de decisión (\emph{if-then}) diseñado para implementarse de inmediato en entornos operativos convencionales, como hojas de cálculo (Excel) o sistemas de gestión hotelera (\textbf{PMS}), sin requerir perfiles especializados en ciencia de datos:
 
 \begin{lstlisting}[basicstyle=\ttfamily\small]
 IF (special_request_crib == True) THEN Cluster = "C3_Families"
@@ -186,50 +108,11 @@ ELIF (score_GASTRO > 0.4) THEN Cluster = "C1_Romantic_Couples"
 ELSE Cluster = "C2_Solo_Travelers"
 \end{lstlisting}
 
-La regla \texttt{persons\_per\_room >= 2.5} opera sobre la ocupación media por habitación (PersonsNights/RoomNights), un proxy de composición y no un recuento directo de viajeros. Este es un entregable accionable inmediato.
+La regla \texttt{persons\_per\_room >= 2.5} opera sobre la ocupación media por habitación (PersonsNights/RoomNights), un proxy de composición y no un recuento directo de viajeros. Es un entregable accionable inmediato.
 
-\subsubsection{Guía estratégica de marketing diferenciado (\emph{Playbook})}\label{cp2-playbook-marketing}
+\textbf{Una guía estratégica de marketing diferenciado (\emph{playbook}).}\label{cp2-playbook-marketing} Se definen estrategias de personalización y maximización de ingresos adaptadas a cada segmento. A modo ilustrativo, para el \textbf{C1} (parejas románticas, 55,1\% de la muestra) se proponen comunicaciones previas a la estancia (\emph{pre-arrival emails}) con recomendaciones curadas de restauración local, protocolos de mejora de categoría (\emph{upselling}) a habitaciones con atributos románticos y alianzas con restaurantes de prestigio; para el \textbf{C3} (familias, 0,9\%), paquetes ``experiencia familiar'' con servicios complementarios, recibimientos (\emph{welcome kits}) orientados al público infantil y una asignación de inventario que priorice la proximidad a los servicios del hotel. Los segmentos restantes (C0, C2 y C4) siguen el mismo esquema, ajustando canal, mensaje y propuesta de valor a su perfil.
 
-Se definen estrategias de personalización y maximización de ingresos adaptadas a la idiosincrasia de cada segmento identificado. A modo ilustrativo se desarrollan a continuación dos ejemplos representativos (C1 y C3); los segmentos restantes (C0, C2 y C4) siguen el mismo esquema metodológico, ajustando canal, mensaje y propuesta de valor a su perfil específico:
-
-\textbf{Segmento C1 (Parejas románticas, 55,1\% de la muestra):}
-
-\begin{itemize}
-\item
-  Envío de comunicaciones previas a la estancia (\emph{pre-arrival emails}) con recomendaciones curadas de restauración local.
-\item
-  Protocolo de mejora de categoría (\emph{upselling}) a habitaciones con vistas o atributos románticos.
-\item
-  Establecimiento de alianzas con restaurantes de prestigio para ofrecer beneficios exclusivos.
-\end{itemize}
-
-\textbf{Segmento C3 (Familias, 0,9\% de la muestra)}:
-
-\begin{itemize}
-\item
-  Diseño de paquetes ``experiencia familiar'' con servicios complementarios (entradas a centros de ocio).
-\item
-  Personalización del recibimiento (\emph{welcome kits}) orientado al público infantil.
-\item
-  Optimización de la asignación de inventario (\emph{room assignment}) priorizando la accesibilidad y proximidad a servicios del hotel.
-\end{itemize}
-
-\subsubsection{Propuesta de panel de control de segmentación}\label{cp3-dashboard}
-
-Se presenta el diseño conceptual de una herramienta de visualización de datos orientada a la toma de decisiones directivas, que incluye indicadores clave de desempeño (\textbf{KPI}) segmentados:
-
-\begin{itemize}
-\item
-  Visualización en tiempo real de la distribución de nuevas reservas por perfil.
-\item
-  Monitorización del \textbf{ADR} (\emph{Average Daily Rate}) promedio por segmento y su evolución mensual.
-\item
-  Previsión de ocupación (\emph{occupancy forecast}) desagregada por grupo conductual.
-\item
-  Sistema de alertas preventivas de inventario (p.~ej., disponibilidad crítica de cunas para el segmento C3).
-\end{itemize}
-
-La especificación técnica está proyectada para ser integrada de forma nativa en soluciones de inteligencia de negocio como \textbf{Power BI} o \textbf{Tableau}.
+\textbf{La propuesta de un panel de control de segmentación.}\label{cp3-dashboard} Se presenta el diseño conceptual de una herramienta de visualización orientada a la decisión directiva, con indicadores clave (\textbf{KPI}) segmentados: la distribución en tiempo real de las nuevas reservas por perfil, la evolución mensual del \textbf{ADR} medio por segmento, la previsión de ocupación desagregada por grupo y un sistema de alertas de inventario (p.~ej., disponibilidad crítica de cunas para el C3). La especificación está proyectada para integrarse de forma nativa en soluciones de inteligencia de negocio como \textbf{Power BI} o \textbf{Tableau}.
 
 \section{Limitaciones principales identificadas}\label{limitaciones-principales}
 
@@ -333,4 +216,4 @@ El trabajo se cierra con tres reflexiones de fondo, más allá de los resultados
 
 La segunda propuesta es concebir la segmentación como una lente de análisis y no como una verdad absoluta. Los cinco segmentos no “existen” en un sentido ontológico: son marcos interpretativos construidos a partir de las variables seleccionadas, del algoritmo utilizado y del valor de $k$ elegido, es decir, una forma útil, entre otras posibles, de organizar el comportamiento de los 63.551 clientes. Considerarlos como entidades naturales preexistentes supondría caer en la reificación. De ello se desprende una consecuencia práctica: deben emplearse como hipótesis de trabajo, no como dogmas; si un cliente asignado a un perfil se desvía sistemáticamente de lo que ese perfil anticipa, lo que ha de revisarse es el modelo, no el cliente. Reconocer su carácter construido previene la sobregeneralización y mantiene abierta la posibilidad de seguir refinándolo.
 
-Por último, si invita a reflexionar sobre las barreras no técnicas para la adopción. La traducción de estos resultados a un entorno hotelero real no tropieza tanto con lo técnico como con lo organizativo, lo cultural y lo ético. En lo organizativo, la personalización por segmentos exige rediseñar procesos y formar al personal, y suele encontrar su cuello de botella en los mandos intermedios. En lo cultural, una hospitalidad que valora la intuición humana puede percibir la segmentación algorítmica como una despersonalización o una amenaza, por lo que conviene presentarla como apoyo al criterio del personal y no como sustituto, y empezar por un piloto acotado (por ejemplo, el segmento de familias, identificable sin ambigüedad). En lo ético, inferir a partir de datos observables obliga a cuidar la transparencia hacia el cliente, la privacidad, la posibilidad de exclusión voluntaria y la no discriminación: un segmento menos rentable no debe recibir peor servicio. El mejor modelo técnico fracasa si ignora estas dimensiones.
+Por último, se invita a reflexionar sobre las barreras no técnicas para la adopción. La traducción de estos resultados a un entorno hotelero real no tropieza tanto con lo técnico como con lo organizativo, lo cultural y lo ético. En lo organizativo, la personalización por segmentos exige rediseñar procesos y formar al personal, y suele encontrar su cuello de botella en los mandos intermedios. En lo cultural, una hospitalidad que valora la intuición humana puede percibir la segmentación algorítmica como una despersonalización o una amenaza, por lo que conviene presentarla como apoyo al criterio del personal y no como sustituto, y empezar por un piloto acotado (por ejemplo, el segmento de familias, identificable sin ambigüedad). En lo ético, inferir a partir de datos observables obliga a cuidar la transparencia hacia el cliente, la privacidad, la posibilidad de exclusión voluntaria y la no discriminación: un segmento menos rentable no debe recibir peor servicio. El mejor modelo técnico fracasa si ignora estas dimensiones.
