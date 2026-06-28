@@ -223,7 +223,7 @@ Un agrupamiento adecuado debería aparecer de forma consistente aunque se pertur
 
 \textbf{Índice Calinski-Harabasz}\cite{calinski1974}. Ratio de varianza between vs.~within-cluster. Los valores altos indican un mejor resultado. Se usa para comparar distintas k's.
 
-Estas métricas tienden a favorecer agrupamientos pequeños; por ello no bastan por sí solas y se interpretan junto con la estabilidad y la verificación cualitativa de consistencia.
+Estas métricas miden únicamente la separación geométrica de la partición, no su interpretabilidad ni su utilidad, y por sí solas no determinan el número de grupos adecuado (cada índice puede señalar un $k$ distinto); por ello se interpretan junto con la estabilidad y la verificación cualitativa de consistencia.
 
 \subsection{Verificación cualitativa de consistencia de los segmentos}
 
@@ -231,7 +231,7 @@ Los números no bastan: los segmentos deben ser interpretables y útiles para la
 
 \section{Consideraciones éticas en la segmentación automatizada}
 
-Como se utilizan técnicas de ML no supervisadas en este trabajo, es necesario mencionar brevemente los siguientes aspectos éticos.
+Al utilizar técnicas de ML no supervisadas, se mencionan brevemente los siguientes aspectos éticos.
 
 \textbf{Sesgo en los datos.} El conjunto procede de un único establecimiento (limitación de validez externa tratada en \S{}\ref{l1-single-hotel}) y puede arrastrar sesgos de representatividad, por sobrerrepresentación de ciertos canales, nacionalidades o temporadas, con el consiguiente riesgo para la equidad del trato a los segmentos minoritarios.
 
