@@ -50,83 +50,21 @@ El tercer factor es el fuerte desbalanceo entre segmentos, que afecta a la forma
 
 Esta lectura se apoya, en último término, en la distinción entre lo que mide cada índice: el Silhouette evalúa la separación geométrica, mientras que el ARI evalúa la reproducibilidad. Nuestro ARI mediano de 0,998 (\S\ref{bootstrap-stability-con-adjusted-rand-index-ari}) es muy elevado, y por convención habitual en la validación de \emph{clustering} los valores por encima de 0,9 se consideran excelentes, sobre el índice de Rand ajustado de Hubert y Arabie \cite{hubert1985}. Que los clusters se reproduzcan casi idénticamente bajo remuestreo \emph{bootstrap} y se mantengan estables ante distintas semillas de inicialización (ARI $\geq$ 0,946, \S\ref{sec:estabilidad-semilla}) indica que no son un artefacto del azar, sino estructura consistente de los datos. Es, además, uno de los criterios con los que la literatura de segmentación juzga la fiabilidad de una solución: su estabilidad bajo remuestreo, más que su separación geométrica \cite{dolnicar2018msa}. La conjunción de un solapamiento moderado con una estabilidad muy alta describe segmentos válidos pero de fronteras difusas, que es exactamente lo que cabe esperar en una segmentación de base conductual.
 
-\subsection{Los scores proxy: qué funcionó y qué no}
+\subsection{Análisis de los scores proxy}
 
-Recordemos la hipótesis central del \S\ref{sec:solicitudes-proxy}: ``Las solicitudes especiales contienen señales sobre prioridades y estilo de viaje''.
+Cabe cerrar la lectura de los segmentos contrastando la hipótesis central del \S\ref{sec:solicitudes-proxy}, según la cual las solicitudes especiales y las variables de reserva contienen señales sobre las prioridades y el estilo de viaje del cliente. Cada uno de los cuatro scores admite una evaluación en dos planos: si discrimina de verdad entre segmentos, lo que se aprecia en la dispersión de sus medias por cluster, y si significa lo que pretende medir, una cuestión de interpretación que el análisis de sensibilidad de los pesos (\S\ref{sec:robustez-pesos}) permite además contrastar de forma cuantitativa.
 
-\textbf{Evaluación de cada score:}
+El que mejor se comporta es score\_GASTRO. Sus medias por cluster ordenan los segmentos de forma coherente con la teoría: las parejas (C1) alcanzan el máximo (0,531), los viajeros solos (C2) el mínimo (0,228) y las familias (C3) un valor medio-alto (0,436), compatible con que comen fuera con frecuencia. Su límite es más interpretativo que estadístico: el peso dominante es el ADR, y un ADR alto no permite saber si el cliente pagó por una experiencia gastronómica o por una habitación de categoría superior, una relación que, sin datos de ingresos de restauración por cliente, no es posible validar causalmente.
 
-\subsubsection{score\_GASTRO: funciona razonablemente bien}\label{score_gastro-funciona-razonablemente-bien}
+\phantomsection\label{score_out-funciona-solo-para-familias}%
+score\_OUT es el que más discrimina en términos absolutos, aunque por un motivo que conviene matizar. Lo dominan las familias (C3, 0,519) y, en menor medida, los grupos (C4, 0,333), mientras que el resto queda muy por debajo de 0,10 (C0, C1 y C2 entre 0,02 y 0,09). Esa separación tan marcada no refleja una medición fina del ocio al aire libre, sino que el proxy está construido casi por completo alrededor de la señal de familias: su peso dominante es has\_children, derivado de SRCrib, de modo que separa con nitidez justo donde SRCrib ya separaba por sí solo, y poco más. No cabe concluir, por tanto, que las parejas y los viajeros solos no realicen actividades al aire libre; lo más probable es que el proxy no las capte, al vincular lo \emph{outdoor} a la presencia de niños, al viaje en grupo y a las estancias largas, y dejar fuera el senderismo de una pareja o la visita guiada de un viajero solo entre semana. Es un proxy sobre-ajustado a un patrón concreto, no una medida general de actividad al aire libre.
 
-Componentes (pesos reales en NB02): adr\_score, is\_couple, SRKingSizeBed, los\_medium, lead\_time\_score, frequency\_score
+score\_NS es, junto con score\_CR, el de menor poder discriminante: la dispersión de sus medias entre clusters es la más baja de las cuatro (desviación típica en torno a 0,07). Su máximo lo marca C4 (0,428), plausible si son eventos sociales, seguido de cerca por C0 (0,392) y C2 (0,383), sin que ninguno destaque con claridad. Al problema de discriminación se suma uno de interpretación: el score infiere ocio nocturno a partir de la estancia corta, la reserva de última hora, las camas separadas y el viaje en grupo, una combinación que describe igual de bien a un viajero de negocios, que llega el lunes y se va el viernes, que a quien aprovecha una oferta de última hora sin más propósito. De todos sus componentes, solo los\_short influye de verdad en la segmentación (\S\ref{sec:robustez-pesos}), y es un proxy demasiado grueso para separar el ocio nocturno real del viaje de trabajo. Sigue siendo, en suma, un score ambiguo: capta algo, pero no permite decir qué.
 
-\textbf{Evidencia de validez}:
+\phantomsection\label{score_cr-casi-inutil}%
+score\_CR es el más difícil de defender como dimensión interpretable. Sus valores son homogéneos entre segmentos, de 0,107 en C2 a 0,316 en C1, de modo que ningún cluster ``posee'' la cultura o el relax como rasgo distintivo. Conceptualmente es esperable, porque la actividad cultural es transversal y cualquier tipo de turista puede realizarla, de manera que no existe un patrón conductual único que la identifique. Sería un error, sin embargo, concluir que el score es inerte: el análisis de sensibilidad muestra lo contrario, pues dos de sus pesos, el de SRQuietRoom y el de los\_medium, figuran entre los cinco que más condicionan la partición de todo el sistema (\S\ref{sec:robustez-pesos}). Dicho de otro modo, sus entradas ayudan a formar los clusters aunque el score agregado no los separe, y conviven con un componente por completo muerto, low\_cancellation, que es constante porque la limpieza excluyó las cancelaciones. La conclusión honesta no es que score\_CR ``no sirva'', sino que es la dimensión peor definida como constructo: antes que eliminarla, convendría rediseñarla con señales más específicas de interés cultural, como la proximidad a museos o atracciones o la temporada de apertura.
 
-\begin{itemize}
-\item
-  C1 (Parejas) tiene el máximo (0,531): coherente con la teoría
-\item
-  C2 (Solos) tiene el mínimo (0,228): coherente con presupuestos más bajos
-\item
-  C3 (Familias) tiene valor medio-alto (0,436): plausible, las familias comen fuera
-\end{itemize}
-
-\textbf{Limitación}: No sabemos si ADR alto refleja gasto en restaurante o en habitación premium. Sin datos de ingresos por restauración (F\&B) por cliente, es imposible validar causalmente.
-
-\subsubsection{score\_OUT: funciona para familias y, en menor medida, grupos}\label{score_out-funciona-solo-para-familias}
-
-Componentes (pesos reales en NB02): has\_children, is\_group, los\_long, persons\_per\_room\_score, frequency\_score
-
-\textbf{Evidencia mixta}:
-
-\begin{itemize}
-\item
-  C3 (Familias) domina (0,519) y, en menor medida, C4 (grupos, 0,333): coherente con un proxy que pondera la presencia de niños y el viaje en grupo
-\item
-  El resto (parejas y solos) queda muy bajo (\textless0,10): problemático
-\end{itemize}
-
-\textbf{Pregunta}: ¿De verdad C1 (Parejas) y C2 (Solos) no hacen actividades outdoor? ¿O es que nuestro proxy es malo?
-
-\textbf{Explicación alternativa}: Nuestro proxy asume que outdoor = familias con niños + grupos + estancias largas. Pero:
-
-\begin{itemize}
-\item
-  Las parejas pueden hacer actividades al aire libre (p.ej. senderismo) sin que ello se refleje en nuestras proxies, que vinculan outdoor a familias, grupos y estancias largas
-\item
-  Solos pueden hacer outdoor entre semana (visitas guiadas gratuitas)
-\end{itemize}
-
-El proxy está \textbf{sobre-ajustado} al patrón de familias y grupos, y no capta el ocio al aire libre de parejas y viajeros solos.
-
-\subsubsection{score\_NS: ambiguo}\label{score_ns-ambiguo}
-
-Componentes (pesos reales en NB02): los\_short, lead\_lastminute, SRTwinBed, is\_group, adr\_below\_median, no\_children
-
-\textbf{Problema conceptual}: Inferimos ocio nocturno de ``estancia corta, reserva de última hora, camas separadas y grupo''. Pero esto también captura:
-
-\begin{itemize}
-\item
-  Viajeros de negocios (llegan lunes, vuelven viernes)
-\item
-  Last-minute deals (ocio espontáneo, no necesariamente discotecas)
-\end{itemize}
-
-C4 (Groups) lidera (0,428): plausible si son eventos sociales. C2 (Solos) es alto (0,383): ¿viaje de negocios u ocio nocturno real?
-
-\textbf{Validación no realizada}: Correlacionar con hora de check-out (si sale muy tarde el domingo, probablemente fue ocio nocturno el sábado).
-
-\subsubsection{score\_CR: casi inútil}\label{score_cr-casi-inutil}
-
-Componentes (pesos reales en NB02): SRQuietRoom, SRHighFloor, lead\_time\_score, los\_medium, is\_couple, low\_cancellation
-
-\textbf{Problema}: Este score pretende capturar ``cultura/relax'' pero sus valores son muy homogéneos entre clusters (rango: 0,107 a 0,316). No discrimina.
-
-\textbf{Razón}: ``Cultura/relax'' es demasiado amplio y transversal. Todos los tipos de turistas pueden hacer actividades culturales. No existe un patrón conductual único asociado.
-
-\textbf{Conclusión}: Este score debería eliminarse o rediseñarse con features más específicas (e.g., temporada de museos abiertos, proximidad a atracciones culturales).
-
-\textbf{Conexión con el análisis de sensibilidad (\S{}\ref{sec:robustez-pesos}).} El análisis de sensibilidad de los pesos mira esta misma cuestión desde otro ángulo: esta sección juzga si cada score significa lo que creemos, y aquel mide qué pesos sostienen de verdad la partición. Las dos lecturas coinciden donde más importa. En OUT, el peso has\_children (la señal de familias) es el término dominante, y frequency\_score es el peso más influyente de todo el sistema, de modo que la dimensión se articula casi por completo alrededor del patrón familiar: justo el sobre-ajuste que aquí se describe. En NS, de todos sus pesos solo los\_short mueve la segmentación por encima del ruido de inicialización de K-means, un proxy grueso de ``estancia corta'' que por sí mismo no separa ocio nocturno de viaje de negocios, lo que da soporte cuantitativo a la ambigüedad ya señalada. Conviene además un matiz que el análisis hace visible: el peso más influyente de todos, frequency\_score, se apoya en una variable muy degenerada (el 97,8\% de los clientes tiene una sola estancia, de modo que frequency\_score vale cero para todos ellos y solo varía para el 2,2\% recurrente), por lo que su influencia recae en esa minoría y se amplifica por la normalización min-max final del score. En conjunto, la fragilidad no está repartida por igual entre las cuatro familias, sino concentrada en las mismas que esta discusión ya identificaba como problemáticas.
+Estas lecturas convergen con el análisis de sensibilidad de los pesos (\S\ref{sec:robustez-pesos}), que aborda la misma cuestión desde el otro lado: no si cada score significa lo que creemos, sino qué pesos sostienen de verdad la partición. Su matiz más relevante recae sobre el peso más influyente de todo el sistema, frequency\_score, que se apoya en una variable muy degenerada: el 97,8\% de los clientes tiene una sola estancia, por lo que el score vale cero para casi todos y solo varía en el 2,2\% recurrente, de modo que su influencia se concentra en esa minoría y se amplifica con la normalización min-max final. En conjunto, ninguno de los cuatro scores es prescindible para el modelo, pues cada uno aporta al menos uno de los pesos que lo sostienen, pero su fragilidad no se reparte por igual: se concentra en las mismas dimensiones que esta discusión señala como peor definidas.
 
 \section{Comparación con el estado del arte}
 
@@ -239,7 +177,7 @@ El estudio se apoya en cuatro garantías. La primera es la escala: con 63.551 cl
 \item
   SRQuietRoom es casi plano entre segmentos (entre el 3,9\% y el 10,8\%) y no aporta separación.
 \item
-  score\_CR es homogéneo entre \emph{clusters} y resulta el menos útil (\S\ref{score_cr-casi-inutil}).
+  score\_CR es homogéneo entre \emph{clusters} y el de menor poder discriminante como dimensión interpretable, si bien no inerte para el modelo (\S\ref{score_cr-casi-inutil}).
 \end{itemize}
 
 \textbf{Implicación metodológica}: No todos los proxies son iguales. Conviene validar el poder discriminante de cada proxy antes de incorporarlo, en lugar de asumir que toda \emph{special request} aporta señal.
@@ -268,7 +206,7 @@ Como se argumenta, con cifras de respaldo, en \S\ref{para-el-debate-proxy-featur
 \item
   \textbf{Features proxy inferidos} (score\_GASTRO, score\_OUT): poder bajo-medio
 \item
-  \textbf{Features proxy no validados} (score\_CR): casi inútil
+  \textbf{Features proxy de bajo poder discriminante} (score\_CR): el más plano entre segmentos
 \end{itemize}
 
 \textbf{Recomendación}: En futuros proyectos, priorizar features de capas 1-3 antes de invertir en capas 4-5.
