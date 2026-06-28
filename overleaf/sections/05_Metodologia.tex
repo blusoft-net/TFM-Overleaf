@@ -8,7 +8,7 @@ A continuación se documenta de manera sistemática el proceso de selección del
 
 \subsection{Metodología de búsqueda}
 
-La búsqueda de k se plantea como una exploración: se evalúa una familia de soluciones en un rango reducido y se retiene la más útil y estable, práctica habitual en segmentación \cite{dolnicar2018msa}. El rango se fija en $k \in [3, 8]$. La cota inferior descarta la bipartición ($k=2$), demasiado gruesa para diferenciar el mercado y coherente con que las segmentaciones turísticas publicadas se concentren en tres a cinco grupos \cite{dolnicar2002} (la silueta, además, no está definida en $k=1$ \cite{rousseeuw1987}). La cota superior responde a la substancialidad y accionabilidad de la segmentación efectiva \cite{kotlerKeller2016, wedelKamakura2000}: al multiplicar los segmentos, cada uno pierde el tamaño suficiente para justificar un \emph{marketing mix} propio, y el óptimo puramente estadístico suele resultar demasiado fino para fines de marketing \cite{vanHattumHoijtink2010}. Dentro de esa ventana, la decisión sobre k la cierran las cuatro métricas complementarias que se describen a continuación, cada una sensible a un aspecto distinto de la calidad del \emph{clustering}.
+La búsqueda de k se plantea como una exploración: se evalúa una familia de soluciones en un rango reducido y se retiene la más útil y estable, práctica habitual en segmentación \cite{dolnicar2018msa}. El rango se fija en $k \in [3, 8]$. La cota inferior descarta la bipartición ($k=2$), demasiado gruesa para diferenciar el mercado y coherente con que las segmentaciones turísticas publicadas se concentren en un número reducido de grupos \cite{dolnicar2002} (la silueta, además, no está definida en $k=1$ \cite{rousseeuw1987}). La cota superior responde a la substancialidad y accionabilidad de la segmentación efectiva \cite{kotlerKeller2016, wedelKamakura2000}: al multiplicar los segmentos, cada uno pierde el tamaño suficiente para justificar un \emph{marketing mix} propio, y el óptimo puramente estadístico suele resultar demasiado fino para fines de marketing \cite{vanHattumHoijtink2010}. Dentro de esa ventana, la decisión sobre k la cierran las cuatro métricas complementarias que se describen a continuación, cada una sensible a un aspecto distinto de la calidad del \emph{clustering}.
 
 El \emph{Silhouette} \cite{rousseeuw1987}, el índice de Davies-Bouldin \cite{davies1979} y el de Calinski-Harabasz \cite{calinski1974}, definidos en \S{}\ref{sec:metricas-calidad-interna}, miden la calidad geométrica de la partición (cohesión interna frente a separación); a ellos se añade el método del codo, que localiza la k donde el descenso de la inercia se ralentiza. Conviene recordar que un \emph{Silhouette} de referencia alto (en torno a 0,5) corresponde a grupos muy separados: en datos conductuales de alta dimensión, con segmentos que se solapan parcialmente, son esperables valores más moderados.
 
@@ -67,7 +67,7 @@ En el plano interpretativo, k=5 produce cinco arquetipos de cliente diferenciado
 
 \section{Configuración y justificación del algoritmo seleccionado frente a las alternativas evaluadas}\label{algoritmo-de-clustering-seleccionado-k-means}
 
-K-means \cite{macqueen1967} es el algoritmo de \emph{clustering} particional más utilizado en la práctica, tanto por su sencillez conceptual como por su eficiencia computacional sobre datasets de decenas de miles de muestras. La inicialización se realiza con la heurística \emph{k-means++} \cite{arthur2007}, que selecciona los centroides iniciales maximizando la distancia entre ellos para acelerar la convergencia y reducir la varianza entre ejecuciones con distintas semillas.
+K-means \cite{macqueen1967} es el algoritmo de \emph{clustering} particional más utilizado en la práctica, tanto por su sencillez conceptual como por su eficiencia computacional sobre datasets de decenas de miles de muestras. La inicialización se realiza con la heurística \emph{k-means++} \cite{arthur2007}, que selecciona los centroides iniciales con probabilidad proporcional al cuadrado de la distancia al centro más cercano ya elegido (sembrado $D^2$), favoreciendo centros alejados entre sí, para acelerar la convergencia y reducir la varianza entre ejecuciones con distintas semillas.
 
 \subsection{Configuración}
 
@@ -88,9 +88,9 @@ kmeans_final.fit(X_pca)
 labels = kmeans_final.predict(X_pca)
 \end{lstlisting}
 
-\textbf{Justificación de hiperparámetros \cite{arthur2007}.}
+\textbf{Justificación de hiperparámetros.}
 
-\textbf{init=`k-means++':} Inicialización inteligente que distribuye centroides iniciales maximizando distancia. Mejora la convergencia significativamente frente a la inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
+\textbf{init=`k-means++':} Inicialización inteligente que distribuye los centroides iniciales mediante un sembrado proporcional al cuadrado de la distancia ($D^2$), favoreciendo centros bien separados. Mejora la convergencia significativamente frente a la inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
 
 \textbf{n\_init=20:} Repite el ajuste con 20 inicializaciones distintas de los centroides (todas a partir de la misma \texttt{random\_state}) y se queda con la de menor inercia. Mitiga la dependencia de una inicialización concreta y produce una solución robusta.
 
