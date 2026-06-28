@@ -16,73 +16,27 @@ Para la gestión de ingresos C0 sigue siendo útil (admite incentivos específic
 
 \subsection{Cluster 1 (Romantic Couples, 55,1\%): el segmento dominante}\label{cluster-1-romantic-couples-55.1-el-segmento-dominante}
 
-Este cluster representa más de la mitad del dataset y muestra un perfil coherente: parejas que reservan exclusivamente a través de agencias de viaje (99,7\%) y presentan el score más alto en Gastronomy (0,531).
+Este cluster representa más de la mitad del conjunto de datos y muestra un perfil coherente: parejas que reservan casi exclusivamente a través de agencias de viaje (99,7\%) y presentan el score más alto en Gastronomy (0,531). La asociación entre parejas y gastronomía encaja con el encuadre tipológico general de la literatura turística \cite{cohen2014,dolnicar2002}, si bien estas fuentes no establecen ese vínculo concreto como hallazgo empírico, y no se realiza una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}. Que el segmento recurra casi por completo a la intermediación (99,7\% frente al 0,0\% de reserva directa) no es trivial: sugiere que las parejas que buscan una experiencia romántica valoran la intermediación profesional y la ``curación'' de la propuesta, de modo que el canal funciona aquí no solo como medio de compra sino como un \emph{proxy} de las expectativas de servicio.
 
-\textbf{Lectura en clave de literatura:} la asociación entre parejas y gastronomía encaja con el encuadre tipológico general de la literatura turística \cite{cohen2014,dolnicar2002}, si bien estas fuentes no establecen ese vínculo concreto como hallazgo empírico. No se realiza, sin embargo, una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}.
-
-\textbf{Interpretación profunda:} El hecho de que este segmento use casi exclusivamente agencias (99,7\% vs 0,0\% direct) no es trivial. Sugiere que las parejas que buscan experiencias románticas valoran la intermediación profesional y la ``curación'' de la experiencia. El canal de distribución, en este caso, \textbf{no es solo un medio de compra sino un proxy de expectativas de servicio}.
-
-\textbf{Limitación crítica:} Sin embargo, nuestro score GASTRO es una inferencia basada en ADR, tipo de habitación y special requests. No sabemos si estos clientes realmente visitaron restaurantes premium o si simplemente pagaron más por el alojamiento. Esta ambigüedad es inherente al enfoque conductual puro.
+Conviene, no obstante, ser cautos: el score GASTRO es una inferencia construida a partir del ADR, el tipo de habitación y las \emph{special requests}, y no permite saber si estos clientes visitaron realmente restaurantes de categoría o si simplemente pagaron más por el alojamiento. Esa ambigüedad es inherente al enfoque puramente conductual.
 
 \subsection{Cluster 2 (Solo Travelers, 19,6\%): el enigma entre negocios y ocio}\label{cluster-2-solo-travelers-19.6-el-enigma-business-vs-leisure}
 
-Este cluster muestra scores bajos en todas las categorías de actividades (CR, NS, GASTRO, OUT). La interpretación inicial fue ``viajeros solos son más independientes/económicos'', pero los datos cuentan una historia más compleja:
+Este cluster presenta valores bajos en todas las categorías de actividad (CR, NS, GASTRO, OUT). La interpretación inicial, ``viajeros solos más independientes y económicos'', se complica al mirar los datos: el 17,4\% de sus reservas son corporativas (frente a menos del 1\% en el resto de clusters), su ADR medio no es significativamente más bajo que el de los demás y la prevalencia de SRQuietRoom es escasa (5,0\%), lo que sugiere que no buscan una tranquilidad especial.
 
-\begin{itemize}
-\item
-  17,4\% de reservas son Corporate (vs \textless1\% en otros clusters)
-\item
-  ADR promedio no es significativamente más bajo que otros clusters
-\item
-  Prevalencia de SRQuietRoom es baja (5,0\%), sugiriendo que no buscan tranquilidad especial
-\end{itemize}
-
-\textbf{Hipótesis alternativa}: C2 podría ser una mezcla de dos sub-poblaciones:
-
-\begin{itemize}
-\item
-  \textbf{Viajeros de negocios} (17,4\% que usan canal Corporate): Están de trabajo, no de turismo. No hacen actividades porque no tienen tiempo. Esto explicaría los scores bajos.
-\item
-  \textbf{Mochileros / viajeros de ocio en solitario} (resto que usa Agent): viajeros económicos que hacen actividades no capturadas por nuestras proxies (visitas guiadas gratuitas, comida callejera, etc.).
-\end{itemize}
-
-\textbf{Limitación metodológica}: K-means asume que cada cluster es una distribución unimodal. Si C2 es realmente bimodal (negocios + mochileros), un algoritmo más flexible como GMM (que permite mezclas) o HDBSCAN (que encuentra sub-clusters) podría capturarlo. Aunque ambos algoritmos se evaluaron como validación cruzada (\S\ref{sec:algoritmos-agrupamiento}), \textbf{no se utilizaron para extraer una segmentación alternativa de C2}, lo que deja la hipótesis bimodal sin contrastar formalmente.
-
-\textbf{Validación futura necesaria}: con un conjunto de datos que registrara el día de llegada (ausente en el actual, donde solo constan medidas temporales relativas), podría comprobarse si el subgrupo Corporate llega mayoritariamente entre semana y el de ocio en fin de semana, lo que confirmaría la hipótesis bimodal.
+Es plausible, por tanto, que C2 sea en realidad una mezcla de dos subpoblaciones: por un lado, viajeros de negocios (el 17,4\% que usa el canal corporativo), que están de trabajo y no de turismo y cuya falta de tiempo explicaría los scores bajos; por otro, viajeros de ocio en solitario o mochileros (el resto, que reserva vía agencia), económicos y con actividades que nuestras proxies no capturan (visitas guiadas gratuitas, comida callejera, etc.). K-means asume que cada cluster es unimodal, de modo que, si C2 fuese realmente bimodal (negocios más mochileros), un algoritmo más flexible como GMM (que admite mezclas) o HDBSCAN (que detecta subgrupos) podría separarlo; ambos se evaluaron como validación cruzada (\S\ref{sec:algoritmos-agrupamiento}), pero no se emplearon para extraer una segmentación alternativa de C2, por lo que la hipótesis bimodal queda sin contrastar formalmente. Confirmarla exigiría un dato del que no disponemos: con el día de llegada (ausente en el conjunto actual, que solo recoge medidas temporales relativas) podría comprobarse si el subgrupo corporativo llega sobre todo entre semana y el de ocio en fin de semana.
 
 \subsection{Cluster 3 (Families, 0,9\%): el discriminante perfecto}\label{cluster-3-families-0.9-el-discriminante-perfecto}
 
-El hallazgo más notable de este estudio es que SRCrib actúa como discriminante perfecto: 100\% de prevalencia en C3, 0\% en todos los demás clusters. Esto tiene tres implicaciones:
+El hallazgo más notable del estudio es que SRCrib actúa como discriminante perfecto: aparece en el 100\% de C3 y en el 0\% del resto de clusters. De ello se siguen tres implicaciones. La primera es de validación del algoritmo: K-means capturó correctamente un segmento de características únicas y claramente separables, de modo que el Silhouette moderado (0,181) no refleja una ``baja calidad'' del modelo sino la heterogeneidad de los otros grupos, no la de este. La segunda es de aplicabilidad inmediata: un hotel puede etiquetar a un cliente como ``familia'' con total confianza en cuanto solicita una cuna, lo que permite personalizar en tiempo real sin modelos predictivos complejos. La tercera es una cautela sobre el tamaño muestral: con solo 598 clientes (0,9\%), el segmento es estadísticamente frágil, y en una muestra independiente podrían aparecer familias que no solicitan cuna (porque llevan la suya o viajan con niños mayores), de manera que el discriminante ``perfecto'' podría ser en parte un artefacto de este conjunto de datos concreto.
 
-\begin{itemize}
-\item
-  \textbf{Validación del algoritmo}: K-means capturó correctamente un segmento con características únicas y claramente separables. El Silhouette moderado (0,181) no refleja ``baja calidad'' sino la heterogeneidad de los otros clusters, no de este.
-\item
-  \textbf{Aplicabilidad práctica inmediata}: Un hotel puede clasificar a un cliente como ``familia'' con 100\% de confianza si solicita cuna. Esto permite personalización en tiempo real sin modelos predictivos complejos.
-\item
-  \textbf{Limitación del tamaño muestral}: Con solo 598 clientes (0,9\%), este segmento es \textbf{estadísticamente frágil}. En un conjunto de prueba independiente, podríamos encontrar familias que no solicitan cuna (porque traen su propia, o viajan con niños mayores). El discriminante ``perfecto'' puede ser artefacto del dataset específico.
-\end{itemize}
-
-\textbf{Sobre la baja prevalencia.} El 0,9\% de C3 puede deberse al perfil urbano del Hotel Lisboa, orientado principalmente a parejas y viajeros adultos, así como al sesgo de medición ya mencionado (SRCrib solo captura familias con infantes que solicitan cuna, no familias con niños mayores).
-
-\textbf{Pregunta abierta}: ¿Nuestro C3 pequeño (0,9\%) refleja que el Hotel Lisboa atrae pocas familias, o que pocas familias \textbf{solicitan} cuna en el sistema de reserva? Esta distinción es crucial y no podemos resolverla con estos datos.
+Esa baja prevalencia del 0,9\% puede deberse al perfil urbano del hotel de Lisboa, orientado sobre todo a parejas y viajeros adultos, y también al sesgo de medición ya señalado, pues SRCrib solo capta a las familias con bebés que solicitan cuna y no a las que viajan con niños mayores. Queda así una pregunta abierta que estos datos no permiten resolver: ¿el C3 reducido refleja que el hotel atrae a pocas familias, o que pocas familias solicitan cuna en el sistema de reserva?
 
 \subsection{Cluster 4 (Large Groups, 11,5\%): el segmento social}\label{cluster-4-large-groups-11.5-el-segmento-social}
 
-Grupos que usan agencias (97,8\%), con el score NS más alto (0,428). Coherente con teoría: grupos viajan para socializar.
+Son grupos que reservan a través de agencias (97,8\%) y presentan el score NS más alto (0,428), coherente con la idea de que los grupos viajan para socializar. Queda, sin embargo, una pregunta sin resolver: ¿se trata de grupos corporativos (MICE), de eventos sociales (bodas, despedidas) o de grupos turísticos organizados? Los tres tendrían comportamientos distintos: los MICE se concentrarían de lunes a viernes, con ADR medio-alto y salas de reuniones; los eventos, en fin de semana, con ADR variable y solicitudes propias de celebración; y los tours, cualquier día, con ADR medio y mayor antelación de reserva.
 
-\textbf{Pregunta crítica no resuelta}: ¿Son estos grupos corporativos (MICE), eventos sociales (bodas, despedidas), o grupos turísticos organizados? Los tres tienen comportamientos distintos:
-
-\begin{itemize}
-\item
-  MICE: Lunes-viernes, ADR medio-alto, salas de reuniones
-\item
-  Eventos: Fines de semana, ADR variable, solicitudes de evento/fiesta
-\item
-  Tours: Cualquier día, ADR medio, antelación de reserva alta
-\end{itemize}
-
-No tenemos \emph{features} para distinguirlos. Con las variables disponibles, C4 es homogéneo en su rasgo definitorio (alta ocupación por habitación, indicativa de viaje en grupo), pero opaco en su composición funcional: es plausible que agrupe sub-tipos con comportamientos distintos (MICE, eventos sociales, tours organizados y familias con hijos mayores que no solicitan cuna): de hecho, el 84\% de los clientes sin cuna con ocupación de grupo (más de 2,5 personas por habitación) se concentra en C4, donde los grupos sociales y esas familias quedan mezclados e indistinguibles. Distinguirlos es una conjetura que el conjunto de datos actual no permite verificar y que queda como línea de trabajo futura (por ejemplo, a través del día de la semana de llegada).
+No disponemos de \emph{features} para distinguirlos. Con las variables disponibles, C4 es homogéneo en su rasgo definitorio (una alta ocupación por habitación, indicativa de viaje en grupo) pero opaco en su composición funcional: es plausible que reúna subtipos de comportamiento distinto (MICE, eventos sociales, tours organizados y familias con hijos mayores que no solicitan cuna). De hecho, el 84\% de los clientes sin cuna con ocupación de grupo (más de 2,5 personas por habitación) se concentra en C4, donde los grupos sociales y esas familias quedan mezclados e indistinguibles. Separarlos es una conjetura que el conjunto de datos actual no permite verificar y que queda como línea de trabajo futura, por ejemplo a través del día de la semana de llegada.
 
 \subsection{El Silhouette moderado: ¿problema o realidad?}\label{el-silhouette-moderado-problema-o-realidad}
 
