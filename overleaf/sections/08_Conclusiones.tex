@@ -22,7 +22,7 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
 \item
   Los cinco perfiles identificados guardan coherencia con las taxonomías de segmentación turística (parejas románticas, familias, viajeros sociales, clientes directos y grupos).
 \item
-  La aplicabilidad práctica se validó mediante reglas de clasificación basadas en variables discriminantes: la solicitud de cuna (SRCrib) permitió identificar al segmento de familias (\textbf{C3}) con una precisión del \textbf{100\%}, mientras que prácticamente todo \textbf{C0} reserva por canal directo (\textbf{99,8\%}), de modo que el canal lo aísla con nitidez (la reserva vía agencia, en cambio, la comparten varios segmentos y no individualiza a \textbf{C1} de igual modo).
+  La aplicabilidad práctica se validó mediante reglas de clasificación basadas en variables discriminantes: la solicitud de cuna (SRCrib) permitió identificar al segmento de familias (\textbf{C3}) con una precisión del \textbf{100\%}, mientras que prácticamente todo \textbf{C0} reserva por canal directo (\textbf{99,8\%}), de modo que el canal lo aísla con nitidez.
 \end{itemize}
 
 \textbf{Implicación}: Los hoteles no necesitan invertir en encuestas costosas como punto de partida para la segmentación. Los datos que ya poseen en sus sistemas PMS son suficientes para aplicaciones prácticas de personalización, como marketing diferenciado, recomendaciones de experiencias y asignación estratégica de habitaciones.
@@ -46,7 +46,7 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
   \textbf{Proxies no validados}: Debido a la falta de un \emph{ground truth} (datos reales de consumo o actividades in situ), no fue posible validar estadísticamente las inferencias sobre preferencias culturales o de actividades al aire libre (outdoor).
 \end{itemize}
 
-\textbf{Implicación}: Al diseñar sistemas de segmentación conductual, se debe priorizar la inversión en características con alta señal interpretable (composición del grupo, \emph{special requests} categóricos) sobre valores complejos que requieran validación externa. Las características estructurales observables (composición del grupo, solicitudes especiales) son más confiables que intentos sofisticados de inducir preferencias abstractas.
+\textbf{Implicación}: Al diseñar sistemas de segmentación conductual, se debe priorizar la inversión en características estructurales observables y de alta señal interpretable (composición del grupo, \emph{special requests} categóricos) sobre intentos sofisticados de inducir preferencias abstractas que requieran validación externa.
 
 \textbf{Matiz crítico}: Esta jerarquía de confiabilidad obliga a una gestión cuidadosa de las expectativas. Un sistema de personalización basado en estos datos puede categorizar con confianza ``familia con niños'' pero debe ser cauteloso al recomendar ``probablemente le gusta senderismo'' sin validación adicional.
 
@@ -81,16 +81,16 @@ A continuación, se presentan las cuatro conclusiones principales del estudio, c
 \item
   \textbf{Clasificación por reglas}: Se identificaron reglas simples tipo if-then para asignar nuevos clientes a segmentos, formalizadas en el clasificador de §\ref{cp1-clasificador-reglas}.
 \item
-  \textbf{Playbook de marketing}: Cada \emph{cluster} tiene un perfil accionable con estrategias diferenciadas documentadas (ej. C1 recibe ofertas de restaurantes gourmet, C3 paquetes familiares con servicios pensados para viajar con bebé).
+  \textbf{Playbook de marketing}: Cada \emph{cluster} admite estrategias diferenciadas y accionables, desarrolladas en la guía de marketing de §\ref{cp2-playbook-marketing}.
 \item
   \textbf{Escalabilidad}: La asignación de nuevos clientes con el modelo K-means entrenado es prácticamente inmediata (se reduce a compararlos con los cinco centroides) y no requiere GPU ni infraestructura especializada.
 \item
-  \textbf{Integración con CRM}: Los segmentos pueden exportarse como etiquetas al CRM existente del hotel para automatización de campañas.
+  \textbf{Integración con CRM}: Los segmentos pueden exportarse como etiquetas al CRM existente del hotel para automatización de campañas (véase el panel de §\ref{cp3-dashboard}).
 \end{itemize}
 
 \textbf{Implicación}: El gap entre la investigación académica y la aplicación práctica es mínimo. Un hotel puede comenzar a personalizar experiencias \textbf{desde mañana} con los resultados (\emph{outputs}) de este estudio, sin inversión en software adicional. La barrera no es técnica sino organizacional (cambio de procesos, entrenamiento del personal de trabajo).
 
-\textbf{Matiz crítico}: La implementación exitosa requiere más que código. Se necesita: (1) respaldo directivo, (2) procesos operativos rediseñados (ej. recepcionistas capacitados para personalizar según segmento), (3) medición de impacto en métricas de negocio (conversión, índices de satisfacción, incremento del ADR), (4) retroalimentación continua para el refinamiento. El componente técnico es solo una parte; el factor decisivo para el éxito es la gestión del cambio.
+\textbf{Matiz crítico}: La implementación exitosa requiere más que código. Se necesita: (1) respaldo directivo, (2) procesos operativos rediseñados (ej. recepcionistas capacitados para personalizar según segmento), (3) medición de impacto en métricas de negocio (conversión, índices de satisfacción, incremento del ADR), (4) retroalimentación continua para el refinamiento. Estas barreras no técnicas (organizativas, culturales y éticas) se desarrollan en \S\ref{reflexiones-finales}.
 
 \section{Contribuciones del trabajo}\label{contribuciones-del-tfm}
 
@@ -100,33 +100,13 @@ Este estudio realiza tres tipos de contribuciones: teóricas (avance del conocim
 
 \subsubsection{Marco de referencia (\emph{benchmark}) cuantificado sobre la efectividad de variables \emph{proxy}}\label{ct1-benchmark-proxy}
 
-Este trabajo es, hasta donde alcanza nuestra revisión, uno de los primeros en cuantificar de manera explícita la \textbf{capacidad discriminante} de características \emph{proxy} específicas en segmentación hotelera sobre datos transaccionales. Aunque investigaciones previas aplican aprendizaje automático a variables turísticas (por ejemplo, Aparicio et al. \cite{aparicio2022}, sobre datos de encuesta), no reportan métricas de precisión por variable.
-
-\textbf{Hallazgos cuantificados}:
-
-\begin{itemize}
-\item
-  SRCrib: \textasciitilde100\% de precisión para familias (n=598)
-\item
-  Canal directo: el 99,8\% de C0 reserva por este canal, lo que lo aísla con nitidez (la reserva vía agencia, compartida, no individualiza a C1)
-\item
-  score\_GASTRO: Se identifica una correlación moderada, aunque carente de un poder discriminante robusto por sí misma.
-\end{itemize}
+Este trabajo es, hasta donde alcanza nuestra revisión, uno de los primeros en cuantificar de manera explícita la \textbf{capacidad discriminante} de características \emph{proxy} específicas en segmentación hotelera sobre datos transaccionales. Aunque investigaciones previas aplican aprendizaje automático a variables turísticas (por ejemplo, Aparicio et al. \cite{aparicio2022}, sobre datos de encuesta), no reportan métricas de precisión por variable. La jerarquía cuantificada que sustenta este marco (SRCrib como discriminante perfecto de las familias, n=598; el canal directo como aislante de C0; los \emph{scores} agregados como proxies débiles) se detalla en \S\ref{c2-efectividad}.
 
 Este marco de referencia permite a futuros investigadores contrastar sus resultados y jerarquizar qué variables requieren una investigación más profunda según su potencial de clasificación.
 
 \subsubsection{Validación de la paradoja ``Silhouette-Estabilidad''}\label{ct2-silhouette-estabilidad}
 
-Se documenta empíricamente que, en el ámbito de la segmentación del comportamiento hotelero, es posible, y frecuente, observar una divergencia en las métricas de calidad:
-
-\begin{itemize}
-\item
-  Un \textbf{coeficiente de \emph{Silhouette} moderado (0,181)}, que evidencia la existencia de un solapamiento (\emph{overlap}) geométrico entre los grupos.
-\item
-  Un \textbf{ARI (Índice de Rand Ajustado) elevado (mediana 0,998)}, que garantiza la reproducibilidad conceptual y la robustez del modelo.
-\end{itemize}
-
-Esta aparente paradoja resuelve la tensión dialéctica en la literatura entre estudios que reportan métricas ``ideales'' (asociadas a menudo al sobreajuste o \emph{overfitting} de datos sintéticos) y aquellos que presentan métricas moderadas. Nuestros resultados sugieren que un desempeño moderado en la cohesión, siempre que esté respaldado por una alta estabilidad, representa con mayor fidelidad la naturaleza estocástica del comportamiento humano real.
+Más allá de su lectura como conclusión metodológica (\S\ref{c3-silhouette}), la divergencia entre un \emph{Silhouette} moderado y un ARI elevado constituye una aportación al debate de la literatura: resuelve la tensión entre los estudios que reportan métricas ``ideales'' (asociadas a menudo al sobreajuste o \emph{overfitting} de datos sintéticos) y aquellos que presentan métricas moderadas. Nuestros resultados sugieren que un desempeño moderado en la cohesión, siempre que esté respaldado por una alta estabilidad, representa con mayor fidelidad la naturaleza estocástica del comportamiento humano real.
 
 \subsubsection{Comparación directa entre datos transaccionales y encuestas}\label{ct3-transaccional-vs-encuestas}
 
@@ -179,7 +159,7 @@ Este marco es plenamente transferible y reutilizable en otros contextos de turis
 
 \subsubsection{Jerarquía de importancia de las características (\emph{features})}\label{cm3-jerarquia-features}
 
-A partir de los resultados empíricos, se ha establecido una jerarquía de relevancia que clasifica las variables según su capacidad predictiva y fiabilidad:
+A partir de los resultados empíricos discutidos en \S\ref{c2-efectividad}, se ha establecido una jerarquía de relevancia que clasifica las variables según su capacidad predictiva y fiabilidad:
 
 \begin{itemize}
 \item
@@ -261,7 +241,7 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
 
 \textbf{Mitigación aplicada:} Se ha procedido a una validación indirecta basada en la coherencia con la literatura sectorial (donde la dominancia de parejas en un 55\% es consistente con estudios previos) y en la lógica de negocio (donde la variable SRCrib se acepta como un indicador inequívoco del segmento familiar). Por la misma razón, los pesos del sistema proxy no se ajustaron para maximizar la separación de los \emph{clusters}: a falta de verdad de terreno, optimizarlos contra la propia segmentación validaría el indicador con el agrupamiento que él mismo conforma, una circularidad que se evitó fijándolos por su fundamento teórico y comprobando únicamente su robustez (\S{}\ref{sec:robustez-pesos}).
 
-\textbf{Línea de solución futura:} Implementación de una encuesta post-estancia diseñada para cuantificar hábitos reales (ej. ``¿Cuántas veces cenó en restaurantes durante su visita?''). El análisis de correlación entre estas respuestas y el score\_GASTRO permitiría, por primera vez, asignar un coeficiente de precisión real al indicador \emph{proxy}. Una vía complementaria, dentro de los propios datos transaccionales, sería sustituir o complementar el ADR por una medida más directa del gasto discrecional: el conjunto de datos registra el gasto ajeno al alojamiento (\emph{OtherRevenue}), pero de forma agregada y sin un desglose que separe la restauración de otros servicios internos, de modo que un mismo importe puede corresponder o no a consumo gastronómico. Disponer de ese desglose, o de datos de punto de venta, permitiría aproximar el consumo gastronómico de forma más fiel que la tarifa de la habitación, cuya correlación con el gasto extra resulta además débil (en torno a 0,2-0,3 sobre este conjunto de datos).
+\textbf{Línea de solución futura:} La validación directa mediante una encuesta post-estancia es la extensión natural de esta limitación y se desarrolla entre las líneas de trabajo futuro (\S\ref{wf-validacion-encuestas}). Una vía complementaria, dentro de los propios datos transaccionales, sería sustituir o complementar el ADR por una medida más directa del gasto discrecional: el conjunto de datos registra el gasto ajeno al alojamiento (\emph{OtherRevenue}), pero de forma agregada y sin un desglose que separe la restauración de otros servicios internos, de modo que un mismo importe puede corresponder o no a consumo gastronómico. Disponer de ese desglose, o de datos de punto de venta, permitiría aproximar el consumo gastronómico de forma más fiel que la tarifa de la habitación, cuya correlación con el gasto extra resulta además débil (en torno a 0,2-0,3 sobre este conjunto de datos).
 
 \subsection{Conjunto de datos correspondiente a un único establecimiento hotelero (impacto potencial: alto)}\label{l1-single-hotel}
 
@@ -280,11 +260,11 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
 
 \textbf{Mitigación aplicada:} Se ha realizado una documentación exhaustiva del contexto de estudio (entorno urbano de Lisboa, gama media por tarifa según el ADR mediano), lo que permite a los profesionales del sector (\emph{practitioners}) evaluar el grado de similitud con sus propios activos antes de aplicar el modelo.
 
-\textbf{Línea de solución futura:} Desarrollo de una \textbf{validación multi-hotel} que incluya entre tres y cinco establecimientos de diversas tipologías. Este enfoque permitiría discernir si los segmentos identificados tienen un carácter universal o si son dependientes del contexto operativo y geográfico.
+\textbf{Línea de solución futura:} Una \textbf{validación multi-hotel} con tres a cinco establecimientos de diversas tipologías (se desarrolla en \S\ref{wf-multihotel}) permitiría discernir si los segmentos tienen carácter universal o dependen del contexto operativo y geográfico.
 
 \subsection{\emph{Proxies} sin validación causal (impacto potencial: alto)}\label{l6-proxies-no-causales}
 
-\textbf{Naturaleza del problema:} Gran parte de las variables transformadas (\emph{engineered features}) se fundamentan en asunciones razonables dentro del dominio turístico, pero no han sido demostradas causalmente. El modelo opera bajo hipótesis que, aunque plausibles, mantienen un componente especulativo:
+\textbf{Naturaleza del problema:} Más allá de la ausencia de \emph{ground truth} ya señalada (\S\ref{l2-ground-truth}), conviene subrayar que varias de las variables transformadas (\emph{engineered features}) descansan en asunciones de dominio plausibles pero no demostradas causalmente:
 
 \begin{itemize}
 \item
@@ -295,11 +275,7 @@ La especificación técnica está proyectada para ser integrada de forma nativa 
   ¿Un \textbf{lead time} reducido es un indicador fiable de espontaneidad orientada a la vida nocturna y el ocio social (\emph{nightlife})?
 \end{itemize}
 
-Estas son hipótesis plausibles, pero sin validación causal (por ejemplo, experimentos o encuestas), son especulativas.
-
 \textbf{Consecuencia metodológica:} Existe el riesgo de identificar \textbf{artefactos espurios}. Por ejemplo, si el canal ``OTA'' introduce un sesgo sistemático (como una campaña automática de marketing gastronómico dirigida solo a este segmento), se corre el riesgo de confundir una correlación operativa con una causalidad en la preferencia del cliente.
-
-\textbf{Mitigación aplicada:} Se ha mantenido una transparencia total sobre la naturaleza \textbf{inferencial} de los indicadores \emph{proxy}. El estudio se abstiene de presentar certezas donde solo existen indicios estadísticos, tratando los perfiles como ``tipologías probables''.
 
 \textbf{Línea de solución futura:} Realización de un análisis causal mediante el uso de \textbf{variables instrumentales} o técnicas de \textbf{A/B testing}. Una vía prioritaria sería aleatorizar recomendaciones de actividades a subconjuntos de los distintos \emph{clusters} y medir la tasa de conversión (\emph{uptake}) real para validar la predisposición latente de cada segmento.
 
@@ -318,7 +294,7 @@ Estas son hipótesis plausibles, pero sin validación causal (por ejemplo, exper
 
 \textbf{Mitigación aplicada:} La implementación de \emph{K-means} ha sido validada exhaustivamente mediante pruebas de estabilidad por \emph{bootstrap} con remuestreo (50 iteraciones, esquema \emph{in-bag}) y una selección rigurosa, garantizando la robustez de los resultados dentro de este paradigma algorítmico.
 
-\textbf{Línea de solución futura:} Extensión del estudio mediante GMM y HDBSCAN para contrastar las configuraciones resultantes mediante el \textbf{ARI} y evaluar si una mayor complejidad algorítmica altera sustancialmente la narrativa de negocio identificada.
+\textbf{Línea de solución futura:} La explotación de GMM y HDBSCAN como segmentación alternativa, contrastando las configuraciones mediante el \textbf{ARI}, se desarrolla entre las líneas de trabajo futuro (\S\ref{wf-gmm-hdbscan}).
 
 \subsection{Desbalance severo en la distribución de \emph{clusters} (impacto potencial: medio)}\label{l4-desbalanceo}
 
@@ -353,7 +329,7 @@ Estas son hipótesis plausibles, pero sin validación causal (por ejemplo, exper
 
 \textbf{Matización:} Como se argumenta en la discusión (\S\ref{cluster-0-direct-bookers-12.8-el-mas-dificil-de-interpretar}), su inclusión fue una decisión consciente y no un descuido: se asumió ese riesgo a cambio de aislar una población directamente accionable (mayor margen y relación de CRM en propiedad), evitando además reajustar las variables a posteriori para mejorar una métrica interna, una forma de \emph{double-dipping}.
 
-\textbf{Línea de solución futura:} Un re-agrupamiento sin las variables de canal, planteado entre las líneas de trabajo futuro, permitiría comprobar si C0 se sostiene como segmento conductual; esa validación se difirió conscientemente para no confundir la interpretabilidad del modelo con la pregunta, distinta, de cuál sería el conjunto óptimo de variables.
+\textbf{Línea de solución futura:} El re-agrupamiento sin las variables de canal, que comprobaría si C0 se sostiene como segmento conductual, se difirió conscientemente para no confundir la interpretabilidad del modelo con la pregunta, distinta, del conjunto óptimo de variables; se plantea entre las líneas de trabajo futuro (\S\ref{wf-recluster}).
 
 \subsection{Ausencia de validación con expertos de dominio independientes (impacto potencial: medio)}\label{l10-validacion-expertos}
 
@@ -377,15 +353,15 @@ Las limitaciones anteriores delimitan las extensiones naturales de este trabajo,
 
 \subsection{Extensiones inmediatas}
 
-\textbf{Re-agrupamiento excluyendo el canal de distribución.} Repetir el \emph{clustering} sin las variables de canal permitiría comprobar si C0 se sostiene como segmento conductual o es, en parte, un artefacto de esa variable; es la validación natural de la decisión, conscientemente diferida, de incluir el canal (\S\ref{l8-canal-feature}).
+\textbf{Re-agrupamiento excluyendo el canal de distribución.}\label{wf-recluster} Repetir el \emph{clustering} sin las variables de canal permitiría comprobar si C0 se sostiene como segmento conductual o es, en parte, un artefacto de esa variable; es la validación natural de la decisión, conscientemente diferida, de incluir el canal (\S\ref{l8-canal-feature}).
 
-\textbf{Explotación operativa de GMM y HDBSCAN.} Ambos algoritmos se ejecutaron como contraste metodológico (\S\ref{sec:algoritmos-agrupamiento}); profundizar en ellos aprovecharía las asignaciones difusas de GMM (un cliente puede pertenecer en parte a dos segmentos) y la detección de ruido y del número de grupos de HDBSCAN, capacidades que K-means no ofrece.
+\textbf{Explotación operativa de GMM y HDBSCAN.}\label{wf-gmm-hdbscan} Ambos algoritmos se ejecutaron como contraste metodológico (\S\ref{sec:algoritmos-agrupamiento}); profundizar en ellos aprovecharía las asignaciones difusas de GMM (un cliente puede pertenecer en parte a dos segmentos) y la detección de ruido y del número de grupos de HDBSCAN, capacidades que K-means no ofrece.
 
-\textbf{Validación empírica de los proxies mediante encuestas.} Es la extensión más relevante: una encuesta post-estancia que recoja las actividades realizadas y las preferencias declaradas permitiría contrastar los segmentos inferidos con la conducta real y cuantificar la precisión de cada proxy, convirtiendo las inferencias en conclusiones validadas (resuelve la limitación \S\ref{l2-ground-truth}).
+\textbf{Validación empírica de los proxies mediante encuestas.}\label{wf-validacion-encuestas} Es la extensión más relevante: una encuesta post-estancia que recoja las actividades realizadas y las preferencias declaradas permitiría contrastar los segmentos inferidos con la conducta real y cuantificar la precisión de cada proxy, convirtiendo las inferencias en conclusiones validadas (resuelve la limitación \S\ref{l2-ground-truth}).
 
 \subsection{Extensiones de medio plazo}
 
-\textbf{Validación multi-hotel.} Replicar el flujo en hoteles de distinto perfil (vacacional, urbano de negocios, rural) permitiría distinguir qué segmentos son específicos de este establecimiento y cuáles se mantienen como arquetipos, abordando la limitación de hotel único (\S\ref{l1-single-hotel}).
+\textbf{Validación multi-hotel.}\label{wf-multihotel} Replicar el flujo en hoteles de distinto perfil (vacacional, urbano de negocios, rural) permitiría distinguir qué segmentos son específicos de este establecimiento y cuáles se mantienen como arquetipos, abordando la limitación de hotel único (\S\ref{l1-single-hotel}).
 
 \textbf{Sistema integral con validación de impacto.} Integrar el modelo en el sistema de gestión hotelera (PMS) y medir su efecto sobre las métricas de negocio mediante un diseño experimental (un grupo de control frente a otro con personalización) cuantificaría el retorno real de la segmentación, hoy solo argumentado.
 
