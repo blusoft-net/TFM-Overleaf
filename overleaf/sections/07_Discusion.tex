@@ -8,13 +8,13 @@ Los resultados presentados en el Capítulo~\ref{cap:resultados} identificaron ci
 
 \subsubsection{Cluster 1 (Romantic Couples, 55,1\%): el segmento dominante}\label{cluster-1-romantic-couples-55.1-el-segmento-dominante}
 
-Este cluster representa más de la mitad del dataset y muestra un perfil coherente: parejas que reservan exclusivamente a través de agencias de viaje (99,7\%) y presentan el score más alto en Gastronomy (0,531). Este hallazgo es coherente con el encuadre tipológico general de la literatura de segmentación turística urbana.
+Este cluster representa más de la mitad del dataset y muestra un perfil coherente: parejas que reservan exclusivamente a través de agencias de viaje (99,7\%) y presentan el score más alto en Gastronomy (0,531).
 
 \textbf{Lectura en clave de literatura:} la asociación entre parejas y gastronomía encaja con el encuadre tipológico general de la literatura turística \cite{cohen2014,dolnicar2002}, si bien estas fuentes no establecen ese vínculo concreto como hallazgo empírico. No se realiza, sin embargo, una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}.
 
 \textbf{Interpretación profunda:} El hecho de que este segmento use casi exclusivamente agencias (99,7\% vs 0,0\% direct) no es trivial. Sugiere que las parejas que buscan experiencias románticas valoran la intermediación profesional y la ``curación'' de la experiencia. El canal de distribución, en este caso, \textbf{no es solo un medio de compra sino un proxy de expectativas de servicio}.
 
-\textbf{Limitación crítica:} Sin embargo, debemos ser honestos: nuestro score GASTRO es una inferencia basada en ADR, tipo de habitación y special requests. No sabemos si estos clientes realmente visitaron restaurantes premium o si simplemente pagaron más por el alojamiento. Esta ambigüedad es inherente al enfoque conductual puro.
+\textbf{Limitación crítica:} Sin embargo, nuestro score GASTRO es una inferencia basada en ADR, tipo de habitación y special requests. No sabemos si estos clientes realmente visitaron restaurantes premium o si simplemente pagaron más por el alojamiento. Esta ambigüedad es inherente al enfoque conductual puro.
 
 \subsubsection{Cluster 3 (Families, 0,9\%): el discriminante perfecto}\label{cluster-3-families-0.9-el-discriminante-perfecto}
 
@@ -69,13 +69,13 @@ Este cluster se define casi exclusivamente por comportamiento de compra (99,8\% 
 
 \textbf{Interpretación 2 (crítica)}: C0 es un \textbf{artefacto algorítmico}. K-means forzó la separación porque el canal (feature fuertemente binario: 0 o 1) tiene alto peso en PCA/normalización. Si hubiéramos excluido ``channel'' del conjunto de \emph{features}, ¿C0 desaparecería y sus miembros se reasignarían a C1, C2, C4?
 
-\textbf{Sobre el re-clustering sin el canal}: Un re-clustering excluyendo el canal indicaría si C0 es separable sin esa variable, pero deliberadamente no lo empleamos para decidir la segmentación. Hacerlo confundiría dos preguntas distintas: si C0 es interpretable dentro del modelo comprometido (la que aquí discutimos) y cuál sería el conjunto óptimo de features (un estudio aparte). Reajustar las features a posteriori para perseguir una métrica interna es el tipo de \emph{double-dipping} que evitamos en todo el trabajo (cf. la justificación de robustez, no optimización, de los pesos en \S{}\ref{sec:robustez-pesos}), máxime cuando, sin verdad de terreno, un índice más alto no equivale a una segmentación más válida; el modelo se seleccionó a priori por criterio multiobjetivo, interpretabilidad gerencial incluida. Es más, que C0 resulte un segmento directamente accionable (por su margen y su valor relacional para CRM) corrobora la decisión de conservar el canal y esta segmentación: la utilidad gerencial era uno de los objetivos declarados, y excluir el canal para mejorar un índice descartaría un segmento con valor de negocio demostrable. La robustez de C0 a la exclusión del canal queda como línea de validación futura.
+\textbf{Sobre el re-clustering sin el canal}: Un re-clustering excluyendo el canal indicaría si C0 es separable sin esa variable, pero deliberadamente no lo empleamos para decidir la segmentación. Hacerlo confundiría dos preguntas distintas: si C0 es interpretable dentro del modelo comprometido (la que aquí discutimos) y cuál sería el conjunto óptimo de features (un estudio aparte). Reajustar las features a posteriori para perseguir una métrica interna es el tipo de \emph{double-dipping} que evitamos en todo el trabajo (cf. la justificación de robustez, no optimización, de los pesos en \S{}\ref{sec:robustez-pesos}), máxime cuando, sin verdad de terreno, un índice más alto no equivale a una segmentación más válida; el modelo se seleccionó a priori por criterio multiobjetivo, interpretabilidad gerencial incluida. La robustez de C0 a la exclusión del canal queda como línea de validación futura.
 
 \textbf{Comparación con literatura}: existe una objeción metodológica general a segmentar sobre una variable como el canal de distribución, que describe el mecanismo de compra más que las preferencias subyacentes y puede generar ``pseudo-clusters'' definidos por ese mecanismo en lugar de por el comportamiento de consumo.
 
-\textbf{Implicación práctica}: Para la gestión de ingresos, C0 sigue siendo útil (podemos ofrecer incentivos específicos a los \emph{direct bookers}). Para inferencia de actividades, es problemático. Conviene precisar que la inclusión del canal en el conjunto de features fue una decisión consciente y no un descuido: asumimos ese riesgo de pseudo-cluster a cambio de aislar una población que, sea o no homogénea en preferencias, resulta directamente accionable para el negocio.
+\textbf{Implicación práctica}: Para la gestión de ingresos, C0 sigue siendo útil (podemos ofrecer incentivos específicos a los \emph{direct bookers}); para la inferencia de actividades, es problemático.
 
-\textbf{Oportunidad y trabajo futuro}: El mismo rasgo que hace a C0 metodológicamente discutible es el que lo vuelve estratégicamente valioso, por tres motivos. Primero, margen: una reserva directa evita la comisión del intermediario (habitualmente entre el 15\% y el 25\% en agencias y plataformas en línea), de modo que C0 es por construcción el segmento de mayor margen por reserva. Segundo, relación en propiedad: el canal directo implica que el hotel conserva el dato de contacto y la relación con el cliente, lo que habilita acciones de CRM, fidelización y venta cruzada inviables con los segmentos que reservan entre el 95\% y el 99\% vía agencia. Tercero, ortogonalidad: precisamente porque C0 carece de demografía distintiva, el eje del canal es ortogonal a la segmentación por composición de grupo y atraviesa a parejas, solos y grupos, por lo que no es un cluster redundante sino una lente de segmentación complementaria. Ahora bien, debemos ser honestos sobre el alcance de esta lectura: con las features transaccionales disponibles, C0 es intermedio en todo, de manera que su distintividad es hoy relacional y de canal, no de comportamiento de consumo diferenciado. Que esa distintividad se traduzca en comportamientos diferenciados (mayor lealtad y repetición, mayor valor de vida del cliente, distinta sensibilidad al precio o mayor respuesta a campañas directas) es una hipótesis comprobable, no un resultado de este trabajo, y constituye una línea de investigación futura que requeriría datos longitudinales y de CRM ausentes en el dataset actual.
+\textbf{Oportunidad y trabajo futuro}: El mismo rasgo que hace a C0 metodológicamente discutible es el que lo vuelve estratégicamente valioso, por tres motivos. Primero, margen: una reserva directa evita la comisión del intermediario (habitualmente entre el 15\% y el 25\% en agencias y plataformas en línea), de modo que C0 es por construcción el segmento de mayor margen por reserva. Segundo, relación en propiedad: el canal directo implica que el hotel conserva el dato de contacto y la relación con el cliente, lo que habilita acciones de CRM, fidelización y venta cruzada inviables con los segmentos que reservan entre el 95\% y el 99\% vía agencia. Tercero, ortogonalidad: precisamente porque C0 carece de demografía distintiva, el eje del canal es ortogonal a la segmentación por composición de grupo y atraviesa a parejas, solos y grupos, por lo que no es un cluster redundante sino una lente de segmentación complementaria. Ahora bien, el alcance de esta lectura tiene un límite claro: con las features transaccionales disponibles, C0 es intermedio en todo, de manera que su distintividad es hoy relacional y de canal, no de comportamiento de consumo diferenciado. Que esa distintividad se traduzca en comportamientos diferenciados (mayor lealtad y repetición, mayor valor de vida del cliente, distinta sensibilidad al precio o mayor respuesta a campañas directas) es una hipótesis comprobable, no un resultado de este trabajo, y constituye una línea de investigación futura que requeriría datos longitudinales y de CRM ausentes en el dataset actual.
 
 \subsubsection{Cluster 4 (Large Groups, 11,5\%): el segmento social}\label{cluster-4-large-groups-11.5-el-segmento-social}
 
@@ -178,9 +178,9 @@ Componentes (pesos reales en NB02): has\_children, is\_group, los\_long, persons
 
 \begin{itemize}
 \item
-  C3 (Familias) domina (0,519): tiene sentido
+  C3 (Familias) domina (0,519) y, en menor medida, C4 (grupos, 0,333): coherente con un proxy que pondera la presencia de niños y el viaje en grupo
 \item
-  El resto de clusters tienen valores muy bajos (\textless0,10): problemático
+  El resto (parejas y solos) queda muy bajo (\textless0,10): problemático
 \end{itemize}
 
 \textbf{Pregunta}: ¿De verdad C1 (Parejas) y C2 (Solos) no hacen actividades outdoor? ¿O es que nuestro proxy es malo?
@@ -266,13 +266,7 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 \item
   \textbf{Parejas como mayoría absoluta}: el 55\% de C1 es coherente con el encuadre tipológico de la literatura turística urbana, que identifica sistemáticamente a las parejas como segmento dominante. La categoría \emph{Partner} aparece en Aparicio et al.~\cite{aparicio2022} y las parejas figuran como arquetipo recurrente en el encuadre tipológico de la literatura de segmentación turística \cite{dolnicar2002}, si bien ninguna de estas fuentes reporta prevalencias comparables sobre datasets de CRM hotelero.
 \item
-  \textbf{Familias subrepresentadas}: el 0,9\% de C3 es bajo para un dataset hotelero generalista. Posibles explicaciones:
-\item
-  El Hotel Lisboa es hotel urbano orientado a adultos (no tiene piscina infantil, animación, etc.)
-\item
-  Sesgo de solicitud de cuna: familias con niños \textgreater3 años no la solicitan
-\item
-  Posible estacionalidad de la muestra, no verificable con estos datos (que no registran la fecha de llegada): una sobrerrepresentación de la temporada no escolar reduciría la presencia de familias
+  \textbf{Familias subrepresentadas}: el 0,9\% de C3 es bajo para un dataset hotelero generalista. Las causas (perfil urbano orientado a adultos y sesgo de la solicitud de cuna) se discuten en \S\ref{cluster-3-families-0.9-el-discriminante-perfecto}; cabe añadir una posible estacionalidad de la muestra, no verificable con estos datos (que no registran la fecha de llegada), pues una sobrerrepresentación de la temporada no escolar reduciría la presencia de familias.
 \item
   \textbf{Cluster 0 (Direct Bookers) no tiene equivalente}: Ningún estudio de referencia segmenta por canal de distribución. Esto refuerza la sospecha de \S\ref{cluster-0-direct-bookers-12.8-el-mas-dificil-de-interpretar}: C0 puede ser artefacto metodológico.
 \end{itemize}
@@ -311,10 +305,10 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 
 \subsection{Métricas internas: interpretación en términos absolutos}
 
-Las métricas internas de la solución de cinco \emph{clusters} se presentan en términos absolutos sobre este conjunto de datos, sin comparación directa con resultados publicados en la literatura. Los valores obtenidos son: índice de Silhouette = 0{,}181 (lo que indica una compacidad moderada, coherente con el uso de \emph{proxies} en lugar de variables directamente observadas), índice de Davies-Bouldin = 1{,}822 (que sugiere un grado de separación razonable entre \emph{clusters}, por debajo del umbral de 2 habitualmente citado como referencia informal), índice de Calinski-Harabasz = 4862{,}4 y mediana del índice de Rand ajustado (ARI) = 0{,}998 sobre 50 iteraciones de \emph{bootstrap} (lo que denota una estabilidad muy elevada, véase \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}). Tal como se argumenta en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, en la literatura revisada no se identifican estudios publicados sobre datos estrictamente comparables que reporten estas mismas métricas, por lo que cualquier \emph{benchmark} numérico externo resultaría metodológicamente artificial.
+Las métricas internas de la solución de cinco \emph{clusters} se presentan en términos absolutos sobre este conjunto de datos, sin comparación directa con resultados publicados en la literatura. Los valores obtenidos son: índice de Silhouette = 0{,}181 (compacidad moderada, interpretada en \S{}\ref{el-silhouette-moderado-problema-o-realidad}), índice de Davies-Bouldin = 1{,}822 (que sugiere un grado de separación razonable entre \emph{clusters}, por debajo del umbral de 2 habitualmente citado como referencia informal), índice de Calinski-Harabasz = 4862{,}4 y mediana del índice de Rand ajustado (ARI) = 0{,}998 sobre 50 iteraciones de \emph{bootstrap} (lo que denota una estabilidad muy elevada, véase \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}). Tal como se argumenta en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, en la literatura revisada no se identifican estudios publicados sobre datos estrictamente comparables que reporten estas mismas métricas, por lo que cualquier \emph{benchmark} numérico externo resultaría metodológicamente artificial.
 \section{Fortalezas del estudio}\label{fortalezas-del-estudio}
 
-El estudio se apoya en cuatro garantías. La primera es la escala: con 63.551 clientes, el conjunto es de un orden de magnitud mayor que el de los estudios de segmentación turística basados en encuestas (por ejemplo, los 5.294 cuestionarios de Aparicio et al.~\cite{aparicio2022}), lo que aporta robustez estadística y permite sostener incluso un segmento minoritario como C3 (598 casos). La segunda es la validación multimétrica con estabilidad por remuestreo: la solución combina métricas internas (Silhouette, Davies-Bouldin, Calinski-Harabasz) con un ARI mediano de 0,998 sobre 50 iteraciones de \emph{bootstrap}. La tercera es la accionabilidad inmediata: la solicitud de cuna identifica a las familias con total fiabilidad y el canal directo aísla a C0 con más del 99\% de precisión, reglas que un hotel puede aplicar sin necesidad de un modelo predictivo. La cuarta es la reproducibilidad: todo el proceso es reconstruible desde los cuadernos documentados (01-04) sobre el conjunto de datos público de Antonio~\cite{antonio2020kaggle}.
+El estudio se apoya en cuatro garantías. La primera es la escala: con 63.551 clientes, el conjunto es de un orden de magnitud mayor que el de los estudios de segmentación turística basados en encuestas (por ejemplo, los 5.294 cuestionarios de Aparicio et al.~\cite{aparicio2022}), lo que aporta robustez estadística y permite sostener incluso un segmento minoritario como C3 (598 casos). La segunda es la validación multimétrica con estabilidad por remuestreo: la solución combina métricas internas (Silhouette, Davies-Bouldin, Calinski-Harabasz) con un ARI mediano de 0,998 sobre 50 iteraciones de \emph{bootstrap}. La tercera es la accionabilidad inmediata: la solicitud de cuna identifica a las familias con total fiabilidad y el canal directo aísla a C0 con alta precisión (en torno al 95\%), reglas que un hotel puede aplicar sin necesidad de un modelo predictivo. La cuarta es la reproducibilidad: todo el proceso es reconstruible desde los cuadernos documentados (01-04) sobre el conjunto de datos público de Antonio~\cite{antonio2020kaggle}.
 
 \section{Implicaciones}\label{implicaciones}
 
@@ -334,15 +328,15 @@ El estudio se apoya en cuatro garantías. La primera es la escala: con 63.551 cl
 
 \begin{itemize}
 \item
-  SRCrib es un discriminante perfecto: 100\% de prevalencia en C3 (familias) y 0\% en el resto.
+  SRCrib es un discriminante perfecto de las familias (C3), como se mostró en \S\ref{cluster-3-families-0.9-el-discriminante-perfecto}.
 \item
-  score\_OUT separa razonablemente a familias y grupos (medias de 0,519 en C3 y 0,333 en C4) frente al resto (por debajo de 0,09).
+  score\_OUT separa razonablemente a familias y grupos del resto, como se detalla en \S\ref{score_out-funciona-solo-para-familias}.
 \item
   SRKingSizeBed apenas discrimina: está presente en los cinco segmentos (entre el 17,9\% y el 45,7\%).
 \item
   SRQuietRoom es casi plano entre segmentos (entre el 3,9\% y el 10,8\%) y no aporta separación.
 \item
-  score\_CR es homogéneo entre \emph{clusters} (medias de 0,107 a 0,316) y resulta el menos útil, en línea con lo señalado en \S\ref{score_cr-casi-inutil}.
+  score\_CR es homogéneo entre \emph{clusters} y resulta el menos útil (\S\ref{score_cr-casi-inutil}).
 \end{itemize}
 
 \textbf{Implicación metodológica}: No todos los proxies son iguales. Conviene validar el poder discriminante de cada proxy antes de incorporarlo, en lugar de asumir que toda \emph{special request} aporta señal.
@@ -359,9 +353,7 @@ La traducción operativa de los segmentos es directa en aquello que los discrimi
 
 \subsubsection{Para el diseño de \emph{features} en \emph{clustering}}
 
-\textbf{Lección aprendida}: No todos los features son iguales.
-
-\textbf{Jerarquía observada}:
+Como se argumenta, con cifras de respaldo, en \S\ref{para-el-debate-proxy-features}, la fiabilidad de las variables es muy desigual. \textbf{Jerarquía observada}:
 
 \begin{itemize}
 \item
