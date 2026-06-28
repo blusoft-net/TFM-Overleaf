@@ -176,53 +176,34 @@ Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir m
 
 Se utiliza HDBSCAN como validación cruzada. Si sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Si sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
 
-La elección entre los tres se formaliza en la siguiente matriz de decisión multiobjetivo, que pondera cada criterio según la importancia que le asignamos en este contexto hotelero.
+Se comparan a continuación los tres candidatos según criterios relevantes del contexto hotelero, a modo de orientación cualitativa preliminar. La selección del algoritmo no se decide aquí, sino de forma empírica, ejecutando los tres sobre los datos, en el Capítulo~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}).
 
 \begin{table}[H]
 \centering
-\caption[Matriz de decisión: selección de algoritmo]{Matriz de decisión para la selección del algoritmo de clustering final.}
+\caption[Comparación cualitativa de los algoritmos candidatos]{Comparación cualitativa preliminar de los tres algoritmos candidatos frente a criterios del contexto hotelero; no constituye la decisión final, que se resuelve empíricamente en el Cap.~\ref{cap:metodologia}.}
 \label{tab:matriz_decision}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\sloppy
-\emergencystretch=5em
-% Anchos variables: Criterio (textos largos) y Ganador reciben mas espacio,
-% Peso (porcentajes) y las columnas de puntuacion se ajustan a su contenido.
 \begin{tabular}{@{}
->{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.30}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.08}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.10}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.22}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.46}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.18}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.18}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.18}}@{}}
 \toprule
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Criterio}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Peso asignado}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{K-means}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{GMM}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{HDBSCAN}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Ganador}
-\end{minipage} \\
+\textbf{Criterio} & \textbf{K-means} & \textbf{GMM} & \textbf{HDBSCAN} \\
 \midrule
-Velocidad computacional & 15\% & 5/5 & 3/5 & 4/5 & K-means \\
-Interpretabilidad de grupos de interés \emph{(stakeholders)} & 20\% & 5/5 & 2/5 & 3/5 & K-means \\
-Estándar en literatura turística & 15\% & 5/5 & 2/5 & 1/5 & K-means \\
-Flexibilidad geométrica & 10\% & 2/5 & 4/5 & 5/5 & HDBSCAN \\
-Manejo de valores fuera de rango & 10\% & 2/5 & 2/5 & 5/5 & HDBSCAN \\
-Especificación parámetros & 15\% & 4/5 (k) & 4/5 (k) & 2/5 (hiperparámetros) & K-means / GMM \\
-Reproducibilidad & 15\% & 5/5 & 4/5 & 2/5 & K-means \\
-\textbf{PUNTUACIÓN TOTAL} & --- & \textbf{4.3/5} & \textbf{2.9/5} & \textbf{3.1/5} & \textbf{K-means} \\
+Velocidad computacional & 5/5 & 3/5 & 4/5 \\
+Interpretabilidad de grupos de interés \emph{(stakeholders)} & 5/5 & 2/5 & 3/5 \\
+Estándar en literatura turística & 5/5 & 2/5 & 1/5 \\
+Flexibilidad geométrica & 2/5 & 4/5 & 5/5 \\
+Manejo de valores fuera de rango & 2/5 & 2/5 & 5/5 \\
+Especificación de parámetros & 4/5 (k) & 4/5 (k) & 2/5 (hiperparámetros) \\
+Reproducibilidad & 5/5 & 4/5 & 2/5 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-K-means es la opción óptima para este contexto. Ofrece mejor balance entre velocidad, interpretabilidad, estándar industrial y reproducibilidad. GMM se usa para validación cruzada (detectar solapamiento). HDBSCAN como exploración alternativa.
+De esta comparación cualitativa, K-means parte como candidato preferente por su equilibrio entre velocidad, interpretabilidad, estándar en el sector y reproducibilidad. La decisión, sin embargo, no se cierra aquí: se resuelve empíricamente ejecutando los tres algoritmos sobre los datos en el Cap.~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}), donde además GMM sirve como validación cruzada (detectar solapamiento) y HDBSCAN como exploración alternativa.
 
 \section{Métricas internas de validación utilizadas}
 

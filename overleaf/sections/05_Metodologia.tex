@@ -102,7 +102,7 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{algorithm=`lloyd':} Implementación clásica de K-means y opción por defecto de scikit-learn. La variante `elkan' solo acelera el cálculo mediante la desigualdad triangular y, con la misma inicialización, converge a la misma partición que `lloyd' (equivalencia algorítmica de scikit-learn, sin diferencia en la solución); la elección no altera el resultado y se fija por reproducibilidad.
 
-\subsection{Soporte empírico a la elección de K-means}
+\subsection{Soporte empírico a la elección de K-means}\label{sec:soporte-empirico-kmeans}
 
 Como se explicó en el Capítulo~2 (\S{}\ref{sec:algoritmos-agrupamiento}), la elección de K-means se apoya en razones teóricas y de practicidad ya expuestas allí. Para contrastarla, se evaluaron empíricamente los tres algoritmos sobre el mismo espacio PCA de 30 componentes (47 \emph{features} estandarizadas y reducidas, 91,1\,\% de varianza retenida); los resultados respaldan la decisión:
 
