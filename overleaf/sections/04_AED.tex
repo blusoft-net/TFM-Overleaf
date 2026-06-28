@@ -143,7 +143,7 @@ En la práctica, la segmentación es de hecho la misma para cualquier número de
 
 \subsection{Gráfico de sedimentación e interpretabilidad}
 
-A diferencia de lo que mostraría un \emph{scree plot} con un codo nítido, la varianza no se concentra en unas pocas componentes: la primera explica solo el 9,69\,\% y la curva decae de forma gradual (Figura~\ref{fig:pca_scree}). No existe, por tanto, un número ``natural'' de componentes señalado por un codo, lo que motiva apoyar la elección en criterios explícitos (umbral de varianza, Kaiser y \emph{broken-stick}). Aun así, más allá de 30 componentes la curva acumulada se aplana y cada componente adicional aporta menos del 1\,\%.
+Que la varianza se reparta de forma gradual entre muchas componentes (\S\ref{varianza-explicada-acumulada}) no impide que las primeras tengan una lectura clara.
 
 \textbf{Componentes principales interpretables (selección), a partir de las cargas reales:}
 
@@ -177,15 +177,13 @@ Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_c
     \label{fig:pre_clustering_projection}
 \end{figure}
 
-\section{Validación de supuestos de K-means}
+\section{Idoneidad de los datos para \emph{clustering} particional}
 
 \subsection{Esfericidad y separabilidad}\label{esfericidad-y-separabilidad}
 
 K-means asume agrupamientos aproximadamente esféricos y de tamaño comparable. Los datos reales rara vez satisfacen este supuesto de forma estricta, por lo que conviene valorar el grado de desviación y sus consecuencias.
 
-En lugar de una prueba formal de esfericidad, la robustez frente a este supuesto se aborda de forma empírica en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}: la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar agrupamientos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Ninguna de las dos alternativas mejora la solución: el GMM no supera a K-means en calidad interna, y HDBSCAN, al no imponer una forma, fragmenta los datos en decenas de grupos con una proporción notable de ruido. Ese contraste indica que la estructura es de tipo particional (grupos convexos en el espacio PCA), bien capturada por K-means, y no un artefacto de su geometría esférica.
-
-Se mantiene K-means como modelo final por los motivos ya ponderados en \S{}\ref{sec:algoritmos-agrupamiento} y confirmados empíricamente en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}, asumiendo de forma explícita que captura agrupamientos convexos.
+En lugar de una prueba formal de esfericidad, este supuesto se pone a prueba de forma empírica en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}, donde la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar agrupamientos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Allí se determina, a la vista de los datos, si la geometría convexa que asume K-means resulta adecuada para este conjunto.
 
 \subsection{Número de dimensiones efectivas}
 
