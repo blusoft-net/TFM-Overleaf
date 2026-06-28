@@ -98,27 +98,23 @@ RFM es insuficiente por sí solo: mide valor transaccional pero no preferencias.
 
 Más allá de RFM, la literatura identifica tres bloques adicionales de características conductuales que mejoran la segmentación hotelera.
 
-\subsubsection{Patrones de composición temporal de la estancia}
+\subsubsection{Composición temporal de la estancia y estacionalidad}
 
-No es lo mismo reservar cinco noches de lunes a viernes que cinco noches de viernes a martes. Las variables que la literatura considera relevantes son:
+No es lo mismo reservar cinco noches de lunes a viernes que cinco noches de viernes a martes, ni viajar en temporada alta que en temporada baja: tanto la composición de la estancia como el momento del año en que se reserva reflejan el motivo del viaje. Las variables que la literatura considera relevantes son:
 
-\textbf{Noches en fin de semana \emph{(weekend nights)} vs.~Noches entre semana \emph{(weekday nights)}.} Se refiere a las proporciones de noches que el cliente reserva para determinar la actividad. Una alta proporción (\emph{ratio}) de noches en fin de semana sugiere ocio, mientras que una alta proporción entre semana sugiere negocios o turismo cultural urbano. No obstante, el conjunto agregado por cliente empleado en este trabajo no conserva el desglose de noches por día de la semana, de modo que esta señal no es computable aquí y queda como línea de trabajo futuro (Cap.~\ref{cap:datos}).
+\textbf{Noches en fin de semana \emph{(weekend nights)} vs.~Noches entre semana \emph{(weekday nights)}.} Se refiere a las proporciones de noches que el cliente reserva para determinar la actividad. Una alta proporción (\emph{ratio}) de noches en fin de semana sugiere ocio, mientras que una alta proporción entre semana sugiere negocios o turismo cultural urbano.
 
 \textbf{Duración de la estancia \emph{(LOS)}.} Estancias cortas (1-2 noches) vs.~medias (3-5) vs.~largas (6+). Patrones distintos pueden reflejar turistas de fin de semana vs.~vacaciones familiares.
 
 \textbf{Tiempo de anticipación de la reserva \emph{(Lead time)}.} Días entre la reserva y la llegada. Bajo tiempo de anticipo (\textless7 días) indica espontaneidad (potencialmente vida nocturna, eventos). Alto tiempo de anticipo (\textgreater60 días) indica planificación (familias, grupos culturales).
 
-\subsubsection{Estacionalidad y temporalidad}
-
-La fecha en la que una persona decide viajar suele reflejar el motivo de su viaje.
-
 \textbf{Temporada alta vs.~media vs.~baja.} Los patrones de actividad pueden variar con la temporada: cabe esperar que en temporada alta predominen las actividades sociales y al aire libre, y en temporada baja las experiencias culturales y de relajación.
 
 \textbf{Mes de llegada.} Julio-agosto (playa/al aire libre), noviembre-febrero (viajes urbanos \emph{``city breaks''}, cultura), abril-mayo (temporada media \emph{``shoulder season''}, gastronomía).
 
-Como ocurre con el desglose de fin de semana, el conjunto agregado por cliente no conserva la fecha de llegada, de modo que la estacionalidad y el mes de llegada no son computables aquí y quedan igualmente como línea de trabajo futuro (Cap.~\ref{cap:datos}).
+De estas señales, el conjunto agregado por cliente empleado en este trabajo solo conserva la duración de la estancia y el tiempo de anticipación; no preserva el desglose de noches por día de la semana ni la fecha de llegada, de modo que el \emph{ratio} de fin de semana, la estacionalidad y el mes de llegada no son computables aquí y quedan como línea de trabajo futuro (Cap.~\ref{cap:datos}).
 
-\subsubsection{Solicitudes especiales como proxy de preferencias}\label{sec:solicitudes-proxy}
+\subsubsection{Uso de las solicitudes especiales como proxy de preferencias}\label{sec:solicitudes-proxy}
 
 Este es el elemento más innovador del enfoque de este trabajo. La hipótesis indica que las solicitudes especiales que un cliente hace al reservar contienen señales sobre sus prioridades y estilo de viaje.
 
@@ -136,7 +132,7 @@ Este es el elemento más innovador del enfoque de este trabajo. La hipótesis in
 
 Estas métricas no son solo descriptores: son las variables observables a partir de las cuales se infieren las preferencias de actividad de cada cliente. Siguiendo la lógica de la segmentación por beneficios, el sistema de \emph{scores} proxy combina subconjuntos de ellas (la duración y la antelación de la reserva, la composición del grupo y las solicitudes especiales) en cuatro puntuaciones de actividad en el rango {[}0,1{]}; su construcción detallada se desarrolla en \S{}\ref{sec:proxy-actividad}. Es ese paso de inferencia heurística, y no las métricas por separado, lo que distingue metodológicamente este trabajo.
 
-\section{Algoritmos de agrupamiento considerados}\label{sec:algoritmos-agrupamiento}
+\section{Algoritmos de \emph{clustering} considerados}\label{sec:algoritmos-agrupamiento}
 
 Consideramos tres algoritmos complementarios y evaluamos sus distintas fortalezas y debilidades. El propósito es doble: en primer lugar, buscar la solución óptima para nuestro caso; en segundo lugar, al contrastar este conjunto de algoritmos, comprobar si las soluciones obtenidas convergen en agrupamientos similares (robustez) o divergen (lo que indicaría ambigüedad estructural).
 
