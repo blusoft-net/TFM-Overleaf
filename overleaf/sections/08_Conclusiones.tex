@@ -25,9 +25,9 @@ Es posible identificar segmentos de clientes hoteleros interpretables y estadís
 
 La implicación es que los hoteles no necesitan invertir en encuestas costosas como punto de partida para la segmentación: los datos que ya poseen en sus sistemas PMS bastan para aplicaciones prácticas de personalización, como marketing diferenciado, recomendaciones de experiencias y asignación estratégica de habitaciones. Ahora bien, estos segmentos capturan sobre todo la estructura del viaje y el comportamiento de reserva (``con quién se viaja y cómo se reserva'') más que las motivaciones profundas (``por qué viaja''): el alcance de esa lectura, y la consiguiente necesidad de encuestas para acceder a las dimensiones psicográficas verdaderas, se trata como limitación en \S\ref{l2-ground-truth}.
 
-\subsection{Efectividad variable de los \emph{proxies} conductuales}\label{c2-efectividad}
+\subsection{Efectividad variable de los constructos proxy conductuales}\label{c2-efectividad}
 
-La capacidad predictiva de las características proxy varía drásticamente según la categoría de actividad: las señales estructurales explícitas (composición del grupo, solicitudes especiales) son mucho más confiables que los intentos de inferir preferencias recreativas. La evidencia ordena los proxies en una jerarquía clara:
+La capacidad predictiva de los constructos proxy conductuales, derivados de la literatura de comportamiento del consumidor y de segmentación por beneficios, varía drásticamente según la categoría de actividad: las señales estructurales explícitas (composición del grupo, solicitudes especiales) son mucho más confiables que los intentos de inferir preferencias recreativas. La evidencia ordena los proxies en una jerarquía clara:
 
 \begin{itemize}
 \item
@@ -40,7 +40,7 @@ La capacidad predictiva de las características proxy varía drásticamente seg�
   \textbf{Proxies no validados}: Debido a la falta de un \emph{ground truth} (datos reales de consumo o actividades in situ), no fue posible validar estadísticamente las inferencias sobre preferencias culturales o de actividades al aire libre (outdoor).
 \end{itemize}
 
-De aquí se sigue una recomendación de diseño: al construir sistemas de segmentación conductual conviene priorizar la inversión en características estructurales observables y de alta señal interpretable (composición del grupo, \emph{special requests} categóricos) sobre intentos sofisticados de inducir preferencias abstractas que requieran validación externa. Esta jerarquía obliga además a gestionar las expectativas con cuidado: un sistema basado en estos datos puede categorizar con confianza ``familia con niños'', pero debe ser cauteloso al recomendar ``probablemente le gusta el senderismo'' sin la validación causal que se discute en \S\ref{l6-proxies-no-causales}.
+De aquí se sigue una recomendación de diseño: al construir sistemas de segmentación conductual conviene priorizar la inversión en características estructurales observables y de alta señal interpretable (composición del grupo, \emph{special requests} categóricos) sobre intentos sofisticados de inducir preferencias abstractas que requieran validación externa. En la misma línea, convendría capturar señales estructurales observables hoy ausentes en este conjunto agregado por cliente, como la distribución de la estancia entre días laborables y fines de semana, un indicador interpretable que ayudaría a distinguir los viajes de negocio de los de ocio. Esta jerarquía obliga además a gestionar las expectativas con cuidado: un sistema basado en estos datos puede categorizar con confianza ``familia con niños'', pero debe ser cauteloso al recomendar ``probablemente le gusta el senderismo'' sin la validación causal que se discute en \S\ref{l6-proxies-no-causales}.
 
 \subsection{El Silhouette moderado no invalida el valor práctico}\label{c3-silhouette}
 
@@ -69,7 +69,7 @@ La brecha entre la investigación académica y la aplicación práctica es, por 
 
 \section{Contribuciones del trabajo}\label{contribuciones-del-tfm}
 
-Este estudio realiza tres tipos de contribuciones: teóricas (avance del conocimiento científico), metodológicas (herramientas replicables) y prácticas (aplicabilidad inmediata).
+Este estudio pretende realizar tres tipos de contribuciones: teóricas (avance del conocimiento científico), metodológicas (herramientas replicables) y prácticas (aplicabilidad inmediata).
 
 \subsection{Contribuciones teóricas}
 
