@@ -38,58 +38,17 @@ Son grupos que reservan a través de agencias (97,8\%) y presentan el score NS m
 
 No disponemos de \emph{features} para distinguirlos. Con las variables disponibles, C4 es homogéneo en su rasgo definitorio (una alta ocupación por habitación, indicativa de viaje en grupo) pero opaco en su composición funcional: es plausible que reúna subtipos de comportamiento distinto (MICE, eventos sociales, tours organizados y familias con hijos mayores que no solicitan cuna). De hecho, el 84\% de los clientes sin cuna con ocupación de grupo (más de 2,5 personas por habitación) se concentra en C4, donde los grupos sociales y esas familias quedan mezclados e indistinguibles. Separarlos es una conjetura que el conjunto de datos actual no permite verificar y que queda como línea de trabajo futura, por ejemplo a través del día de la semana de llegada.
 
-\subsection{El Silhouette moderado: ¿problema o realidad?}\label{el-silhouette-moderado-problema-o-realidad}
+\subsection{Evaluación del coeficiente de Silhouette}\label{el-silhouette-moderado-problema-o-realidad}
 
-El coeficiente de Silhouette obtenido (0,181) se sitúa, en la escala de interpretación de Kaufman \& Rousseeuw \cite{kaufman1990}, por debajo del umbral de 0,25 que esa referencia asocia a una estructura poco marcada; lo calificamos aquí de moderado no por esa tabla, sino porque, como argumentamos más adelante, la partición se sostiene por su estabilidad (ARI) pese a unas fronteras difusas propias de la segmentación conductual. En contextos académicos puros, valores \textgreater0,5 son deseables. ¿Por qué el nuestro es más bajo?
+El coeficiente de Silhouette obtenido (0,181) se sitúa, en la escala de interpretación subjetiva de Kaufman \& Rousseeuw \cite{kaufman1990}, por debajo del umbral de 0,25 que esa referencia asocia a una estructura poco marcada. Antes de leerlo como un veredicto sobre la calidad del modelo conviene situarlo en la naturaleza de los datos: en una segmentación de clientes basada en el comportamiento, un valor moderado es el resultado esperable y no una anomalía. Tres factores lo explican y, lejos de invalidar la partición, ayudan a interpretarla.
 
-\paragraph{Razón 1: Naturaleza del comportamiento humano.}
+El primero es la propia continuidad del comportamiento. Los clientes hoteleros no forman categorías discretas y nítidamente separadas, como las especies de un género biológico o los temas de una colección de documentos. La literatura de segmentación de mercado lo ha formalizado: Dolnicar, Grün y Leisch \cite{dolnicar2018msa} distinguen entre segmentos \emph{naturales}, que existen como grupos densos y bien delimitados, y segmentos \emph{constructivos}, y constatan que en los datos de consumo y turismo los primeros son la excepción, pues lo habitual es que las fronteras entre grupos no sean nítidas y puedan trazarse de varias maneras. Nuestro caso encaja en ese patrón: una pareja puede comportarse como grupo si viaja con amigos, un viajero de negocios puede comportarse como turista de ocio el fin de semana y un mochilero puede gastar como un cliente premium en una ocasión especial. Cuando las bases de la segmentación son conductuales, los límites entre segmentos son intrínsecamente difusos, y un índice que mide precisamente la separación geométrica entre grupos no puede sino reflejar esa continuidad; por eso un Silhouette por debajo de 0,3 no implica, por sí solo, una partición inválida.
 
-Los clientes hoteleros no son categorías discretas como ``especies biológicas'' o ``documentos de texto''. Existe continuidad:
+El segundo factor, este sí atribuible a nuestro diseño, son las limitaciones de las \emph{features} proxy. Los scores de actividad (CR, NS, GASTRO, OUT) son inferencias indirectas, no mediciones directas. Siguiendo la lógica de la \emph{benefit segmentation} los construimos a partir de señales observables (el ADR, el tipo de habitación, las \emph{special requests}, la duración de la estancia), pero esas señales admiten lecturas alternativas: un ADR alto puede pagar una vista al mar y no una experiencia gastronómica; un cliente que viaja en temporada de playa puede pagar por la ubicación costera y no por actividades genéricas al aire libre (algo que, al no registrar el dataset la fecha de llegada, no podemos medir ni descartar); y dos clientes con el mismo special request pueden tener motivaciones distintas. Ese ruido de medida se traslada al espacio sobre el que se calcula el Silhouette y contribuye a comprimir su valor. A ello se añade que no es posible un \emph{benchmark} cuantitativo con los estudios de segmentación turística clásicos porque, según lo expuesto en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, los trabajos basados en encuestas no reportan métricas internas de \emph{clustering}: el 0,181 hay que juzgarlo, por tanto, en términos absolutos y a la luz del proxy que lo genera.
 
-\begin{itemize}
-\item
-  Una pareja puede comportarse como grupo si viaja con amigos
-\item
-  Un viajero de negocios puede comportarse como viajero de ocio el fin de semana
-\item
-  Un mochilero puede gastar como un viajero premium en una ocasión especial
-\end{itemize}
+El tercer factor es el fuerte desbalanceo entre segmentos, que afecta a la forma misma de promediar. El Silhouette global se obtiene promediando la puntuación de cada cliente, es decir, es un micro-promedio en el que los clusters grandes pesan mucho más que los pequeños. Pavlopoulos, Vardakas y Likas \cite{pavlopoulos2024} muestran que ese micro-promedio es sensible al desbalanceo de tamaños, mientras que el macro-promedio, que promedia primero dentro de cada cluster y después entre clusters, resulta bastante más robusto. En nuestra partición las cohesiones internas son muy dispares: el segmento de familias (C3), pese a ser el más pequeño (0,9\%), es con diferencia el mejor separado (Silhouette interno de 0,49, gracias a su discriminante perfecto SRCrib, \S\ref{cluster-3-families-0.9-el-discriminante-perfecto}), mientras que C2 es el menos cohesionado (0,06, con un 21\% de clientes en valores negativos), coherente con la hipótesis de que mezcla dos subpoblaciones (\S\ref{cluster-2-solo-travelers-19.6-el-enigma-business-vs-leisure}). Como el excelente C3 apenas pesa en el micro-promedio y el difuso C2 sí, el valor global queda por debajo de lo que sugeriría la calidad de los segmentos mejor definidos. Al recalcular la métrica dando el mismo peso a cada cluster, sobre submuestras equilibradas con un 20\% de cada grupo, el Silhouette medio sube de 0,181 a aproximadamente 0,23 de forma consistente en todas las submuestras evaluadas; conviene tomar esa cifra como orden de magnitud ilustrativo y no como un valor de la partición real, pues se obtiene reduciendo de forma artificial el peso del cluster mayoritario, pero basta para mostrar que una parte del Silhouette bajo refleja el tamaño desigual de los grupos y no su falta de estructura.
 
-En la segmentación de base conductual los límites entre segmentos son intrínsecamente difusos, pues un mismo cliente puede comportarse como varios perfiles según la ocasión; por ello cabe esperar valores de Silhouette moderados, y un Silhouette por debajo de 0,3 no implica, por sí solo, una partición inválida.
-
-\paragraph{Razón 2: Limitaciones de las features proxy.}
-
-Nuestros scores de actividades (CR, NS, GASTRO, OUT) son inferencias indirectas, no mediciones directas. Esto añade ruido:
-
-\begin{itemize}
-\item
-  Un cliente con ADR alto puede pagar por vista al mar, no por gastronomía
-\item
-  Un cliente que viaje en temporada de playa puede pagar por la ubicación costera, no por outdoor genérico (algo que, al no registrar este dataset la fecha de llegada, no podemos medir ni descartar)
-\item
-  Dos clientes con mismo special request pueden tener motivaciones distintas
-\end{itemize}
-
-El propio valor de 0,181 refleja que estamos infiriendo preferencias desde proxies conductuales, no midiéndolas directamente. No es posible un \emph{benchmark} cuantitativo con estudios de segmentación turística clásicos porque, según lo expuesto en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, los trabajos basados en encuestas no reportan métricas internas de \emph{clustering}.
-
-\paragraph{Razón 3: Desbalanceo de clusters.}
-
-C1 tiene 55,1\% de los datos. Cuando un cluster es dominante, el Silhouette promedio se ve afectado porque muchos puntos de C1 están cerca del límite con otros clusters. De hecho, al recalcular la métrica sobre submuestras con los cinco clusters equilibrados (20\% cada uno) el Silhouette medio sube de 0,181 a aproximadamente 0,23, una mejora consistente en todas las submuestras evaluadas; conviene tomarlo como orden de magnitud ilustrativo y no como un valor de la partición comprometida, pues se obtiene reduciendo artificialmente el peso del cluster mayoritario.
-
-\textbf{Contraste con Estabilidad (ARI=0,998)}
-
-El punto crucial: \textbf{Silhouette mide separación geométrica, ARI mide reproducibilidad}. Nuestro ARI=0,998 es muy elevado: por convención habitual en la validación de \emph{clustering}, valores de ARI por encima de 0,9 suelen considerarse excelentes, sobre el índice de Rand ajustado propuesto por Hubert y Arabie \cite{hubert1985}. Esto significa:
-
-\begin{itemize}
-\item
-  Los clusters son \textbf{estables}: se reproducen bajo remuestreo de los datos (\emph{bootstrap}, ARI = 0,998)
-\item
-  Los clusters son \textbf{reales}: no son artefactos de la inicialización (ARI $\geq$ 0,946 ante distintas semillas, \S\ref{sec:estabilidad-semilla})
-\item
-  Los clusters son \textbf{útiles}: capturan estructura consistente en los datos
-\end{itemize}
-
-\textbf{Conclusión}: solapamiento moderado + estabilidad alta = \textbf{Segmentos válidos pero con fronteras difusas}, exactamente lo que esperamos en segmentación comportamental.
+Esta lectura se apoya, en último término, en la distinción entre lo que mide cada índice: el Silhouette evalúa la separación geométrica, mientras que el ARI evalúa la reproducibilidad. Nuestro ARI mediano de 0,998 (\S\ref{bootstrap-stability-con-adjusted-rand-index-ari}) es muy elevado, y por convención habitual en la validación de \emph{clustering} los valores por encima de 0,9 se consideran excelentes, sobre el índice de Rand ajustado de Hubert y Arabie \cite{hubert1985}. Que los clusters se reproduzcan casi idénticamente bajo remuestreo \emph{bootstrap} y se mantengan estables ante distintas semillas de inicialización (ARI $\geq$ 0,946, \S\ref{sec:estabilidad-semilla}) indica que no son un artefacto del azar, sino estructura consistente de los datos. Es, además, uno de los criterios con los que la literatura de segmentación juzga la fiabilidad de una solución: su estabilidad bajo remuestreo, más que su separación geométrica \cite{dolnicar2018msa}. La conjunción de un solapamiento moderado con una estabilidad muy alta describe segmentos válidos pero de fronteras difusas, que es exactamente lo que cabe esperar en una segmentación de base conductual.
 
 \subsection{Los scores proxy: qué funcionó y qué no}
 
