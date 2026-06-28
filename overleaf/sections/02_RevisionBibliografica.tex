@@ -158,7 +158,7 @@ Asignaciones blandas. Esto es útil si un cliente está entre dos segmentos (70\
 
 \textbf{Desventajas:}\nopagebreak
 
-Menor eficacia en comparación con K-means. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
+Mayor coste computacional que K-means, al estimar matrices de covarianza completas mediante el algoritmo EM en lugar de simples centroides. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
 
 Se evalúa GMM para detectar clientes ``híbridos''. Si GMM con k=5 produce agrupamientos (\emph{clusters}) casi idénticos a K-means, sabemos que los segmentos son nítidos. Si divergen, hay solapamiento.
 
