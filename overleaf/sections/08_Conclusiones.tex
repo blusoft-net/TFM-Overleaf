@@ -107,6 +107,8 @@ La regla \texttt{persons\_per\_room >= 2.5} opera sobre la ocupación media por 
 
 \section{Limitaciones principales identificadas}\label{limitaciones-principales}
 
+Algunas de estas limitaciones ya se anticiparon al delimitar el alcance \emph{a priori} del trabajo (\S\ref{sec:alcance-limitaciones-priori}); el desarrollo del análisis las precisa y suma aquellas que solo se hacen visibles una vez obtenida la segmentación. Se exponen ordenadas de mayor a menor impacto sobre la interpretación de los resultados.
+
 \subsection{Carencia de información sobre actividades reales}\label{l2-ground-truth}
 
 Los índices calculados (\emph{scores proxy} como score\_GASTRO, score\_OUT, entre otros) constituyen inferencias basadas en correlaciones hipotéticas y no mediciones causales de las preferencias de los huéspedes. Al carecer de una verdad de terreno (\emph{ground truth}), como serían datos de geolocalización (GPS) de actividades post-estancia o encuestas de satisfacción con ítems específicos de consumo, no es posible validar empíricamente si los clientes clasificados como ``perfil gastronómico'' efectivamente realizaron un mayor gasto o frecuencia de visitas a restaurantes. Como consecuencia, las interpretaciones de los perfiles deben tratarse como hipótesis plausibles y no como conclusiones definitivas: aunque la segmentación es estadísticamente robusta (ARI mediano = 0,998), persiste la incertidumbre sobre la precisión con la que estos segmentos capturan las motivaciones reales del turista.
