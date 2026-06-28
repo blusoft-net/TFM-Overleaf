@@ -16,7 +16,7 @@ Para la gestión de ingresos C0 sigue siendo útil (admite incentivos específic
 
 \subsection{Cluster 1 (Romantic Couples, 55,1\%): el segmento dominante}\label{cluster-1-romantic-couples-55.1-el-segmento-dominante}
 
-Este cluster representa más de la mitad del conjunto de datos y muestra un perfil coherente: parejas que reservan casi exclusivamente a través de agencias de viaje (99,7\%) y presentan el score más alto en Gastronomy (0,531). La asociación entre parejas y gastronomía encaja con el encuadre tipológico general de la literatura turística \cite{cohen2014,dolnicar2002}, si bien estas fuentes no establecen ese vínculo concreto como hallazgo empírico, y no se realiza una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}. Que el segmento recurra casi por completo a la intermediación (99,7\% frente al 0,0\% de reserva directa) no es trivial: sugiere que las parejas que buscan una experiencia romántica valoran la intermediación profesional y la ``curación'' de la propuesta, de modo que el canal funciona aquí no solo como medio de compra sino como un \emph{proxy} de las expectativas de servicio.
+Este cluster representa más de la mitad del conjunto de datos y muestra un perfil coherente: parejas que reservan casi exclusivamente a través de agencias de viaje (99,7\%) y presentan el score más alto en Gastronomy (0,531). La asociación entre parejas y gastronomía encaja con el encuadre tipológico general de la literatura turística \cite{cohen2014}, si bien esta fuente no establece ese vínculo concreto como hallazgo empírico, y no se realiza una comparación cuantitativa con estudios previos por las razones expuestas en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}. Que el segmento recurra casi por completo a la intermediación (99,7\% frente al 0,0\% de reserva directa) no es trivial: sugiere que las parejas que buscan una experiencia romántica valoran la intermediación profesional y la ``curación'' de la propuesta, de modo que el canal funciona aquí no solo como medio de compra sino como un \emph{proxy} de las expectativas de servicio.
 
 Conviene, no obstante, ser cautos: el score GASTRO es una inferencia construida a partir del ADR, el tipo de habitación y las \emph{special requests}, y no permite saber si estos clientes visitaron realmente restaurantes de categoría o si simplemente pagaron más por el alojamiento. Esa ambigüedad es inherente al enfoque puramente conductual.
 
@@ -89,7 +89,7 @@ Nuestros cinco segmentos se comparan favorablemente con estudios previos en cuan
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Nuestro Estudio}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Aparicio et al. \cite{aparicio2022}: categoría de acompañante}
+\textbf{Aparicio et al. \cite{aparicio2022}: variable \emph{Companionship}}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Arquetipos clásicos de la literatura}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -109,11 +109,11 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 
 \begin{itemize}
 \item
-  \textbf{Parejas como mayoría absoluta}: el 55\% de C1 es coherente con el encuadre tipológico de la literatura turística urbana, que identifica sistemáticamente a las parejas como segmento dominante. La categoría \emph{Partner} aparece en Aparicio et al.~\cite{aparicio2022} y las parejas figuran como arquetipo recurrente en el encuadre tipológico de la literatura de segmentación turística \cite{dolnicar2002}, si bien ninguna de estas fuentes reporta prevalencias comparables sobre datasets de CRM hotelero.
+  \textbf{Parejas como segmento más numeroso}: que C1 reúna el 55\% de los clientes es un resultado propio de este conjunto de datos, no una regularidad establecida por la literatura. La categoría \emph{Partner} figura entre las de la variable \emph{Companionship} de Aparicio et al.~\cite{aparicio2022}, lo que confirma que las parejas son un perfil de acompañamiento reconocido; ahora bien, ninguna de las fuentes disponibles documenta su prevalencia sobre datos de CRM hotelero, por lo que no cabe presentarla como el segmento dominante por defecto.
 \item
   \textbf{Familias subrepresentadas}: el 0,9\% de C3 es bajo para un dataset hotelero generalista. Las causas (perfil urbano orientado a adultos y sesgo de la solicitud de cuna) se discuten en \S\ref{cluster-3-families-0.9-el-discriminante-perfecto}; cabe añadir una posible estacionalidad de la muestra, no verificable con estos datos (que no registran la fecha de llegada), pues una sobrerrepresentación de la temporada no escolar reduciría la presencia de familias.
 \item
-  \textbf{Cluster 0 (Direct Bookers) no tiene equivalente}: Ningún estudio de referencia segmenta por canal de distribución. Esto refuerza la sospecha de \S\ref{cluster-0-direct-bookers-12.8-el-mas-dificil-de-interpretar}: C0 puede ser artefacto metodológico.
+  \textbf{Cluster 0 (Direct Bookers) sin equivalente directo}: ningún estudio de referencia segmenta por canal de distribución, de modo que C0 no encuentra acomodo en las taxonomías de composición del grupo. No por ser espurio, sino porque se define sobre un eje distinto, el conductual del canal (\S\ref{cluster-0-direct-bookers-12.8-el-mas-dificil-de-interpretar}): una base de segmentación legítima, aunque ortogonal a las tipológicas habituales.
 \end{itemize}
 
 \subsection{Comparación de métodos}
@@ -142,45 +142,22 @@ C0 - Direct (13\%) & - & - & Sin equivalente \\
 \end{tabular}
 \end{table}
 
-\textbf{Ventaja de Aparicio}: Disponen de verdad de referencia (encuestas). Saben que alguien quiere ``cultura'' porque lo dijo explícitamente.
+La comparación resume un compromiso. Aparicio et al.\ disponen de verdad de referencia, pues saben que un encuestado busca ``cultura'' porque lo declaró, a costa de una muestra mucho menor y del esfuerzo de recolectar encuestas. Nuestro enfoque renuncia a esa verdad declarada a cambio de escala y de reproducibilidad sin recolección adicional (\S\ref{fortalezas-del-estudio}): es el compromiso pragmático ya señalado en \S\ref{sec:bases-clasicas-segmentacion}, según el cual la segmentación conductual es menos rica que la psicográfica pero factible con los datos existentes.
 
-\textbf{Ventaja nuestra}: 12x más datos, escalabilidad a millones de clientes, reproducible sin recolección adicional.
+\subsection{Métricas internas: ausencia de \emph{benchmark} externo}
 
-\textbf{Compromiso fundamental}: Nuestro enfoque es más práctico pero menos preciso. Es el compromiso pragmático mencionado en \S\ref{sec:bases-clasicas-segmentacion}: ``segmentación conductual es menos rica que psicográfica, pero factible con datos existentes''.
-
-\subsection{Métricas internas: interpretación en términos absolutos}
-
-Las métricas internas de la solución de cinco \emph{clusters} se presentan en términos absolutos sobre este conjunto de datos, sin comparación directa con resultados publicados en la literatura. Los valores obtenidos son: índice de Silhouette = 0{,}181 (compacidad moderada, interpretada en \S{}\ref{el-silhouette-moderado-problema-o-realidad}), índice de Davies-Bouldin = 1{,}822 (que sugiere un grado de separación razonable entre \emph{clusters}, por debajo del umbral de 2 habitualmente citado como referencia informal), índice de Calinski-Harabasz = 4862{,}4 y mediana del índice de Rand ajustado (ARI) = 0{,}998 sobre 50 iteraciones de \emph{bootstrap} (lo que denota una estabilidad muy elevada, véase \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}). Tal como se argumenta en \S{}\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, en la literatura revisada no se identifican estudios publicados sobre datos estrictamente comparables que reporten estas mismas métricas, por lo que cualquier \emph{benchmark} numérico externo resultaría metodológicamente artificial.
+Las métricas internas de la solución (Silhouette, Davies-Bouldin, Calinski-Harabasz y la estabilidad por ARI) ya se han reportado en los resultados, y el Silhouette se interpreta en detalle en \S\ref{el-silhouette-moderado-problema-o-realidad}. Importa subrayar aquí un único matiz propio de esta comparación con la literatura: esos valores solo admiten una lectura en términos absolutos, pues, según se argumenta en \S\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, no se identifican estudios sobre datos estrictamente comparables que reporten estas mismas métricas, de modo que cualquier \emph{benchmark} numérico externo resultaría metodológicamente artificial.
 \section{Implicaciones}\label{implicaciones}
 
 \subsection{Implicaciones teóricas}
 
 \subsubsection{Para la investigación en segmentación turística}
 
-\textbf{Hallazgo principal}: Es posible identificar segmentos interpretables y estables (ARI\textgreater0,9) usando \textbf{solo datos transaccionales}, sin encuestas psicográficas.
-
-\textbf{Implicación}: La brecha entre investigación académica (que usa encuestas) e implementación industrial (que usa datos de PMS) puede reducirse. No necesitamos esperar a tener ``datos perfectos'' para hacer segmentación útil.
-
-\textbf{Pero con matiz}: Los segmentos reflejan la \textbf{estructura del viaje} (composición del grupo: parejas, solos, familias, grupos; y canal de reserva) y no la \textbf{motivación} (aventureros, culturales, gastronómicos). Esto es coherente con una limitación conocida del enfoque conductual: los datos transaccionales capturan quién viaja y cómo reserva, más que por qué viaja \cite{dolnicar2002}.
+El hallazgo principal es que resulta posible identificar segmentos interpretables y estables (ARI \textgreater 0,9) usando solo datos transaccionales, sin encuestas psicográficas. Esto sugiere que la brecha entre la investigación académica, que suele apoyarse en encuestas, y la implementación industrial, que trabaja con datos de PMS, puede reducirse: no hace falta esperar a disponer de ``datos perfectos'' para construir una segmentación útil. Conviene, eso sí, un matiz importante: los segmentos reflejan la estructura del viaje (la composición del grupo y el canal de reserva) más que la motivación (aventurera, cultural o gastronómica), en línea con una limitación conocida del enfoque conductual, que capta quién viaja y cómo reserva antes que por qué viaja \cite{dolnicar2002}.
 
 \subsubsection{Para el debate sobre los proxies}\label{para-el-debate-proxy-features}
 
-\textbf{Contribución}: Mostramos que las \emph{special requests} y los \emph{scores} derivados pueden actuar como proxies de preferencias, pero con un poder discriminante muy desigual entre unos y otros:
-
-\begin{itemize}
-\item
-  SRCrib es un discriminante perfecto de las familias (C3), como se mostró en \S\ref{cluster-3-families-0.9-el-discriminante-perfecto}.
-\item
-  score\_OUT separa razonablemente a familias y grupos del resto, como se detalla en \S\ref{score_out-funciona-solo-para-familias}.
-\item
-  SRKingSizeBed apenas discrimina: está presente en los cinco segmentos (entre el 17,9\% y el 45,7\%).
-\item
-  SRQuietRoom es casi plano entre segmentos (entre el 3,9\% y el 10,8\%) y no aporta separación.
-\item
-  score\_CR discrimina de forma solo moderada y arrastra parte de esa separación del is\_couple que lleva incorporado, por lo que es el más difícil de validar como constructo propio, aunque no inerte para el modelo (\S\ref{score_cr-casi-inutil}).
-\end{itemize}
-
-\textbf{Implicación metodológica}: No todos los proxies son iguales. Conviene validar el poder discriminante de cada proxy antes de incorporarlo, en lugar de asumir que toda \emph{special request} aporta señal.
+La contribución a este debate es mostrar que las \emph{special requests} y los \emph{scores} derivados pueden actuar como proxies de preferencias, pero con un poder discriminante muy desigual: desde un discriminante perfecto (SRCrib) hasta variables casi planas entre segmentos (SRQuietRoom). El detalle interpretativo de cada score se desarrolla en \S\ref{score_cr-casi-inutil} y su jerarquía cuantitativa, medida por la fracción de varianza de la partición que explica cada variable, en \S\ref{sec:diseno-features}. La implicación metodológica es directa: no todos los proxies aportan lo mismo, de modo que conviene validar de forma empírica el poder discriminante de cada uno antes de incorporarlo, en lugar de asumir que toda \emph{special request} contiene señal.
 
 \subsubsection{Para la literatura de \emph{clustering} en turismo}\label{para-la-literatura-de-clustering-en-turismo}
 
@@ -200,35 +177,6 @@ Ese orden, sin embargo, no debe leerse como que los proxies sean intrínsecament
 
 \subsubsection{Para la selección de k en K-means}
 
-\textbf{Observación no evidente}: Davies-Bouldin fue mejor predictor que Silhouette para seleccionar k.
+Una observación menos evidente es que, para seleccionar k, el índice de Davies-Bouldin resultó mejor guía que el Silhouette. El Silhouette favorecía k=4 (0,184 frente a 0,181 para k=5), una diferencia mínima, mientras que Davies-Bouldin señalaba con claridad k=5 (1,822 frente a 2,139 para k=4); y k=5 resultó ser la elección correcta, pues aísla el segmento de familias (C3), único y válido. De ahí una recomendación práctica: en conjuntos de datos desbalanceados conviene confiar más en Davies-Bouldin que en el Silhouette para fijar el número de grupos.
 
-\begin{itemize}
-\item
-  Silhouette sugería k=4 (0,184 vs 0,181 para k=5)
-\item
-  Davies-Bouldin sugería k=5 (1,822 vs 2,139 para k=4)
-\item
-  k=5 resultó ser correcto (C3 familias es cluster único y válido)
-\end{itemize}
-
-\textbf{Recomendación}: En datasets desbalanceados, confiar más en Davies-Bouldin que en Silhouette.
-
-\subsubsection{Para la validación de clusters}
-
-\textbf{Protocolo robusto observado}:
-
-\begin{itemize}
-\item
-  Métricas internas (Silhouette, Davies-Bouldin, Calinski-Harabasz)
-\item
-  Validación de estabilidad (bootstrap ARI)
-\item
-  Coherencia interna (perfiles lógicos)
-\item
-  Comparación con literatura (benchmarking)
-\item
-  Visualización (PCA y UMAP)
-\end{itemize}
-
-\textbf{Todos son necesarios}. Ninguno es suficiente solo.
 
