@@ -142,7 +142,7 @@ Permite particionar los datos en \emph{k clusters} minimizando la suma de las di
 
 \textbf{Ventajas:}\nopagebreak
 
-Rápido computacionalmente. O(n·k·i) donde i es número de iteraciones. Los centroides son interpretables. Es decir, el centroide de un agrupamiento es el ``cliente promedio'' del segmento. Estándar en segmentación turística, lo cual permite la comparación directa con la literatura.
+Rápido computacionalmente, del orden de $O(n \cdot k \cdot d \cdot i)$ (con $n$ puntos, $k$ grupos, $d$ dimensiones e $i$ iteraciones). Los centroides son interpretables. Es decir, el centroide de un agrupamiento es el ``cliente promedio'' del segmento. Estándar en segmentación turística, lo cual permite la comparación directa con la literatura.
 
 \textbf{Desventajas:}\nopagebreak
 
@@ -158,7 +158,7 @@ Asignaciones blandas. Esto es útil si un cliente está entre dos segmentos (70\
 
 \textbf{Desventajas:}\nopagebreak
 
-Mayor coste computacional que K-means, al estimar matrices de covarianza completas en lugar de simples centroides. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
+Mayor coste computacional que K-means, del orden de $O(n \cdot k \cdot d^{2} \cdot i)$, al estimar matrices de covarianza completas ($d \times d$) en lugar de simples centroides. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
 
 Se evalúa GMM para detectar clientes ``híbridos''. Si GMM con k=5 produce agrupamientos (\emph{clusters}) casi idénticos a K-means, sabemos que los segmentos son nítidos. Si divergen, hay solapamiento.
 
@@ -172,7 +172,7 @@ Descubre agrupamientos de forma arbitraria (no solo esféricos). Robusto a valor
 
 \textbf{Desventajas:}\nopagebreak
 
-Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir muchos puntos de ruido si la densidad es difusa. Además, tiene un menor estándar en la industria hotelera.
+Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir muchos puntos de ruido si la densidad es difusa. Su coste computacional es mayor que el de K-means: construir el árbol de expansión mínima sobre las distancias de alcanzabilidad mutua escala del orden de $O(n \log n)$ en condiciones favorables y hasta $O(n^{2})$ en alta dimensión. Además, tiene un menor estándar en la industria hotelera.
 
 Se utiliza HDBSCAN como validación cruzada. Si sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Si sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
 
