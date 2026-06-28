@@ -24,9 +24,9 @@ El problema de este trabajo se puede resumir con la siguiente pregunta:
 
 ¿Cómo segmentar clientes de hoteles y afines para aproximar sus preferencias de actividades turísticas usando solo datos de comportamiento de reserva y solicitudes especiales, sin etiquetas directas de preferencias?
 
-La investigación se organiza en tres Preguntas de Investigación (RQ), que guían el análisis y definen métricas de éxito explícitas. Cada método, métrica o técnica se vincula a la sección donde se desarrolla, de modo que esta sección funciona también como mapa conceptual del trabajo.
+La investigación se organiza en tres preguntas de investigación, que guían el análisis y definen métricas de éxito explícitas. Cada método, métrica o técnica se vincula a la sección donde se desarrolla, de modo que esta sección funciona también como mapa conceptual del trabajo.
 
-\textbf{RQ1. Mapeo proxy-actividad:} ¿De qué manera se puede construir un mapeo desde las características de reserva hasta categorías plausibles de preferencias de actividades (por ejemplo, cultura, vida nocturna, gastronomía, actividades al aire libre)?
+\textbf{Mapeo proxy-actividad:} ¿De qué manera se puede construir un mapeo desde las características de reserva hasta categorías plausibles de preferencias de actividades (por ejemplo, cultura, vida nocturna, gastronomía, actividades al aire libre)?
 
 \begin{itemize}
 \item
@@ -35,7 +35,7 @@ La investigación se organiza en tres Preguntas de Investigación (RQ), que guí
   \textbf{Validación:} Consistencia con perfiles de mercado conocidos (Tabla~\ref{tab:alineacion_taxonomias}) y robustez ante perturbaciones de los pesos de $\pm$0,2 (análisis de sensibilidad, Figura~\ref{fig:weight_sensitivity}).
 \end{itemize}
 
-\textbf{RQ2. Emergencia y caracterización de segmentos:} ¿Al analizar el comportamiento de reserva y las solicitudes especiales, emergen segmentos coherentes y estables? En caso afirmativo, ¿cuáles son y qué características los distinguen?
+\textbf{Emergencia y caracterización de segmentos:} ¿Al analizar el comportamiento de reserva y las solicitudes especiales, emergen segmentos coherentes y estables? En caso afirmativo, ¿cuáles son y qué características los distinguen?
 
 \begin{itemize}
 \item
@@ -44,7 +44,7 @@ La investigación se organiza en tres Preguntas de Investigación (RQ), que guí
   \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index y Calinski-Harabasz Index para la calidad de la partición (\S{}\ref{sec:seleccion-k}); Adjusted Rand Index (ARI) para la estabilidad ante remuestreo (\emph{bootstrap}, \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}) y semilla (\S{}\ref{sec:estabilidad-semilla}); comparación de prevalencias y medias por \emph{cluster} con normalización z-score para el poder discriminante de las variables (Figura~\ref{fig:cluster_profiles_heatmap}).
 \end{itemize}
 
-\textbf{RQ3. Interpretabilidad y generalización:} ¿Hasta qué punto pueden interpretarse y generalizarse los segmentos y las preferencias inferidas, dados los límites de los datos y del enfoque \emph{proxy}?
+\textbf{Interpretabilidad y generalización:} ¿Hasta qué punto pueden interpretarse y generalizarse los segmentos y las preferencias inferidas, dados los límites de los datos y del enfoque \emph{proxy}?
 
 \begin{itemize}
 \item
