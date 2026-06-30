@@ -2,7 +2,7 @@
 
 \section{Motivación y contexto. Los proxies como vía de inferencia}
 
-Existe una paradoja fundamental sobre la cual opera la industria turística: mientras todas aquellas empresas que son proveedoras de servicios pueden acumular cantidades masivas de datos transaccionales sobre sus clientes, como reservas, cancelaciones, patrones de consumo y solicitudes especiales, esto rara vez lleva los mismos a disponer de información explícita sobre las preferencias en tema de actividades de dichos clientes. Lo más usual es que un establecimiento hotelero o análogo sepa que, por ejemplo, un huésped reserva una habitación tranquila en la planta alta durante \emph{n} noches entre semana en el mes de noviembre. Sin embargo, no posee ningún conocimiento sobre el propósito de la visita del cliente; si está en la ciudad para visitar museos, asistir a congresos, o para relajarse en el spa.
+Existe una paradoja fundamental sobre la cual opera la industria turística: mientras todas aquellas empresas que son proveedoras de servicios pueden acumular cantidades masivas de datos transaccionales sobre sus clientes, como reservas, cancelaciones, patrones de consumo y solicitudes especiales, esas mismas empresas rara vez disponen de información explícita sobre las preferencias de actividades de dichos clientes. Lo más usual es que un establecimiento hotelero o análogo sepa que, por ejemplo, un huésped reserva una habitación tranquila en la planta alta durante \emph{n} noches entre semana en el mes de noviembre. Sin embargo, no posee ningún conocimiento sobre el propósito de la visita del cliente; si está en la ciudad para visitar museos, asistir a congresos, o para relajarse en el spa.
 
 Este vacío informativo tiene claramente consecuencias prácticas, económicas (falta de ganancias) y logísticas (falta de adaptación al cliente específico) inmediatas, que inciden sobre el enfoque y el rendimiento del producto. Las Agencias de Viaje en Línea (OTAs), los hoteles y los operadores turísticos necesitan segmentar a sus clientes para personalizar ofertas, optimizar campañas de marketing y mejorar la experiencia del usuario. Entonces cuando los datos explícitos de actividades no existen (ya que, históricamente, no se ha preguntado ni utilizado otros medios para determinar qué planea hacer un cliente durante su estancia cuando reserva de manera espontánea), la segmentación se limita a criterios demográficos básicos (edad, nacionalidad) o transaccionales genéricos (gasto medio, frecuencia de reserva). El resultado es paradójico, por lo que las recomendaciones de experiencias son, en el mejor de los casos, ruido estadístico. En el peor, contraproducentes: ofrecer entradas para discotecas a quien busca retiros y relax.
 
@@ -12,7 +12,7 @@ Ejemplo 1. Un cliente que solicita una habitación tranquila en planta alta, res
 
 Ejemplo 2. Una reserva para estancias cortas, de poca antelación (\emph{lead time}), en grupo y con un precio por noche por debajo de la mediana, podría encajar en un perfil de un cliente que busca la vida nocturna y ocio social.
 
-Ejemplo 3. Otro perfil con estancias largas, que viaja en grupo y solicita una cuna (SRCrib), podría orientarse hacia actividades al aire libre y familiares.
+Ejemplo 3. Otro perfil con estancias largas, que viaja en grupo y solicita una cuna, podría orientarse hacia actividades al aire libre y familiares.
 
 Claramente estas inferencias no son verdades absolutas. Son aproximaciones basadas en correlaciones observables, en línea con la lógica, asentada en la literatura, de inferir el beneficio buscado a partir de variables de comportamiento \cite{frochot2000}; no obstante, no se dispone de un dominio ad hoc sobre qué inferir con cierta seguridad comprobada. Aún así, pueden ser suficientemente útiles como para guiar decisiones operativas si se validan adecuadamente y se interpretan con transparencia \cite{dolnicar2018msa}.
 
@@ -30,7 +30,7 @@ Posteriormente, podemos identificar tres preguntas de investigación para guiar 
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Diseñar un sistema de puntuación ponderada (\S{}\ref{sec:proxy-actividad}) que asigne a cada cliente puntuaciones normalizadas en cuatro macrocategorías de actividades, a partir de señales indirectas interpretables de la reserva.
+  \textbf{Objetivo:} Diseñar un sistema de puntuación cuyos pesos se fijan a priori, a partir de constructos teóricos de la literatura sobre comportamiento del consumidor turístico (es decir, sin derivarlos de otros datos), que asigne a cada cliente puntuaciones normalizadas en cuatro macrocategorías de actividades a partir de señales indirectas e interpretables de la reserva (\S{}\ref{sec:proxy-actividad}).
 \item
   \textbf{Validación:} Consistencia con perfiles de mercado conocidos (Tabla~\ref{tab:alineacion_taxonomias}) y robustez ante perturbaciones de los pesos de $\pm$0,2 (análisis de sensibilidad, Figura~\ref{fig:weight_sensitivity}).
 \end{itemize}
@@ -39,7 +39,7 @@ Posteriormente, podemos identificar tres preguntas de investigación para guiar 
 
 \begin{itemize}
 \item
-  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad; \S{}\ref{sec:seleccion-k}) que maximice la validez interna y la interpretabilidad gerencial, y caracterizar cada segmento determinando las variables en las que resulta más distintivo (\S{}\ref{perfiles-detallados-por-cluster}). Las técnicas empleadas son de agrupamiento (clustering) no supervisado (K-means \cite{macqueen1967}, Gaussian Mixture Models \cite{reynolds2009}, HDBSCAN \cite{mcinnes2017}).
+  \textbf{Objetivo:} Identificar una solución de agrupamiento óptima (número de agrupamientos, algoritmo, estabilidad; \S{}\ref{sec:seleccion-k}) que maximice la validez interna y la interpretabilidad gerencial, y caracterizar cada segmento determinando las variables en las que resulta más distintivo (\S{}\ref{perfiles-detallados-por-cluster}). Las técnicas empleadas son de \emph{clustering} (K-means \cite{macqueen1967}, Gaussian Mixture Models \cite{reynolds2009}, HDBSCAN \cite{mcinnes2017}).
 \item
   \textbf{Métricas:} Silhouette Score, Davies-Bouldin Index y Calinski-Harabasz Index para la calidad de la partición (\S{}\ref{sec:seleccion-k}); Adjusted Rand Index (ARI) para la estabilidad ante remuestreo (\emph{bootstrap}, \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}) y semilla (\S{}\ref{sec:estabilidad-semilla}); comparación de prevalencias y medias por \emph{cluster} con normalización z-score para el poder discriminante de las variables (Figura~\ref{fig:cluster_profiles_heatmap}).
 \end{itemize}
@@ -81,7 +81,7 @@ En concreto, el alcance queda delimitado por los siguientes puntos:
 \item
   \textbf{Carácter descriptivo y exploratorio.} El trabajo caracteriza los segmentos presentes más que anticipar comportamientos futuros o medir el efecto de intervenciones, lo que requeriría datos y diseños de los que aquí no se dispone.
 \item
-  \textbf{Aproximación conductual a una preferencia próxima a lo psicográfico.} El método parte solo de variables observables de la reserva, no de encuestas de actitudes o valores; aun así, el sistema de \emph{scores} busca aproximar el beneficio o interés buscado, una dimensión de preferencia cercana a lo psicográfico que el enfoque por beneficios permite inferir desde el comportamiento.
+  \textbf{Aproximación conductual a una preferencia que el cliente, por los medios habituales del sector, expresaría mediante una encuesta o sondeo directo.} El método parte solo de variables observables de la reserva, no de encuestas de actitudes o valores; aun así, el sistema de \emph{scores} busca aproximar el beneficio o interés buscado: el tipo de información sobre gustos e intereses en actividades y servicios turísticos que de ordinario se obtendría preguntando al cliente, y que aquí se infiere desde su comportamiento de reserva. Es la dimensión que la literatura denomina psicográfica (\S{}\ref{sec:bases-clasicas-segmentacion}).
 \item
   \textbf{Un único conjunto de datos.} El análisis se basa en un solo hotel urbano de Lisboa, por lo que sus resultados son exploratorios y dependientes del contexto.
 \end{itemize}
