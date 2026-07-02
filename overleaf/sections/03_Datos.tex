@@ -248,7 +248,7 @@ Se valoró además un bloque de estacionalidad (temporada alta/media/baja, ratio
 
 \subsection{Bloque de composición de grupo (4 features binarias)}\label{sec:composicion-grupo-binarios}
 
-Cuatro binarias describen el tipo de viajero. Las tres primeras, mutuamente excluyentes, se derivan de \texttt{avg\_persons\_per\_room} (PersonsNights/RoomNights); la cuarta, de una solicitud especial.
+Cuatro variables binarias describen el tipo de viajero. Las tres primeras, mutuamente excluyentes, se derivan de \texttt{avg\_persons\_per\_room} (PersonsNights/RoomNights); la cuarta, de una solicitud especial.
 
 \textbf{is\_solo.} \texttt{avg\_persons\_per\_room} $\leq 1{,}2$ (21,8\,\% de clientes).
 
@@ -260,11 +260,11 @@ Cuatro binarias describen el tipo de viajero. Las tres primeras, mutuamente excl
 
 \subsection{Bloque de solicitudes especiales (13 features)}\label{bloque-de-solicitudes-especiales-13-variables}
 
-Las 13 solicitudes especiales (SRQuietRoom, SRHighFloor, SRKingSizeBed, SRTwinBed, SRCrib, SRNearElevator, SRAwayFromElevator, SRBathtub, SRShower, SRAccessibleRoom, SRLowFloor, SRMediumFloor, SRNoAlcoholInMiniBar) se usan directamente como binarias 0/1. Algunas funcionan como \emph{proxy} de actividad: SRQuietRoom (8,7\,\%) apunta a tranquilidad (cultura, descanso); SRCrib (0,9\,\%) es indicador casi determinista de familia con niños; SRKingSizeBed (38,2\,\% en parejas vs.~28,7\,\% en el resto) sugiere parejas; SRHighFloor y SRAwayFromElevator, preferencia de vistas y reposo.
+Las 13 solicitudes especiales (SRQuietRoom, SRHighFloor, SRKingSizeBed, SRTwinBed, SRCrib, SRNearElevator, SRAwayFromElevator, SRBathtub, SRShower, SRAccessibleRoom, SRLowFloor, SRMediumFloor, SRNoAlcoholInMiniBar) se usan directamente como variables binarias 0/1. Algunas funcionan como \emph{proxy} de actividad: SRQuietRoom (8,7\,\%) apunta a tranquilidad (cultura, descanso); SRCrib (0,9\,\%) es indicador casi determinista de familia con niños; SRKingSizeBed (38,2\,\% en parejas vs.~28,7\,\% en el resto) sugiere parejas; SRHighFloor y SRAwayFromElevator, preferencia de vistas y reposo.
 
 \subsection{Bloque canal y mercado (20 features, one-hot)}\label{bloque-canal-y-mercado-one-hot-encoding-discretizado}
 
-El canal (DistributionChannel) y el segmento de mercado (MarketSegment) se codifican con \emph{one-hot} (una binaria por categoría, sin orden artificial): 4 indicadores \texttt{channel\_*} y 7 \texttt{segment\_*}. Distribución de canales: Agencia 82\,\%, Directo 13\,\%, Corporativo 4\,\%, Electrónico 1\,\%.
+El canal (DistributionChannel) y el segmento de mercado (MarketSegment) se codifican con \emph{one-hot} (una variable binaria por categoría, sin orden artificial): 4 indicadores \texttt{channel\_*} y 7 \texttt{segment\_*}. Distribución de canales: Agencia 82\,\%, Directo 13\,\%, Corporativo 4\,\%, Electrónico 1\,\%.
 
 \textbf{Mapeo de Nationality a regiones agregadas.} La nacionalidad (códigos ISO-3) tiene una cola muy larga: cientos de países con pocos clientes cada uno. Para que el bloque sea informativo sin generar ruido por \emph{one-hot} extremo, los países se agregan en nueve macro-regiones (mapeo fijado en el notebook 02):
 
@@ -294,7 +294,7 @@ Sobre la columna \texttt{region} resultante se aplica \emph{one-hot} (9 \emph{du
 
 \subsection{Sistema proxy-actividad: mapeo de características a categorías (4 features)}\label{sec:proxy-actividad}
 
-Este es el elemento más innovador y frágil del enfoque. Siguiendo la lógica de la segmentación por beneficios \cite{frochot2000,kastenholz1999}, que agrupa a los clientes por el beneficio buscado en lugar de por atributos demográficos, beneficio que en este trabajo se infiere a partir de variables de comportamiento observables, se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades \cite{cohen2014}. Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02.
+Este es el elemento más innovador y frágil del enfoque. Siguiendo la lógica de la segmentación por beneficios \cite{frochot2000,kastenholz1999}, que agrupa a los clientes por el beneficio buscado en lugar de por atributos demográficos, que en este trabajo se infiere a partir de variables de comportamiento observables, se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades \cite{cohen2014}. Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02.
 
 \textbf{Cultura \& Relajación (CR).}
 
