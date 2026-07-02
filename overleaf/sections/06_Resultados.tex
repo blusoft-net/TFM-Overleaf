@@ -6,20 +6,20 @@ Por el contrario, los intereses de actividad inferidos por el sistema \emph{prox
 
 \section{Distribución de clientes por \emph{cluster}}
 
-La Tabla~\ref{tab:cluster_sizes} resume los cinco segmentos resultantes, ordenados de mayor a menor tamaño, junto con su etiqueta corta y su perfil descriptivo. El reparto es marcadamente desigual: las parejas (C1) constituyen el grupo mayoritario, con más de la mitad de los clientes, mientras que las familias con menores (C3) forman el más reducido, por debajo del 1\,\% del total.
+La Tabla~\ref{tab:cluster_sizes} resume los cinco segmentos resultantes, ordenados por su identificador (C0 a C4, la numeración arbitraria que asigna el algoritmo, sin relación con el tamaño ni la importancia de cada grupo), junto con su tamaño, su etiqueta corta y su perfil descriptivo. El reparto es marcadamente desigual: las parejas (C1) constituyen el grupo mayoritario, con más de la mitad de los clientes, mientras que las familias con menores (C3) forman el más reducido, por debajo del 1\,\% del total.
 
 \begin{table}[H]
 \centering
-\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta refleja la dimensión más discriminante (canal o composición del grupo), mientras que el perfil descriptivo recoge la actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0,9\%) es típico en el turismo urbano.}
+\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta y el perfil descriptivo son denominaciones asignadas \emph{a posteriori} sobre los grupos ya formados: la primera resume el rasgo que mejor distingue a cada segmento (canal o composición del grupo) y el segundo, su actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0,9\%) es típico en el turismo urbano.}
 \label{tab:cluster_sizes}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}
->{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.26}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.40}}@{}}
 \toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Cluster}
@@ -43,7 +43,7 @@ La Tabla~\ref{tab:cluster_sizes} resume los cinco segmentos resultantes, ordenad
 \end{tabular}
 \end{table}
 
-Las denominaciones de la Tabla~\ref{tab:cluster_sizes} se asignan \emph{a posteriori}, a partir de los resultados, y no son una entrada del algoritmo. La etiqueta corta (por ejemplo, \emph{Romantic Couples} o \emph{Direct Bookers}) recoge el rasgo estructural más discriminante de cada segmento, esto es, la composición del grupo de viaje o el canal de reserva; el perfil descriptivo resume, en cambio, su actividad inferida dominante a partir de los \emph{scores proxy}. Ambas denominaciones siguen la misma lógica interpretativa adoptada a lo largo del trabajo, que combina la fundamentación conceptual y de la literatura del sistema \emph{proxy} con la evidencia empírica de los propios perfiles, detallada en la caracterización de los segmentos (\S{}\ref{perfiles-detallados-por-cluster}).
+Las denominaciones de la Tabla~\ref{tab:cluster_sizes} se asignan \emph{a posteriori}, a partir de los resultados, y no son una entrada del algoritmo. La etiqueta corta (por ejemplo, \emph{Romantic Couples} o \emph{Direct Bookers}) recoge el rasgo estructural que mejor distingue a cada segmento una vez formados los grupos, esto es, la composición del grupo de viaje o el canal de reserva; el perfil descriptivo resume, en cambio, su actividad inferida dominante a partir de los \emph{scores proxy}. Ambas denominaciones siguen la misma lógica interpretativa adoptada a lo largo del trabajo, que combina la fundamentación conceptual y de la literatura del sistema \emph{proxy} con la evidencia empírica de los propios perfiles, detallada en la caracterización de los segmentos (\S{}\ref{perfiles-detallados-por-cluster}).
 
 \begin{figure}[H]
     \centering
