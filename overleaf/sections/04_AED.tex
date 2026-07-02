@@ -174,7 +174,7 @@ Las primeras componentes recogen, pues, los cuatro \emph{scores} proxy junto con
 
 Esta estructura es interpretable y coherente con el dominio (composición, actividad y canal de reserva), lo que indica que el PCA conserva la semántica de las variables originales.
 
-Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_clustering_projection} muestra la proyección 2D del dataset completo antes de aplicar cualquier algoritmo de \emph{clustering}, tanto vía PCA (componentes principales lineales) como vía UMAP (\emph{manifold} no lineal \cite{mcinnes2018}, en su variante para visualización exploratoria). En ambas proyecciones se observan zonas de alta densidad y regiones de menor concentración, lo que sugiere la existencia de estructura interna no aleatoria que el algoritmo de \emph{clustering} podrá capturar en el Capítulo~\ref{cap:metodologia}.
+Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_clustering_projection} muestra la proyección 2D del dataset completo antes de aplicar cualquier algoritmo de \emph{clustering}, tanto vía PCA (componentes principales lineales) como vía UMAP (\emph{Uniform Manifold Approximation and Projection}, una proyección sobre una variedad o \emph{manifold} no lineal \cite{mcinnes2018}, en su variante para visualización exploratoria). En ambas proyecciones se observan zonas de alta densidad y regiones de menor concentración, lo que sugiere la existencia de estructura interna no aleatoria que el algoritmo de \emph{clustering} podrá capturar en el Capítulo~\ref{cap:metodologia}.
 
 \begin{figure}[H]
     \centering
@@ -191,7 +191,7 @@ Se valoran tres condiciones previas al \emph{clustering} particional: la esferic
 
 K-means asume grupos aproximadamente esféricos y de tamaño comparable. Los datos reales rara vez satisfacen este supuesto de forma estricta, por lo que conviene valorar el grado de desviación y sus consecuencias.
 
-La aportación del AED en este punto es una indicación visual: las proyecciones de la Figura~\ref{fig:pre_clustering_projection} muestran densidades diferenciadas, pero no masas esféricas nítidamente separadas. La vista PCA presenta formaciones alargadas y estratificadas en bandas (reflejo, en parte, de las numerosas variables binarias del conjunto, cuyas combinaciones discretas producen estratos), y la vista UMAP, multitud de pequeñas concentraciones densas en lugar de unos pocos bloques compactos. Ambas anticipan que el supuesto se cumplirá solo de forma aproximada.
+La aportación del análisis exploratorio en este punto es una indicación visual: las proyecciones de la Figura~\ref{fig:pre_clustering_projection} muestran densidades diferenciadas, pero no masas esféricas nítidamente separadas. La vista PCA presenta formaciones alargadas y estratificadas en bandas (reflejo, en parte, de las numerosas variables binarias del conjunto, cuyas combinaciones discretas producen estratos), y la vista UMAP, multitud de pequeñas concentraciones densas en lugar de unos pocos bloques compactos. Ambas anticipan que el supuesto se cumplirá solo de forma aproximada.
 
 La comprobación propiamente dicha no se realiza aquí ni mediante un test formal de esfericidad, sino de forma empírica en \S{}\ref{sec:soporte-empirico-kmeans}: la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar grupos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Este apartado deja planteada la condición; el veredicto, a la vista de los resultados, corresponde al Capítulo~\ref{cap:metodologia}.
 
