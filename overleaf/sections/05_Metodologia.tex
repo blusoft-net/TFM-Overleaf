@@ -92,13 +92,13 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{init=`k-means++':} Inicialización inteligente que distribuye los centroides iniciales mediante un sembrado proporcional al cuadrado de la distancia ($D^2$), favoreciendo centros bien separados. Mejora la convergencia significativamente frente a la inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
 
-\textbf{n\_init=20:} Repite el ajuste con 20 inicializaciones distintas de los centroides (todas a partir de la misma \texttt{random\_state}) y se queda con la de menor inercia. Mitiga la dependencia de una inicialización concreta y produce una solución robusta.
+\textbf{\texttt{n\_init=20}:} Repite el ajuste con 20 inicializaciones distintas de los centroides (todas a partir de la misma \texttt{random\_state}) y se queda con la de menor inercia. Mitiga la dependencia de una inicialización concreta y produce una solución robusta.
 
-\textbf{max\_iter=500:} Suficiente para convergencia, con holgura: en la práctica el ajuste converge en menos de 25 iteraciones ($k=5$ con la semilla final converge en 22), muy por debajo del límite fijado.
+\textbf{\texttt{max\_iter=500}:} Suficiente para convergencia, con holgura: en la práctica el ajuste converge en menos de 25 iteraciones ($k=5$ con la semilla final converge en 22), muy por debajo del límite fijado.
 
 \textbf{tol=1e-4:} Criterio de parada. Si hay cambio en inertia entre iteraciones \textless{} 0,0001, se detiene.
 
-\textbf{random\_state=42:} Se utiliza una semilla fija para reproducibilidad exacta.
+\textbf{\texttt{random\_state=42}:} Se utiliza una semilla fija para reproducibilidad exacta.
 
 \textbf{algorithm=`lloyd':} Implementación clásica de K-means y opción por defecto de scikit-learn. La variante `elkan' solo acelera el cálculo mediante la desigualdad triangular y, con la misma inicialización, converge a la misma partición que `lloyd' (equivalencia algorítmica de scikit-learn, sin diferencia en la solución); la elección no altera el resultado y se fija por reproducibilidad.
 

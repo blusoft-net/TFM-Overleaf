@@ -37,7 +37,7 @@ La capacidad predictiva de los constructos proxy conductuales, derivados de la l
 \item
   \textbf{Discriminantes moderados}: El canal aísla con nitidez al grupo C0, ya que el 99,8\% de C0 reserva por canal directo; la reserva vía agencia, en cambio, la comparten varios segmentos y no individualiza a C1 con esa misma nitidez. Además, este factor refleja el origen de la reserva y no necesariamente las preferencias de consumo o actividad del cliente.
 \item
-  \textbf{Proxies inferidos}: los \emph{scores} como score\_GASTRO y score\_OUT tienen un poder discriminante intermedio, por debajo de las variables estructurales pero por encima de los agregados clásicos de la reserva (\S\ref{sec:diseno-features}); no bastan, sin embargo, para clasificar de forma inequívoca por sí solos. Por ejemplo, score\_GASTRO separa con claridad a las parejas (C1, 0,531) de los viajeros independientes (C2, 0,228), pero su valor se solapa de forma notable entre el resto de segmentos (C0 0,370, C3 0,436 y C4 0,311).
+  \textbf{Proxies inferidos}: los \emph{scores} como \texttt{score\_GASTRO} y \texttt{score\_OUT} tienen un poder discriminante intermedio, por debajo de las variables estructurales pero por encima de los agregados clásicos de la reserva (\S\ref{sec:diseno-features}); no bastan, sin embargo, para clasificar de forma inequívoca por sí solos. Por ejemplo, \texttt{score\_GASTRO} separa con claridad a las parejas (C1, 0,531) de los viajeros independientes (C2, 0,228), pero su valor se solapa de forma notable entre el resto de segmentos (C0 0,370, C3 0,436 y C4 0,311).
 \item
   \textbf{Proxies no validados}: Debido a la falta de un \emph{ground truth} (datos reales de consumo o actividades in situ), no fue posible validar estadísticamente las inferencias sobre preferencias culturales o de actividades al aire libre (outdoor).
 \end{itemize}
@@ -113,7 +113,7 @@ Algunas de estas limitaciones ya se anticiparon al delimitar el alcance \emph{a 
 
 \subsection{Carencia de información sobre actividades reales}\label{l2-ground-truth}
 
-Los índices calculados (\emph{scores proxy} como score\_GASTRO, score\_OUT, entre otros) constituyen inferencias basadas en correlaciones hipotéticas y no mediciones causales de las preferencias de los huéspedes. Al carecer de una verdad de terreno (\emph{ground truth}), como serían datos de geolocalización (GPS) de actividades post-estancia o encuestas de satisfacción con ítems específicos de consumo, no es posible validar empíricamente si los clientes clasificados como ``perfil gastronómico'' efectivamente realizaron un mayor gasto o frecuencia de visitas a restaurantes. Como consecuencia, las interpretaciones de los perfiles deben tratarse como hipótesis plausibles y no como conclusiones definitivas: aunque la segmentación es estadísticamente robusta (ARI mediano = 0,998), persiste la incertidumbre sobre la precisión con la que estos segmentos capturan las motivaciones reales del turista.
+Los índices calculados (\emph{scores proxy} como \texttt{score\_GASTRO}, \texttt{score\_OUT}, entre otros) constituyen inferencias basadas en correlaciones hipotéticas y no mediciones causales de las preferencias de los huéspedes. Al carecer de una verdad de terreno (\emph{ground truth}), como serían datos de geolocalización (GPS) de actividades post-estancia o encuestas de satisfacción con ítems específicos de consumo, no es posible validar empíricamente si los clientes clasificados como ``perfil gastronómico'' efectivamente realizaron un mayor gasto o frecuencia de visitas a restaurantes. Como consecuencia, las interpretaciones de los perfiles deben tratarse como hipótesis plausibles y no como conclusiones definitivas: aunque la segmentación es estadísticamente robusta (ARI mediano = 0,998), persiste la incertidumbre sobre la precisión con la que estos segmentos capturan las motivaciones reales del turista.
 
 Para acotar esta limitación se ha procedido a una validación indirecta basada en la coherencia con la literatura sectorial (los segmentos se corresponden con categorías de acompañamiento reconocidas, como parejas, familias o grupos) y en la lógica de negocio (donde la variable SRCrib se acepta como un indicador inequívoco del segmento familiar). Por la misma razón, los pesos del sistema proxy no se ajustaron para maximizar la separación de los \emph{clusters}: a falta de verdad de terreno, se fijaron por su fundamento teórico y solo se comprobó su robustez (\S{}\ref{sec:robustez-pesos}), evitando la circularidad de validarlos contra el agrupamiento que ellos mismos conforman.
 
@@ -142,7 +142,7 @@ Más allá de la ausencia de \emph{ground truth} ya señalada (\S\ref{l2-ground-
 \item
   ¿Un \textbf{ADR} elevado correlaciona necesariamente con una preferencia gastronómica?
 \item
-  ¿Una ocupación superior a dos personas por habitación (persons\_per\_room \textgreater{} 2) implica una inclinación hacia el ocio nocturno (\emph{nightlife})?
+  ¿Una ocupación superior a dos personas por habitación (\texttt{persons\_per\_room} \textgreater{} 2) implica una inclinación hacia el ocio nocturno (\emph{nightlife})?
 \item
   ¿Un \textbf{lead time} reducido es un indicador fiable de espontaneidad orientada a la vida nocturna y el ocio social (\emph{nightlife})?
 \end{itemize}

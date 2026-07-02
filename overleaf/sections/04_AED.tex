@@ -4,7 +4,7 @@
 
 El análisis exploratorio comprueba que las 47 \emph{features} tienen variabilidad suficiente, que su correlación no es excesiva y que no vulneran de forma extrema los supuestos de K-means \cite{tukey1977,james2013}. Tres comprobaciones concretas:
 
-\textbf{Variabilidad.} Una variable prácticamente constante apenas discrimina entre clientes y aporta poco al \emph{clustering}. El caso más extremo es score\_OUT (casi nulo para la mayoría: mediana 0,023 y el 79,5\,\% por debajo de 0,05); aun así conserva una cola con suficiente recorrido para mantenerse en el análisis, donde llega a cargar con fuerza en una componente principal (PC2).
+\textbf{Variabilidad.} Una variable prácticamente constante apenas discrimina entre clientes y aporta poco al \emph{clustering}. El caso más extremo es \texttt{score\_OUT} (casi nulo para la mayoría: mediana 0,023 y el 79,5\,\% por debajo de 0,05); aun así conserva una cola con suficiente recorrido para mantenerse en el análisis, donde llega a cargar con fuerza en una componente principal (PC2).
 
 \textbf{Colinealidad.} Las variables muy correlacionadas redundan información; el PCA posterior la mitiga, pero se documenta.
 
@@ -88,7 +88,7 @@ NS & OUT & +0,01 & Prácticamente independientes, vida nocturna no implica activ
 
 \subsection{Colinealidad en variables RFM}\label{colinealidad-en-variables-rfm}
 
-Las correlaciones de Pearson entre las tres variables del bloque RFM (recency\_score, frequency\_score, monetary\_score) son todas débiles (Tabla~\ref{tab:correlaciones_rfm}).
+Las correlaciones de Pearson entre las tres variables del bloque RFM (\texttt{recency\_score}, \texttt{frequency\_score}, \texttt{monetary\_score}) son todas débiles (Tabla~\ref{tab:correlaciones_rfm}).
 
 \begin{table}[H]
 \centering
@@ -153,20 +153,20 @@ Que la varianza se reparta de forma gradual entre muchas componentes (\S\ref{var
 
 \textbf{Componentes principales interpretables (selección), a partir de las cargas reales:}
 
-\textbf{PC1 (9,69\,\% de varianza):} cargas altas en score\_GASTRO (+0,37), score\_CR (+0,34), is\_couple (+0,26) y el canal \emph{Travel Agent} (+0,27), frente a is\_solo ($-$0,30) y score\_NS ($-$0,25). Eje de ``pareja con consumo cultural y gastronómico frente a viajero solo''.
+\textbf{PC1 (9,69\,\% de varianza):} cargas altas en \texttt{score\_GASTRO} (+0,37), \texttt{score\_CR} (+0,34), \texttt{is\_couple} (+0,26) y el canal \emph{Travel Agent} (+0,27), frente a \texttt{is\_solo} ($-$0,30) y \texttt{score\_NS} ($-$0,25). Eje de ``pareja con consumo cultural y gastronómico frente a viajero solo''.
 
-\textbf{PC2 (6,92\,\%):} score\_OUT (+0,48), is\_group (+0,43), \emph{persons\_per\_room} (+0,40) y la reserva directa (+0,24). Eje de ``grupos y familias / actividad al aire libre''.
+\textbf{PC2 (6,92\,\%):} \texttt{score\_OUT} (+0,48), \texttt{is\_group} (+0,43), \texttt{persons\_\texttt{per\_room}} (+0,40) y la reserva directa (+0,24). Eje de ``grupos y familias / actividad al aire libre''.
 
-\textbf{PC3 (5,89\,\%):} channel\_Direct (+0,45) y segment\_Direct (+0,44) frente al \emph{Travel Agent} ($-$0,40). Eje de ``canal de reserva''.
+\textbf{PC3 (5,89\,\%):} \texttt{channel\_Direct} (+0,45) y \texttt{segment\_Direct} (+0,44) frente al \emph{Travel Agent} ($-$0,40). Eje de ``canal de reserva''.
 
-\textbf{PC5 (4,15\,\%):} has\_children (+0,62) y SRCrib (+0,62). Eje de ``familias con niños'', que aísla el segmento minoritario (598 clientes) del Capítulo~\ref{cap:resultados}.
+\textbf{PC5 (4,15\,\%):} \texttt{has\_children} (+0,62) y SRCrib (+0,62). Eje de ``familias con niños'', que aísla el segmento minoritario (598 clientes) del Capítulo~\ref{cap:resultados}.
 
 Las primeras componentes recogen, pues, los cuatro \emph{scores} proxy junto con la composición del grupo y el canal o segmento de reserva. Ahora bien, aunque los \emph{scores} proxy cargan en estas componentes, los cinco segmentos se separan sobre todo por la composición del grupo y el canal de reserva; los \emph{scores} de actividad aportan poca capacidad discriminante. La Figura~\ref{fig:pca_loadings} muestra las cargas de estas variables sobre las ocho primeras componentes.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{03b_pca_loadings_heatmap}
-    \caption[Cargas de las primeras componentes principales]{Cargas de las variables que dominan las seis primeras componentes principales (filas) sobre las ocho primeras componentes (columnas). Cada componente tiene una lectura clara: PC1 contrapone pareja y actividad cultural-gastronómica frente al viajero solo; PC2 recoge grupos y actividad al aire libre; PC3 el canal de reserva; PC5 aísla a las familias con niños (has\_children y SRCrib).}
+    \caption[Cargas de las primeras componentes principales]{Cargas de las variables que dominan las seis primeras componentes principales (filas) sobre las ocho primeras componentes (columnas). Cada componente tiene una lectura clara: PC1 contrapone pareja y actividad cultural-gastronómica frente al viajero solo; PC2 recoge grupos y actividad al aire libre; PC3 el canal de reserva; PC5 aísla a las familias con niños (\texttt{has\_children} y SRCrib).}
     \label{fig:pca_loadings}
 \end{figure}
 
@@ -179,7 +179,7 @@ Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_c
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{03_pre_clustering_projection}
-    \caption[Proyección 2D previa al clustering (PCA y UMAP)]{Proyección 2D del dataset completo (n = 63.551) sin asignación de \emph{cluster}: PCA en el panel izquierdo, UMAP (\emph{n\_neighbors}=15, \emph{min\_dist}=0,1) en el derecho. Ambas proyecciones revelan estructura interna que justifica el uso posterior de \emph{clustering}.}
+    \caption[Proyección 2D previa al clustering (PCA y UMAP)]{Proyección 2D del dataset completo (n = 63.551) sin asignación de \emph{cluster}: PCA en el panel izquierdo, UMAP (\texttt{n\_neighbors}=15, \texttt{min\_dist}=0,1) en el derecho. Ambas proyecciones revelan estructura interna que justifica el uso posterior de \emph{clustering}.}
     \label{fig:pre_clustering_projection}
 \end{figure}
 

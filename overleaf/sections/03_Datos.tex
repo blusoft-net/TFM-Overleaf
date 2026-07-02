@@ -6,7 +6,7 @@ Este capítulo describe el conjunto de datos y su unidad de análisis, documenta
 
 Este trabajo utiliza \emph{A hotel's customers dataset}, un conjunto agregado a nivel de cliente publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, correspondiente a un único hotel urbano de Lisboa (Portugal); según la documentación del repositorio, cubre el período 2015-2018. El fichero contiene 83.590 registros en bruto y, tras la limpieza (\S{}\ref{sec:limpieza-validacion}), se analizan 63.551 clientes, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
 
-Para precisar la unidad de análisis conviene distinguir tres niveles: reserva, cliente y persona. Cada fila del conjunto representa a un cliente, identificado por la identidad documental que figura como titular de las reservas (ID, NameHash, DocIDHash), y sus variables agregan el historial completo de reservas de ese titular en el período. Una fila no es, por tanto, una reserva concreta: un mismo cliente puede acumular varias, aunque en la práctica el 97,8\,\% registra una sola estancia, de modo que en la mayoría de los casos la fila coincide con el titular de una única reserva. Una fila tampoco es una persona física: la reserva puede alojar a varios acompañantes que no generan fila propia pero sí cuentan en las variables de personas-noche del titular. Por eso la composición del grupo de viaje (solo, pareja, grupo) no se mide directamente, sino que se infiere de la densidad de ocupación por habitación (avg\_persons\_per\_room = PersonsNights/RoomNights). Sobre esta unidad de análisis, el conjunto reúne 31 variables organizadas en tres grupos.
+Para precisar la unidad de análisis conviene distinguir tres niveles: reserva, cliente y persona. Cada fila del conjunto representa a un cliente, identificado por la identidad documental que figura como titular de las reservas (ID, NameHash, DocIDHash), y sus variables agregan el historial completo de reservas de ese titular en el período. Una fila no es, por tanto, una reserva concreta: un mismo cliente puede acumular varias, aunque en la práctica el 97,8\,\% registra una sola estancia, de modo que en la mayoría de los casos la fila coincide con el titular de una única reserva. Una fila tampoco es una persona física: la reserva puede alojar a varios acompañantes que no generan fila propia pero sí cuentan en las variables de personas-noche del titular. Por eso la composición del grupo de viaje (solo, pareja, grupo) no se mide directamente, sino que se infiere de la densidad de ocupación por habitación (\texttt{avg\_persons\_per\_room} = PersonsNights/RoomNights). Sobre esta unidad de análisis, el conjunto reúne 31 variables organizadas en tres grupos.
 
 \textbf{Demografía y perfil (5).} Identificadores del cliente (ID, NameHash, DocIDHash), nacionalidad y edad.
 
@@ -140,10 +140,10 @@ Se distinguen dos tratamientos: un recorte al percentil 99 (\emph{winsorizado}: 
 \item
   adr (tarifa media diaria, derivada de LodgingRevenue / RoomNights) con recorte al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
 \item
-  avg\_persons\_per\_room \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas con ocupación por habitación elevada, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas con ocupación alta, plausiblemente grupos o familias) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
+  \texttt{avg\_persons\_per\_room} \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas con ocupación por habitación elevada, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas con ocupación alta, plausiblemente grupos o familias) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
 
-La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en avg\_persons\_per\_room es en buena medida un artefacto del winsorizado de RoomNights sobre reservas con ocupación por habitación alta (inferida como grupos), que se prefiere documentar.
+La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en \texttt{avg\_persons\_per\_room} es en buena medida un artefacto del winsorizado de RoomNights sobre reservas con ocupación por habitación alta (inferida como grupos), que se prefiere documentar.
 
 \textbf{5. Imputación de categóricas faltantes.}
 
@@ -263,13 +263,13 @@ Se valoró además un bloque de estacionalidad (temporada alta/media/baja, propo
 
 A partir de variables existentes en el conjunto original se crean cuatro variables binarias que describen el tipo de viajero. Las tres primeras, mutuamente excluyentes, se derivan de la densidad de ocupación por habitación (\texttt{avg\_persons\_per\_room} = PersonsNights/RoomNights); la cuarta, de una solicitud especial.
 
-\textbf{is\_solo.} Viajero en solitario: la ocupación media no supera 1,2 personas por habitación (\texttt{avg\_persons\_per\_room} $\leq 1{,}2$); 21,8\,\% de los clientes.
+\textbf{\texttt{is\_solo}.} Viajero en solitario: la ocupación media no supera 1,2 personas por habitación (\texttt{avg\_persons\_per\_room} $\leq 1{,}2$); 21,8\,\% de los clientes.
 
-\textbf{is\_couple.} Pareja: ocupación media entre 1,2 y 2,5 personas por habitación; 64,1\,\% de los clientes.
+\textbf{\texttt{is\_couple}.} Pareja: ocupación media entre 1,2 y 2,5 personas por habitación; 64,1\,\% de los clientes.
 
-\textbf{is\_group.} Grupo: ocupación media superior a 2,5 personas por habitación; 14,0\,\% de los clientes.
+\textbf{\texttt{is\_group}.} Grupo: ocupación media superior a 2,5 personas por habitación; 14,0\,\% de los clientes.
 
-\textbf{has\_children.} 1 si SRCrib; no deriva de la composición sino de la solicitud de cuna (0,9\,\%). Señal directa de familia con niños.
+\textbf{\texttt{has\_children}.} 1 si SRCrib; no deriva de la composición sino de la solicitud de cuna (0,9\,\%). Señal directa de familia con niños.
 
 \subsection{Bloque de solicitudes especiales (13 features)}\label{bloque-de-solicitudes-especiales-13-variables}
 
@@ -284,21 +284,21 @@ El canal (DistributionChannel) y el segmento de mercado (MarketSegment) se codif
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Southern\_Europe}: PRT, ESP, ITA.
+  \textbf{\texttt{Southern\_Europe}}: PRT, ESP, ITA.
 \item
-  \textbf{Western\_Europe}: FRA, BEL, NLD.
+  \textbf{\texttt{Western\_Europe}}: FRA, BEL, NLD.
 \item
-  \textbf{Central\_Europe}: DEU, AUT, CHE.
+  \textbf{\texttt{Central\_Europe}}: DEU, AUT, CHE.
 \item
-  \textbf{Northern\_Europe}: GBR, IRL, DNK.
+  \textbf{\texttt{Northern\_Europe}}: GBR, IRL, DNK.
 \item
-  \textbf{Eastern\_Europe}: RUS, UKR.
+  \textbf{\texttt{Eastern\_Europe}}: RUS, UKR.
 \item
-  \textbf{North\_America}: USA, CAN.
+  \textbf{\texttt{North\_America}}: USA, CAN.
 \item
-  \textbf{Latin\_America}: MEX, BRA, ARG.
+  \textbf{\texttt{Latin\_America}}: MEX, BRA, ARG.
 \item
-  \textbf{East\_Asia}: CHN, JPN, KOR.
+  \textbf{\texttt{East\_Asia}}: CHN, JPN, KOR.
 \item
   \textbf{Other}: cualquier nacionalidad que no aparezca en las listas anteriores (incluye África, Oriente Medio, Oceanía y resto del mundo).
 \end{itemize}
@@ -307,7 +307,7 @@ Sobre la columna \texttt{region} resultante se aplica \emph{one-hot} (9 \emph{du
 
 \subsection{Sistema proxy-actividad: mapeo de características a categorías (4 features)}\label{sec:proxy-actividad}
 
-Este es el elemento más innovador y frágil del enfoque. Siguiendo la lógica de la segmentación por beneficios \cite{frochot2000,kastenholz1999}, que agrupa a los clientes por el beneficio buscado en lugar de por atributos demográficos, que en este trabajo se infiere a partir de variables de comportamiento observables, se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades \cite{cohen2014}. Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02. Cada \emph{score} es una suma ponderada de señales observables, renormalizada después al intervalo {[}0, 1{]} con la Ecuación~\ref{eq:minmax} (la función \texttt{normalize} de las expresiones que siguen).
+Este es el elemento más innovador y frágil del enfoque. Siguiendo la lógica de la segmentación por beneficios \cite{frochot2000,kastenholz1999}, que agrupa a los clientes por el beneficio buscado en lugar de por atributos demográficos, que en este trabajo se infiere a partir de variables de comportamiento observables, se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades \cite{cohen2014}. Los pesos definitivos coinciden con las constantes \texttt{WEIGHTS\_CR}, \texttt{WEIGHTS\_NS}, \texttt{WEIGHTS\_GASTRO} y \texttt{WEIGHTS\_OUT} del notebook 02. Cada \emph{score} es una suma ponderada de señales observables, renormalizada después al intervalo {[}0, 1{]} con la Ecuación~\ref{eq:minmax} (la función \texttt{normalize} de las expresiones que siguen).
 
 \textbf{Cultura \& Relajación (CR).} Combina seis señales de tranquilidad y planificación: la solicitud de habitación tranquila (la señal más fuerte) y de planta alta (vistas), la reserva con antelación, la estancia media (3-5 noches), el viaje en pareja y la ausencia de cancelaciones (\texttt{low\_cancellation} = 1 $-$ \texttt{cancellation\_rate}):
 \begin{align*}
@@ -339,7 +339,7 @@ Interpretación: familias con niños o grupos en estancias largas, perfil orient
 
 \textbf{Origen de las entradas.} Los cuatro \emph{scores} se nutren de los bloques de solicitudes especiales, temporal, composición y RFM, más variables auxiliares (categorizaciones de LOS y \emph{lead time}, complementos $1-x$ y derivadas de ADR). Ninguno emplea los bloques de canal, segmento o región: la preferencia de actividad se infiere solo de señales de comportamiento y composición, no de la procedencia ni del canal de reserva.
 
-\textbf{Variables auxiliares.} El criterio para no incluirlas en el conjunto de \emph{clustering} es la no redundancia: cada señal subyacente entra una sola vez, en su forma canónica (habitualmente la continua), de modo que las discretizaciones y los complementos del tipo $1-x$ se reservan como entradas intermedias de los \emph{scores} pero no se añaden a las 47 \emph{features}, para evitar la colinealidad y el doble recuento de una misma variable. Algunas se derivan de las anteriores justo antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 $-$ cancellation\_rate, no\_children = 1 $-$ has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
+\textbf{Variables auxiliares.} El criterio para no incluirlas en el conjunto de \emph{clustering} es la no redundancia: cada señal subyacente entra una sola vez, en su forma canónica (habitualmente la continua), de modo que las discretizaciones y los complementos del tipo $1-x$ se reservan como entradas intermedias de los \emph{scores} pero no se añaden a las 47 \emph{features}, para evitar la colinealidad y el doble recuento de una misma variable. Algunas se derivan de las anteriores justo antes de aplicar los pesos: \texttt{los\_medium}, \texttt{los\_short}, \texttt{los\_long} (derivadas de la categorización de Length of Stay), \texttt{lead\_lastminute} (derivada de la categorización de lead time), \texttt{low\_cancellation} = 1 $-$ \texttt{cancellation\_rate}, \texttt{no\_children} = 1 $-$ \texttt{has\_children}, \texttt{adr\_below\_median} = ADR \textless{} mediana(ADR).
 
 \textbf{Distribución de la categoría dominante} (post-cómputo, $k=5$): GASTRO 34.727 clientes (54,6\%), NS 23.293 (36,7\%), CR 3.223 (5,1\%), OUT 2.308 (3,6\%).
 
@@ -348,7 +348,7 @@ La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro \emph{sc
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{02_proxy_scores_distribution}
-    \caption[Distribución de las puntuaciones proxy]{Distribución de los cuatro \emph{scores} del sistema proxy-actividad sobre los 63.551 clientes. Cada panel es un histograma con la mediana marcada en rojo: \emph{score\_CR} (Cultura/Relax), \emph{score\_NS} (Nightlife/Social), \emph{score\_GASTRO} (Gastronomía) y \emph{score\_OUT} (Outdoor/Aventura).}
+    \caption[Distribución de las puntuaciones proxy]{Distribución de los cuatro \emph{scores} del sistema proxy-actividad sobre los 63.551 clientes. Cada panel es un histograma con la mediana marcada en rojo: \texttt{score\_CR} (Cultura/Relax), \texttt{score\_NS} (Nightlife/Social), \texttt{score\_GASTRO} (Gastronomía) y \texttt{score\_OUT} (Outdoor/Aventura).}
     \label{fig:proxy_scores}
 \end{figure}
 
@@ -358,7 +358,7 @@ La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro \emph{sc
 
 El experimento toma como referencia inmóvil la partición de $k=5$ ya obtenida: se perturbó cada uno de los 23 pesos en $\pm$0,1 y $\pm$0,2 y se midió el índice de Rand ajustado (ARI) de la nueva segmentación frente a la original. La referencia de ruido se fijó previamente: con la misma configuración del algoritmo, reinicializar \emph{K-means} sobre las mismas variables ya produce un ARI en torno a 0,95, que actúa como \textbf{suelo de reproducibilidad}: cualquier variación por encima de ese valor es indistinguible del ruido de inicialización.
 
-La mayoría de los pesos resultaron \textbf{insensibles}: trece de los veintitrés mantienen el ARI en el suelo o por encima al perturbarlos, y entre ellos el peso de has\_children, identificado como la decisión más débil, se mantiene robusto. La influencia real se concentra en un \textbf{núcleo reducido} y claramente separado del resto: cinco pesos (el de frequency\_score, que aparece con un término distinto en los \emph{scores} OUT y GASTRO y cuenta por tanto como dos, junto con los\_medium, SRQuietRoom y los\_short) hunden el ARI hasta el rango 0,52 a 0,86, mientras que el sexto peso por orden de influencia ya queda en 0,95. Ese hueco de casi 0,09, sin ningún peso intermedio, separa de forma natural el núcleo influyente del resto y hace que la conclusión no dependa del valor exacto del umbral (Figura~\ref{fig:weight_sensitivity}).
+La mayoría de los pesos resultaron \textbf{insensibles}: trece de los veintitrés mantienen el ARI en el suelo o por encima al perturbarlos, y entre ellos el peso de \texttt{has\_children}, identificado como la decisión más débil, se mantiene robusto. La influencia real se concentra en un \textbf{núcleo reducido} y claramente separado del resto: cinco pesos (el de \texttt{frequency\_score}, que aparece con un término distinto en los \emph{scores} OUT y GASTRO y cuenta por tanto como dos, junto con \texttt{los\_medium}, SRQuietRoom y \texttt{los\_short}) hunden el ARI hasta el rango 0,52 a 0,86, mientras que el sexto peso por orden de influencia ya queda en 0,95. Ese hueco de casi 0,09, sin ningún peso intermedio, separa de forma natural el núcleo influyente del resto y hace que la conclusión no dependa del valor exacto del umbral (Figura~\ref{fig:weight_sensitivity}).
 
 La robustez se comprobó también bajo \textbf{perturbación simultánea} de todos los pesos mediante el método de Montecarlo, que consiste en repetir muchas veces un experimento asignando valores aleatorios a sus parámetros para observar la distribución de resultados: aquí, 200 configuraciones con los 23 pesos perturbados a la vez de forma aleatoria en $\pm$0,2. El ARI mediano resultante es 0,99, por encima del suelo de ruido: una perturbación conjunta típica apenas altera la segmentación. No se trata, con todo, de una \textbf{invariancia universal}: veinte de las doscientas configuraciones caen por debajo del suelo y la cola inferior llega a 0,35, de modo que combinaciones adversas concretas sí la reorganizan (Figura~\ref{fig:weight_montecarlo}).
 
@@ -378,7 +378,7 @@ El análisis no pretende, por tanto, que estos valores sean los únicos correcto
     \label{fig:weight_montecarlo}
 \end{figure}
 
-Caso aparte es el peso low\_cancellation, cuya contribución es nula por construcción en este conjunto de datos: la exclusión de cancelaciones realizada en la limpieza (\S{}\ref{sec:limpieza-validacion}) deja la tasa de cancelación en cero para todos los clientes, por lo que la variable es constante y su término, dentro de una combinación lineal seguida de normalización \emph{min-max}, se cancela. Se mantiene en la formulación por coherencia con la definición a priori del sistema y se documenta aquí su inercia en este \emph{dataset}, en lugar de eliminarla de forma post-hoc.
+Caso aparte es el peso \texttt{low\_cancellation}, cuya contribución es nula por construcción en este conjunto de datos: la exclusión de cancelaciones realizada en la limpieza (\S{}\ref{sec:limpieza-validacion}) deja la tasa de cancelación en cero para todos los clientes, por lo que la variable es constante y su término, dentro de una combinación lineal seguida de normalización \emph{min-max}, se cancela. Se mantiene en la formulación por coherencia con la definición a priori del sistema y se documenta aquí su inercia en este \emph{dataset}, en lugar de eliminarla de forma post-hoc.
 
 \textbf{¿Existe un re-pesado que separe mejor?} El análisis anterior mide el \emph{acuerdo} entre particiones (ARI), no su calidad. Como comprobación adicional (\emph{Notebook} 02b) se evaluó la calidad interna de cada \emph{clustering} con los tres índices estándar presentados en \S{}\ref{sec:metricas-calidad-interna} (silueta, Davies-Bouldin y Calinski-Harabasz) sobre el mismo espacio de componentes principales que emplea \emph{K-means}, repitiendo las mismas perturbaciones de los pesos. El pesado nominal \textbf{no resulta ser un óptimo de definición}: entre los re-pesados que conservan la partición (ARI superior a 0,99), cerca de la mitad igualan o superan su silueta, pero las diferencias son mínimas y no alteran la asignación de los clientes.
 

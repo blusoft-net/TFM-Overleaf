@@ -80,15 +80,15 @@ Para visualizar los perfiles diferenciados de cada segmento, se construyó un ma
 
 \textbf{Diferenciación estructural por tipo de viajero.}
 
-Las variables binarias de composición (is\_solo, is\_couple, is\_group, has\_children) forman parte del feature set del \emph{clustering} (\S\ref{sec:composicion-grupo-binarios}). Por construcción, K-means tiende a particionar los clientes según ellas, así que la separación entre tipos de viajero no es un hallazgo emergente sino un efecto esperado. Lo relevante no es la separación en sí, sino su forma:
+Las variables binarias de composición (\texttt{is\_solo}, \texttt{is\_couple}, \texttt{is\_group}, \texttt{has\_children}) forman parte del feature set del \emph{clustering} (\S\ref{sec:composicion-grupo-binarios}). Por construcción, K-means tiende a particionar los clientes según ellas, así que la separación entre tipos de viajero no es un hallazgo emergente sino un efecto esperado. Lo relevante no es la separación en sí, sino su forma:
 
 \begin{itemize}
 \item
-  is\_group alcanza 1,0 en C4: ningún cliente que viaja en grupo queda fuera de su \emph{cluster}.
+  \texttt{is\_group} alcanza 1,0 en C4: ningún cliente que viaja en grupo queda fuera de su \emph{cluster}.
 \item
-  has\_children alcanza 1,0 en C3: ningún cliente con solicitud de cuna queda fuera.
+  \texttt{has\_children} alcanza 1,0 en C3: ningún cliente con solicitud de cuna queda fuera.
 \item
-  is\_solo alcanza 0,953 en C2 e is\_couple 0,992 en C1: separación casi pura, pero no completa.
+  \texttt{is\_solo} alcanza 0,953 en C2 e \texttt{is\_couple} 0,992 en C1: separación casi pura, pero no completa.
 \end{itemize}
 
 La separación pura en C3 y C4 es trivial: el algoritmo agrupa los binarios extremos por geometría del espacio. La separación incompleta en C1 y C2 sí es informativa, porque indica que K-means decide mezclar aproximadamente un 5\,\% de no-solos en C2 y un 1\,\% de no-parejas en C1 cuando su perfil global (canal, \emph{lead time}, ADR) los acerca a esos segmentos. Las \emph{features} de canal y de comportamiento de reserva también pesan en la partición.
@@ -159,7 +159,7 @@ Cada \emph{cluster} muestra un perfil distintivo coherente con su composición d
 \item
   \textbf{C0 (Direct Bookers)} no encabeza ninguna categoría: sus valores más altos son NS (0,392) y GASTRO (0,370), un perfil mixto de ocio nocturno y gastronomía sin destacar en nada, coherente con un segmento definido por el canal de reserva más que por una orientación de actividad marcada.
 \item
-  \textbf{score\_CR} no domina en ningún segmento (no es la categoría máxima en ningún \emph{cluster}) y su rango entre \emph{clusters} es estrecho (0,21, similar al de NS), indicio de que el interés por cultura y relajación es relativamente transversal a los perfiles. Esta limitación del proxy se retoma en el Capítulo~\ref{cap:discusion}.
+  \textbf{\texttt{score\_CR}} no domina en ningún segmento (no es la categoría máxima en ningún \emph{cluster}) y su rango entre \emph{clusters} es estrecho (0,21, similar al de NS), indicio de que el interés por cultura y relajación es relativamente transversal a los perfiles. Esta limitación del proxy se retoma en el Capítulo~\ref{cap:discusion}.
 \end{itemize}
 
 La diferenciación moderada en scores (no son valores binarios) refleja la limitación inherente a la inferencia mediante \emph{proxies}: capturan tendencias del segmento, pero no preferencias individuales precisas.
