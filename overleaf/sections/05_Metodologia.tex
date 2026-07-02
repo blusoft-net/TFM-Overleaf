@@ -1,18 +1,20 @@
 \chapter{Metodología de clustering}\label{cap:metodologia}
 
-A continuación se documenta el proceso de selección del algoritmo de \emph{clustering}, la determinación del número óptimo de clusters (k) y la evaluación de la robustez de la solución obtenida \cite{dolnicar2018msa}.
+A continuación se documenta el proceso de selección del algoritmo de \emph{clustering}, la determinación del número óptimo de grupos ($k$) y la evaluación de la robustez de la solución obtenida~\cite{dolnicar2018msa}.
 
-\section{Selección de k mediante análisis multiobjetivo}\label{sec:seleccion-k}
+\section{Selección de \texorpdfstring{$k$}{k} mediante análisis multiobjetivo}\label{sec:seleccion-k}
+
+Esta sección describe primero la metodología de búsqueda del número de grupos y, a continuación, los resultados que llevan a la elección de $k=5$.
 
 \subsection{Metodología de búsqueda}
 
-La búsqueda de k se plantea como una exploración: se evalúa una familia de soluciones en un rango reducido y se retiene la más útil y estable, práctica habitual en segmentación \cite{dolnicar2018msa}. El rango se fija en $k \in [3, 8]$. La cota inferior descarta la bipartición ($k=2$), demasiado gruesa para diferenciar el mercado y coherente con que las segmentaciones turísticas publicadas se concentren en un número reducido de grupos \cite{dolnicar2002} (la silueta, además, no está definida en $k=1$ \cite{rousseeuw1987}). La cota superior responde a la substancialidad y accionabilidad de la segmentación efectiva \cite{kotlerKeller2016, wedelKamakura2000}: al multiplicar los segmentos, cada uno pierde el tamaño suficiente para justificar un \emph{marketing mix} propio, y el óptimo puramente estadístico suele resultar demasiado fino para fines de marketing \cite{vanHattumHoijtink2010}. Dentro de esa ventana, la decisión sobre k la cierran las cuatro métricas complementarias que se describen a continuación, cada una sensible a un aspecto distinto de la calidad del \emph{clustering}.
+La búsqueda de $k$ se plantea como una exploración: se evalúa una familia de soluciones en un rango reducido y se retiene la más útil y estable, práctica habitual en segmentación \cite{dolnicar2018msa}. El rango se fija en $k \in [3, 8]$. La cota inferior descarta la bipartición ($k=2$), demasiado gruesa para diferenciar el mercado y coherente con que las segmentaciones turísticas publicadas se concentren en un número reducido de grupos \cite{dolnicar2002} (la silueta, además, no está definida en $k=1$ \cite{rousseeuw1987}). La cota superior responde a la substancialidad y accionabilidad de la segmentación efectiva \cite{kotlerKeller2016, wedelKamakura2000}: al multiplicar los segmentos, cada uno pierde el tamaño suficiente para justificar un \emph{marketing mix} propio, y el óptimo puramente estadístico suele resultar demasiado fino para fines de marketing \cite{vanHattumHoijtink2010}. Dentro de esa ventana, la decisión sobre $k$ la cierran las cuatro métricas complementarias que se describen a continuación, cada una sensible a un aspecto distinto de la calidad del \emph{clustering}.
 
-El \emph{Silhouette} \cite{rousseeuw1987}, el índice de Davies-Bouldin \cite{davies1979} y el de Calinski-Harabasz \cite{calinski1974}, definidos en \S{}\ref{sec:metricas-calidad-interna}, miden la calidad geométrica de la partición (cohesión interna frente a separación); a ellos se añade el método del codo, que localiza la k donde el descenso de la inercia se ralentiza. Conviene recordar que un \emph{Silhouette} de referencia alto (en torno a 0,5) corresponde a grupos muy separados: en datos conductuales de alta dimensión, con segmentos que se solapan parcialmente, son esperables valores más moderados.
+El \emph{Silhouette} \cite{rousseeuw1987}, el índice de Davies-Bouldin \cite{davies1979} y el de Calinski-Harabasz \cite{calinski1974}, definidos en \S{}\ref{sec:metricas-calidad-interna}, miden la calidad geométrica de la partición (cohesión interna frente a separación); a ellos se añade el método del codo, que localiza la $k$ donde el descenso de la inercia se ralentiza. Conviene recordar que un \emph{Silhouette} de referencia alto (en torno a 0,5) corresponde a grupos muy separados: en datos conductuales de alta dimensión, con segmentos que se solapan parcialmente, son esperables valores más moderados.
 
-\subsection{Resultados y elección de k=5}\label{resultados-observados}
+\subsection{Resultados y elección de $k=5$}\label{resultados-observados}
 
-Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_state=42, n\_init=20, max\_iter=500, init=`k-means++').
+Se ejecutó K-means para $k \in [3, 8]$ con configuración fija (\texttt{random\_state=42}, \texttt{n\_init=20}, \texttt{max\_iter=500}, \texttt{init=`k-means++'}).
 
 \begin{table}[H]
 \centering
@@ -55,13 +57,13 @@ Se ejecutó K-means para k $\in$ {[}3, 8{]} con configuración fija (random\_sta
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{03_kmeans_selection}
-    \caption{Selección del número óptimo de clusters mediante análisis multi-métrica de K-means para $k \in [3, 8]$. (a) Método del codo (Inercia), (b) Coeficiente de Silhouette, (c) Índice Davies-Bouldin, (d) Índice Calinski-Harabasz. El valor $k=5$ ofrece el mejor balance entre las cuatro métricas.}
+    \caption[Selección del número de grupos por barrido multimétrica]{Selección del número óptimo de grupos mediante análisis multimétrica de K-means para $k \in [3, 8]$. (a) Método del codo (Inercia), (b) Coeficiente de Silhouette, (c) Índice Davies-Bouldin, (d) Índice Calinski-Harabasz. El valor $k=5$ ofrece el mejor balance entre las cuatro métricas.}
     \label{fig:kmeans_selection}
 \end{figure}
 
-Ninguna de las cuatro métricas, representadas frente a $k$ en la Figura~\ref{fig:kmeans_selection}, alcanza su mejor valor en el mismo número de grupos: la silueta es máxima en k=4, el Calinski-Harabasz en k=3 y el Davies-Bouldin (sobre todo el rango) en k=8. La fortaleza de k=5 es el equilibrio: es el único valor fuerte en las tres a la vez (silueta casi máxima, el mejor Davies-Bouldin de la región interpretable y un Calinski-Harabasz próximo a su máximo), sin el punto débil que penaliza a las alternativas, pues k=4 se hunde en Davies-Bouldin y k=8 en Calinski-Harabasz. A ello se suma la inflexión del codo de la inercia en k=5: la caída se ralentiza del 5,6\,\% entre k=4 y k=5 al 3,5\,\% entre k=5 y k=6.
+Ninguna de las cuatro métricas, representadas frente a $k$ en la Figura~\ref{fig:kmeans_selection}, alcanza su mejor valor en el mismo número de grupos: la silueta es máxima en $k=4$, el Calinski-Harabasz en $k=3$ y el Davies-Bouldin (sobre todo el rango) en $k=8$. La fortaleza de $k=5$ es el equilibrio: es el único valor fuerte en las tres a la vez (silueta casi máxima, el mejor Davies-Bouldin de la región interpretable y un Calinski-Harabasz próximo a su máximo), sin el punto débil que penaliza a las alternativas, pues $k=4$ se hunde en Davies-Bouldin y $k=8$ en Calinski-Harabasz. A ello se suma la inflexión del codo de la inercia en $k=5$: la caída se ralentiza del 5,6\,\% entre $k=4$ y $k=5$ al 3,5\,\% entre $k=5$ y $k=6$.
 
-En el plano interpretativo, k=5 produce cinco arquetipos de cliente diferenciados y comunicables, frente a la fusión de perfiles que impone k=4 o la fragmentación que aparece a partir de k=6. Es, por tanto, el mejor compromiso entre calidad métrica, interpretabilidad y practicidad operativa; su estabilidad se confirma además por remuestreo (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
+En el plano interpretativo, $k=5$ produce cinco arquetipos de cliente diferenciados y comunicables, frente a la fusión de perfiles que impone $k=4$ o la fragmentación que aparece a partir de $k=6$. Es, por tanto, el mejor compromiso entre calidad métrica, interpretabilidad y practicidad operativa; su estabilidad se confirma además por remuestreo (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
 
 \section{Configuración y justificación del algoritmo seleccionado frente a las alternativas evaluadas}\label{algoritmo-de-clustering-seleccionado-k-means}
 
@@ -92,7 +94,7 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{n\_init=20:} Repite el ajuste con 20 inicializaciones distintas de los centroides (todas a partir de la misma \texttt{random\_state}) y se queda con la de menor inercia. Mitiga la dependencia de una inicialización concreta y produce una solución robusta.
 
-\textbf{max\_iter=500:} Suficiente para convergencia, con holgura: en la práctica el ajuste converge en menos de 25 iteraciones (k=5 con la semilla final converge en 22), muy por debajo del límite fijado.
+\textbf{max\_iter=500:} Suficiente para convergencia, con holgura: en la práctica el ajuste converge en menos de 25 iteraciones ($k=5$ con la semilla final converge en 22), muy por debajo del límite fijado.
 
 \textbf{tol=1e-4:} Criterio de parada. Si hay cambio en inertia entre iteraciones \textless{} 0,0001, se detiene.
 
@@ -115,9 +117,11 @@ Ambos resultados indican que la estructura del conjunto es de tipo particional, 
 
 \section{Validación de estabilidad}
 
+La estabilidad de la partición se valida por dos vías complementarias: el remuestreo \emph{bootstrap} y la variación de la semilla de inicialización.
+
 \subsection{Estabilidad por remuestreo (\emph{bootstrap}) con el \emph{Adjusted Rand Index} (ARI)}\label{bootstrap-stability-con-adjusted-rand-index-ari}
 
-Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo (n = 50 iteraciones) sobre la matriz PCA (63.551 $\times$ 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en el remuestreo (los efectivamente muestreados, identificados con \texttt{np.unique}). El ARI mediano sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI $\approx$ 0 indica reasignación esencialmente aleatoria.
+Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo ($n = 50$ iteraciones) sobre la matriz PCA (63.551 $\times$ 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en el remuestreo (los efectivamente muestreados, identificados con \texttt{np.unique}). El ARI mediano sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI $\approx$ 0 indica reasignación esencialmente aleatoria.
 
 La comparación se restringe a los puntos efectivamente remuestreados siguiendo el protocolo de Hennig~\cite{hennig2007}, que evalúa el acuerdo sobre la intersección entre la muestra original y el remuestreo (aquí mediante el ARI~\cite{hubert1985}, invariante a la permutación de etiquetas, en lugar del coeficiente de Jaccard), de modo que la medida cuantifica la reproducibilidad de la partición frente a una perturbación real de los datos de ajuste. Al evaluarse sobre puntos que intervienen en el reentrenamiento, este esquema tiende a ofrecer una cota superior de la estabilidad~\cite{liu2022stability}, no una estimación de la generalización a datos nuevos; aun así, el margen frente a una reasignación aleatoria es amplio y la conclusión se ve respaldada por la estabilidad ante la semilla de inicialización (\S{}\ref{sec:estabilidad-semilla}), que no depende del remuestreo.
 
@@ -151,7 +155,7 @@ Máx & 1,000 & 1,000 \\
 \end{tabular}
 \end{table}
 
-\textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana ARI \textgreater{} 0,99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. K=4 es marginalmente más uniforme (std = 0,001) que k=5 (std = 0,067), porque el segmento minoritario de k=5 (n = 598, 0,9 \%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese cluster (mín ARI = 0,634). Conviene matizar, además, que una partición con menos grupos tiende por construcción a remuestrearse de forma más estable, pues sus clusters, más grandes, son menos sensibles al submuestreo; la estabilidad, por sí sola, no puede ser por ello el criterio decisor, ya que favorecería siempre al menor número de grupos. Por tanto la elección entre k=4 y k=5 no se decide por estabilidad (ambos son excelentes) sino por el Davies-Bouldin más bajo (\S{}\ref{sec:seleccion-k}) y la mayor granularidad interpretativa de k=5.
+\textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana ARI \textgreater{} 0,99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. $k=4$ es marginalmente más uniforme (std = 0,001) que $k=5$ (std = 0,067), porque el segmento minoritario de $k=5$ ($n = 598$, 0,9\,\%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese grupo (mín ARI = 0,634). Conviene matizar, además, que una partición con menos grupos tiende por construcción a remuestrearse de forma más estable, pues sus clusters, más grandes, son menos sensibles al submuestreo; la estabilidad, por sí sola, no puede ser por ello el criterio decisor, ya que favorecería siempre al menor número de grupos. Por tanto la elección entre $k=4$ y $k=5$ no se decide por estabilidad (ambos son excelentes) sino por el Davies-Bouldin más bajo (\S{}\ref{sec:seleccion-k}) y la mayor granularidad interpretativa de $k=5$.
 
 \subsection{Estabilidad ante la semilla de inicialización}\label{sec:estabilidad-semilla}
 
@@ -161,13 +165,15 @@ El \emph{bootstrap} perturba los \emph{datos}; esta comprobación complementaria
 
 Hasta donde alcanza nuestra revisión, no se ha identificado ningún trabajo publicado que aplique técnicas de segmentación no supervisada sobre el conjunto de datos agregado por cliente de Antonio \cite{antonio2020kaggle}, ni sobre conjuntos de datos análogos de CRM hotelero que incorporen un sistema de inferencia \emph{proxy} de actividades a partir de variables transaccionales y solicitudes especiales. En consecuencia, no es posible realizar una comparación numérica directa con un estudio previo estrictamente equivalente.
 
-\textbf{Antonio et al.~\cite{antonio2019}.} El mismo autor publicó en \emph{Data in Brief} un conjunto de datos distinto, a nivel de reserva, correspondiente a dos establecimientos hoteleros (H1, resort; H2, hotel urbano) y compuesto por 31 variables. Se trata de un \emph{data descriptor} cuyo objetivo principal es la difusión del conjunto de datos para su uso académico, no el desarrollo de análisis de segmentación: no se propone un valor para $k$ ni se reportan métricas de \emph{clustering}. No debe confundirse con el conjunto empleado en el presente trabajo (\S{}3.1), el \emph{dataset} de clientes publicado por el mismo autor en Kaggle \cite{antonio2020kaggle}, referido a un único hotel y agregado a nivel de cliente; son recursos diferentes del mismo autor, no dos versiones de un mismo conjunto.
+\textbf{Antonio et al.~\cite{antonio2019}.} El mismo autor publicó en \emph{Data in Brief} un conjunto de datos distinto, a nivel de reserva, correspondiente a dos establecimientos hoteleros (H1, resort; H2, hotel urbano) y compuesto por 31 variables. Se trata de un \emph{data descriptor} cuyo objetivo principal es la difusión del conjunto de datos para su uso académico, no el desarrollo de análisis de segmentación: no se propone un valor para $k$ ni se reportan métricas de \emph{clustering}. No debe confundirse con el conjunto empleado en el presente trabajo (\S{}\ref{sec:descripcion-datos}), el \emph{dataset} de clientes publicado por el mismo autor en Kaggle \cite{antonio2020kaggle}, referido a un único hotel y agregado a nivel de cliente; son recursos diferentes del mismo autor, no dos versiones de un mismo conjunto.
 
 \textbf{Aparicio et al.~\cite{aparicio2022}.} Estos autores analizan 5.294 encuestas de turistas en la provincia de Burgos aplicando métodos de clasificación supervisada (SVM, árboles de decisión, k-NN), tomando la intención de recomendación como variable objetivo. Su trabajo muestra que el aprendizaje automático aplicado a variables de encuesta posee capacidad predictiva sobre un resultado turístico en un contexto ibérico; no obstante, no incluye análisis de \emph{clustering} ni reporta métricas comparables (p.~ej., Silhouette, Davies-Bouldin, ARI) que permitan establecer un \emph{benchmark} directo con el presente estudio.
 
 \textbf{Conclusión.} La elección de $k=5$ y su estabilidad ya quedaron justificadas internamente en \S{}\ref{sec:seleccion-k} y \S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}, respectivamente; lo que aquí importa es su alcance interpretativo: ambas magnitudes se interpretan en términos absolutos sobre este conjunto de datos, sin asumir equivalencia con \emph{benchmarks} externos que, según el estado actual de la literatura revisada, no se encuentran disponibles. En esta misma línea, los pesos del sistema proxy (\S{}\ref{sec:robustez-pesos}) se fijaron a priori por su fundamento teórico y se sometieron a un análisis de robustez, no a una optimización contra la propia segmentación: ajustarlos para mejorar una métrica interna de \emph{clustering} incurriría en una validación circular, pues esa métrica dejaría de ser evidencia independiente de la calidad del agrupamiento al validar los pesos con el mismo agrupamiento que contribuyen a generar.
 
 \section{Reproducibilidad y disponibilidad de código}\label{sec:reproducibilidad}
+
+Se recoge el \emph{pipeline} completo que reproduce la segmentación de principio a fin y las condiciones de disponibilidad del código.
 
 \subsection{Proceso completo}\label{proceso-pipeline-completo}
 
@@ -195,7 +201,7 @@ cluster_labels = pipeline.predict(X_raw)
 
 \begin{itemize}
 \item
-  Todos los componentes con aleatoriedad se fijan con random\_state=42.
+  Todos los componentes con aleatoriedad se fijan con \texttt{random\_state=42}.
 \item
   El código completo está disponible en el repositorio público del proyecto: \url{https://github.com/blusoft-net/TFM-Overleaf}.
 \item

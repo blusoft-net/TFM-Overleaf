@@ -1,5 +1,7 @@
 \chapter{Discusión e interpretación de los resultados}\label{cap:discusion}
 
+Este capítulo interpreta en contexto los cinco segmentos obtenidos, evalúa el coeficiente de Silhouette y el comportamiento de los \emph{scores} proxy, contrasta los resultados con la literatura y el estado del arte y extrae las implicaciones teóricas, prácticas y metodológicas del trabajo.
+
 \section{Interpretación de resultados en contexto}
 
 Los resultados presentados en el Capítulo~\ref{cap:resultados} identifican cinco segmentos con perfiles diferenciados. Sin embargo, la verdadera contribución no está en haber encontrado ``cinco clusters'' sino en lo que estos clusters revelan sobre el comportamiento de reserva hotelera y las limitaciones de inferir preferencias desde datos transaccionales. A continuación se interpreta cada segmento, ordenados de C0 a C4.
@@ -34,7 +36,7 @@ Esa baja prevalencia del 0,9\% puede deberse al perfil urbano del hotel de Lisbo
 
 \subsection{Cluster 4 (Large Groups, 11,5\%): el segmento social}\label{cluster-4-large-groups-11.5-el-segmento-social}
 
-Son grupos que reservan a través de agencias (97,8\%) y presentan el score NS más alto (0,428), coherente con la idea de que los grupos viajan para socializar. Ahora bien, la etiqueta ``grupo'' engloba motivos de viaje heterogéneos: las taxonomías por tipo de acompañante de la literatura ya separan, por ejemplo, los grupos de amigos de los viajes organizados (categorías \emph{Friends} y \emph{Package Tour} en Aparicio et al.~\cite{aparicio2022}). En esa línea queda sin resolver si C4 se compone de grupos corporativos (MICE), de eventos sociales (bodas, despedidas) o de grupos turísticos organizados, perfiles con comportamientos distintos: los MICE se concentrarían de lunes a viernes, con ADR medio-alto y salas de reuniones; los eventos, en fin de semana, con ADR variable y solicitudes propias de celebración; y los tours, cualquier día, con ADR medio y mayor antelación de reserva.
+Son grupos que reservan a través de agencias (97,8\%) y presentan el score NS más alto (0,428), coherente con la idea de que los grupos viajan para socializar. Ahora bien, la etiqueta ``grupo'' engloba motivos de viaje heterogéneos: las taxonomías por tipo de acompañante de la literatura ya separan, por ejemplo, los grupos de amigos de los viajes organizados (categorías \emph{Friends} y \emph{Package Tour} en Aparicio et al.~\cite{aparicio2022}). En esa línea queda sin resolver si C4 se compone de grupos corporativos (segmento MICE: reuniones, incentivos, congresos y exposiciones, por sus siglas en inglés), de eventos sociales (bodas, despedidas) o de grupos turísticos organizados, perfiles con comportamientos distintos: los MICE se concentrarían de lunes a viernes, con ADR medio-alto y salas de reuniones; los eventos, en fin de semana, con ADR variable y solicitudes propias de celebración; y los tours, cualquier día, con ADR medio y mayor antelación de reserva.
 
 No disponemos de \emph{features} para distinguirlos. Con las variables disponibles, C4 es homogéneo en su rasgo definitorio (una alta ocupación por habitación, indicativa de viaje en grupo) pero opaco en su composición funcional: es plausible que reúna subtipos de comportamiento distinto (MICE, eventos sociales, tours organizados y familias con hijos mayores que no solicitan cuna). De hecho, el 84\% de los clientes sin cuna con ocupación de grupo (más de 2,5 personas por habitación) se concentra en C4, donde los grupos sociales y esas familias quedan mezclados e indistinguibles. Separarlos es una conjetura que el conjunto de datos actual no permite verificar y que queda como línea de trabajo futura, por ejemplo a través del día de la semana de llegada.
 
@@ -71,6 +73,8 @@ Estas lecturas convergen con el análisis de sensibilidad de los pesos (\S\ref{s
 El estudio se apoya en cuatro garantías. La primera es la escala: con 63.551 clientes, el conjunto es de un orden de magnitud mayor que el de los estudios de segmentación turística basados en encuestas (por ejemplo, los 5.294 cuestionarios de Aparicio et al.~\cite{aparicio2022}), lo que aporta robustez estadística y permite sostener incluso un segmento minoritario como C3 (598 casos). La segunda es la validación multimétrica con estabilidad por remuestreo: la solución combina métricas internas (Silhouette, Davies-Bouldin, Calinski-Harabasz) con un ARI mediano de 0,998 sobre 50 iteraciones de \emph{bootstrap}. La tercera es la accionabilidad inmediata: la solicitud de cuna identifica a las familias con total fiabilidad y el canal directo aísla a C0 con alta precisión (en torno al 95\%), reglas que un hotel puede aplicar sin necesidad de un modelo predictivo. La cuarta es la reproducibilidad: todo el proceso es reconstruible desde los notebooks documentados sobre el conjunto de datos público de Antonio~\cite{antonio2020kaggle}.
 
 \section{Comparación con la literatura y el estado del arte}
+
+Los resultados se contrastan con las taxonomías establecidas de la literatura turística, con los métodos de los trabajos afines y con la disponibilidad de \emph{benchmarks} externos.
 
 \subsection{Alineación con taxonomías establecidas}
 
@@ -149,6 +153,8 @@ La comparación resume un compromiso. Aparicio et al.\ disponen de verdad de ref
 Las métricas internas de la solución (Silhouette, Davies-Bouldin, Calinski-Harabasz y la estabilidad por ARI) ya se han reportado en los resultados, y el Silhouette se interpreta en detalle en \S\ref{el-silhouette-moderado-problema-o-realidad}. Importa subrayar aquí un único matiz propio de esta comparación con la literatura: esos valores solo admiten una lectura en términos absolutos, pues, según se argumenta en \S\ref{nuestro-enfoque-vs-aparicio-et-al.-2022}, no se identifican estudios sobre datos estrictamente comparables que reporten estas mismas métricas, de modo que cualquier \emph{benchmark} numérico externo resultaría metodológicamente artificial.
 \section{Implicaciones}\label{implicaciones}
 
+Se extraen las implicaciones del trabajo en tres planos: teórico, práctico y metodológico.
+
 \subsection{Implicaciones teóricas}
 
 \subsubsection{Para la investigación en segmentación turística}
@@ -175,8 +181,8 @@ Una lectura transversal de las variables, midiendo el poder discriminante de cad
 
 Ese orden, sin embargo, no debe leerse como que los proxies sean intrínsecamente potentes: su capacidad discriminante está en buena parte heredada de los binarios fuertes que incorporan. score\_OUT pondera has\_children con el peso máximo y reexpresa así la señal de SRCrib que ya encabeza la jerarquía; score\_GASTRO y score\_CR incluyen is\_couple, que arrastra la separación de las parejas. El único score que apenas hereda señal, score\_NS, es también el más plano de todos (0,06), por debajo incluso de los agregados clásicos. La recomendación que se desprende corrige a la intuitiva: no conviene suponer que una variable ``validada'' y real, como el ADR, discrimine más que un proxy inferido, pues aquí ocurrió lo contrario; conviene, en cambio, comprobar de forma empírica el poder discriminante de cada variable y vigilar que un score compuesto no esté simplemente reexpresando otra más simple ya presente en el modelo, lo que inflaría de manera engañosa su aportación.
 
-\subsubsection{Para la selección de k en K-means}
+\subsubsection{Para la selección de \texorpdfstring{$k$}{k} en K-means}
 
-Una observación menos evidente es que, para seleccionar k, el índice de Davies-Bouldin resultó mejor guía que el Silhouette. El Silhouette favorecía k=4 (0,184 frente a 0,181 para k=5), una diferencia mínima, mientras que Davies-Bouldin señalaba con claridad k=5 (1,822 frente a 2,139 para k=4); y k=5 resultó ser la elección correcta, pues aísla el segmento de familias (C3), único y válido. De ahí una recomendación práctica: en conjuntos de datos desbalanceados conviene confiar más en Davies-Bouldin que en el Silhouette para fijar el número de grupos.
+Una observación menos evidente es que, para seleccionar $k$, el índice de Davies-Bouldin resultó mejor guía que el Silhouette. El Silhouette favorecía $k=4$ (0,184 frente a 0,181 para $k=5$), una diferencia mínima, mientras que Davies-Bouldin señalaba con claridad $k=5$ (1,822 frente a 2,139 para $k=4$); y $k=5$ resultó ser la elección correcta, pues aísla el segmento de familias (C3), único y válido. De ahí una recomendación práctica: en conjuntos de datos desbalanceados conviene confiar más en Davies-Bouldin que en el Silhouette para fijar el número de grupos.
 
 

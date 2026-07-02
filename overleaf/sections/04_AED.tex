@@ -12,6 +12,8 @@ El análisis exploratorio comprueba que las 47 \emph{features} tienen variabilid
 
 \section{Distribuciones univariadas post-limpieza}\label{distribuciones-univariadas-post-limpieza}
 
+Se examinan las distribuciones de las variables monetarias y temporales tras la limpieza y, a continuación, las de las cuatro puntuaciones proxy.
+
 \subsection{Variables monetarias y temporales}\label{variables-monetarias-y-temporales}
 
 Se analizan ADR, \emph{lead time}, noches de estancia y edad.
@@ -22,7 +24,7 @@ Se analizan ADR, \emph{lead time}, noches de estancia y edad.
 
 \textbf{Noches de estancia (\emph{room nights}).} Mediana de 3 noches y media de 3,04 (rango {[}1, 8{]}, acotado al P99), con sesgo positivo: predominan las estancias cortas (escapadas urbanas) frente a unas pocas prolongadas, típicamente corporativas.
 
-\textbf{Edad.} Mediana y media en torno a 47 años (rango {[}-11, 114{]}), con una distribución casi normal concentrada entre los 35 y los 55. Los valores negativos son errores residuales no depurados; su capacidad para discriminar actividades es limitada, motivo por el que no entra en el \emph{clustering} (\S{}3.2.1).
+\textbf{Edad.} Mediana y media en torno a 47 años (rango {[}-11, 114{]}), con una distribución casi normal concentrada entre los 35 y los 55. Los valores negativos son errores residuales no depurados; su capacidad para discriminar actividades es limitada, motivo por el que no entra en el \emph{clustering} (\S{}\ref{sec:problemas-calidad}).
 
 \subsection{Distribuciones de puntuaciones proxy}\label{distribuciones-de-puntuaciones-proxy}
 
@@ -38,6 +40,8 @@ Las cuatro puntuaciones de actividad (todas en {[}0, 1{]}) presentan perfiles mu
 
 \section{Correlaciones y colinealidad}\label{correlaciones-y-colinealidad}
 
+Se comprueba la correlación entre las puntuaciones proxy y la colinealidad dentro del bloque RFM, para descartar redundancias extremas antes de la reducción de dimensionalidad.
+
 \subsection{Matriz de correlaciones entre puntuaciones}\label{matriz-de-correlaciones-entre-puntuaciones}
 
 La Figura~\ref{fig:proxy_correlation} muestra la matriz de correlaciones de Pearson entre las cuatro puntuaciones, y la Tabla~\ref{tab:correlaciones_proxy} detalla cada par con su interpretación.
@@ -45,7 +49,7 @@ La Figura~\ref{fig:proxy_correlation} muestra la matriz de correlaciones de Pear
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{02_proxy_correlation_heatmap}
-    \caption{Matriz de correlaciones de Pearson entre los cuatro \emph{scores} \emph{proxy} de actividad (CR, NS, GASTRO, OUT).}
+    \caption[Correlaciones entre las puntuaciones proxy]{Matriz de correlaciones de Pearson entre los cuatro \emph{scores} \emph{proxy} de actividad (CR, NS, GASTRO, OUT).}
     \label{fig:proxy_correlation}
 \end{figure}
 
@@ -105,7 +109,9 @@ Las tres dimensiones se mantienen, por tanto, en buena medida independientes: fr
 
 Esta ausencia de colinealidad extrema implica que el PCA repartirá la varianza entre varias componentes en lugar de concentrarla en una o dos; sus cargas concretas se examinan más adelante en este capítulo.
 
-\section{Análisis de componentes principales (PCA)}
+\section{Análisis de componentes principales (PCA)}\label{sec:pca-aed}
+
+Se analiza cuánta varianza retiene cada componente principal y qué lectura admiten las primeras, análisis que fundamenta la elección de 30 componentes y su robustez.
 
 \subsection{Varianza explicada acumulada}\label{varianza-explicada-acumulada}
 
@@ -137,7 +143,7 @@ En la práctica, la segmentación es de hecho la misma para cualquier número de
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{03b_pca_scree}
-    \caption{Izquierda: varianza explicada por cada componente (\emph{scree plot}), con la línea de Kaiser (autovalor = 1, equivalente al 2,13\,\% de varianza) y la curva \emph{broken-stick}; ambas cruzan la varianza por componente en torno a PC20-22. Derecha: varianza explicada acumulada, con los umbrales del 80, 85, 90 y 95\,\% y la marca en 30 componentes (91,1\,\%). La caída suave, sin un codo abrupto, indica que la varianza está repartida entre muchas componentes.}
+    \caption[Varianza explicada por componente y acumulada]{Izquierda: varianza explicada por cada componente (\emph{scree plot}), con la línea de Kaiser (autovalor = 1, equivalente al 2,13\,\% de varianza) y la curva \emph{broken-stick}; ambas cruzan la varianza por componente en torno a PC20-22. Derecha: varianza explicada acumulada, con los umbrales del 80, 85, 90 y 95\,\% y la marca en 30 componentes (91,1\,\%). La caída suave, sin un codo abrupto, indica que la varianza está repartida entre muchas componentes.}
     \label{fig:pca_scree}
 \end{figure}
 
@@ -160,7 +166,7 @@ Las primeras componentes recogen, pues, los cuatro \emph{scores} proxy junto con
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{03b_pca_loadings_heatmap}
-    \caption{Cargas de las variables que dominan las seis primeras componentes principales (filas) sobre las ocho primeras componentes (columnas). Cada componente tiene una lectura clara: PC1 contrapone pareja y actividad cultural-gastronómica frente al viajero solo; PC2 recoge grupos y actividad al aire libre; PC3 el canal de reserva; PC5 aísla a las familias con niños (has\_children y SRCrib).}
+    \caption[Cargas de las primeras componentes principales]{Cargas de las variables que dominan las seis primeras componentes principales (filas) sobre las ocho primeras componentes (columnas). Cada componente tiene una lectura clara: PC1 contrapone pareja y actividad cultural-gastronómica frente al viajero solo; PC2 recoge grupos y actividad al aire libre; PC3 el canal de reserva; PC5 aísla a las familias con niños (has\_children y SRCrib).}
     \label{fig:pca_loadings}
 \end{figure}
 
@@ -173,17 +179,19 @@ Para complementar la interpretación numérica del PCA, la Figura~\ref{fig:pre_c
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{03_pre_clustering_projection}
-    \caption{Proyección 2D del dataset completo (n = 63.551) sin asignación de \emph{cluster}: PCA en el panel izquierdo, UMAP (\emph{n\_neighbors}=15, \emph{min\_dist}=0,1) en el derecho. Ambas proyecciones revelan estructura interna que justifica el uso posterior de \emph{clustering}.}
+    \caption[Proyección 2D previa al clustering (PCA y UMAP)]{Proyección 2D del dataset completo (n = 63.551) sin asignación de \emph{cluster}: PCA en el panel izquierdo, UMAP (\emph{n\_neighbors}=15, \emph{min\_dist}=0,1) en el derecho. Ambas proyecciones revelan estructura interna que justifica el uso posterior de \emph{clustering}.}
     \label{fig:pre_clustering_projection}
 \end{figure}
 
 \section{Idoneidad de los datos para \emph{clustering} particional}
 
+Se valoran tres condiciones previas al \emph{clustering} particional: la esfericidad y separabilidad de los datos, su dimensionalidad efectiva y la robustez frente a valores atípicos.
+
 \subsection{Esfericidad y separabilidad}\label{esfericidad-y-separabilidad}
 
-K-means asume agrupamientos aproximadamente esféricos y de tamaño comparable. Los datos reales rara vez satisfacen este supuesto de forma estricta, por lo que conviene valorar el grado de desviación y sus consecuencias.
+K-means asume grupos aproximadamente esféricos y de tamaño comparable. Los datos reales rara vez satisfacen este supuesto de forma estricta, por lo que conviene valorar el grado de desviación y sus consecuencias.
 
-En lugar de una prueba formal de esfericidad, este supuesto se pone a prueba de forma empírica en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}, donde la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar agrupamientos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Allí se determina, a la vista de los datos, si la geometría convexa que asume K-means resulta adecuada para este conjunto.
+En lugar de una prueba formal de esfericidad, este supuesto se pone a prueba de forma empírica en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}, donde la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar grupos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Allí se determina, a la vista de los datos, si la geometría convexa que asume K-means resulta adecuada para este conjunto.
 
 \subsection{Número de dimensiones efectivas}
 
@@ -195,6 +203,6 @@ Interpretación: las últimas componentes aportan muy poco (cada una de la 31 a 
 
 \subsection{Robustez frente a atípicos}
 
-El tratamiento de atípicos se resuelve en la etapa de limpieza (\S{}3.2) mediante \emph{winsorizado} univariado al percentil 99 de las variables monetarias y de volumen (\emph{LodgingRevenue}, \emph{RoomNights}, \emph{adr}) y límites de negocio (\emph{lead time} acotado a 365 días). Esta estrategia recorta las colas extremas sin descartar clientes.
+El tratamiento de atípicos se resuelve en la etapa de limpieza (\S{}\ref{sec:limpieza-validacion}) mediante winsorizado univariado al percentil 99 de las variables monetarias y de volumen (\emph{LodgingRevenue}, \emph{RoomNights}, \emph{adr}) y límites de negocio (\emph{lead time} acotado a 365 días). Esta estrategia recorta las colas extremas sin descartar clientes.
 
 No se aplica una detección multivariada adicional (por ejemplo, distancia de Mahalanobis sobre el espacio PCA): tras el \emph{winsorizado} y la estandarización, los puntos restantes representan clientes reales con patrones válidos aunque inusuales, y K-means con $k=5$ es razonablemente robusto a atípicos moderados. La estabilidad por \emph{bootstrap} (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}) confirma que estos puntos no distorsionan la partición.

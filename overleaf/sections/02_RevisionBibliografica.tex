@@ -46,51 +46,55 @@ Este capítulo establece los fundamentos teóricos y metodológicos en que se ap
 
 \section{Segmentación en turismo. De la teoría a la práctica con datos transaccionales}
 
+Esta sección revisa las bases clásicas de segmentación turística, las razones por las que este trabajo adopta la base conductual y las ventajas y desafíos que plantea el agrupamiento frente a los enfoques por reglas predefinidas.
+
 \subsection{Bases clásicas de segmentación turística}\label{sec:bases-clasicas-segmentacion}
 
-La segmentación de clientes en turismo no es un concepto nuevo. Desde los años ochenta, la literatura distingue entre tres enfoques principales\cite{dolnicar2008}:
+La segmentación de clientes en turismo no es un concepto nuevo. Desde los años ochenta, la literatura distingue entre tres enfoques principales~\cite{dolnicar2008}:
 
 \textbf{Segmentación demográfica.} Edad, género, nacionalidad, nivel educativo, ingresos. Es fácil de obtener y aplicar; pese a ello, asume que ``todas las personas de 45 años desean cenar en el restaurante más famoso de la ciudad'', supuesto difícil de sostener: los descriptores sociodemográficos, aunque accesibles, tienden a ser predictores débiles del beneficio buscado frente a las bases conductuales o por beneficios \cite{dolnicar2008}.
 
 \textbf{Segmentación psicográfica.} Valores, actitudes, motivaciones intrínsecas, estilo de vida. Es conceptualmente rica \cite{cohen2014, plog1974}; sin embargo requiere encuestas específicas que rara vez están disponibles en conjuntos de datos transaccionales históricos. La fundamentación conceptual de este enfoque proviene de los trabajos clásicos de Cohen \cite{cohen1972, cohen1979}, que distinguen cuatro tipologías de turistas según el grado de institucionalización del viaje (\emph{organized mass tourist}, \emph{individual mass tourist}, \emph{explorer}, \emph{drifter}) y describen la fenomenología de la experiencia turística como continuum entre el modo recreativo y el existencial. Más próxima al enfoque de este trabajo es la \emph{segmentación por beneficios} (\emph{benefit segmentation}), que agrupa a los clientes según el beneficio buscado en el producto, un constructo de raíz motivacional próximo a lo psicográfico, y no por atributos demográficos: Frochot y Morrison \cite{frochot2000} revisan sus aplicaciones en turismo y clasifican los estudios según el tipo de beneficio empleado (motivaciones, atributos del destino o una combinación de ambos), mientras que Kastenholz et al. \cite{kastenholz1999} la aplican a zonas rurales de Portugal e identifican cuatro segmentos definidos por los beneficios buscados. Aunque el contexto rural de este último difiere del urbano de este \emph{dataset} (Hotel Lisboa, ámbito metropolitano), es su lógica metodológica común, inferir el beneficio buscado a partir de variables observables, la que fundamenta el sistema de \emph{scores} proxy de actividades empleado en este trabajo (\S{}\ref{sec:proxy-actividad}).
 
-\textbf{Segmentación de comportamiento o conductual (behavioural).} Qué hacen los clientes, no quiénes son o qué dicen que quieren. Incluye patrones de compra, frecuencia de viaje, gastos, estacionalidad, lealtad y la composición del grupo de viaje, que la literatura trata como un descriptor del viaje y no como un rasgo sociodemográfico estable \cite{hsu2007}. Esta suele ser la más práctica cuando se trabaja con datos operativos reales.
+\textbf{Segmentación de comportamiento o conductual (\emph{behavioural}).} Qué hacen los clientes, no quiénes son o qué dicen que quieren. Incluye patrones de compra, frecuencia de viaje, gastos, estacionalidad, lealtad y la composición del grupo de viaje, que la literatura trata como un descriptor del viaje y no como un rasgo sociodemográfico estable \cite{hsu2007}. Esta suele ser la más práctica cuando se trabaja con datos operativos reales.
 
 Este trabajo parte conceptualmente del tercer grupo, ya que no hay acceso a encuestas psicográficas, ni posibilidad de recopilarlas. No obstante, existen registros completos del comportamiento de las reservas, lo que lleva a plantear que la pregunta no es ``qué tipo de turista es uno según su personalidad'' sino más bien ``qué patrones de reserva muestra uno y qué se puede inferir de ellos''. En ese paso de inferencia se apoya el enfoque: el comportamiento de reserva se emplea como sustrato para aproximar el beneficio buscado mediante el sistema de \emph{scores} proxy de actividades (\S{}\ref{sec:proxy-actividad}). La inferencia es enteramente conductual en su método: los \emph{scores} proxy se calculan solo a partir de variables observables de la reserva, no de encuestas de actitudes o valores, y recuperan así una dimensión de preferencia que de otro modo exigiría instrumentos psicográficos. A este sustrato conductual se añade un único atributo de corte demográfico, la nacionalidad recodificada en macro-regiones, en calidad de contexto de origen del cliente.
 
 La literatura reciente sitúa el enfoque que adoptamos dentro de las técnicas de aprendizaje automático aplicadas al turismo. La revisión sistemática de Sancho Núñez et al.~\cite{nunez2024}, que abarca 397 trabajos publicados entre 2018 y 2023, recoge el agrupamiento entre las familias de técnicas empleadas, si bien minoritaria frente al predominio de los enfoques supervisados de predicción y clasificación. Normalmente la razón de fondo es práctica: los datos de comportamiento ya existen en los sistemas CRM y PMS\footnote{CRM (\emph{Customer Relationship Management}): sistema de gestión de la relación con el cliente, que centraliza perfiles, datos de contacto y preferencias. PMS (\emph{Property Management System}): sistema de gestión hotelera que registra reservas, entradas y salidas y facturación.} de cualquier establecimiento hotelero, mientras que los datos psicográficos hay que generarlos desde cero mediante encuestas costosas de diseñar, administrar y mantener actualizadas.
 
-\subsection{Ventajas y desafíos del agrupamiento no supervisado para la segmentación}
+\subsection{Ventajas y desafíos del agrupamiento para la segmentación}
 
-Tradicionalmente, la segmentación turística se hacía mediante agrupamiento jerárquico o métodos basados en reglas definidas \emph{a priori}\cite{dolnicar2002}. Por ejemplo, ``clientes de lujo = ADR \textgreater{} 200€''.
+Tradicionalmente, la segmentación turística se hacía mediante agrupamiento jerárquico o métodos basados en reglas definidas \emph{a priori}~\cite{dolnicar2002}. Por ejemplo, ``clientes de lujo = ADR \textgreater{} 200€''.
 
 El problema es que estos enfoques predefinen los segmentos: un umbral fijo (como el del ejemplo) decide quién pertenece a cada grupo, de modo que solo recuperan las divisiones ya presupuestas y dejan escapar los patrones no obvios de los datos.
 
-El agrupamiento no supervisado\cite{jain2010}, en contraste, deja que los datos ``hablen'' sobre su estructura interna sin imponer etiquetas predefinidas. El algoritmo recibe un conjunto de características para que encuentre agrupaciones naturales que minimizan varianza intragrupo \emph{(intra-cluster)} y maximizan separación intergrupo \emph{(inter-cluster)}.
+El agrupamiento~\cite{jain2010}, en contraste, deja que los datos ``hablen'' sobre su estructura interna sin imponer categorías predefinidas. Se trata de una técnica de aprendizaje no supervisado: no requiere etiquetas previas, a diferencia de los métodos supervisados de predicción y clasificación. El algoritmo recibe un conjunto de características para que encuentre agrupaciones naturales que minimizan varianza intragrupo \emph{(intra-cluster)} y maximizan separación intergrupo \emph{(inter-cluster)}.
 
 \textbf{Ventajas para el problema planteado:}
 
-Primero, no se necesitan etiquetas de actividades predefinidas (las cuales no están disponibles). Y segundo, se descubrieron segmentos que podrían no ser intuitivos (para hacer un ejemplo, ``viajeros de negocios que se comportan como turistas de descanso los fines de semana''). Adicionalmente, es reproducible y escalable a millones de registros.
+Primero, no se necesitan etiquetas de actividades predefinidas (las cuales no están disponibles). Y segundo, se descubrieron segmentos que podrían no ser intuitivos (por ejemplo, ``viajeros de negocios que se comportan como turistas de descanso los fines de semana''). Adicionalmente, es reproducible y escalable a millones de registros.
 
 \textbf{Desafíos que deben abordarse:}
 
-Hay infinitas soluciones posibles, lo cual crea desafíos. Por ejemplo, ¿cuántos grupos \emph{(clusters)} tiene sentido usar? Por ello, se requieren criterios de selección multiobjetivo (\S{}\ref{sec:seleccion-k}). Adicionalmente, los agrupamientos no vienen con etiquetas semánticas: ``Cluster 2'' no significa nada por sí mismo. Consecuentemente, es necesario interpretarlos manualmente, ya que la estabilidad constituye otro factor crítico: un algoritmo podría generar agrupamientos distintos si se cambia la semilla aleatoria o el orden de los datos. Por ello, se requiere de una validación rigurosa.
+Existe una amplia variedad de soluciones posibles, lo cual plantea desafíos. Por ejemplo, ¿cuántos grupos \emph{(clusters)} tiene sentido usar? Por ello, se requieren criterios de selección multiobjetivo (\S{}\ref{sec:seleccion-k}). Adicionalmente, los grupos no vienen con etiquetas semánticas: ``Cluster 2'' no significa nada por sí mismo. Consecuentemente, es necesario interpretarlos manualmente. La estabilidad constituye otro factor crítico: un algoritmo podría generar grupos distintos si se cambia la semilla aleatoria o el orden de los datos. Por ello, se requiere de una validación rigurosa.
 
-La conexión con la práctica aplicada la proporciona Aparicio Castillo et al.~\cite{aparicio2022}, que trabajan con 5.294 encuestas recogidas en la provincia de Burgos y aplican clasificadores supervisados (SVM, árboles de decisión, k-NN) sobre variables de perfil, motivación y comportamiento de viaje. Su aportación clave, más allá de los resultados de clasificación en sí, es mostrar que un conjunto de variables de encuesta que incluye rasgos conductuales binarizados, como el tipo de alojamiento utilizado, el gasto diario o la motivación declarada, permite predecir con éxito la intención de recomendación en un entorno supervisado; el trabajo no descompone el aporte de cada variable por separado, pero confirma que la señal reside en ese tipo de variables. Trasladado a nuestro contexto: si esas variables funcionan en un entorno supervisado con ground truth, variables de comportamiento de reserva análogas deberían contener señal útil también en un entorno no supervisado. Es decir, la señal existe en los datos transaccionales. Lo que añadimos en este trabajo es el paso de inferirla sin etiquetas.
+La conexión con la práctica aplicada la proporciona Aparicio Castillo et al.~\cite{aparicio2022}, que trabajan con 5.294 encuestas recogidas en la provincia de Burgos y aplican clasificadores supervisados (SVM, árboles de decisión, k-NN) sobre variables de perfil, motivación y comportamiento de viaje. Su aportación clave, más allá de los resultados de clasificación en sí, es mostrar que un conjunto de variables de encuesta que incluye rasgos conductuales binarizados, como el tipo de alojamiento utilizado, el gasto diario o la motivación declarada, permite predecir con éxito la intención de recomendación en un entorno supervisado; el trabajo no descompone el aporte de cada variable por separado, pero confirma que la señal reside en ese tipo de variables. Trasladado a nuestro contexto: si esas variables funcionan en un entorno supervisado con \emph{ground truth}, variables de comportamiento de reserva análogas deberían contener señal útil también en un entorno no supervisado. Es decir, la señal existe en los datos transaccionales. Lo que añadimos en este trabajo es el paso de inferirla sin etiquetas.
 
 En la misma línea de evidencia aplicada, Kongpeng y Hanskunatai \cite{kongpeng2024} construyen un sistema de recomendación de destinos turísticos en Tailandia comparando árboles de decisión, \emph{Random Forest}, k-NN y un perceptrón multicapa: muestran que un conjunto de atributos declarados por el turista (actividad, mes de viaje, presupuesto y edad) tiene poder predictivo suficiente para alimentar un \emph{recommender}, si bien su enfoque parte de etiquetas declaradas y no aborda el problema no supervisado. Por su parte, Alsahafi, Mehmood y Alqahtany \cite{alsahafi2025} realizan un análisis basado en aprendizaje automático sobre sistemas de recomendación turística existentes y catalogan una taxonomía de parámetros en la que la personalización (\emph{Personalized Tourism}) figura como uno de los cuatro macro-parámetros, lo que refuerza que los atributos del usuario y sus preferencias son un eje diferenciador habitual en la práctica aplicada. Ambos trabajos consolidan el contexto en el que se inserta esta tesis: la pregunta abierta no es si las variables transaccionales contienen señal, sino cómo extraerla sin un \emph{ground truth} directo.
 
 \section{Adaptación de RFM y otras métricas conductuales: base del proxy de actividades}
 
+Esta sección presenta las métricas conductuales sobre las que se construye el sistema \emph{proxy}: primero el modelo RFM adaptado al contexto hotelero, después otras señales de la reserva que la literatura considera relevantes y, por último, el paso de esas métricas al \emph{proxy} de actividades.
+
 \subsection{RFM adaptado a nuestro contexto}
 
-RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conductual creado para el comercio minorista directo~\cite{hughes1994}. La combinación de estas tres dimensiones permite segmentar clientes de forma interpretable: por ejemplo, un cliente con baja R, alta F y alto M es un ``cliente leal de alto valor que no hemos visto recientemente'' (en riesgo de pérdida), mientras que un perfil con alta R, baja F y baja M es un ``nuevo cliente de bajo gasto'' (con potencial de desarrollo). En hotelería, cada dimensión se ajusta al contexto\cite{hughes1994}.
+RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conductual creado para el comercio minorista directo~\cite{hughes1994}. La combinación de estas tres dimensiones permite segmentar clientes de forma interpretable: por ejemplo, un cliente con baja R, alta F y alto M es un ``cliente leal de alto valor que no hemos visto recientemente'' (en riesgo de pérdida), mientras que un perfil con alta R, baja F y bajo M es un ``nuevo cliente de bajo gasto'' (con potencial de desarrollo). En hotelería, cada dimensión se ajusta al contexto~\cite{hughes1994}.
 
 \textbf{Recencia (R).} ¿Cuándo fue la última compra? Los clientes recientes son más propensos a volver. En nuestro contexto, días desde la última reserva o la última estancia. Elegimos la última estancia porque refleja comportamiento efectivo, no intenciones canceladas.
 
 \textbf{Frecuencia (F).} ¿Cuántas veces ha comprado? Alta frecuencia indica lealtad. Puede medirse por el número de estancias o el número total de noches: no es lo mismo cinco estancias de una noche que una estancia de cinco noches. Elegimos el número de estancias completadas (BookingsCheckedIn) porque la recurrencia, cuántas veces vuelve el cliente, es lo propio de la frecuencia; las noches totales miden la duración, que se recoge aparte en el bloque de \emph{length of stay}.
 
-\textbf{Valor Monetario (M).} ¿Cuánto ha gastado? Alto valor monetario identifica clientes de alta gama. Puede tomarse como ingreso total de alojamiento o como Tarifa Media Diaria (ADR) promedio: un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo. Elegimos el ingreso total de alojamiento (LodgingRevenue) como eje monetario del bloque RFM; el ADR, que captura precisamente esa diferencia de gama por noche, se reserva como entrada del \emph{score} GASTRO (\S{}\ref{sec:proxy-actividad}).
+\textbf{Valor Monetario (M).} ¿Cuánto ha gastado? Alto valor monetario identifica clientes de alta gama. Puede tomarse como ingreso total de alojamiento o como Tarifa Media Diaria (ADR): un cliente con una noche a 300€ es cualitativamente distinto de uno con diez noches a 30€, aunque gasten lo mismo. Elegimos el ingreso total de alojamiento (LodgingRevenue) como eje monetario del bloque RFM; el ADR, que captura precisamente esa diferencia de gama por noche, se reserva como entrada del \emph{score} GASTRO (\S{}\ref{sec:proxy-actividad}).
 
 \subsection{Otras métricas conductuales}
 
@@ -134,49 +138,49 @@ Estas métricas no son solo descriptores: son las variables observables a partir
 
 \section{Algoritmos de \emph{clustering} considerados}\label{sec:algoritmos-agrupamiento}
 
-Consideramos tres algoritmos complementarios y evaluamos sus distintas fortalezas y debilidades. El propósito es doble: en primer lugar, buscar la solución óptima para nuestro caso; en segundo lugar, al contrastar este conjunto de algoritmos, comprobar si las soluciones obtenidas convergen en agrupamientos similares (robustez) o divergen (lo que indicaría ambigüedad estructural).
+Consideramos tres algoritmos complementarios y evaluamos sus distintas fortalezas y debilidades. El propósito es doble: en primer lugar, buscar la solución óptima para nuestro caso; en segundo lugar, al contrastar este conjunto de algoritmos, comprobar si las soluciones obtenidas convergen en grupos similares (robustez) o divergen (lo que indicaría ambigüedad estructural).
 
 \subsection{K-means}
 
-Permite particionar los datos en \emph{k clusters} minimizando la suma de las distancias cuadráticas intragrupo \emph{(intra-cluster)}\cite{macqueen1967}. Cada punto pertenece al cluster cuyo centroide está más cerca.
+Permite particionar los datos en $k$ grupos (\emph{clusters}) minimizando la suma de las distancias cuadráticas intragrupo \emph{(intra-cluster)}~\cite{macqueen1967}. Cada punto pertenece al grupo cuyo centroide está más cerca.
 
 \textbf{Ventajas:}\nopagebreak
 
-Rápido computacionalmente, del orden de $O(n \cdot k \cdot d \cdot i)$ (con $n$ puntos, $k$ grupos, $d$ dimensiones e $i$ iteraciones). Los centroides son interpretables. Es decir, el centroide de un agrupamiento es el ``cliente promedio'' del segmento. Estándar en segmentación turística, lo cual permite la comparación directa con la literatura.
+Rápido computacionalmente, del orden de $O(n \cdot k \cdot d \cdot i)$ (con $n$ puntos, $k$ grupos, $d$ dimensiones e $i$ iteraciones). Los centroides son interpretables. Es decir, el centroide de un grupo es el ``cliente promedio'' del segmento. Estándar en segmentación turística, lo cual permite la comparación directa con la literatura.
 
 \textbf{Desventajas:}\nopagebreak
 
-Asume agrupamientos convexos e isotrópicos (puede llevar a sesgo geométrico). Sensible a la inicialización. Distintas semillas dan distintos resultados. Requiere especificar k a priori.
+Asume grupos convexos e isotrópicos (puede llevar a sesgo geométrico). Sensible a la inicialización. Distintas semillas dan distintos resultados. Requiere especificar $k$ a priori.
 
 \subsection{Gaussian Mixture Models (GMM)}
 
-GMM modela los datos como una mezcla de k distribuciones gaussianas multivariantes. Cada punto tiene una probabilidad de pertenecer a cada cluster\cite{reynolds2009}.
+GMM modela los datos como una mezcla de $k$ distribuciones gaussianas multivariantes. Cada punto tiene una probabilidad de pertenecer a cada grupo~\cite{reynolds2009}.
 
 \textbf{Ventajas:}\nopagebreak
 
-Asignaciones blandas. Esto es útil si un cliente está entre dos segmentos (70\% cultura, 30\% vida nocturna). Permite agrupamientos elípticos con distinta orientación y volumen (más flexible que K-means). Produce intervalos de confianza para las asignaciones.
+Asignaciones blandas. Esto es útil si un cliente está entre dos segmentos (70\% cultura, 30\% vida nocturna). Permite grupos elípticos con distinta orientación y volumen (más flexible que K-means). Produce intervalos de confianza para las asignaciones.
 
 \textbf{Desventajas:}\nopagebreak
 
-Mayor coste computacional que K-means, del orden de $O(n \cdot k \cdot d^{2} \cdot i)$, al estimar matrices de covarianza completas ($d \times d$) en lugar de simples centroides. Riesgo de sobreajuste si k es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
+Mayor coste computacional que K-means, del orden de $O(n \cdot k \cdot d^{2} \cdot i)$, al estimar matrices de covarianza completas ($d \times d$) en lugar de simples centroides. Riesgo de sobreajuste si $k$ es demasiado alto. Los parámetros son menos intuitivos que los centroides simples.
 
-Se evalúa GMM para detectar clientes ``híbridos''. Si GMM con k=5 produce agrupamientos (\emph{clusters}) casi idénticos a K-means, sabemos que los segmentos son nítidos. Si divergen, hay solapamiento.
+En este trabajo, GMM se evalúa como contraste de K-means sobre los mismos datos (\S{}\ref{sec:soporte-empirico-kmeans}): si, con el mismo número de grupos, produce una partición casi idéntica, los segmentos son nítidos; si divergen, hay solapamiento. Permite además detectar clientes ``híbridos'' entre segmentos.
 
 \subsection{HDBSCAN}
 
-Identifica regiones de alta densidad en el espacio de características y las clasifica como agrupamientos. Al no requerir especificar k, este detecta el número ``natural'' de grupos\cite{mcinnes2017}.
+Identifica regiones de alta densidad en el espacio de características y las clasifica como grupos. Al no requerir especificar $k$, detecta el número ``natural'' de grupos~\cite{mcinnes2017}.
 
 \textbf{Ventajas:}\nopagebreak
 
-Descubre agrupamientos de forma arbitraria (no solo esféricos). Robusto a valores fuera de rango \emph{(outliers)}. Es decir, puntos aislados se marcan como ruido. No se necesita especificar k.
+Descubre grupos de forma arbitraria (no solo esféricos). Robusto a valores fuera de rango \emph{(outliers)}. Es decir, puntos aislados se marcan como ruido. No se necesita especificar $k$.
 
 \textbf{Desventajas:}\nopagebreak
 
-Sensible a hiperparámetros (min\_cluster\_size, min\_samples). Puede producir muchos puntos de ruido si la densidad es difusa. Su coste computacional es mayor que el de K-means: construir el árbol de expansión mínima sobre las distancias de alcanzabilidad mutua escala del orden de $O(n \log n)$ en condiciones favorables y hasta $O(n^{2})$ en alta dimensión. Además, tiene un menor estándar en la industria hotelera.
+Sensible a hiperparámetros (\texttt{min\_cluster\_size}, \texttt{min\_samples}). Puede producir muchos puntos de ruido si la densidad es difusa. Su coste computacional es mayor que el de K-means: construir el árbol de expansión mínima sobre las distancias de alcanzabilidad mutua escala del orden de $O(n \log n)$ en condiciones favorables y hasta $O(n^{2})$ en alta dimensión. Además, tiene un menor estándar en la industria hotelera.
 
-Se utiliza HDBSCAN como validación cruzada. Si sugiere \textasciitilde5 agrupamientos \emph{(clusters)} automáticamente y coinciden con K-means, refuerza la validez. Si sugiere 15 agrupamientos \emph{(clusters)} diminutos, indica que la estructura es más detallada.
+En este trabajo, HDBSCAN se emplea como contraste estructural sobre los mismos datos (\S{}\ref{sec:soporte-empirico-kmeans}): si detecta de forma automática un número de grupos similar al de K-means, refuerza la validez de la partición; si sugiere muchos grupos diminutos, indica que la estructura real es más fragmentada.
 
-Se comparan a continuación los tres candidatos según criterios relevantes del contexto hotelero, a modo de orientación cualitativa preliminar. La selección del algoritmo no se decide aquí, sino de forma empírica, ejecutando los tres sobre los datos, en el Capítulo~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}).
+Se comparan a continuación los tres candidatos según criterios relevantes del contexto hotelero, a modo de orientación cualitativa preliminar. Las valoraciones de la tabla (de muy baja a muy alta) son apreciaciones propias, derivadas de las propiedades de cada algoritmo descritas en las subsecciones anteriores y de su presencia en la literatura del sector; no proceden de una fuente externa. La selección del algoritmo no se decide aquí, sino de forma empírica, ejecutando los tres sobre los datos, en el Capítulo~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}).
 
 \begin{table}[H]
 \centering
@@ -192,18 +196,18 @@ Se comparan a continuación los tres candidatos según criterios relevantes del 
 \toprule
 \textbf{Criterio} & \textbf{K-means} & \textbf{GMM} & \textbf{HDBSCAN} \\
 \midrule
-Velocidad computacional & 5/5 & 3/5 & 4/5 \\
-Interpretabilidad de grupos de interés \emph{(stakeholders)} & 5/5 & 2/5 & 3/5 \\
-Estándar en literatura turística & 5/5 & 2/5 & 1/5 \\
-Flexibilidad geométrica & 2/5 & 4/5 & 5/5 \\
-Manejo de valores fuera de rango & 2/5 & 2/5 & 5/5 \\
-Especificación de parámetros & 4/5 (k) & 4/5 (k) & 2/5 (hiperparámetros) \\
-Reproducibilidad & 5/5 & 4/5 & 2/5 \\
+Velocidad computacional & Muy alta & Media & Alta \\
+Interpretabilidad de grupos de interés \emph{(stakeholders)} & Muy alta & Baja & Media \\
+Estándar en literatura turística & Muy alto & Bajo & Muy bajo \\
+Flexibilidad geométrica & Baja & Alta & Muy alta \\
+Manejo de valores fuera de rango & Bajo & Bajo & Muy alto \\
+Especificación de parámetros & Sencilla (solo $k$) & Sencilla (solo $k$) & Compleja (varios hiperparámetros) \\
+Reproducibilidad & Muy alta & Alta & Baja \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-De esta comparación cualitativa, K-means parte como candidato preferente por su equilibrio entre velocidad, interpretabilidad, estándar en el sector y reproducibilidad. La decisión, sin embargo, no se cierra aquí: se resuelve empíricamente ejecutando los tres algoritmos sobre los datos en el Cap.~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}), donde además GMM sirve como validación cruzada (detectar solapamiento) y HDBSCAN como exploración alternativa.
+De esta comparación cualitativa, K-means parte como candidato preferente por su equilibrio entre velocidad, interpretabilidad, estándar en el sector y reproducibilidad. La decisión, sin embargo, no se cierra aquí: se resuelve empíricamente ejecutando los tres algoritmos sobre los datos en el Cap.~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}), donde además GMM sirve como contraste (detectar solapamiento) y HDBSCAN como exploración alternativa.
 
 \section{Métricas internas de validación utilizadas}
 
@@ -211,27 +215,27 @@ La validación se apoya en tres criterios complementarios: estabilidad, calidad 
 
 \subsection{Estabilidad mediante el Índice de Rand Ajustado (ARI)}
 
-Un agrupamiento adecuado debería aparecer de forma consistente aunque se perturben ligeramente los datos o la inicialización\cite{hennig2007}. El Índice de Rand Ajustado (ARI) mide el grado de acuerdo entre dos asignaciones de \emph{clusters}: ARI = 1 indica asignaciones idénticas y ARI \textgreater{} 0,8, un acuerdo alto.
+Un agrupamiento adecuado debería aparecer de forma consistente aunque se perturben ligeramente los datos o la inicialización~\cite{hennig2007}. El Índice de Rand Ajustado (ARI) mide el grado de acuerdo entre dos asignaciones de \emph{clusters}: ARI = 1 indica asignaciones idénticas y ARI \textgreater{} 0,8, un acuerdo alto.
 
-\textbf{Método de estabilidad por \emph{bootstrap}.} Remuestreo con reemplazo, reentrenamiento del modelo y comparación de las asignaciones resultantes con las originales mediante el ARI\cite{hubert1985}. El procedimiento se repite n veces y se reporta la mediana del ARI; en este trabajo se aplica con n = 50 iteraciones (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
+\textbf{Método de estabilidad por \emph{bootstrap}.} Remuestreo con reemplazo, reentrenamiento del modelo y comparación de las asignaciones resultantes con las originales mediante el ARI~\cite{hubert1985}. El procedimiento se repite $n$ veces y se reporta la mediana del ARI; en este trabajo se aplica con $n = 50$ iteraciones (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}).
 
 \subsection{Métricas de calidad interna}\label{sec:metricas-calidad-interna}
 
-\textbf{Silhouette Score}\cite{rousseeuw1987}. Rango {[}-1, +1{]}. Valores cercanos a +1 indican buena asignación: por convención, los superiores a 0,7 reflejan una estructura fuerte, entre 0,5 y 0,7 una estructura razonable y por debajo de 0,25 una estructura débil \cite{kaufman1990}.
+\textbf{Silhouette Score}~\cite{rousseeuw1987}. Rango {[}-1, +1{]}. Valores cercanos a +1 indican buena asignación: por convención, los superiores a 0,7 reflejan una estructura fuerte, entre 0,5 y 0,7 una estructura razonable y por debajo de 0,25 una estructura débil \cite{kaufman1990}.
 
-\textbf{Índice Davies-Bouldin}\cite{davies1979}. Ratio intra-cluster vs.~inter-cluster. Los valores bajos indican mejores resultados (óptimo en 0). A título orientativo suele tomarse DBI \textless{} 1 como separación clara y DBI \textgreater{} 2 como solapamiento, umbrales heurísticos que no fija la fuente original.
+\textbf{Índice Davies-Bouldin}~\cite{davies1979}. Cociente entre la dispersión interna de los grupos y la separación entre ellos. Los valores bajos indican mejores resultados (óptimo en 0). A título orientativo suele tomarse DBI \textless{} 1 como separación clara y DBI \textgreater{} 2 como solapamiento, umbrales heurísticos que no fija la fuente original.
 
-\textbf{Índice Calinski-Harabasz}\cite{calinski1974}. Ratio de varianza between vs.~within-cluster. Los valores altos indican un mejor resultado. Se usa para comparar distintas k's.
+\textbf{Índice Calinski-Harabasz}~\cite{calinski1974}. Cociente entre la varianza entre grupos y la varianza intragrupo. Los valores altos indican un mejor resultado. Se usa para comparar distintos valores de $k$.
 
 Estas métricas miden únicamente la separación geométrica de la partición, no su interpretabilidad ni su utilidad, y por sí solas no determinan el número de grupos adecuado (cada índice puede señalar un $k$ distinto); por ello se interpretan junto con la estabilidad y la verificación cualitativa de consistencia.
 
 \subsection{Verificación cualitativa de consistencia de los segmentos}
 
-Los números no bastan: los segmentos deben ser interpretables y útiles para la gestión. Se comprueban tres aspectos: que cada agrupamiento admita un nombre con sentido, y no una etiqueta vacía como ``Cluster 3''; que las características que definen cada segmento sean coherentes con ese nombre; y que los segmentos se alineen con tipologías conocidas de la literatura turística. Estas comprobaciones se desarrollan sobre la segmentación final en los Capítulos~\ref{cap:resultados} y~\ref{cap:discusion}.
+Los números no bastan: los segmentos deben ser interpretables y útiles para la gestión. Se comprueban tres aspectos: que cada grupo admita un nombre con sentido, y no una etiqueta vacía como ``Cluster 3''; que las características que definen cada segmento sean coherentes con ese nombre; y que los segmentos se alineen con tipologías conocidas de la literatura turística. Estas comprobaciones se desarrollan sobre la segmentación final en los Capítulos~\ref{cap:resultados} y~\ref{cap:discusion}.
 
 \section{Consideraciones éticas en la segmentación automatizada}
 
-Al utilizar técnicas de ML no supervisadas, se mencionan brevemente los siguientes aspectos éticos.
+Al utilizar técnicas de aprendizaje automático no supervisado, se mencionan brevemente los siguientes aspectos éticos.
 
 \textbf{Sesgo en los datos.} El conjunto procede de un único establecimiento (limitación de validez externa tratada en \S{}\ref{l1-single-hotel}) y puede arrastrar sesgos de representatividad, por sobrerrepresentación de ciertos canales, nacionalidades o temporadas, con el consiguiente riesgo para la equidad del trato a los segmentos minoritarios.
 

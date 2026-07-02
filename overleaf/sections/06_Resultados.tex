@@ -48,7 +48,7 @@ Las denominaciones de la Tabla~\ref{tab:cluster_sizes} se asignan \emph{a poster
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{03_distribution_k5}
-    \caption{Distribución de clientes por segmento (k=5). Sobre cada barra se indica el recuento absoluto y el porcentaje sobre los 63.551 clientes del dataset.}
+    \caption[Distribución de clientes por segmento]{Distribución de clientes por segmento ($k=5$). Sobre cada barra se indica el recuento absoluto y el porcentaje sobre los 63.551 clientes del dataset.}
     \label{fig:distribution_k5}
 \end{figure}
 
@@ -74,7 +74,7 @@ Para visualizar los perfiles diferenciados de cada segmento, se construyó un ma
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{04_cluster_profiles_heatmap}
-    \caption{Mapa de calor de perfiles normalizados por cluster. Los valores representan desviaciones estándar de la media (z-scores). Rojo indica valores por encima de la media, azul por debajo. Se observa clara separación por tipo de viajero y diferenciación moderada en scores de actividades. Cada columna (\emph{Cluster ID}) corresponde a un segmento: 0, \emph{Direct Bookers}; 1, \emph{Romantic Couples}; 2, \emph{Solo Travelers}; 3, \emph{Families with Kids}; 4, \emph{Large Groups}.}
+    \caption[Mapa de calor de perfiles por segmento (z-scores)]{Mapa de calor de perfiles normalizados por cluster. Los valores representan desviaciones estándar de la media (z-scores). Rojo indica valores por encima de la media, azul por debajo. Se observa clara separación por tipo de viajero y diferenciación moderada en scores de actividades. Cada columna (\emph{Cluster ID}) corresponde a un segmento: 0, \emph{Direct Bookers}; 1, \emph{Romantic Couples}; 2, \emph{Solo Travelers}; 3, \emph{Families with Kids}; 4, \emph{Large Groups}.}
     \label{fig:cluster_profiles_heatmap}
 \end{figure}
 
@@ -139,7 +139,7 @@ La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{03_profiles_radar_k5}
-    \caption{Perfiles de actividad por segmento (k=5) representados como gráficos radar sobre las cuatro categorías proxy (CR, NS, GASTRO, OUT). Cada panel corresponde a un \emph{cluster}, con su tamaño absoluto y porcentaje sobre el dataset.}
+    \caption[Perfiles de actividad por segmento (radar)]{Perfiles de actividad por segmento ($k=5$) representados como gráficos radar sobre las cuatro categorías proxy (CR, NS, GASTRO, OUT). Cada panel corresponde a un \emph{cluster}, con su tamaño absoluto y porcentaje sobre el dataset.}
     \label{fig:profiles_radar_k5}
 \end{figure}
 
@@ -170,7 +170,7 @@ Más allá de los tamaños, la Tabla~\ref{tab:cluster_profiles_quant} resume el 
 
 \begin{table}[H]
 \centering
-\caption[Perfil cuantitativo por segmento]{Perfil cuantitativo medio por segmento (k=5): ADR, ingreso por alojamiento, \emph{lead time} y composición de grupo. Medias por \emph{cluster} sobre el conjunto limpio (n=63.551).}
+\caption[Perfil cuantitativo por segmento]{Perfil cuantitativo medio por segmento ($k=5$): ADR, ingreso por alojamiento, \emph{lead time} y composición de grupo. Medias por \emph{cluster} sobre el conjunto limpio (n=63.551).}
 \label{tab:cluster_profiles_quant}
 \small
 \setlength{\tabcolsep}{5pt}
@@ -196,7 +196,7 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{04_special_requests_heatmap}
-    \caption{Prevalencia (\%) de \emph{special requests} por cluster. Los valores representan el porcentaje de clientes en cada cluster que solicitaron cada servicio. SRCrib destaca con 100\% en el Cluster 3, actuando como identificador perfecto del segmento familiar.}
+    \caption[Prevalencia de solicitudes especiales por segmento]{Prevalencia (\%) de \emph{special requests} por cluster. Los valores representan el porcentaje de clientes en cada cluster que solicitaron cada servicio. SRCrib destaca con 100\% en el Cluster 3, actuando como identificador perfecto del segmento familiar.}
     \label{fig:special_requests_heatmap}
 \end{figure}
 
@@ -206,7 +206,7 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
 \item
   \textbf{SRKingSizeBed es la solicitud más común} (prevalencia bruta: 34,8\%), especialmente en \emph{clusters} orientados a parejas y familias (C1: 41,4\%, C3: 45,7\%), mientras que \emph{solo travelers} muestran menor demanda (C2: 24,9\%).
 \item
-  \textbf{SRCrib actúa como patrón de referencia}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta, validando la calidad del \emph{clustering}.
+  \textbf{SRCrib actúa como patrón de referencia}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta: una regla directamente accionable sin necesidad de modelo.
 \item
   \textbf{SRQuietRoom indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10,8\%, C4: 10,4\%) versus \emph{direct bookers} (C0: 3,9\%). Esto sugiere que clientes que usan agencias están mejor informados sobre opciones disponibles y priorizan comodidad.
 \item
@@ -303,7 +303,7 @@ Para inspeccionar visualmente la separación de los segmentos, se proyecta la as
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{03_clusters_k5_projection}
-    \caption{Proyección de los 63.551 clientes en PCA (izquierda) y UMAP (derecha), coloreados por su asignación de \emph{cluster} (k=5).}
+    \caption[Proyección PCA y UMAP coloreada por segmento]{Proyección de los 63.551 clientes en PCA (izquierda) y UMAP (derecha), coloreados por su asignación de \emph{cluster} ($k=5$).}
     \label{fig:clusters_k5_projection}
 \end{figure}
 

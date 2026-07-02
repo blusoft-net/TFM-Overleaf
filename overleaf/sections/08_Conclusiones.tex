@@ -1,5 +1,7 @@
 \chapter{Conclusiones}\label{cap:conclusiones}
 
+Este capítulo cierra el trabajo: resume lo realizado, enuncia las conclusiones principales y las contribuciones, delimita las limitaciones identificadas y propone las líneas de trabajo futuro.
+
 \section{Resumen del trabajo realizado}\label{resumen-del-trabajo-realizado}
 
 Este Trabajo partió de una pregunta: \textbf{¿es posible identificar segmentos significativos de clientes hoteleros utilizando exclusivamente datos transaccionales, sin recurrir a encuestas?} La segmentación tradicional en hospitalidad se apoya en encuestas psicográficas y demográficas, valiosas pero costosas y difíciles de escalar, mientras que los sistemas de gestión hotelera (PMS) acumulan datos de reserva y comportamiento ya disponibles; la literatura, en cambio, rara vez valida de forma cuantitativa la efectividad de los \emph{proxies} conductuales en turismo urbano.
@@ -46,7 +48,7 @@ De aquí se sigue una recomendación de diseño: al construir sistemas de segmen
 
 Un coeficiente de Silhouette moderado (0,181) no descarta la validez de los segmentos cuando se observa alta estabilidad (ARI=0,998) y coherencia conceptual con la teoría; la métrica debe interpretarse en contexto, no de forma absoluta. La evidencia lo respalda:
 
-El Silhouette obtenido (0,181) queda por debajo del umbral convencional de separación robusta (\textgreater 0,5), lo que refleja un solapamiento significativo entre grupos; sin embargo, el ARI mediano de 0,998 muestra que los segmentos son altamente reproducibles y no fruto del ruido, y los índices de Davies-Bouldin (1,822) y Calinski-Harabasz (4862,4) confirman una estructura subyacente identificable. El detalle de por qué un Silhouette moderado es esperable en datos conductuales, y por qué la estabilidad bajo remuestreo prima sobre la separación geométrica, se desarrolla en \S\ref{el-silhouette-moderado-problema-o-realidad}.
+El Silhouette obtenido (0,181) queda por debajo del umbral convencional de separación robusta (\textgreater 0,5), lo que refleja un solapamiento significativo entre grupos; sin embargo, el ARI mediano de 0,998 muestra que los segmentos son altamente reproducibles y no fruto del ruido, y los índices de Davies-Bouldin (1,822; menor es mejor) y Calinski-Harabasz (4862,4; mayor es mejor) favorecen con claridad esta partición frente a las alternativas evaluadas (\S\ref{sec:soporte-empirico-kmeans}). El detalle de por qué un Silhouette moderado es esperable en datos conductuales, y por qué la estabilidad bajo remuestreo prima sobre la separación geométrica, se desarrolla en \S\ref{el-silhouette-moderado-problema-o-realidad}.
 
 La implicación para el profesional es que no debe descartar una solución de \emph{clustering} por un Silhouette moderado sin considerar métricas complementarias: en ciencias sociales y comportamiento humano el solapamiento es natural, y lo relevante es que los segmentos sean \textbf{estables} (ARI), \textbf{interpretables} (coherencia teórica) y \textbf{útiles} (aplicabilidad práctica). Esta defensa no es, sin embargo, universal: en otros contextos (por ejemplo, productos manufacturados con características físicas bien definidas) un Silhouette bajo sí podría indicar un \emph{clustering} pobre.
 
@@ -187,7 +189,7 @@ El canal de distribución forma parte del conjunto de variables, de modo que C0 
 
 \subsection{Ausencia de validación con expertos de dominio independientes}\label{l10-validacion-expertos}
 
-Los perfiles y las recomendaciones se construyen mediante análisis cuantitativo, revisión bibliográfica y la experiencia de dominio del propio autor. Esa experiencia no constituye una validación independiente, ya que el autor está implicado en la elaboración del trabajo: no se ha recabado la valoración de gestores hoteleros u operadores turísticos ajenos al estudio. Los agrupamientos son, así, matemáticamente válidos, pero su pertinencia operativa no ha sido verificada de forma externa. Se recomienda que una aplicación práctica incorpore un ciclo de retroalimentación con profesionales del sector independientes antes de su implementación.
+Los perfiles y las recomendaciones se construyen mediante análisis cuantitativo, revisión bibliográfica y la experiencia de dominio del propio autor. Esa experiencia no constituye una validación independiente, ya que el autor está implicado en la elaboración del trabajo: no se ha recabado la valoración de gestores hoteleros u operadores turísticos ajenos al estudio. Los grupos son, así, matemáticamente válidos, pero su pertinencia operativa no ha sido verificada de forma externa. Se recomienda que una aplicación práctica incorpore un ciclo de retroalimentación con profesionales del sector independientes antes de su implementación.
 
 \subsection{Los nombres de los clusters son post hoc}\label{l9-nombres-posthoc}
 
