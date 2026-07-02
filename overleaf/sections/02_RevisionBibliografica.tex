@@ -74,7 +74,7 @@ Primero, no se necesitan etiquetas de actividades predefinidas (las cuales no es
 
 \textbf{Desafíos que deben abordarse:}
 
-Hay infinitas soluciones posibles lo cual crea desafios. Por ejemplo, ¿cuántos agrupamientos \emph{(clusters)} tiene sentido usar? Por ello, se requieren criterios de selección multiobjetivo (\S{}\ref{sec:seleccion-k}). Adicionalemente, los agrupamientos no vienen con etiquetas semánticas: ``Cluster 2'' no significa nada por si mismo. Consecuentemente, es necesario interpretarlos manualmente, ya que la estabilidad constituye otro factor crítico: un algoritmo podría generar agrupamientos distintos si se cambia la semilla aleatoria o el orden de los datos. Por ello, se requiere de una validación rigurosa.
+Hay infinitas soluciones posibles, lo cual crea desafíos. Por ejemplo, ¿cuántos grupos \emph{(clusters)} tiene sentido usar? Por ello, se requieren criterios de selección multiobjetivo (\S{}\ref{sec:seleccion-k}). Adicionalmente, los agrupamientos no vienen con etiquetas semánticas: ``Cluster 2'' no significa nada por sí mismo. Consecuentemente, es necesario interpretarlos manualmente, ya que la estabilidad constituye otro factor crítico: un algoritmo podría generar agrupamientos distintos si se cambia la semilla aleatoria o el orden de los datos. Por ello, se requiere de una validación rigurosa.
 
 La conexión con la práctica aplicada la proporciona Aparicio Castillo et al.~\cite{aparicio2022}, que trabajan con 5.294 encuestas recogidas en la provincia de Burgos y aplican clasificadores supervisados (SVM, árboles de decisión, k-NN) sobre variables de perfil, motivación y comportamiento de viaje. Su aportación clave, más allá de los resultados de clasificación en sí, es mostrar que un conjunto de variables de encuesta que incluye rasgos conductuales binarizados, como el tipo de alojamiento utilizado, el gasto diario o la motivación declarada, permite predecir con éxito la intención de recomendación en un entorno supervisado; el trabajo no descompone el aporte de cada variable por separado, pero confirma que la señal reside en ese tipo de variables. Trasladado a nuestro contexto: si esas variables funcionan en un entorno supervisado con ground truth, variables de comportamiento de reserva análogas deberían contener señal útil también en un entorno no supervisado. Es decir, la señal existe en los datos transaccionales. Lo que añadimos en este trabajo es el paso de inferirla sin etiquetas.
 
@@ -84,7 +84,7 @@ En la misma línea de evidencia aplicada, Kongpeng y Hanskunatai \cite{kongpeng2
 
 \subsection{RFM adaptado a nuestro contexto}
 
-RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conductual creado para el comercio minorista directo\cite{hughes1994}. La combinación de estas tres dimensiones permite segmentar clientes de forma interpretable: por ejemplo, un cliente con baja R, alta F y alta M es un ``cliente leal de alto valor que no hemos visto recientemente'' (en riesgo de pérdida), mientras que un perfil con alta R, baja F y baja M es un ``nuevo cliente de bajo gasto'' (con potencial de desarrollo). En hotelería, cada dimensión se ajusta al contexto\cite{hughes1994}.
+RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conductual creado para el comercio minorista directo~\cite{hughes1994}. La combinación de estas tres dimensiones permite segmentar clientes de forma interpretable: por ejemplo, un cliente con baja R, alta F y alto M es un ``cliente leal de alto valor que no hemos visto recientemente'' (en riesgo de pérdida), mientras que un perfil con alta R, baja F y baja M es un ``nuevo cliente de bajo gasto'' (con potencial de desarrollo). En hotelería, cada dimensión se ajusta al contexto\cite{hughes1994}.
 
 \textbf{Recencia (R).} ¿Cuándo fue la última compra? Los clientes recientes son más propensos a volver. En nuestro contexto, días desde la última reserva o la última estancia. Elegimos la última estancia porque refleja comportamiento efectivo, no intenciones canceladas.
 
@@ -235,7 +235,7 @@ Al utilizar técnicas de ML no supervisadas, se mencionan brevemente los siguien
 
 \textbf{Sesgo en los datos.} El conjunto procede de un único establecimiento (limitación de validez externa tratada en \S{}\ref{l1-single-hotel}) y puede arrastrar sesgos de representatividad, por sobrerrepresentación de ciertos canales, nacionalidades o temporadas, con el consiguiente riesgo para la equidad del trato a los segmentos minoritarios.
 
-\textbf{Transparencia vs.~caja negra.} Se prioriza modelos interpretables (K-means con centroides claros) sobre aprendizaje profundo \emph{(deep learning)} incomprensible. El mapeo proxy-actividad es totalmente auditable.
+\textbf{Transparencia vs.~caja negra.} Se prioriza modelos interpretables (K-means con centroides claros) sobre algunas técnicas de aprendizaje profundo \emph{(deep learning)} cuyo razonamiento resulte incomprensible. El mapeo proxy-actividad, por contra, es totalmente auditable.
 
 \textbf{Uso responsable.} Los segmentos reflejan patrones pasados, no predicciones exactas. No deben utilizarse para discriminación injusta. Requieren supervisión humana antes de la implementación.
 
