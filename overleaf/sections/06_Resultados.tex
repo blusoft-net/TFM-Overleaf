@@ -64,7 +64,7 @@ El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados, con
 \item
   \textbf{C2: Solo Travelers (19,6\%).} Viajeros que se desplazan solos y único segmento con presencia corporativa apreciable; \emph{scores} de actividad bajos en todas las categorías.
 \item
-  \textbf{C3: Families with Kids (0,9\%).} Familias con menores, identificadas sin ambigüedad por la solicitud de cuna (SRCrib), con el perfil más orientado a actividades al aire libre.
+  \textbf{C3: Families with Kids (0,9\%).} Familias con menores, identificadas sin ambigüedad por la solicitud de cuna (\texttt{SRCrib}), con el perfil más orientado a actividades al aire libre.
 \item
   \textbf{C4: Large Groups (11,5\%).} Grupos que reservan a través de agencia, con la orientación social la más marcada de los cinco.
 \end{itemize}
@@ -196,7 +196,7 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{04_special_requests_heatmap}
-    \caption[Prevalencia de solicitudes especiales por segmento]{Prevalencia (\%) de \emph{special requests} por cluster. Los valores representan el porcentaje de clientes en cada cluster que solicitaron cada servicio. SRCrib destaca con 100\% en el Cluster 3, actuando como identificador perfecto del segmento familiar.}
+    \caption[Prevalencia de solicitudes especiales por segmento]{Prevalencia (\%) de \emph{special requests} por cluster. Los valores representan el porcentaje de clientes en cada cluster que solicitaron cada servicio. \texttt{SRCrib} destaca con 100\% en el Cluster 3, actuando como identificador perfecto del segmento familiar.}
     \label{fig:special_requests_heatmap}
 \end{figure}
 
@@ -204,13 +204,13 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
 
 \begin{itemize}
 \item
-  \textbf{SRKingSizeBed es la solicitud más común} (prevalencia bruta: 34,8\%), especialmente en \emph{clusters} orientados a parejas y familias (C1: 41,4\%, C3: 45,7\%), mientras que \emph{solo travelers} muestran menor demanda (C2: 24,9\%).
+  \textbf{\texttt{SRKingSizeBed} es la solicitud más común} (prevalencia bruta: 34,8\%), especialmente en \emph{clusters} orientados a parejas y familias (C1: 41,4\%, C3: 45,7\%), mientras que \emph{solo travelers} muestran menor demanda (C2: 24,9\%).
 \item
-  \textbf{SRCrib actúa como patrón de referencia}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta: una regla directamente accionable sin necesidad de modelo.
+  \textbf{\texttt{SRCrib} actúa como patrón de referencia}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta: una regla directamente accionable sin necesidad de modelo.
 \item
-  \textbf{SRQuietRoom indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10,8\%, C4: 10,4\%) versus \emph{direct bookers} (C0: 3,9\%). Esto sugiere que clientes que usan agencias están mejor informados sobre opciones disponibles y priorizan comodidad.
+  \textbf{\texttt{SRQuietRoom} indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10,8\%, C4: 10,4\%) versus \emph{direct bookers} (C0: 3,9\%). Esto sugiere que clientes que usan agencias están mejor informados sobre opciones disponibles y priorizan comodidad.
 \item
-  \textbf{Requests raros} (SRBathtub \textless2\%, SRAccessibleRoom 0\%) no son útiles para segmentación, pero son críticos para personalización individual, destacando la diferencia entre segmentación de mercado y personalización uno-a-uno.
+  \textbf{Requests raros} (\texttt{SRBathtub} \textless2\%, \texttt{SRAccessibleRoom} 0\%) no son útiles para segmentación, pero son críticos para personalización individual, destacando la diferencia entre segmentación de mercado y personalización uno-a-uno.
 \end{itemize}
 
 \section{Patrones de canal de reserva}\label{patrones-de-canal-de-reserva}

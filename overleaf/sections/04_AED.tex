@@ -159,14 +159,14 @@ Que la varianza se reparta de forma gradual entre muchas componentes (\S\ref{var
 
 \textbf{PC3 (5,89\,\%):} \texttt{channel\_Direct} (+0,45) y \texttt{segment\_Direct} (+0,44) frente al \emph{Travel Agent} ($-$0,40). Eje de ``canal de reserva''.
 
-\textbf{PC5 (4,15\,\%):} \texttt{has\_children} (+0,62) y SRCrib (+0,62). Eje de ``familias con niños'', que aísla el segmento minoritario (598 clientes) del Capítulo~\ref{cap:resultados}.
+\textbf{PC5 (4,15\,\%):} \texttt{has\_children} (+0,62) y \texttt{SRCrib} (+0,62). Eje de ``familias con niños'', que aísla el segmento minoritario (598 clientes) del Capítulo~\ref{cap:resultados}.
 
 Las primeras componentes recogen, pues, los cuatro \emph{scores} proxy junto con la composición del grupo y el canal o segmento de reserva. Ahora bien, aunque los \emph{scores} proxy cargan en estas componentes, los cinco segmentos se separan sobre todo por la composición del grupo y el canal de reserva; los \emph{scores} de actividad aportan poca capacidad discriminante. La Figura~\ref{fig:pca_loadings} muestra las cargas de estas variables sobre las ocho primeras componentes.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{03b_pca_loadings_heatmap}
-    \caption[Cargas de las primeras componentes principales]{Cargas de las variables que dominan las seis primeras componentes principales (filas) sobre las ocho primeras componentes (columnas). Cada componente tiene una lectura clara: PC1 contrapone pareja y actividad cultural-gastronómica frente al viajero solo; PC2 recoge grupos y actividad al aire libre; PC3 el canal de reserva; PC5 aísla a las familias con niños (\texttt{has\_children} y SRCrib).}
+    \caption[Cargas de las primeras componentes principales]{Cargas de las variables que dominan las seis primeras componentes principales (filas) sobre las ocho primeras componentes (columnas). Cada componente tiene una lectura clara: PC1 contrapone pareja y actividad cultural-gastronómica frente al viajero solo; PC2 recoge grupos y actividad al aire libre; PC3 el canal de reserva; PC5 aísla a las familias con niños (\texttt{has\_children} y \texttt{SRCrib}).}
     \label{fig:pca_loadings}
 \end{figure}
 
@@ -203,6 +203,6 @@ Interpretación: las últimas componentes aportan muy poco (cada una de la 31 a 
 
 \subsection{Robustez frente a valores atípicos}
 
-El tratamiento de valores atípicos se resuelve en la etapa de limpieza (\S{}\ref{sec:limpieza-validacion}) mediante \textit{winsorizado} univariado al percentil 99 de las variables monetarias y de volumen (\emph{LodgingRevenue}, \emph{RoomNights}, \emph{adr}) y límites de negocio (\emph{lead time} acotado a 365 días). Esta estrategia recorta las colas extremas sin descartar clientes.
+El tratamiento de valores atípicos se resuelve en la etapa de limpieza (\S{}\ref{sec:limpieza-validacion}) mediante \textit{winsorizado} univariado al percentil 99 de las variables monetarias y de volumen (\texttt{LodgingRevenue}, \texttt{RoomNights}, \emph{adr}) y límites de negocio (\emph{lead time} acotado a 365 días). Esta estrategia recorta las colas extremas sin descartar clientes.
 
 No se aplica una detección multivariada adicional (por ejemplo, distancia de Mahalanobis sobre el espacio PCA): tras el \emph{winsorizado} y la estandarización, los puntos restantes representan clientes reales con patrones válidos aunque inusuales, y K-means con $k=5$ es razonablemente robusto a atípicos moderados. La estabilidad por \emph{bootstrap} (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}) confirma que estos puntos no distorsionan la partición.

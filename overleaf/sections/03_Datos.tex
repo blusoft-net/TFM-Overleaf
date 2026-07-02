@@ -6,9 +6,9 @@ Este capítulo describe el conjunto de datos y su unidad de análisis, documenta
 
 Este trabajo utiliza \emph{A hotel's customers dataset}, un conjunto agregado a nivel de cliente publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, correspondiente a un único hotel urbano de Lisboa (Portugal); según la documentación del repositorio, cubre el período 2015-2018. El fichero contiene 83.590 registros en bruto y, tras la limpieza (\S{}\ref{sec:limpieza-validacion}), se analizan 63.551 clientes, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
 
-Para precisar la unidad de análisis conviene distinguir tres niveles: reserva, cliente y persona. Cada fila del conjunto representa a un cliente, identificado por la identidad documental que figura como titular de las reservas (ID, NameHash, DocIDHash), y sus variables agregan el historial completo de reservas de ese titular en el período. Una fila no es, por tanto, una reserva concreta: un mismo cliente puede acumular varias, aunque en la práctica el 97,8\,\% registra una sola estancia, de modo que en la mayoría de los casos la fila coincide con el titular de una única reserva. Una fila tampoco es una persona física: la reserva puede alojar a varios acompañantes que no generan fila propia pero sí cuentan en las variables de personas-noche del titular. Por eso la composición del grupo de viaje (solo, pareja, grupo) no se mide directamente, sino que se infiere de la densidad de ocupación por habitación (\texttt{avg\_persons\_per\_room} = PersonsNights/RoomNights). Sobre esta unidad de análisis, el conjunto reúne 31 variables organizadas en tres grupos.
+Para precisar la unidad de análisis conviene distinguir tres niveles: reserva, cliente y persona. Cada fila del conjunto representa a un cliente, identificado por la identidad documental que figura como titular de las reservas (\texttt{ID}, \texttt{NameHash}, \texttt{DocIDHash}), y sus variables agregan el historial completo de reservas de ese titular en el período. Una fila no es, por tanto, una reserva concreta: un mismo cliente puede acumular varias, aunque en la práctica el 97,8\,\% registra una sola estancia, de modo que en la mayoría de los casos la fila coincide con el titular de una única reserva. Una fila tampoco es una persona física: la reserva puede alojar a varios acompañantes que no generan fila propia pero sí cuentan en las variables de personas-noche del titular. Por eso la composición del grupo de viaje (solo, pareja, grupo) no se mide directamente, sino que se infiere de la densidad de ocupación por habitación (\texttt{avg\_persons\_per\_room} = \texttt{PersonsNights}/\texttt{RoomNights}). Sobre esta unidad de análisis, el conjunto reúne 31 variables organizadas en tres grupos.
 
-\textbf{Demografía y perfil (5).} Identificadores del cliente (ID, NameHash, DocIDHash), nacionalidad y edad.
+\textbf{Demografía y perfil (5).} Identificadores del cliente (\texttt{ID}, \texttt{NameHash}, \texttt{DocIDHash}), nacionalidad y edad.
 
 \textbf{Comportamiento e historial de reserva (9).}
 
@@ -20,15 +20,15 @@ Tiempo de anticipación de la reserva (Lead time): días entre reserva y llegada
 
 Número de cancelaciones y ausencias de los clientes (\emph{no-show)} históricos.
 
-Número de estancias completadas (BookingsCheckedIn): frecuencia del cliente.
+Número de estancias completadas (\texttt{BookingsCheckedIn}): frecuencia del cliente.
 
-Días desde la última estancia (DaysSinceLastStay): recencia.
+Días desde la última estancia (\texttt{DaysSinceLastStay}): recencia.
 
-Días desde la primera estancia (DaysSinceFirstStay).
+Días desde la primera estancia (\texttt{DaysSinceFirstStay}).
 
-Antigüedad del cliente (DaysSinceCreation): días desde el alta del registro, indicador de la duración de la relación con el hotel. En este conjunto está perfectamente correlacionada con la anterior ($r = 1{,}0$: el registro se crea con la primera estancia), de modo que ambas aportan la misma información; por ello ninguna de las dos entra en el modelo, cuyo bloque RFM emplea la recencia (DaysSinceLastStay).
+Antigüedad del cliente (\texttt{DaysSinceCreation}): días desde el alta del registro, indicador de la duración de la relación con el hotel. En este conjunto está perfectamente correlacionada con la anterior ($r = 1{,}0$: el registro se crea con la primera estancia), de modo que ambas aportan la misma información; por ello ninguna de las dos entra en el modelo, cuyo bloque RFM emplea la recencia (\texttt{DaysSinceLastStay}).
 
-\textbf{Composición de estancia (17).} Personas-noche y noches-habitación (PersonsNights, RoomNights), ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias, desglosadas en la Tabla~\ref{tab:sr_catalogo}.
+\textbf{Composición de estancia (17).} Personas-noche y noches-habitación (\texttt{PersonsNights}, \texttt{RoomNights}), ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias, desglosadas en la Tabla~\ref{tab:sr_catalogo}.
 
 \begin{table}[H]
 \centering
@@ -39,19 +39,19 @@ Antigüedad del cliente (DaysSinceCreation): días desde el alta del registro, i
 \toprule
 \textbf{Variable} & \textbf{Solicitud} & \textbf{Prevalencia} \\
 \midrule
-SRKingSizeBed & Cama de matrimonio grande \emph{(king)} & 34,8\,\% \\
-SRTwinBed & Camas separadas \emph{(twin)} & 13,7\,\% \\
-SRQuietRoom & Habitación tranquila & 8,7\,\% \\
-SRHighFloor & Planta alta & 4,5\,\% \\
-SRCrib & Cuna & 0,9\,\% \\
-SRAwayFromElevator & Lejos del ascensor & 0,4\,\% \\
-SRBathtub & Bañera & 0,3\,\% \\
-SRShower & Ducha & 0,2\,\% \\
-SRLowFloor & Planta baja & 0,1\,\% \\
-SRMediumFloor & Planta intermedia & 0,1\,\% \\
-SRNearElevator & Cerca del ascensor & $<$0,1\,\% \\
-SRAccessibleRoom & Habitación accesible & $<$0,1\,\% \\
-SRNoAlcoholInMiniBar & Minibar sin alcohol & $<$0,1\,\% \\
+\texttt{SRKingSizeBed} & Cama de matrimonio grande \emph{(king)} & 34,8\,\% \\
+\texttt{SRTwinBed} & Camas separadas \emph{(twin)} & 13,7\,\% \\
+\texttt{SRQuietRoom} & Habitación tranquila & 8,7\,\% \\
+\texttt{SRHighFloor} & Planta alta & 4,5\,\% \\
+\texttt{SRCrib} & Cuna & 0,9\,\% \\
+\texttt{SRAwayFromElevator} & Lejos del ascensor & 0,4\,\% \\
+\texttt{SRBathtub} & Bañera & 0,3\,\% \\
+\texttt{SRShower} & Ducha & 0,2\,\% \\
+\texttt{SRLowFloor} & Planta baja & 0,1\,\% \\
+\texttt{SRMediumFloor} & Planta intermedia & 0,1\,\% \\
+\texttt{SRNearElevator} & Cerca del ascensor & $<$0,1\,\% \\
+\texttt{SRAccessibleRoom} & Habitación accesible & $<$0,1\,\% \\
+\texttt{SRNoAlcoholInMiniBar} & Minibar sin alcohol & $<$0,1\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -60,7 +60,7 @@ SRNoAlcoholInMiniBar & Minibar sin alcohol & $<$0,1\,\% \\
 
 Las solicitudes especiales se encuentran detalladas, a diferencia de la mayoría de conjuntos de datos hoteleros públicos, que no las desglosan o las reducen a un recuento agregado, un elemento crítico para construir proxies de preferencias de actividades.
 
-Los datos de reserva nativos incluyen métricas de recencia (DaysSinceLastStay), frecuencia (BookingsCheckedIn) y valor monetario (LodgingRevenue) calculadas históricamente, sin variables binarias simplificadas.
+Los datos de reserva nativos incluyen métricas de recencia (\texttt{DaysSinceLastStay}), frecuencia (\texttt{BookingsCheckedIn}) y valor monetario (\texttt{LodgingRevenue}) calculadas históricamente, sin variables binarias simplificadas.
 
 Datos transaccionales reales: registros de operaciones hoteleras, no encuestas, lo que reduce los sesgos de autoinforme.
 
@@ -84,17 +84,17 @@ Esta sección identifica los problemas de calidad del conjunto en bruto, documen
 
 El conjunto de datos original presenta varios problemas comunes de datos operativos reales.
 
-\textbf{Registros con cancelaciones.} 118 registros (0,1\,\%) tienen BookingsCanceled \textgreater{} 0, indicando al menos una reserva cancelada en el histórico del cliente. Estos registros se excluyen para centrar la segmentación en el comportamiento del cliente durante estancias efectivamente disfrutadas.
+\textbf{Registros con cancelaciones.} 118 registros (0,1\,\%) tienen \texttt{BookingsCanceled} \textgreater{} 0, indicando al menos una reserva cancelada en el histórico del cliente. Estos registros se excluyen para centrar la segmentación en el comportamiento del cliente durante estancias efectivamente disfrutadas.
 
-\textbf{Estancias con cero noches.} 19.921 registros (23,9\,\%) tienen PersonsNights == 0 o RoomNights == 0; se eliminan por ser físicamente imposibles.
+\textbf{Estancias con cero noches.} 19.921 registros (23,9\,\%) tienen \texttt{PersonsNights} == 0 o \texttt{RoomNights} == 0; se eliminan por ser físicamente imposibles.
 
-\textbf{Datos faltantes limitados.} La cobertura es prácticamente completa en las variables del modelo: 0 valores faltantes en las variables que alimentan el \emph{clustering} (RFM, solicitudes especiales, canal). La variable Age conserva 2.910 valores faltantes (4,6\,\%). Las categóricas Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown'.
+\textbf{Datos faltantes limitados.} La cobertura es prácticamente completa en las variables del modelo: 0 valores faltantes en las variables que alimentan el \emph{clustering} (RFM, solicitudes especiales, canal). La variable \texttt{Age} conserva 2.910 valores faltantes (4,6\,\%). Las categóricas \texttt{Nationality}, \texttt{DocIDHash} y \texttt{NameHash} con NaN se imputan con la etiqueta `Unknown'.
 
-\textbf{Exclusión de la edad del \emph{clustering}.} La variable Age no se incorpora a las 47 características del modelo por tres razones convergentes.
+\textbf{Exclusión de la edad del \emph{clustering}.} La variable \texttt{Age} no se incorpora a las 47 características del modelo por tres razones convergentes.
 
 \textbf{Conceptual}: el enfoque infiere preferencias del comportamiento, no de atributos sociodemográficos individuales como la edad, predictores débiles del beneficio buscado (\S{}\ref{sec:bases-clasicas-segmentacion}, \cite{dolnicar2008}). La nacionalidad, en cambio, no entra como rasgo individual sino agregada en nueve macro-regiones (no la nacionalidad detallada), en calidad de contexto sociocultural de origen: una dimensión de segmentación habitual en turismo, dado que la procedencia estructura el comportamiento de reserva (anticipación, duración, canal). Es el único atributo demográfico que conserva el modelo, y de forma deliberadamente gruesa: en consonancia con la escasa relevancia atribuida a la demografía individual, su huella se reduce a esa sola variable agregada, como descriptor del mercado de cada segmento y no como predictor psicológico individual.
 
-\textbf{Empírica}: la edad apenas difiere entre segmentos (media de 45 a 48 años en cuatro de los cinco \emph{clusters}, y su única excepción, las familias más jóvenes, ya queda identificada por SRCrib), y un \emph{clustering} de prueba que la incorpora empeora la calidad interna en los tres índices estándar (Silhouette, Davies-Bouldin y Calinski-Harabasz), sin mejora en ningún espacio de evaluación.\footnote{Silhouette de 0,181 a 0,165; Davies-Bouldin de 1,82 a 1,96; Calinski-Harabasz de 4862 a 4455.}
+\textbf{Empírica}: la edad apenas difiere entre segmentos (media de 45 a 48 años en cuatro de los cinco \emph{clusters}, y su única excepción, las familias más jóvenes, ya queda identificada por \texttt{SRCrib}), y un \emph{clustering} de prueba que la incorpora empeora la calidad interna en los tres índices estándar (Silhouette, Davies-Bouldin y Calinski-Harabasz), sin mejora en ningún espacio de evaluación.\footnote{Silhouette de 0,181 a 0,165; Davies-Bouldin de 1,82 a 1,96; Calinski-Harabasz de 4862 a 4455.}
 
 \textbf{Práctica}: ese 4,6\,\% de valores faltantes obligaría a imputar datos demográficos artificiales o a descartar esas instancias; excluirla conserva la muestra completa. La variable se mantiene en el conjunto de datos como atributo demográfico disponible, fuera del modelo.
 
@@ -121,33 +121,33 @@ df_clean = df_clean[(df_clean['PersonsNights'] > 0)
 
 \textbf{3. Eliminación de revenues negativos.}
 
-Se filtran los registros con LodgingRevenue \textless{} 0 u OtherRevenue \textless{} 0 por considerarse errores de captura.
+Se filtran los registros con \texttt{LodgingRevenue} \textless{} 0 u \texttt{OtherRevenue} \textless{} 0 por considerarse errores de captura.
 
 \textbf{4. Recorte de valores extremos (\emph{winsorizado}).}
 
-Se distinguen dos tratamientos: un recorte al percentil 99 (\emph{winsorizado}: los valores que superan ese umbral se sustituyen por el valor del umbral, sin eliminar ningún registro; se emplea el percentil 99 por ser un recorte conservador, que solo afecta al 1\,\% superior de cada variable) para las variables con distribuciones muy sesgadas, y un límite duro fijo para AverageLeadTime, acotado por criterio de negocio (365 días).
+Se distinguen dos tratamientos: un recorte al percentil 99 (\emph{winsorizado}: los valores que superan ese umbral se sustituyen por el valor del umbral, sin eliminar ningún registro; se emplea el percentil 99 por ser un recorte conservador, que solo afecta al 1\,\% superior de cada variable) para las variables con distribuciones muy sesgadas, y un límite duro fijo para \texttt{AverageLeadTime}, acotado por criterio de negocio (365 días).
 
 \begin{itemize}
 \tightlist
 \item
-  LodgingRevenue con recorte en €1.740 (percentil 99).
+  \texttt{LodgingRevenue} con recorte en €1.740 (percentil 99).
 \item
-  OtherRevenue con recorte en €473 (percentil 99).
+  \texttt{OtherRevenue} con recorte en €473 (percentil 99).
 \item
-  AverageLeadTime con límite en 365 días (límite duro: planificar con más de un año es atípico y suele indicar reservas corporativas o eventos especiales que distorsionan la métrica).
+  \texttt{AverageLeadTime} con límite en 365 días (límite duro: planificar con más de un año es atípico y suele indicar reservas corporativas o eventos especiales que distorsionan la métrica).
 \item
-  RoomNights con recorte al percentil 99 (8 noches): evita que estancias extraordinariamente largas dominen el bloque temporal.
+  \texttt{RoomNights} con recorte al percentil 99 (8 noches): evita que estancias extraordinariamente largas dominen el bloque temporal.
 \item
-  adr (tarifa media diaria, derivada de LodgingRevenue / RoomNights) con recorte al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
+  adr (tarifa media diaria, derivada de \texttt{LodgingRevenue} / \texttt{RoomNights}) con recorte al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} GASTRO y NS que dependen de esta variable.
 \item
-  \texttt{avg\_persons\_per\_room} \emph{no} se acota: el cociente PersonsNights / RoomNights produce ocasionalmente valores altos (hasta 14,5) en reservas con ocupación por habitación elevada, acentuados por el \emph{winsorizado} de RoomNights del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas con ocupación alta, plausiblemente grupos o familias) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
+  \texttt{avg\_persons\_per\_room} \emph{no} se acota: el cociente \texttt{PersonsNights} / \texttt{RoomNights} produce ocasionalmente valores altos (hasta 14,5) en reservas con ocupación por habitación elevada, acentuados por el \emph{winsorizado} de \texttt{RoomNights} del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas con ocupación alta, plausiblemente grupos o familias) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
 
-La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en \texttt{avg\_persons\_per\_room} es en buena medida un artefacto del winsorizado de RoomNights sobre reservas con ocupación por habitación alta (inferida como grupos), que se prefiere documentar.
+La distinción no responde a la proporción de registros afectados, sino a la naturaleza del valor extremo: en las variables monetarias y de estancia es una cola pesada genuina (suites, eventos, estancias largas) que conviene acotar antes de normalizar; en \texttt{avg\_persons\_per\_room} es en buena medida un artefacto del winsorizado de \texttt{RoomNights} sobre reservas con ocupación por habitación alta (inferida como grupos), que se prefiere documentar.
 
 \textbf{5. Imputación de categóricas faltantes.}
 
-Las variables Nationality, DocIDHash y NameHash con NaN se imputan con la etiqueta `Unknown' para preservar el registro sin introducir sesgo numérico.
+Las variables \texttt{Nationality}, \texttt{DocIDHash} y \texttt{NameHash} con NaN se imputan con la etiqueta `Unknown' para preservar el registro sin introducir sesgo numérico.
 
 \textbf{6. Variables derivadas.}
 
@@ -209,7 +209,7 @@ La Tabla~\ref{tab:limpieza_pasos} recapitula el proceso de limpieza completo.
 \end{tabular}
 \end{table}
 
-\textbf{Conjunto de datos final validado:} 63.551 clientes, 34 variables (31 originales + 3 derivadas), y 0 datos faltantes \emph{(missings)} en las características que entran al \emph{clustering} (la variable Age conserva 2.910 NaN, fuera de ese conjunto).
+\textbf{Conjunto de datos final validado:} 63.551 clientes, 34 variables (31 originales + 3 derivadas), y 0 datos faltantes \emph{(missings)} en las características que entran al \emph{clustering} (la variable \texttt{Age} conserva 2.910 NaN, fuera de ese conjunto).
 
 La Figura~\ref{fig:dist_post_cleaning} muestra las distribuciones univariadas de las variables principales tras aplicar el \emph{pipeline} de limpieza. Las variables monetarias y temporales presentan ahora distribuciones acotadas, sin colas extremas, y la composición de grupo (\emph{persons per room}) queda dentro del rango razonable para una habitación de hotel urbano.
 
@@ -224,11 +224,11 @@ La Figura~\ref{fig:dist_post_cleaning} muestra las distribuciones univariadas de
 
 Se transforman las 34 variables del conjunto de datos limpio en \textbf{47 características} específicamente diseñadas para el clustering de clientes. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación. En el título de cada bloque se indica entre paréntesis el número de características resultantes que el bloque aporta a las 47 del modelo; las variables de partida implicadas pueden ser más, porque algunas actúan solo como insumos intermedios o auxiliares del proceso descrito.
 
-El conjunto se arma por selección positiva: solo las columnas asignadas a alguno de los bloques entran en la matriz de \emph{clustering}. Las variables originales que no se mapean a ningún bloque, señaladamente la edad (Age), permanecen en el conjunto de datos como información disponible, pero quedan fuera del modelo, según se justificó en \S{}\ref{sec:problemas-calidad}.
+El conjunto se arma por selección positiva: solo las columnas asignadas a alguno de los bloques entran en la matriz de \emph{clustering}. Las variables originales que no se mapean a ningún bloque, señaladamente la edad (\texttt{Age}), permanecen en el conjunto de datos como información disponible, pero quedan fuera del modelo, según se justificó en \S{}\ref{sec:problemas-calidad}.
 
 \subsection{Bloque RFM adaptado al contexto (3 features)}
 
-Este bloque parte de cuatro variables originales (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue y DaysSinceFirstStay) y produce las tres características que entran en el modelo: recencia, frecuencia y valor monetario. La cuarta variable genera una puntuación auxiliar de perfilado que se describe al final del bloque.
+Este bloque parte de cuatro variables originales (\texttt{DaysSinceLastStay}, \texttt{BookingsCheckedIn}, \texttt{LodgingRevenue} y \texttt{DaysSinceFirstStay}) y produce las tres características que entran en el modelo: recencia, frecuencia y valor monetario. La cuarta variable genera una puntuación auxiliar de perfilado que se describe al final del bloque.
 
 Estas variables presentan rangos y unidades muy distintos (días, número de estancias, euros). Antes de combinarlas es necesario normalizarlas, es decir, llevarlas a un orden de magnitud similar para que ninguna domine a las demás por su mera escala. El principio es general y no se limita a este bloque: todas las variables involucradas deben contribuir de forma comparable a las distancias sobre las que se agrupan los clientes, lo que culmina en la estandarización final de las 47 características previa al \emph{clustering} (\S{}\ref{sec:normalizacion-scaling}). En la construcción de características se emplea la normalización \emph{min-max}, que reescala cada variable al intervalo {[}0, 1{]}:
 \begin{equation}
@@ -261,7 +261,7 @@ Se valoró además un bloque de estacionalidad (temporada alta/media/baja, propo
 
 \subsection{Bloque de composición de grupo (4 features binarias)}\label{sec:composicion-grupo-binarios}
 
-A partir de variables existentes en el conjunto original se crean cuatro variables binarias que describen el tipo de viajero. Las tres primeras, mutuamente excluyentes, se derivan de la densidad de ocupación por habitación (\texttt{avg\_persons\_per\_room} = PersonsNights/RoomNights); la cuarta, de una solicitud especial.
+A partir de variables existentes en el conjunto original se crean cuatro variables binarias que describen el tipo de viajero. Las tres primeras, mutuamente excluyentes, se derivan de la densidad de ocupación por habitación (\texttt{avg\_persons\_per\_room} = \texttt{PersonsNights}/\texttt{RoomNights}); la cuarta, de una solicitud especial.
 
 \textbf{\texttt{is\_solo}.} Viajero en solitario: la ocupación media no supera 1,2 personas por habitación (\texttt{avg\_persons\_per\_room} $\leq 1{,}2$); 21,8\,\% de los clientes.
 
@@ -269,17 +269,17 @@ A partir de variables existentes en el conjunto original se crean cuatro variabl
 
 \textbf{\texttt{is\_group}.} Grupo: ocupación media superior a 2,5 personas por habitación; 14,0\,\% de los clientes.
 
-\textbf{\texttt{has\_children}.} 1 si SRCrib; no deriva de la composición sino de la solicitud de cuna (0,9\,\%). Señal directa de familia con niños.
+\textbf{\texttt{has\_children}.} 1 si \texttt{SRCrib}; no deriva de la composición sino de la solicitud de cuna (0,9\,\%). Señal directa de familia con niños.
 
 \subsection{Bloque de solicitudes especiales (13 features)}\label{bloque-de-solicitudes-especiales-13-variables}
 
-Las 13 solicitudes especiales (SRQuietRoom, SRHighFloor, SRKingSizeBed, SRTwinBed, SRCrib, SRNearElevator, SRAwayFromElevator, SRBathtub, SRShower, SRAccessibleRoom, SRLowFloor, SRMediumFloor, SRNoAlcoholInMiniBar) se usan directamente como variables binarias. Algunas funcionan como \emph{proxy} de actividad (entre paréntesis, la prevalencia de cada solicitud sobre el conjunto limpio, Tabla~\ref{tab:sr_catalogo}): SRQuietRoom (8,7\,\%) apunta a tranquilidad (cultura, descanso); SRCrib (0,9\,\%) es indicador casi determinista de familia con niños; SRKingSizeBed (solicitada por el 38,2\,\% de las parejas frente al 28,7\,\% del resto de clientes) sugiere parejas; SRHighFloor y SRAwayFromElevator, preferencia de vistas y reposo.
+Las 13 solicitudes especiales (\texttt{SRQuietRoom}, \texttt{SRHighFloor}, \texttt{SRKingSizeBed}, \texttt{SRTwinBed}, \texttt{SRCrib}, \texttt{SRNearElevator}, \texttt{SRAwayFromElevator}, \texttt{SRBathtub}, \texttt{SRShower}, \texttt{SRAccessibleRoom}, \texttt{SRLowFloor}, \texttt{SRMediumFloor}, \texttt{SRNoAlcoholInMiniBar}) se usan directamente como variables binarias. Algunas funcionan como \emph{proxy} de actividad (entre paréntesis, la prevalencia de cada solicitud sobre el conjunto limpio, Tabla~\ref{tab:sr_catalogo}): \texttt{SRQuietRoom} (8,7\,\%) apunta a tranquilidad (cultura, descanso); \texttt{SRCrib} (0,9\,\%) es indicador casi determinista de familia con niños; \texttt{SRKingSizeBed} (solicitada por el 38,2\,\% de las parejas frente al 28,7\,\% del resto de clientes) sugiere parejas; \texttt{SRHighFloor} y \texttt{SRAwayFromElevator}, preferencia de vistas y reposo.
 
 \subsection{Bloque canal y mercado (20 features, one-hot)}\label{bloque-canal-y-mercado-one-hot-encoding-discretizado}
 
-El canal (DistributionChannel) y el segmento de mercado (MarketSegment) se codifican con \emph{one-hot} (una variable binaria por categoría, sin orden artificial): 4 indicadores \texttt{channel\_*} y 7 \texttt{segment\_*}. Se conservan todas las categorías en lugar de descartar una por variable (la codificación en $n-1$ \emph{dummies}): la colinealidad que introduce el indicador redundante es problemática en los modelos de regresión, pero no impide el cálculo de las distancias que emplea K-means, y el solape queda en todo caso absorbido por la decorrelación del PCA (\S{}\ref{sec:pca-aed}); mantener las $n$ categorías preserva además la lectura directa de los centroides. Distribución de canales: Agencia 82\,\%, Directo 13\,\%, Corporativo 4\,\%, Electrónico 1\,\%. Distribución de segmentos: Otros 56\,\%, Agencia de Viaje 15\,\%, Directo 13\,\%, Grupos 12\,\%, Corporativo 3\,\%, Cortesía 0,6\,\% y Aviación 0,4\,\%.
+El canal (\texttt{DistributionChannel}) y el segmento de mercado (\texttt{MarketSegment}) se codifican con \emph{one-hot} (una variable binaria por categoría, sin orden artificial): 4 indicadores \texttt{channel\_*} y 7 \texttt{segment\_*}. Se conservan todas las categorías en lugar de descartar una por variable (la codificación en $n-1$ \emph{dummies}): la colinealidad que introduce el indicador redundante es problemática en los modelos de regresión, pero no impide el cálculo de las distancias que emplea K-means, y el solape queda en todo caso absorbido por la decorrelación del PCA (\S{}\ref{sec:pca-aed}); mantener las $n$ categorías preserva además la lectura directa de los centroides. Distribución de canales: Agencia 82\,\%, Directo 13\,\%, Corporativo 4\,\%, Electrónico 1\,\%. Distribución de segmentos: Otros 56\,\%, Agencia de Viaje 15\,\%, Directo 13\,\%, Grupos 12\,\%, Corporativo 3\,\%, Cortesía 0,6\,\% y Aviación 0,4\,\%.
 
-\textbf{Mapeo de Nationality a regiones agregadas.} La nacionalidad (códigos ISO-3) tiene una cola muy larga: cientos de países con pocos clientes cada uno. Para que el bloque sea informativo sin generar ruido por \emph{one-hot} extremo, los países se agregan en nueve macro-regiones (mapeo fijado en el notebook 02):
+\textbf{Mapeo de \texttt{Nationality} a regiones agregadas.} La nacionalidad (códigos ISO-3) tiene una cola muy larga: cientos de países con pocos clientes cada uno. Para que el bloque sea informativo sin generar ruido por \emph{one-hot} extremo, los países se agregan en nueve macro-regiones (mapeo fijado en el notebook 02):
 
 \begin{itemize}
 \tightlist
@@ -358,7 +358,7 @@ La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro \emph{sc
 
 El experimento toma como referencia inmóvil la partición de $k=5$ ya obtenida: se perturbó cada uno de los 23 pesos en $\pm$0,1 y $\pm$0,2 y se midió el índice de Rand ajustado (ARI) de la nueva segmentación frente a la original. La referencia de ruido se fijó previamente: con la misma configuración del algoritmo, reinicializar \emph{K-means} sobre las mismas variables ya produce un ARI en torno a 0,95, que actúa como \textbf{suelo de reproducibilidad}: cualquier variación por encima de ese valor es indistinguible del ruido de inicialización.
 
-La mayoría de los pesos resultaron \textbf{insensibles}: trece de los veintitrés mantienen el ARI en el suelo o por encima al perturbarlos, y entre ellos el peso de \texttt{has\_children}, identificado como la decisión más débil, se mantiene robusto. La influencia real se concentra en un \textbf{núcleo reducido} y claramente separado del resto: cinco pesos (el de \texttt{frequency\_score}, que aparece con un término distinto en los \emph{scores} OUT y GASTRO y cuenta por tanto como dos, junto con \texttt{los\_medium}, SRQuietRoom y \texttt{los\_short}) hunden el ARI hasta el rango 0,52 a 0,86, mientras que el sexto peso por orden de influencia ya queda en 0,95. Ese hueco de casi 0,09, sin ningún peso intermedio, separa de forma natural el núcleo influyente del resto y hace que la conclusión no dependa del valor exacto del umbral (Figura~\ref{fig:weight_sensitivity}).
+La mayoría de los pesos resultaron \textbf{insensibles}: trece de los veintitrés mantienen el ARI en el suelo o por encima al perturbarlos, y entre ellos el peso de \texttt{has\_children}, identificado como la decisión más débil, se mantiene robusto. La influencia real se concentra en un \textbf{núcleo reducido} y claramente separado del resto: cinco pesos (el de \texttt{frequency\_score}, que aparece con un término distinto en los \emph{scores} OUT y GASTRO y cuenta por tanto como dos, junto con \texttt{los\_medium}, \texttt{SRQuietRoom} y \texttt{los\_short}) hunden el ARI hasta el rango 0,52 a 0,86, mientras que el sexto peso por orden de influencia ya queda en 0,95. Ese hueco de casi 0,09, sin ningún peso intermedio, separa de forma natural el núcleo influyente del resto y hace que la conclusión no dependa del valor exacto del umbral (Figura~\ref{fig:weight_sensitivity}).
 
 La robustez se comprobó también bajo \textbf{perturbación simultánea} de todos los pesos mediante el método de Montecarlo, que consiste en repetir muchas veces un experimento asignando valores aleatorios a sus parámetros para observar la distribución de resultados: aquí, 200 configuraciones con los 23 pesos perturbados a la vez de forma aleatoria en $\pm$0,2. El ARI mediano resultante es 0,99, por encima del suelo de ruido: una perturbación conjunta típica apenas altera la segmentación. No se trata, con todo, de una \textbf{invariancia universal}: veinte de las doscientas configuraciones caen por debajo del suelo y la cola inferior llega a 0,35, de modo que combinaciones adversas concretas sí la reorganizan (Figura~\ref{fig:weight_montecarlo}).
 
