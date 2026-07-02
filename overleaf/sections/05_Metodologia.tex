@@ -18,20 +18,20 @@ Se ejecutó K-means para $k \in [3, 8]$ con configuración fija (\texttt{random\
 
 \begin{table}[H]
 \centering
-\caption[Métricas de clustering por valor de $k$]{Métricas de \emph{clustering} para $k \in [3, 8]$. La fila en negrita es la configuración seleccionada ($k=5$); no marca el óptimo de cada métrica por separado.}
+\caption[Métricas de clustering por valor de $k$]{Métricas de \emph{clustering} para $k \in [3, 8]$. La negrita marca el mejor valor de cada métrica (la inercia, que decrece siempre con $k$, se evalúa por su codo y no por su mínimo); la configuración seleccionada, $k=5$, no es el óptimo de ninguna métrica aislada sino el mejor equilibrio entre todas (véase el texto).}
 \label{tab:kmeans_metricas}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}
->{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.06}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.15}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.17}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.20}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.17}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.25}}@{}}
 \toprule
 \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{k}
+\textbf{$k$}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{Silhouette}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -44,12 +44,12 @@ Se ejecutó K-means para $k \in [3, 8]$ con configuración fija (\texttt{random\
 \textbf{Decisión}
 \end{minipage} \\
 \midrule
-3 & 0,165 & 2,41 & 5009,0 & 2.350.862 & - \\
-4 & 0,184 & 2,14 & 4920,8 & 2.208.424 & Candidato débil \\
-\textbf{5} & \textbf{0,181} & \textbf{1,82} & \textbf{4862,4} & \textbf{2.083.701} & \textbf{SELECCIONADO} \\
+3 & 0,165 & 2,41 & \textbf{5009,0} & 2.350.862 & - \\
+4 & \textbf{0,184} & 2,14 & 4920,8 & 2.208.424 & Candidato débil \\
+5 & 0,181 & 1,82 & 4862,4 & 2.083.701 & \textbf{Seleccionado} \\
 6 & 0,108 & 2,10 & 4484,0 & 2.011.688 & Post-codo \\
 7 & 0,133 & 1,87 & 4505,2 & 1.909.268 & Post-codo \\
-8 & 0,143 & 1,71 & 4311,9 & 1.845.045 & Post-codo \\
+8 & 0,143 & \textbf{1,71} & 4311,9 & 1.845.045 & Post-codo \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -71,6 +71,8 @@ K-means \cite{macqueen1967} es el algoritmo de \emph{clustering} particional má
 
 \subsection{Configuración}
 
+El Extracto de código~\ref{lst:kmeans_config} recoge la configuración empleada para el ajuste final, con el valor de cada parámetro comentado; a continuación se justifica cada elección.
+
 \begin{lstlisting}[language=Python,caption={Configuración del algoritmo K-means para $k=5$.},label={lst:kmeans_config}]
 from sklearn.cluster import KMeans
 kmeans_final = KMeans(
@@ -90,17 +92,17 @@ labels = kmeans_final.predict(X_pca)
 
 \textbf{Justificación de hiperparámetros.}
 
-\textbf{init=`k-means++':} Inicialización inteligente que distribuye los centroides iniciales mediante un sembrado proporcional al cuadrado de la distancia ($D^2$), favoreciendo centros bien separados. Mejora la convergencia significativamente frente a la inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
+\textbf{\texttt{init}=`k-means++':} Inicialización inteligente que distribuye los centroides iniciales mediante un sembrado proporcional al cuadrado de la distancia ($D^2$), favoreciendo centros bien separados. Mejora la convergencia significativamente frente a la inicialización aleatoria (Arthur \& Vassilvitskii \cite{arthur2007}).
 
-\textbf{\texttt{n\_init=20}:} Repite el ajuste con 20 inicializaciones distintas de los centroides (todas a partir de la misma \texttt{random\_state}) y se queda con la de menor inercia. Mitiga la dependencia de una inicialización concreta y produce una solución robusta.
+\textbf{\texttt{n\_init=20}:} Repite el ajuste completo con 20 inicializaciones distintas de los centroides (todas generadas a partir del mismo valor de \texttt{random\_state}) y se queda con la inicialización que produce la menor inercia. Mitiga la dependencia de una inicialización concreta y produce una solución robusta.
 
 \textbf{\texttt{max\_iter=500}:} Suficiente para convergencia, con holgura: en la práctica el ajuste converge en menos de 25 iteraciones ($k=5$ con la semilla final converge en 22), muy por debajo del límite fijado.
 
-\textbf{tol=1e-4:} Criterio de parada. Si hay cambio en inertia entre iteraciones \textless{} 0,0001, se detiene.
+\textbf{\texttt{tol=1e-4}:} Criterio de parada: si el cambio de la inercia entre iteraciones es inferior a 0,0001, el ajuste se detiene.
 
 \textbf{\texttt{random\_state=42}:} Se utiliza una semilla fija para reproducibilidad exacta.
 
-\textbf{algorithm=`lloyd':} Implementación clásica de K-means y opción por defecto de scikit-learn. La variante `elkan' solo acelera el cálculo mediante la desigualdad triangular y, con la misma inicialización, converge a la misma partición que `lloyd' (equivalencia algorítmica de scikit-learn, sin diferencia en la solución); la elección no altera el resultado y se fija por reproducibilidad.
+\textbf{\texttt{algorithm}=`lloyd':} Implementación clásica de K-means y opción por defecto de scikit-learn. La variante `elkan' solo acelera el cálculo mediante la desigualdad triangular y, con la misma inicialización, converge a la misma partición que `lloyd' (equivalencia algorítmica de scikit-learn, sin diferencia en la solución); la elección no altera el resultado y se fija por reproducibilidad.
 
 \subsection{Soporte empírico a la elección de K-means}\label{sec:soporte-empirico-kmeans}
 
@@ -121,7 +123,7 @@ La estabilidad de la partición se valida por dos vías complementarias: el remu
 
 \subsection{Estabilidad por remuestreo (\emph{bootstrap}) con el \emph{Adjusted Rand Index} (ARI)}\label{bootstrap-stability-con-adjusted-rand-index-ari}
 
-Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo ($n = 50$ iteraciones) sobre la matriz PCA (63.551 $\times$ 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en el remuestreo (los efectivamente muestreados, identificados con \texttt{np.unique}). El ARI mediano sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI $\approx$ 0 indica reasignación esencialmente aleatoria.
+Un \emph{cluster} adecuado debería reproducirse consistentemente cuando se perturba el dataset de entrada. Se aplicó bootstrap con reemplazo ($n = 50$ iteraciones) sobre la matriz PCA (63.551 $\times$ 30): en cada iteración se remuestrea el dataset, se reentrena K-means, y se compara la etiqueta del \emph{mismo punto} en el fit base (sobre la muestra completa) y en el fit del bootstrap, restringido a los puntos que aparecen en el remuestreo (los efectivamente muestreados, identificados con \texttt{np.unique}). La mediana del ARI sobre las 50 iteraciones cuantifica la estabilidad: ARI = 1 indica asignaciones idénticas, ARI $\approx$ 0 indica reasignación esencialmente aleatoria.
 
 La comparación se restringe a los puntos efectivamente remuestreados siguiendo el protocolo de Hennig~\cite{hennig2007}, que evalúa el acuerdo sobre la intersección entre la muestra original y el remuestreo (aquí mediante el ARI~\cite{hubert1985}, invariante a la permutación de etiquetas, en lugar del coeficiente de Jaccard), de modo que la medida cuantifica la reproducibilidad de la partición frente a una perturbación real de los datos de ajuste. Al evaluarse sobre puntos que intervienen en el reentrenamiento, este esquema tiende a ofrecer una cota superior de la estabilidad~\cite{liu2022stability}, no una estimación de la generalización a datos nuevos; aun así, el margen frente a una reasignación aleatoria es amplio y la conclusión se ve respaldada por la estabilidad ante la semilla de inicialización (\S{}\ref{sec:estabilidad-semilla}), que no depende del remuestreo.
 
@@ -144,18 +146,18 @@ La comparación se restringe a los puntos efectivamente remuestreados siguiendo 
 \label{tab:bootstrap_ari}
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Métrica} & \textbf{k = 4} & \textbf{k = 5} \\
+\textbf{Métrica} & \textbf{$k$ = 4} & \textbf{$k$ = 5} \\
 \midrule
-ARI mediana & 0,999 & 0,998 \\
-ARI media & 0,999 & 0,972 \\
-Std & 0,001 & 0,067 \\
+Mediana del ARI & 0,999 & 0,998 \\
+Media del ARI & 0,999 & 0,972 \\
+Desviación típica & 0,001 & 0,067 \\
 Mín & 0,997 & 0,634 \\
 Máx & 1,000 & 1,000 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana ARI \textgreater{} 0,99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. $k=4$ es marginalmente más uniforme (std = 0,001) que $k=5$ (std = 0,067), porque el segmento minoritario de $k=5$ ($n = 598$, 0,9\,\%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese grupo (mín ARI = 0,634). Conviene matizar, además, que una partición con menos grupos tiende por construcción a remuestrearse de forma más estable, pues sus clusters, más grandes, son menos sensibles al submuestreo; la estabilidad, por sí sola, no puede ser por ello el criterio decisor, ya que favorecería siempre al menor número de grupos. Por tanto la elección entre $k=4$ y $k=5$ no se decide por estabilidad (ambos son excelentes) sino por el Davies-Bouldin más bajo (\S{}\ref{sec:seleccion-k}) y la mayor granularidad interpretativa de $k=5$.
+\textbf{Conclusión.} Ambas particiones son altamente reproducibles bajo remuestreo (mediana del ARI \textgreater{} 0,99 para los dos): los segmentos no son artefactos de la muestra concreta sino que reflejan estructura subyacente en el comportamiento del cliente. $k=4$ es marginalmente más uniforme (std = 0,001) que $k=5$ (std = 0,067), porque el segmento minoritario de $k=5$ ($n = 598$, 0,9\,\%) ocasionalmente no se forma en remuestreos que no contienen suficientes puntos de ese grupo (mín ARI = 0,634). Conviene matizar, además, que una partición con menos grupos tiende por construcción a remuestrearse de forma más estable, pues sus clusters, más grandes, son menos sensibles al submuestreo; la estabilidad, por sí sola, no puede ser por ello el criterio decisor, ya que favorecería siempre al menor número de grupos. Por tanto la elección entre $k=4$ y $k=5$ no se decide por estabilidad (ambos son excelentes) sino por el Davies-Bouldin más bajo (\S{}\ref{sec:seleccion-k}) y la mayor granularidad interpretativa de $k=5$.
 
 \subsection{Estabilidad ante la semilla de inicialización}\label{sec:estabilidad-semilla}
 
