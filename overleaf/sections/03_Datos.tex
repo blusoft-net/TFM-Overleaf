@@ -216,55 +216,62 @@ La Figura~\ref{fig:dist_post_cleaning} muestra las distribuciones univariadas de
 
 \section{\emph{Feature Engineering}: construcción de bloques interpretativos}
 
-Se transforman las 34 variables del conjunto de datos limpio en \textbf{47 características} específicamente diseñadas para el clustering de clientes. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación.
+Se transforman las 34 variables del conjunto de datos limpio en \textbf{47 características} específicamente diseñadas para el clustering de clientes. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación. En el título de cada bloque se indica entre paréntesis el número de características resultantes que el bloque aporta a las 47 del modelo; las variables de partida implicadas pueden ser más, porque algunas actúan solo como insumos intermedios o auxiliares del proceso descrito.
 
 El conjunto se arma por selección positiva: solo las columnas asignadas a alguno de los bloques entran en la matriz de \emph{clustering}. Las variables originales que no se mapean a ningún bloque, señaladamente la edad (Age), permanecen en el conjunto de datos como información disponible, pero quedan fuera del modelo, según se justificó en \S{}\ref{sec:problemas-calidad}.
 
 \subsection{Bloque RFM adaptado al contexto (3 features)}
 
-Las cuatro variables originales que sostienen el bloque RFM (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue, DaysSinceFirstStay) presentan rangos y unidades muy distintos. Para que entren en el sistema proxy y en el \emph{clustering} con un peso comparable, todas se transforman con \texttt{normalize\_minmax(serie)\ =\ (serie\ -\ min)\ /\ (max\ -\ min)} (notebook 02), que produce \emph{scores} en {[}0, 1{]} legibles como ``porcentaje respecto al máximo observado''. Se valoraron transformaciones logarítmicas para las variables más sesgadas, pero el winsorizado al P99 (\S{}\ref{sec:limpieza-validacion}) ya mitiga la cola larga y la mejora no compensaba la pérdida de interpretabilidad.
+Este bloque parte de cuatro variables originales (DaysSinceLastStay, BookingsCheckedIn, LodgingRevenue y DaysSinceFirstStay) y produce las tres características que entran en el modelo: recencia, frecuencia y valor monetario. La cuarta variable genera una puntuación auxiliar de perfilado que se describe al final del bloque.
 
-\textbf{Recencia (R).} \texttt{recency\_score = normalize\_minmax(DaysSinceLastStay)}, con 0 = visita reciente y 1 = visita lejana. Tras la limpieza no queda ningún cliente sin estancia, así que el centinela previsto para esos casos ($-1 \rightarrow 9999$) no llega a actuar; por la misma razón, una variable binaria de cliente nuevo (\texttt{is\_new\_customer}) que se probó resulta constante y se descartó. Mediana 528 días; los clientes recientes (\emph{score} \textless{} 0,3) rondan el 32\,\%.
+Estas variables presentan rangos y unidades muy distintos (días, número de estancias, euros). Antes de combinarlas es necesario normalizarlas, es decir, llevarlas a un orden de magnitud similar para que ninguna domine a las demás por su mera escala. El principio es general y no se limita a este bloque: todas las variables involucradas deben contribuir de forma comparable a las distancias sobre las que se agrupan los clientes, lo que culmina en la estandarización final de las 47 características previa al \emph{clustering} (\S{}\ref{sec:normalizacion-scaling}). En la construcción de características se emplea la normalización \emph{min-max}, que reescala cada variable al intervalo {[}0, 1{]}:
+\begin{equation}
+x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}},
+\label{eq:minmax}
+\end{equation}
+donde $x_{\min}$ y $x_{\max}$ son el mínimo y el máximo observados de la variable; el valor resultante se lee como ``porcentaje respecto al máximo observado'' (en el código, la función \texttt{normalize\_minmax}). Se valoraron transformaciones logarítmicas para las variables más sesgadas, pero el winsorizado al P99 (\S{}\ref{sec:limpieza-validacion}) ya mitiga la cola larga y la mejora no compensaba la pérdida de interpretabilidad.
 
-\textbf{Frecuencia (F).} \texttt{frequency\_score = normalize\_minmax(BookingsCheckedIn)}. El 97,8\,\% de los clientes tiene una sola estancia, reflejo de la alta rotación del turismo urbano (ninguna referencia revisada reporta esta cifra concreta sobre datos equivalentes).
+\textbf{Recencia (R).} Mide cuántos días han pasado desde la última estancia del cliente, reescalados a {[}0, 1{]}: \texttt{recency\_score = normalize\_minmax(DaysSinceLastStay)}, con 0 = visita reciente y 1 = visita lejana. Tras la limpieza no queda ningún cliente sin estancia previa, así que el valor centinela previsto para ese caso (un valor artificial extremo, 9999 días, que habría sustituido a la marca $-1$ con que el conjunto codifica ``sin estancia'') no llega a actuar; por la misma razón, una variable binaria de cliente nuevo (\texttt{is\_new\_customer}) que se probó resulta constante y se descartó. La mediana es de 528 días y los clientes recientes (\emph{score} \textless{} 0,3) rondan el 32\,\%.
 
-\textbf{Valor monetario (M).} \texttt{monetary\_score = normalize\_minmax(LodgingRevenue)} (ya winsorizado al P99, \S{}\ref{sec:limpieza-validacion}). El \texttt{adr\_score = normalize\_minmax(adr)} se reserva como entrada del \emph{score} GASTRO (\S{}\ref{sec:proxy-actividad}) y no se incluye aquí, para evitar redundancia con monetary\_score. ADR: mediana 108\,€, media 127\,€, P95 291\,€; los \emph{premium} (ADR \textgreater{} 150\,€) rondan el 20\,\%.
+\textbf{Frecuencia (F).} Cuenta cuántas estancias completadas acumula el cliente, reescaladas a {[}0, 1{]}: \texttt{frequency\_score = normalize\_minmax(BookingsCheckedIn)}. El 97,8\,\% de los clientes tiene una sola estancia, reflejo de la alta rotación del turismo urbano (ninguna referencia revisada reporta esta cifra concreta sobre datos equivalentes).
 
-\textbf{Antigüedad (auxiliar).} \texttt{customer\_lifetime\_score = normalize\_minmax(DaysSinceFirstStay)} se usa solo para perfilar; el bloque RFM lo forman las tres anteriores (recency, frequency, monetary\_score), como registra \texttt{features\_metadata.json}.
+\textbf{Valor monetario (M).} Recoge el gasto total en alojamiento acumulado por el cliente, reescalado a {[}0, 1{]}: \texttt{monetary\_score = normalize\_minmax(LodgingRevenue)} (ya winsorizado al P99, \S{}\ref{sec:limpieza-validacion}). Conviene distinguirlo de la tarifa por noche: el ADR mide la gama a la que viaja el cliente, no cuánto gasta en total, y se reserva como entrada del \emph{score} GASTRO (\S{}\ref{sec:proxy-actividad}), de modo que \texttt{adr\_score = normalize\_minmax(adr)} no se incluye aquí para no contar dos veces la misma señal de gasto. Para situar las magnitudes: el cliente mediano paga 108\,€ por noche (media 127\,€), aproximadamente uno de cada cinco clientes viaja en gama \emph{premium} (por encima de 150\,€ por noche) y solo el 5\,\% supera los 291\,€.
+
+\textbf{Antigüedad (auxiliar).} El tiempo transcurrido desde la primera estancia se convierte en una puntuación auxiliar, \texttt{customer\_lifetime\_score = normalize\_minmax(DaysSinceFirstStay)}, que se usa solo para perfilar los segmentos y no entra en las 47 características del modelo; el bloque RFM lo forman las tres anteriores (recencia, frecuencia y valor monetario), como registra \texttt{features\_metadata.json}.
 
 \subsection{Bloque temporal y composición (3 features)}
 
-Sigue la misma convención: \texttt{normalize\_minmax} para las variables continuas, con categorización en tramos cuando alimentan el sistema proxy (\S{}\ref{sec:proxy-actividad}).
+Sigue la misma convención: normalización \emph{min-max} (Ecuación~\ref{eq:minmax}) para las variables continuas, con categorización en tramos cuando alimentan el sistema proxy (\S{}\ref{sec:proxy-actividad}).
 
-\textbf{Tiempo de anticipación \emph{(lead time)}.} \texttt{lead\_time\_score = normalize\_minmax(AverageLeadTime)} (ya acotado a 365 días, \S{}\ref{sec:limpieza-validacion}), 0 = última hora, 1 = planificador máximo. Se categoriza además en cuatro tramos (cortes en 7, 30 y 90 días: LastMinute/ShortTerm/MediumTerm/LongTerm), entradas del proxy: el último momento apunta a vida nocturna y eventos; la planificación larga, a familias o turismo cultural.
+\textbf{Tiempo de anticipación \emph{(lead time)}.} Mide con cuánta antelación reserva el cliente, reescalada a {[}0, 1{]}: \texttt{lead\_time\_score = normalize\_minmax(AverageLeadTime)} (ya acotado a 365 días, \S{}\ref{sec:limpieza-validacion}), con 0 = última hora y 1 = planificador máximo. Se categoriza además en cuatro tramos (cortes en 7, 30 y 90 días: LastMinute/ShortTerm/MediumTerm/LongTerm), entradas del proxy: el último momento apunta a vida nocturna y eventos; la planificación larga, a familias o turismo cultural.
 
-\textbf{Duración de la estancia (LOS).} \texttt{los\_score = normalize\_minmax(RoomNights)} (ya winsorizado al P99, \S{}\ref{sec:limpieza-validacion}); mediana 3 noches. Su categorización paralela (cortes en 2, 5 y 10 noches: Short/Medium/Long/Extended) genera \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long}, entradas del proxy.
+\textbf{Duración de la estancia (LOS).} Recoge cuántas noches dura la estancia, reescaladas a {[}0, 1{]}: \texttt{los\_score = normalize\_minmax(RoomNights)} (ya winsorizado al P99, \S{}\ref{sec:limpieza-validacion}); la mediana es de 3 noches. Su categorización paralela (cortes en 2, 5 y 10 noches: Short/Medium/Long/Extended) genera \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long}, entradas del proxy.
 
-\textbf{Personas por habitación.} \texttt{persons\_per\_room\_score = normalize\_minmax(avg\_persons\_per\_room)}, con \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} (\S{}\ref{sec:limpieza-validacion}); proxy de composición de grupo.
+\textbf{Personas por habitación.} Densidad media de ocupación, la señal de la que se infiere la composición del grupo de viaje: \texttt{persons\_per\_room\_score = normalize\_minmax(avg\_persons\_per\_room)}, con \texttt{avg\_persons\_per\_room\ =\ PersonsNights\ /\ RoomNights} (\S{}\ref{sec:limpieza-validacion}).
 
-\textbf{Tasa de cancelación (auxiliar).} \texttt{cancellation\_rate = BookingsCanceled / (BookingsCheckedIn + BookingsCanceled)} no es \emph{feature}: alimenta el \emph{score} CR vía \texttt{low\_cancellation\ =\ 1\ -\ cancellation\_rate}. El denominador agregado evita inflar el ratio en clientes con una sola reserva.
+\textbf{Tasa de cancelación (auxiliar).} Proporción de reservas del cliente que acabaron canceladas: \texttt{cancellation\_rate = BookingsCanceled / (BookingsCheckedIn + BookingsCanceled)}. No es una característica del modelo: alimenta el \emph{score} CR a través de su complemento \texttt{low\_cancellation\ =\ 1\ -\ cancellation\_rate}. El denominador agregado evita inflar el cociente en clientes con una sola reserva.
 
-Se valoró además un bloque de estacionalidad (temporada alta/media/baja, ratio de noches en fin de semana), pero el dataset agregado por cliente no conserva la fecha de llegada ni el desglose de fin de semana, por lo que no es computable a partir de \texttt{hotel\_cleaned.csv} y se propone como línea de trabajo futuro.
+Se valoró además un bloque de estacionalidad (temporada alta/media/baja, proporción de noches en fin de semana), pero el conjunto agregado por cliente no conserva la fecha de llegada ni el desglose de noches por día de la semana: esa información no está disponible, por lo que el bloque se propone como línea de trabajo futuro.
 
 \subsection{Bloque de composición de grupo (4 features binarias)}\label{sec:composicion-grupo-binarios}
 
-Cuatro variables binarias describen el tipo de viajero. Las tres primeras, mutuamente excluyentes, se derivan de \texttt{avg\_persons\_per\_room} (PersonsNights/RoomNights); la cuarta, de una solicitud especial.
+A partir de variables existentes en el conjunto original se crean cuatro variables binarias que describen el tipo de viajero. Las tres primeras, mutuamente excluyentes, se derivan de la densidad de ocupación por habitación (\texttt{avg\_persons\_per\_room} = PersonsNights/RoomNights); la cuarta, de una solicitud especial.
 
-\textbf{is\_solo.} \texttt{avg\_persons\_per\_room} $\leq 1{,}2$ (21,8\,\% de clientes).
+\textbf{is\_solo.} Viajero en solitario: la ocupación media no supera 1,2 personas por habitación (\texttt{avg\_persons\_per\_room} $\leq 1{,}2$); 21,8\,\% de los clientes.
 
-\textbf{is\_couple.} entre 1,2 y 2,5 (64,1\,\%).
+\textbf{is\_couple.} Pareja: ocupación media entre 1,2 y 2,5 personas por habitación; 64,1\,\% de los clientes.
 
-\textbf{is\_group.} $>2{,}5$ (14,0\,\%).
+\textbf{is\_group.} Grupo: ocupación media superior a 2,5 personas por habitación; 14,0\,\% de los clientes.
 
 \textbf{has\_children.} 1 si SRCrib; no deriva de la composición sino de la solicitud de cuna (0,9\,\%). Señal directa de familia con niños.
 
 \subsection{Bloque de solicitudes especiales (13 features)}\label{bloque-de-solicitudes-especiales-13-variables}
 
-Las 13 solicitudes especiales (SRQuietRoom, SRHighFloor, SRKingSizeBed, SRTwinBed, SRCrib, SRNearElevator, SRAwayFromElevator, SRBathtub, SRShower, SRAccessibleRoom, SRLowFloor, SRMediumFloor, SRNoAlcoholInMiniBar) se usan directamente como variables binarias 0/1. Algunas funcionan como \emph{proxy} de actividad: SRQuietRoom (8,7\,\%) apunta a tranquilidad (cultura, descanso); SRCrib (0,9\,\%) es indicador casi determinista de familia con niños; SRKingSizeBed (38,2\,\% en parejas vs.~28,7\,\% en el resto) sugiere parejas; SRHighFloor y SRAwayFromElevator, preferencia de vistas y reposo.
+Las 13 solicitudes especiales (SRQuietRoom, SRHighFloor, SRKingSizeBed, SRTwinBed, SRCrib, SRNearElevator, SRAwayFromElevator, SRBathtub, SRShower, SRAccessibleRoom, SRLowFloor, SRMediumFloor, SRNoAlcoholInMiniBar) se usan directamente como variables binarias. Algunas funcionan como \emph{proxy} de actividad (entre paréntesis, la prevalencia de cada solicitud sobre el conjunto limpio, Tabla~\ref{tab:sr_catalogo}): SRQuietRoom (8,7\,\%) apunta a tranquilidad (cultura, descanso); SRCrib (0,9\,\%) es indicador casi determinista de familia con niños; SRKingSizeBed (solicitada por el 38,2\,\% de las parejas frente al 28,7\,\% del resto de clientes) sugiere parejas; SRHighFloor y SRAwayFromElevator, preferencia de vistas y reposo.
 
 \subsection{Bloque canal y mercado (20 features, one-hot)}\label{bloque-canal-y-mercado-one-hot-encoding-discretizado}
 
-El canal (DistributionChannel) y el segmento de mercado (MarketSegment) se codifican con \emph{one-hot} (una variable binaria por categoría, sin orden artificial): 4 indicadores \texttt{channel\_*} y 7 \texttt{segment\_*}. Distribución de canales: Agencia 82\,\%, Directo 13\,\%, Corporativo 4\,\%, Electrónico 1\,\%.
+El canal (DistributionChannel) y el segmento de mercado (MarketSegment) se codifican con \emph{one-hot} (una variable binaria por categoría, sin orden artificial): 4 indicadores \texttt{channel\_*} y 7 \texttt{segment\_*}. Se conservan todas las categorías en lugar de descartar una por variable (la codificación en $n-1$ \emph{dummies}): la colinealidad que introduce el indicador redundante es problemática en los modelos de regresión, pero no impide el cálculo de las distancias que emplea K-means, y el solape queda en todo caso absorbido por la decorrelación del PCA (\S{}\ref{sec:pca-aed}); mantener las $n$ categorías preserva además la lectura directa de los centroides. Distribución de canales: Agencia 82\,\%, Directo 13\,\%, Corporativo 4\,\%, Electrónico 1\,\%. Distribución de segmentos: Otros 56\,\%, Agencia de Viaje 15\,\%, Directo 13\,\%, Grupos 12\,\%, Corporativo 3\,\%, Cortesía 0,6\,\% y Aviación 0,4\,\%.
 
 \textbf{Mapeo de Nationality a regiones agregadas.} La nacionalidad (códigos ISO-3) tiene una cola muy larga: cientos de países con pocos clientes cada uno. Para que el bloque sea informativo sin generar ruido por \emph{one-hot} extremo, los países se agregan en nueve macro-regiones (mapeo fijado en el notebook 02):
 
@@ -294,62 +301,39 @@ Sobre la columna \texttt{region} resultante se aplica \emph{one-hot} (9 \emph{du
 
 \subsection{Sistema proxy-actividad: mapeo de características a categorías (4 features)}\label{sec:proxy-actividad}
 
-Este es el elemento más innovador y frágil del enfoque. Siguiendo la lógica de la segmentación por beneficios \cite{frochot2000,kastenholz1999}, que agrupa a los clientes por el beneficio buscado en lugar de por atributos demográficos, que en este trabajo se infiere a partir de variables de comportamiento observables, se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades \cite{cohen2014}. Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02.
+Este es el elemento más innovador y frágil del enfoque. Siguiendo la lógica de la segmentación por beneficios \cite{frochot2000,kastenholz1999}, que agrupa a los clientes por el beneficio buscado en lugar de por atributos demográficos, que en este trabajo se infiere a partir de variables de comportamiento observables, se construyen cuatro valores {[}0,1{]} que mapean características observables a cuatro macro-categorías de actividades \cite{cohen2014}. Los pesos definitivos coinciden con las constantes WEIGHTS\_CR, WEIGHTS\_NS, WEIGHTS\_GASTRO y WEIGHTS\_OUT del notebook 02. Cada \emph{score} es una suma ponderada de señales observables, renormalizada después al intervalo {[}0, 1{]} con la Ecuación~\ref{eq:minmax} (la función \texttt{normalize} de las expresiones que siguen).
 
-\textbf{Cultura \& Relajación (CR).}
-
-score\_CR = normalize(
-+1.0 $\times$ SRQuietRoom \# SR · tranquilidad
-+0.6 $\times$ SRHighFloor \# SR · vistas
-+0.5 $\times$ lead\_time\_score \# Temporal · alta antelación
-+0.4 $\times$ los\_medium \# aux (LOS) · estancia media (3-5 noches)
-+0.4 $\times$ is\_couple \# Composición · pareja
-+0.3 $\times$ low\_cancellation \# aux (1 $-$ cancellation\_rate)
-)
-
+\textbf{Cultura \& Relajación (CR).} Combina seis señales de tranquilidad y planificación: la solicitud de habitación tranquila (la señal más fuerte) y de planta alta (vistas), la reserva con antelación, la estancia media (3-5 noches), el viaje en pareja y la ausencia de cancelaciones (\texttt{low\_cancellation} = 1 $-$ \texttt{cancellation\_rate}):
+\begin{align*}
+\text{score\_CR} = \text{normalize}(\, & 1{,}0 \times \text{SRQuietRoom} + 0{,}6 \times \text{SRHighFloor} + 0{,}5 \times \text{lead\_time\_score} \\
+ & + 0{,}4 \times \text{los\_medium} + 0{,}4 \times \text{is\_couple} + 0{,}3 \times \text{low\_cancellation}\,)
+\end{align*}
 Interpretación: cliente que reserva con antelación una estancia de varias noches en habitación tranquila, en pareja y sin historial de cancelaciones, plausiblemente orientado a turismo cultural pausado.
 
-\textbf{Vida nocturna (\emph{Nightlife}) \& Social (NS).}
-
-score\_NS = normalize(
-+1.0 $\times$ los\_short \# aux (LOS) · estancia corta (1-2 noches)
-+0.8 $\times$ lead\_lastminute \# aux (lead time) · última hora
-+0.7 $\times$ SRTwinBed \# SR · camas separadas, grupos
-+0.6 $\times$ is\_group \# Composición · \textgreater2,5 pers./hab.
-+0.5 $\times$ no\_children \# aux (1 $-$ has\_children)
-+0.4 $\times$ adr\_below\_median \# aux (ADR \textless{} mediana)
-)
-
+\textbf{Vida nocturna (\emph{Nightlife}) \& Social (NS).} Combina las señales de espontaneidad y de viaje en grupo: la estancia corta (1-2 noches), la reserva de última hora, las camas separadas (propias de grupos), la ocupación alta (más de 2,5 personas por habitación), la ausencia de niños (\texttt{no\_children} = 1 $-$ \texttt{has\_children}) y la tarifa por debajo de la mediana:
+\begin{align*}
+\text{score\_NS} = \text{normalize}(\, & 1{,}0 \times \text{los\_short} + 0{,}8 \times \text{lead\_lastminute} + 0{,}7 \times \text{SRTwinBed} \\
+ & + 0{,}6 \times \text{is\_group} + 0{,}5 \times \text{no\_children} + 0{,}4 \times \text{adr\_below\_median}\,)
+\end{align*}
 Interpretación: estancia corta a última hora en grupo, sin niños, con ADR por debajo de la mediana sugiere ocio nocturno y espontaneidad.
 
-\textbf{Gastronomía (GASTRO).}
+\textbf{Gastronomía (GASTRO).} Combina las señales de capacidad de pago y de viaje planificado en pareja: la tarifa por noche elevada (la señal principal), el viaje en pareja, la cama de matrimonio grande, la estancia media, la reserva con antelación y la recurrencia:
+\begin{align*}
+\text{score\_GASTRO} = \text{normalize}(\, & 1{,}0 \times \text{adr\_score} + 0{,}8 \times \text{is\_couple} + 0{,}7 \times \text{SRKingSizeBed} \\
+ & + 0{,}6 \times \text{los\_medium} + 0{,}5 \times \text{lead\_time\_score} + 0{,}4 \times \text{frequency\_score}\,)
+\end{align*}
+Interpretación: parejas con capacidad de pago y estancia media planificada, posiblemente clientes recurrentes que conocen la oferta gastronómica local.
 
-score\_GASTRO = normalize(
-+1.0 $\times$ adr\_score \# aux (ADR) · capacidad de pago
-+0.8 $\times$ is\_couple \# Composición · pareja
-+0.7 $\times$ SRKingSizeBed \# SR · parejas románticas
-+0.6 $\times$ los\_medium \# aux (LOS) · estancia media
-+0.5 $\times$ lead\_time\_score \# Temporal · planifican
-+0.4 $\times$ frequency\_score \# RFM · repeat customers
-)
-
-Interpretación: parejas con capacidad de pago, estancia media planificada, posiblemente repeat customers que conocen la oferta gastronómica local.
-
-\textbf{Actividades al aire libre \& Aventura (OUT).}
-
-score\_OUT = normalize(
-+1.0 $\times$ has\_children \# Composición (=SRCrib) · discriminante casi perfecto
-+0.8 $\times$ los\_long \# aux (LOS) · estancia larga (6+ noches)
-+0.7 $\times$ is\_group \# Composición · grupo
-+0.6 $\times$ persons\_per\_room\_score \# Composición · alta densidad de ocupación por habitación
-+0.4 $\times$ frequency\_score \# RFM · repeat customers
-)
-
+\textbf{Actividades al aire libre \& Aventura (OUT).} Combina las señales de viaje familiar o numeroso y de larga duración: la presencia de niños (la solicitud de cuna, discriminante casi perfecto y la señal más fuerte), la estancia larga (6 o más noches), el viaje en grupo, la densidad alta de ocupación por habitación y la recurrencia:
+\begin{align*}
+\text{score\_OUT} = \text{normalize}(\, & 1{,}0 \times \text{has\_children} + 0{,}8 \times \text{los\_long} + 0{,}7 \times \text{is\_group} \\
+ & + 0{,}6 \times \text{persons\_per\_room\_score} + 0{,}4 \times \text{frequency\_score}\,)
+\end{align*}
 Interpretación: familias con niños o grupos en estancias largas, perfil orientado a ocio familiar y al aire libre.
 
 \textbf{Origen de las entradas.} Los cuatro \emph{scores} se nutren de los bloques de solicitudes especiales, temporal, composición y RFM, más variables auxiliares (categorizaciones de LOS y \emph{lead time}, complementos $1-x$ y derivadas de ADR). Ninguno emplea los bloques de canal, segmento o región: la preferencia de actividad se infiere solo de señales de comportamiento y composición, no de la procedencia ni del canal de reserva.
 
-\textbf{Variables auxiliares.} El criterio para no incluirlas en el conjunto de \emph{clustering} es la no redundancia: cada señal subyacente entra una sola vez, en su forma canónica (habitualmente la continua), de modo que las discretizaciones y los complementos del tipo $1-x$ se reservan como entradas intermedias de los \emph{scores} pero no se añaden a las 47 \emph{features}, para evitar la colinealidad y el doble recuento de una misma variable. Algunas se derivan en el propio notebook 02 antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 $-$ cancellation\_rate, no\_children = 1 $-$ has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
+\textbf{Variables auxiliares.} El criterio para no incluirlas en el conjunto de \emph{clustering} es la no redundancia: cada señal subyacente entra una sola vez, en su forma canónica (habitualmente la continua), de modo que las discretizaciones y los complementos del tipo $1-x$ se reservan como entradas intermedias de los \emph{scores} pero no se añaden a las 47 \emph{features}, para evitar la colinealidad y el doble recuento de una misma variable. Algunas se derivan de las anteriores justo antes de aplicar los pesos: los\_medium, los\_short, los\_long (derivadas de la categorización de Length of Stay), lead\_lastminute (derivada de la categorización de lead time), low\_cancellation = 1 $-$ cancellation\_rate, no\_children = 1 $-$ has\_children, adr\_below\_median = ADR \textless{} mediana(ADR).
 
 \textbf{Distribución de la categoría dominante} (post-cómputo, $k=5$): GASTRO 34.727 clientes (54,6\%), NS 23.293 (36,7\%), CR 3.223 (5,1\%), OUT 2.308 (3,6\%).
 
@@ -364,7 +348,15 @@ La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro scores p
 
 \subsection{Análisis de robustez de los pesos del sistema proxy}\label{sec:robustez-pesos}
 
-\textbf{Análisis de sensibilidad de los pesos.} Para comprobar que la elección de los pesos no condiciona los resultados se realizó un análisis de sensibilidad (\emph{Notebook} 02b). Antes de perturbar ningún peso se verificó que la reimplementación del \emph{pipeline} en ese notebook reproduce exactamente la partición comprometida: las \emph{features} escaladas reconstruidas difieren de las originales en menos de $1{,}5\times10^{-14}$ y el ARI frente a las etiquetas finales, con los pesos nominales, es 1,0. Esta precondición garantiza que las variaciones medidas a continuación reflejan el efecto real de los pesos y no un artefacto de la reconstrucción. Tomando como referencia inmóvil la partición de k=5 ya obtenida, se perturbó cada uno de los 23 pesos en $\pm$0,1 y $\pm$0,2 y se midió el índice de Rand ajustado (ARI) de la nueva segmentación frente a la original. Como referencia de ruido se fijó previamente, con la misma configuración del algoritmo, el suelo de reproducibilidad del propio \emph{K-means}: reinicializarlo sobre las mismas variables ya produce un ARI en torno a 0,95, de modo que cualquier variación por encima de ese valor es indistinguible del ruido de inicialización. La mayoría de los pesos resultaron insensibles: trece de los veintitrés mantienen el ARI en el suelo o por encima al perturbarlos, y entre ellos el peso de has\_children, identificado como la decisión más débil, se mantiene robusto. La influencia real se concentra en un grupo reducido y claramente separado del resto: cinco pesos (el de frequency\_score, que aparece con un término distinto en los \emph{scores} OUT y GASTRO y cuenta por tanto como dos, junto con los\_medium, SRQuietRoom y los\_short) hunden el ARI hasta el rango 0,52 a 0,86, mientras que el sexto peso por orden de influencia ya queda en 0,95. Ese hueco de casi 0,09, sin ningún peso intermedio, separa de forma natural el núcleo influyente del resto y hace que la conclusión no dependa del valor exacto del umbral (Figura~\ref{fig:weight_sensitivity}). Bajo perturbación simultánea de todos los pesos (200 configuraciones, método de Montecarlo) el ARI mediano es 0,99, por encima del suelo de ruido: una perturbación conjunta típica apenas altera la segmentación. No se trata, con todo, de una invariancia universal: veinte de las doscientas configuraciones caen por debajo del suelo y la cola inferior llega a 0,35, de modo que combinaciones adversas concretas sí la reorganizan (Figura~\ref{fig:weight_montecarlo}). El análisis no pretende, por tanto, que estos valores sean los únicos correctos, sino mostrar que la segmentación es robusta a la mayoría de ellos e identificar el subconjunto que realmente la sostiene.
+\textbf{Análisis de sensibilidad de los pesos.} Para comprobar que la elección de los pesos no condiciona los resultados se realizó un análisis de sensibilidad (\emph{Notebook} 02b). Antes de perturbar ningún peso se verificó la \textbf{reproducción exacta} de la partición comprometida: las \emph{features} escaladas reconstruidas difieren de las originales en menos de $1{,}5\times10^{-14}$ y el ARI frente a las etiquetas finales, con los pesos nominales, es 1,0. Esta precondición garantiza que las variaciones medidas a continuación reflejan el efecto real de los pesos y no un artefacto de la reconstrucción.
+
+El experimento toma como referencia inmóvil la partición de $k=5$ ya obtenida: se perturbó cada uno de los 23 pesos en $\pm$0,1 y $\pm$0,2 y se midió el índice de Rand ajustado (ARI) de la nueva segmentación frente a la original. La referencia de ruido se fijó previamente: con la misma configuración del algoritmo, reinicializar \emph{K-means} sobre las mismas variables ya produce un ARI en torno a 0,95, que actúa como \textbf{suelo de reproducibilidad}: cualquier variación por encima de ese valor es indistinguible del ruido de inicialización.
+
+La mayoría de los pesos resultaron \textbf{insensibles}: trece de los veintitrés mantienen el ARI en el suelo o por encima al perturbarlos, y entre ellos el peso de has\_children, identificado como la decisión más débil, se mantiene robusto. La influencia real se concentra en un \textbf{núcleo reducido} y claramente separado del resto: cinco pesos (el de frequency\_score, que aparece con un término distinto en los \emph{scores} OUT y GASTRO y cuenta por tanto como dos, junto con los\_medium, SRQuietRoom y los\_short) hunden el ARI hasta el rango 0,52 a 0,86, mientras que el sexto peso por orden de influencia ya queda en 0,95. Ese hueco de casi 0,09, sin ningún peso intermedio, separa de forma natural el núcleo influyente del resto y hace que la conclusión no dependa del valor exacto del umbral (Figura~\ref{fig:weight_sensitivity}).
+
+La robustez se comprobó también bajo \textbf{perturbación simultánea} de todos los pesos mediante el método de Montecarlo, que consiste en repetir muchas veces un experimento asignando valores aleatorios a sus parámetros para observar la distribución de resultados: aquí, 200 configuraciones con los 23 pesos perturbados a la vez de forma aleatoria en $\pm$0,2. El ARI mediano resultante es 0,99, por encima del suelo de ruido: una perturbación conjunta típica apenas altera la segmentación. No se trata, con todo, de una \textbf{invariancia universal}: veinte de las doscientas configuraciones caen por debajo del suelo y la cola inferior llega a 0,35, de modo que combinaciones adversas concretas sí la reorganizan (Figura~\ref{fig:weight_montecarlo}).
+
+El análisis no pretende, por tanto, que estos valores sean los únicos correctos, sino mostrar que la segmentación es \textbf{robusta} a la mayoría de ellos e identificar el subconjunto que realmente la sostiene.
 
 \begin{figure}[H]
     \centering
@@ -382,7 +374,7 @@ La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro scores p
 
 Caso aparte es el peso low\_cancellation, cuya contribución es nula por construcción en este conjunto de datos: la exclusión de cancelaciones realizada en la limpieza (\S{}\ref{sec:limpieza-validacion}) deja la tasa de cancelación en cero para todos los clientes, por lo que la variable es constante y su término, dentro de una combinación lineal seguida de normalización \emph{min-max}, se cancela. Se mantiene en la formulación por coherencia con la definición a priori del sistema y se documenta aquí su inercia en este \emph{dataset}, en lugar de eliminarla de forma post-hoc.
 
-\textbf{¿Existe un re-pesado que separe mejor?} El análisis anterior mide el \emph{acuerdo} entre particiones (ARI), no su calidad. Como comprobación adicional (\emph{Notebook} 02b) se evaluó la calidad interna de cada \emph{clustering} con tres índices estándar (silueta, Davies-Bouldin y Calinski-Harabasz) sobre el mismo espacio de componentes principales que emplea \emph{K-means}, repitiendo las mismas perturbaciones de los pesos. El pesado nominal no resulta ser un óptimo de definición: entre los re-pesados que conservan la partición (ARI superior a 0,99), cerca de la mitad igualan o superan su silueta, pero las diferencias son mínimas y no alteran la asignación de los clientes. La silueta correlaciona 0,80 con el ARI (Figura~\ref{fig:weight_quality}), de modo que esas pequeñas mejoras equivalen a conservar la misma partición ligeramente reordenada, no una segmentación distinta. Los valores de silueta obtenidos (entre 0,18 y 0,19 en todos los casos) son además bajos en términos absolutos, propios de segmentos débilmente separados y parcialmente solapados, lo que confirma que esa separación es una propiedad de los datos y no del valor exacto de los pesos. Conviene, por último, acotar el alcance de estos índices: miden separación geométrica, no la fidelidad de los \emph{scores} a los constructos teóricos, por lo que no pueden establecer qué pesado es ``menos sesgado''. La justificación de los pesos sigue descansando, por tanto, en su fundamento teórico y no en la maximización de un criterio de separación \cite{dolnicar2002}, lo que evita además la circularidad de ajustar los pesos contra el mismo \emph{clustering} que después validan.
+\textbf{¿Existe un re-pesado que separe mejor?} El análisis anterior mide el \emph{acuerdo} entre particiones (ARI), no su calidad. Como comprobación adicional (\emph{Notebook} 02b) se evaluó la calidad interna de cada \emph{clustering} con los tres índices estándar presentados en \S{}\ref{sec:metricas-calidad-interna} (silueta, Davies-Bouldin y Calinski-Harabasz) sobre el mismo espacio de componentes principales que emplea \emph{K-means}, repitiendo las mismas perturbaciones de los pesos. El pesado nominal no resulta ser un óptimo de definición: entre los re-pesados que conservan la partición (ARI superior a 0,99), cerca de la mitad igualan o superan su silueta, pero las diferencias son mínimas y no alteran la asignación de los clientes. La silueta correlaciona 0,80 con el ARI (Figura~\ref{fig:weight_quality}), de modo que esas pequeñas mejoras equivalen a conservar la misma partición ligeramente reordenada, no una segmentación distinta. Los valores de silueta obtenidos (entre 0,18 y 0,19 en todos los casos) son además bajos en términos absolutos, propios de segmentos débilmente separados y parcialmente solapados, lo que confirma que esa separación es una propiedad de los datos y no del valor exacto de los pesos. Conviene, por último, acotar el alcance de estos índices: miden separación geométrica, no la fidelidad de los \emph{scores} a los constructos teóricos, por lo que no pueden establecer qué pesado es ``menos sesgado''. La justificación de los pesos sigue descansando, por tanto, en su fundamento teórico y no en la maximización de un criterio de separación \cite{dolnicar2002}, lo que evita además la circularidad de ajustar los pesos contra el mismo \emph{clustering} que después validan.
 
 \begin{figure}[H]
     \centering
@@ -393,11 +385,13 @@ Caso aparte es el peso low\_cancellation, cuya contribución es nula por constru
 
 \textbf{Limitaciones de la construcción.} El sistema proxy es una capa interpretativa heurística y, leído junto con la discusión de resultados (\S{}\ref{perfiles-detallados-por-cluster}), permite delimitar con transparencia sus puntos débiles. Conviene anticipar, además, que la validez de cada score no es uniforme: su rendimiento empírico se evalúa en \S{}\ref{perfiles-detallados-por-cluster}, donde algunos discriminan con claridad entre segmentos mientras que otros, en particular CR y NS, muestran un poder discriminante más limitado sobre este conjunto de datos. Primero, los cuatro scores no son dimensiones estadísticamente independientes: algunas variables intervienen en más de un constructo (por ejemplo is\_couple, los\_medium y lead\_time\_score contribuyen a la vez a los scores CR y GASTRO), lo que introduce cierta correlación entre ellos. Esa superposición no equivale a redundancia: CR y GASTRO describen dos dominios de cliente distintos (turismo cultural pausado frente a consumo gastronómico) que, aun compartiendo un subconjunto de clientes, aportan indicaciones separadas y relevantes sobre dos tipos de elección autónomos, por lo que se mantienen como scores diferenciados, con lecturas de gestión propias, en lugar de fundirse en una sola dimensión. La construcción prioriza, en este sentido, la interpretabilidad por actividad sobre la ortogonalidad estadística: haber derivado las dimensiones de actividad de una reducción de las variables observables (análisis factorial o de componentes principales) habría producido factores abstractos en lugar de las categorías de actividad nombradas que persigue el sistema proxy, un procedimiento que además la literatura desaconseja cuando el objetivo es segmentar \cite{dolnicarGrun2008}. Esto es un plano distinto del PCA que sí se aplica más adelante, ya como paso numérico previo al \emph{clustering} (\S{}\ref{sec:pca-aed}): este opera sobre el conjunto completo de \emph{features} una vez construidas, retiene la mayor parte de la varianza (en torno al 91\,\%) y se limita a decorrelacionar y comprimir el espacio de entrada de K-means, sin redefinir ni sustituir los \emph{scores} interpretables. Segundo, el ADR interviene en dos scores con signo opuesto, positivo en GASTRO (mayor capacidad de gasto) y negativo en NS (perfil de menor gasto), lo que es coherente con dos perfiles de gasto distintos. Conviene recordar que el ADR se define como ingreso de alojamiento por noche (\S{}\ref{proceso-pipeline-de-limpieza}): aproxima la capacidad de gasto del cliente, no su consumo gastronómico directo, matiz que se retoma en el Cap.~\ref{cap:conclusiones}. Tercero, la variable de frecuencia (frequency\_score) es casi constante en este conjunto de datos, donde el 97,8\% de los clientes registra una única estancia: su aportación se limita a una pequeña varianza adicional asociada al reducido grupo de clientes recurrentes. Se mantiene en la formulación porque esa varianza, aunque menor, constituye una señal de comportamiento legítima que no perjudica al sistema, si bien conviene tener presente que su influencia en el análisis de sensibilidad procede de distinguir a ese subgrupo más que de una señal de actividad propiamente dicha. Estas limitaciones no invalidan el sistema como herramienta interpretativa y de gestión, pero acotan el alcance de los scores y refuerzan que su lectura debe ser cualitativa y contrastada con la coherencia de los segmentos, no tomada como una medición directa de la actividad.
 
-\section{Normalización y \emph{scaling}}
+\section{Normalización y \emph{scaling}}\label{sec:normalizacion-scaling}
 
-Previo al \emph{clustering} se aplican transformaciones de escala.
-
-\textbf{StandardScaler (z-score normalization).}
+Previo al \emph{clustering} se aplica una última transformación de escala, esta vez sobre las 47 características ya construidas. K-means agrupa según distancias euclídeas y es, por tanto, sensible a la escala: sin estandarizar, una variable de rango amplio dominaría sobre otra acotada en {[}0, 1{]}. La estandarización \emph{z-score} iguala la contribución de todas las características a la distancia: a cada una le resta su media $\mu$ y la divide por su desviación típica $\sigma$,
+\begin{equation*}
+z = \frac{x - \mu}{\sigma},
+\end{equation*}
+de modo que todas quedan con media 0 y desviación típica 1. En el código se materializa con StandardScaler:
 
 \begin{lstlisting}[language=Python,caption={\emph{Scaling} de las 47 características con StandardScaler (z-score).},label={lst:scaler}]
 from sklearn.preprocessing import StandardScaler
@@ -405,8 +399,6 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X_raw)
 # Resultado: media = 0, std = 1 para cada feature
 \end{lstlisting}
-
-La motivación es que K-means es sensible a la escala: sin estandarizar, una variable con rango {[}0, 1000{]} dominaría sobre otra acotada en {[}0, 1{]}, de modo que StandardScaler iguala la contribución de todas.
 
 La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.551 $\times$ 47), es la matriz que entra al notebook 03. La reducción dimensional con \textbf{PCA(30)} se realiza dentro del \emph{pipeline} de \emph{clustering} (notebook 03), no aquí: pertenece a la decisión de modelo, no al preprocesamiento de datos. Su análisis exploratorio se encuentra en \S{}\ref{sec:pca-aed} (varianza explicada acumulada y elección de 30 componentes) y su integración en el \emph{pipeline} final en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means} (configuración de K-means) y \S{}\ref{proceso-pipeline-completo} (snippet del \emph{pipeline} completo).
 
