@@ -123,7 +123,7 @@ Se aplica PCA sobre las 47 \emph{features} escaladas; la varianza acumulada que 
 \label{tab:pca_varianza}
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{n Componentes} & \textbf{Varianza Acumulada} & \textbf{Delta acumulado} \\
+\textbf{Nº Componentes} & \textbf{Varianza Acumulada} & \textbf{Delta acumulado} \\
 \midrule
 1 & 9,69\% & - \\
 5 & 31,27\% & +21,58\% (PC2-5) \\
@@ -201,8 +201,8 @@ Resultado: 30 componentes (de las 47 originales) retienen el 91,1\% de la varian
 
 Interpretación: las últimas componentes aportan muy poco (cada una de la 31 a la 47 suma de media un 0,52\,\% de varianza), de modo que reducir de 47 a 30 conserva casi toda la información (91,1\,\%) sin imponer una compresión agresiva. El PCA actúa así como decorrelación y reducción suave de ruido antes de K-means, lo que mitiga la maldición de la dimensionalidad y respalda el uso de 30 componentes en el \emph{clustering}.
 
-\subsection{Robustez frente a atípicos}
+\subsection{Robustez frente a valores atípicos}
 
-El tratamiento de atípicos se resuelve en la etapa de limpieza (\S{}\ref{sec:limpieza-validacion}) mediante winsorizado univariado al percentil 99 de las variables monetarias y de volumen (\emph{LodgingRevenue}, \emph{RoomNights}, \emph{adr}) y límites de negocio (\emph{lead time} acotado a 365 días). Esta estrategia recorta las colas extremas sin descartar clientes.
+El tratamiento de valores atípicos se resuelve en la etapa de limpieza (\S{}\ref{sec:limpieza-validacion}) mediante \textit{winsorizado} univariado al percentil 99 de las variables monetarias y de volumen (\emph{LodgingRevenue}, \emph{RoomNights}, \emph{adr}) y límites de negocio (\emph{lead time} acotado a 365 días). Esta estrategia recorta las colas extremas sin descartar clientes.
 
 No se aplica una detección multivariada adicional (por ejemplo, distancia de Mahalanobis sobre el espacio PCA): tras el \emph{winsorizado} y la estandarización, los puntos restantes representan clientes reales con patrones válidos aunque inusuales, y K-means con $k=5$ es razonablemente robusto a atípicos moderados. La estabilidad por \emph{bootstrap} (\S{}\ref{bootstrap-stability-con-adjusted-rand-index-ari}) confirma que estos puntos no distorsionan la partición.
