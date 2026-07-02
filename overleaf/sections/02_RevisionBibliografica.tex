@@ -64,7 +64,7 @@ La literatura reciente sitúa el enfoque que adoptamos dentro de las técnicas d
 
 \subsection{Ventajas y desafíos del agrupamiento para la segmentación}
 
-Tradicionalmente, la segmentación turística se hacía mediante agrupamiento jerárquico o métodos basados en reglas definidas \emph{a priori}~\cite{dolnicar2002}. Por ejemplo, ``clientes de lujo = ADR \textgreater{} 200€''.
+Tradicionalmente, la segmentación turística se hacía mediante agrupamiento jerárquico o métodos basados en reglas definidas \emph{a priori}~\cite{dolnicar2002}. Por ejemplo, ``clientes de lujo = ADR \textgreater{} 200€'', donde el ADR (\emph{Average Daily Rate}) es la tarifa media diaria que el cliente paga por noche de alojamiento.
 
 El problema es que estos enfoques predefinen los segmentos: un umbral fijo (como el del ejemplo) decide quién pertenece a cada grupo, de modo que solo recuperan las divisiones ya presupuestas y dejan escapar los patrones no obvios de los datos.
 
@@ -86,7 +86,7 @@ En la misma línea de evidencia aplicada, Kongpeng y Hanskunatai \cite{kongpeng2
 
 Esta sección presenta las métricas conductuales sobre las que se construye el sistema \emph{proxy}: primero el modelo RFM adaptado al contexto hotelero, después otras señales de la reserva que la literatura considera relevantes y, por último, el paso de esas métricas al \emph{proxy} de actividades.
 
-\subsection{RFM adaptado a nuestro contexto}
+\subsection{RFM adaptado a nuestro contexto}\label{sec:rfm-adaptado}
 
 RFM (Recencia, Frecuencia, Valor Monetario) es un modelo de segmentación conductual creado para el comercio minorista directo~\cite{hughes1994}. La combinación de estas tres dimensiones permite segmentar clientes de forma interpretable: por ejemplo, un cliente con baja R, alta F y alto M es un ``cliente leal de alto valor que no hemos visto recientemente'' (en riesgo de pérdida), mientras que un perfil con alta R, baja F y bajo M es un ``nuevo cliente de bajo gasto'' (con potencial de desarrollo). En hotelería, cada dimensión se ajusta al contexto~\cite{hughes1994}.
 
@@ -176,15 +176,15 @@ Descubre grupos de forma arbitraria (no solo esféricos). Robusto a valores fuer
 
 \textbf{Desventajas:}\nopagebreak
 
-Sensible a hiperparámetros (\texttt{min\_cluster\_size}, \texttt{min\_samples}). Puede producir muchos puntos de ruido si la densidad es difusa. Su coste computacional es mayor que el de K-means: construir el árbol de expansión mínima sobre las distancias de alcanzabilidad mutua escala del orden de $O(n \log n)$ en condiciones favorables y hasta $O(n^{2})$ en alta dimensión. Además, tiene un menor estándar en la industria hotelera.
+Sensible a hiperparámetros: el tamaño mínimo que debe alcanzar un conjunto de puntos para considerarse grupo (\texttt{min\_cluster\_size}) y el número mínimo de muestras en el vecindario de un punto para tratarlo como núcleo de densidad (\texttt{min\_samples}). Puede producir muchos puntos de ruido si la densidad es difusa. Su coste computacional es mayor que el de K-means: construir el árbol de expansión mínima sobre las distancias de alcanzabilidad mutua escala del orden de $O(n \log n)$ en condiciones favorables y hasta $O(n^{2})$ en alta dimensión. Además, tiene un menor estándar en la industria hotelera.
 
-En este trabajo, HDBSCAN se emplea como contraste estructural sobre los mismos datos (\S{}\ref{sec:soporte-empirico-kmeans}): si detecta de forma automática un número de grupos similar al de K-means, refuerza la validez de la partición; si sugiere muchos grupos diminutos, indica que la estructura real es más fragmentada.
+En este trabajo, HDBSCAN se emplea como contraste estructural sobre los mismos datos (\S{}\ref{sec:soporte-empirico-kmeans}): si detecta de forma automática un número de grupos similar al de K-means, refuerza la validez de la partición; si sugiere muchos grupos diminutos, indica que la estructura real, la que el algoritmo detecta de forma natural en los datos, es más fragmentada que una partición en pocos grupos.
 
 Se comparan a continuación los tres candidatos según criterios relevantes del contexto hotelero, a modo de orientación cualitativa preliminar. Las valoraciones de la tabla (de muy baja a muy alta) son apreciaciones propias, derivadas de las propiedades de cada algoritmo descritas en las subsecciones anteriores y de su presencia en la literatura del sector; no proceden de una fuente externa. La selección del algoritmo no se decide aquí, sino de forma empírica, ejecutando los tres sobre los datos, en el Capítulo~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}).
 
 \begin{table}[H]
 \centering
-\caption[Comparación cualitativa de los algoritmos candidatos]{Comparación cualitativa preliminar de los tres algoritmos candidatos frente a criterios del contexto hotelero; no constituye la decisión final, que se resuelve empíricamente en el Cap.~\ref{cap:metodologia}.}
+\caption[Comparación cualitativa de los algoritmos candidatos]{Comparación cualitativa preliminar de los tres algoritmos candidatos frente a criterios del contexto hotelero. Las valoraciones son apreciaciones propias, derivadas de las propiedades descritas en \S{}\ref{sec:algoritmos-agrupamiento}; no constituyen la decisión final, que se resuelve empíricamente en el Cap.~\ref{cap:metodologia}.}
 \label{tab:matriz_decision}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -207,7 +207,7 @@ Reproducibilidad & Muy alta & Alta & Baja \\
 \end{tabular}
 \end{table}
 
-De esta comparación cualitativa, K-means parte como candidato preferente por su equilibrio entre velocidad, interpretabilidad, estándar en el sector y reproducibilidad. La decisión, sin embargo, no se cierra aquí: se resuelve empíricamente ejecutando los tres algoritmos sobre los datos en el Cap.~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}), donde además GMM sirve como contraste (detectar solapamiento) y HDBSCAN como exploración alternativa.
+Según estas apreciaciones preliminares, K-means parte como candidato preferente por su equilibrio entre velocidad, interpretabilidad, estándar en el sector y reproducibilidad. La decisión, sin embargo, no se cierra aquí: se resuelve empíricamente ejecutando los tres algoritmos sobre los datos en el Cap.~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}), donde además GMM sirve como contraste (detectar solapamiento) y HDBSCAN como exploración alternativa.
 
 \section{Métricas internas de validación utilizadas}
 
@@ -235,7 +235,7 @@ Los números no bastan: los segmentos deben ser interpretables y útiles para la
 
 \section{Consideraciones éticas en la segmentación automatizada}
 
-Al utilizar técnicas de aprendizaje automático no supervisado, se mencionan brevemente los siguientes aspectos éticos.
+Al utilizar técnicas de aprendizaje automático, se mencionan brevemente los siguientes aspectos éticos.
 
 \textbf{Sesgo en los datos.} El conjunto procede de un único establecimiento (limitación de validez externa tratada en \S{}\ref{l1-single-hotel}) y puede arrastrar sesgos de representatividad, por sobrerrepresentación de ciertos canales, nacionalidades o temporadas, con el consiguiente riesgo para la equidad del trato a los segmentos minoritarios.
 

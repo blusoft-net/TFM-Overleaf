@@ -6,7 +6,7 @@ Este capítulo describe el conjunto de datos y su unidad de análisis, documenta
 
 Este trabajo utiliza \emph{A hotel's customers dataset}, un conjunto agregado a nivel de cliente publicado por Nuno Antonio en Kaggle \cite{antonio2020kaggle}, correspondiente a un único hotel urbano de Lisboa (Portugal); según la documentación del repositorio, cubre el período 2015-2018. El fichero contiene 83.590 registros en bruto y, tras la limpieza (\S{}\ref{sec:limpieza-validacion}), se analizan 63.551 clientes, con información sobre perfiles, patrones de reserva, composición de estancia y solicitudes especiales.
 
-Cada fila del conjunto representa a un cliente, no una reserva concreta: el cliente se identifica con la identidad documental titular (ID, NameHash, DocIDHash) y sus variables agregan el historial completo de sus reservas en el período. Sobre esa unidad de análisis, el conjunto reúne 31 variables organizadas en tres grupos. Un cliente tampoco equivale necesariamente a una sola persona física: una misma reserva puede alojar a varios acompañantes que no generan fila propia pero sí cuentan en las variables de personas-noche. Por eso la composición del grupo (solo, pareja, grupo) no se mide directamente, sino que se infiere de la densidad de ocupación por habitación (avg\_persons\_per\_room = PersonsNights/RoomNights).
+Para precisar la unidad de análisis conviene distinguir tres niveles: reserva, cliente y persona. Cada fila del conjunto representa a un cliente, identificado por la identidad documental que figura como titular de las reservas (ID, NameHash, DocIDHash), y sus variables agregan el historial completo de reservas de ese titular en el período. Una fila no es, por tanto, una reserva concreta: un mismo cliente puede acumular varias, aunque en la práctica el 97,8\,\% registra una sola estancia, de modo que en la mayoría de los casos la fila coincide con el titular de una única reserva. Una fila tampoco es una persona física: la reserva puede alojar a varios acompañantes que no generan fila propia pero sí cuentan en las variables de personas-noche del titular. Por eso la composición del grupo de viaje (solo, pareja, grupo) no se mide directamente, sino que se infiere de la densidad de ocupación por habitación (avg\_persons\_per\_room = PersonsNights/RoomNights). Sobre esta unidad de análisis, el conjunto reúne 31 variables organizadas en tres grupos.
 
 \textbf{Demografía y perfil (5).} Identificadores del cliente (ID, NameHash, DocIDHash), nacionalidad y edad.
 
@@ -14,7 +14,7 @@ Cada fila del conjunto representa a un cliente, no una reserva concreta: el clie
 
 Canal de distribución: Directo \emph{(Direct)}, Agencia de Viaje \emph{(Travel Agent/Operator)}, Corporativo \emph{(Corporate)} y Electrónico \emph{(Electronic Distribution)}.
 
-Segmento de mercado: Agencia de Viaje \emph{(Travel Agent/Operator)}, Directo \emph{(Direct)}, Grupos \emph{(Groups)}, Corporativo \emph{(Corporate)}, Aviación \emph{(Aviation)}, Estancia de cortesía \emph{(Complementary)} y Otros \emph{(Other)}. Canal y segmento están estrechamente asociados (comparten categorías como \emph{Direct}; V de Cramér $\approx$ 0,72 sobre el conjunto limpio), pero no son redundantes: el segmento subdivide el canal mayoritario (una reserva vía agencia puede corresponder a \emph{Groups}, \emph{Travel Agent/Operator} u \emph{Other}). Ambos entran en el modelo como bloques de indicadores binarios y la correlación restante se absorbe en la decorrelación que el PCA aplica antes del \emph{clustering} (\S{}\ref{sec:pca-aed}), donde las categorías \emph{Direct} de canal y segmento cargan de hecho sobre una misma componente.
+Segmento de mercado: Agencia de Viaje \emph{(Travel Agent/Operator)}, Directo \emph{(Direct)}, Grupos \emph{(Groups)}, Corporativo \emph{(Corporate)}, Aviación \emph{(Aviation)}, Estancia de cortesía \emph{(Complementary)} y Otros \emph{(Other)}. Canal y segmento están estrechamente asociados (comparten categorías como \emph{Direct}; V de Cramér $\approx$ 0,72 sobre el conjunto limpio), pero no son redundantes: el segmento subdivide el canal mayoritario (una reserva vía agencia puede corresponder a \emph{Groups}, \emph{Travel Agent/Operator} u \emph{Other}). Esta dependencia parcial se consideró de forma explícita: el problema que podría acarrear es contar dos veces una misma señal, sobreponderándola frente al resto de características. Ambos entran en el modelo como bloques de indicadores binarios y ese solape se absorbe en la decorrelación que el PCA aplica antes del \emph{clustering} (\S{}\ref{sec:pca-aed}), donde las categorías \emph{Direct} de canal y segmento cargan de hecho sobre una misma componente, de modo que la señal compartida no entra duplicada en el espacio sobre el que se agrupan los clientes.
 
 Tiempo de anticipación de la reserva (Lead time): días entre reserva y llegada.
 
@@ -147,7 +147,7 @@ Las variables Nationality, DocIDHash y NameHash con NaN se imputan con la etique
 
 Se crean tres variables nuevas a partir de las existentes.
 
-Tarifa Media Diaria \emph{(ADR)}:
+Tarifa Media Diaria \emph{(ADR)}: ingreso de alojamiento por noche, que captura la gama de gasto del cliente con independencia de la duración de su estancia, según el papel que se le asignó en el bloque RFM (\S{}\ref{sec:rfm-adaptado}); se emplea después como entrada del \emph{score} GASTRO (\S{}\ref{sec:proxy-actividad}):
 
 \begin{lstlisting}[language=Python,numbers=none]
 df_clean['adr'] = df_clean['LodgingRevenue'] / df_clean['RoomNights']
@@ -168,7 +168,7 @@ df_clean['TotalRevenue'] = df_clean['LodgingRevenue'] + df_clean['OtherRevenue']
 
 \subsection{Resultado de limpieza}\label{resultado-de-limpieza}
 
-La Tabla~\ref{tab:limpieza_pasos} recapitula el proceso completo: cada paso, la acción aplicada, los registros afectados y el recuento acumulado resultante.
+La Tabla~\ref{tab:limpieza_pasos} recapitula el proceso de limpieza completo.
 
 \begin{table}[H]
 \centering
