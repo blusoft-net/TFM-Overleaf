@@ -119,7 +119,7 @@ Ambos resultados indican que la estructura del conjunto es de tipo particional, 
 
 \section{Validación de estabilidad}
 
-La estabilidad de la partición se valida por dos vías complementarias: el remuestreo \emph{bootstrap} y la variación de la semilla de inicialización.
+La estabilidad de la partición se valida por dos vías complementarias, con papeles distintos en el proceso. El remuestreo \emph{bootstrap} se aplica a los dos candidatos finalistas del barrido ($k=4$ y $k=5$, Tabla~\ref{tab:kmeans_metricas}): era la última comprobación capaz de desempatarlos antes de cerrar la elección, de modo que se evalúa de forma comparativa. La variación de la semilla de inicialización, en cambio, se comprueba solo sobre la configuración final ($k=5$): su papel no es comparar candidatos sino validar la solución ya elegida (y fijar, de paso, el suelo de ruido que emplea el análisis de sensibilidad de los pesos).
 
 \subsection{Estabilidad por remuestreo (\emph{bootstrap}) con el \emph{Adjusted Rand Index} (ARI)}\label{bootstrap-stability-con-adjusted-rand-index-ari}
 
@@ -138,7 +138,7 @@ La comparación se restringe a los puntos efectivamente remuestreados siguiendo 
   Cálculo de la mediana, la media, la desviación típica y el rango (mínimo, máximo) del ARI sobre las 50 iteraciones.
 \end{itemize}
 
-\textbf{Resultados.}
+\textbf{Resultados.} La Tabla~\ref{tab:bootstrap_ari} recoge los estadísticos del ARI sobre las 50 iteraciones para los dos candidatos finalistas.
 
 \begin{table}[H]
 \centering
@@ -161,13 +161,13 @@ Máx & 1,000 & 1,000 \\
 
 \subsection{Estabilidad ante la semilla de inicialización}\label{sec:estabilidad-semilla}
 
-El \emph{bootstrap} perturba los \emph{datos}; esta comprobación complementaria perturba la \emph{inicialización}. Se reentrena K-means ($k=5$, \texttt{n\_init=20}) sobre la misma matriz PCA(30) variando únicamente la semilla de inicialización sobre diez valores, y se compara cada partición con la de referencia mediante ARI. El resultado es ARI $\in [0{,}946,\ 1{,}000]$, con mediana $\approx 1{,}0$ y media $0{,}981$; el mínimo (0,946) fija un suelo de reproducibilidad por debajo del cual una variación es indistinguible del ruido propio de K-means. La partición es, por tanto, esencialmente invariante a la inicialización: los segmentos no son artefactos de una semilla concreta. Este barrido es además el suelo de ruido empleado en el análisis de sensibilidad de los pesos \emph{proxy} (\S{}\ref{sec:robustez-pesos}, \emph{notebook} 02b).
+El \emph{bootstrap} perturba los \emph{datos} y participó en la comparación entre los finalistas; esta comprobación complementaria perturba la \emph{inicialización} de la configuración ya seleccionada. Se reentrena K-means ($k=5$, \texttt{n\_init=20}) sobre la misma matriz PCA(30) variando únicamente la semilla de inicialización sobre diez valores, y se compara cada partición con la de referencia mediante ARI. El resultado es ARI $\in [0{,}946,\ 1{,}000]$, con mediana $\approx 1{,}0$ y media $0{,}981$; el mínimo (0,946) fija un suelo de reproducibilidad por debajo del cual una variación es indistinguible del ruido propio de K-means. La partición es, por tanto, esencialmente invariante a la inicialización: los segmentos no son artefactos de una semilla concreta. Este barrido es además el suelo de ruido empleado en el análisis de sensibilidad de los pesos \emph{proxy} (\S{}\ref{sec:robustez-pesos}, \emph{notebook} 02b).
 
 \section{Comparación del proceso propuesto con la literatura existente}
 
 Hasta donde alcanza nuestra revisión, no se ha identificado ningún trabajo publicado que aplique técnicas de segmentación no supervisada sobre el conjunto de datos agregado por cliente de Antonio \cite{antonio2020kaggle}, ni sobre conjuntos de datos análogos de CRM hotelero que incorporen un sistema de inferencia \emph{proxy} de actividades a partir de variables transaccionales y solicitudes especiales. En consecuencia, no es posible realizar una comparación numérica directa con un estudio previo estrictamente equivalente.
 
-\textbf{Antonio et al.~\cite{antonio2019}.} El mismo autor publicó en \emph{Data in Brief} un conjunto de datos distinto, a nivel de reserva, correspondiente a dos establecimientos hoteleros (H1, resort; H2, hotel urbano) y compuesto por 31 variables. Se trata de un \emph{data descriptor} cuyo objetivo principal es la difusión del conjunto de datos para su uso académico, no el desarrollo de análisis de segmentación: no se propone un valor para $k$ ni se reportan métricas de \emph{clustering}. No debe confundirse con el conjunto empleado en el presente trabajo (\S{}\ref{sec:descripcion-datos}), el \emph{dataset} de clientes publicado por el mismo autor en Kaggle \cite{antonio2020kaggle}, referido a un único hotel y agregado a nivel de cliente; son recursos diferentes del mismo autor, no dos versiones de un mismo conjunto.
+\textbf{Antonio et al.~\cite{antonio2019}.} El mismo autor publicó en \emph{Data in Brief} un conjunto de datos distinto, a nivel de reserva, correspondiente a dos establecimientos hoteleros (H1, resort; H2, hotel urbano) y compuesto por 31 variables. Se trata de un artículo de descripción de datos (\emph{data descriptor}), un formato cuyo objetivo principal es la difusión del conjunto de datos para su uso académico, no el desarrollo de análisis de segmentación: no se propone un valor para $k$ ni se reportan métricas de \emph{clustering}. No debe confundirse con el conjunto empleado en el presente trabajo (\S{}\ref{sec:descripcion-datos}), el \emph{dataset} de clientes publicado por el mismo autor en Kaggle \cite{antonio2020kaggle}, referido a un único hotel y agregado a nivel de cliente; son recursos diferentes del mismo autor, no dos versiones de un mismo conjunto.
 
 \textbf{Aparicio et al.~\cite{aparicio2022}.} Estos autores analizan 5.294 encuestas de turistas en la provincia de Burgos aplicando métodos de clasificación supervisada (SVM, árboles de decisión, k-NN), tomando la intención de recomendación como variable objetivo. Su trabajo muestra que el aprendizaje automático aplicado a variables de encuesta posee capacidad predictiva sobre un resultado turístico en un contexto ibérico; no obstante, no incluye análisis de \emph{clustering} ni reporta métricas comparables (p.~ej., Silhouette, Davies-Bouldin, ARI) que permitan establecer un \emph{benchmark} directo con el presente estudio.
 
