@@ -391,7 +391,7 @@ Previo al \emph{clustering} se aplica una última transformación de escala, est
 \begin{equation*}
 z = \frac{x - \mu}{\sigma},
 \end{equation*}
-de modo que todas quedan con media 0 y desviación típica 1. En el código se materializa con StandardScaler:
+de modo que todas quedan con media 0 y desviación típica 1. En el código se materializa con la clase \texttt{StandardScaler} de la biblioteca scikit-learn:
 
 \begin{lstlisting}[language=Python,caption={\emph{Scaling} de las 47 características con StandardScaler (z-score).},label={lst:scaler}]
 from sklearn.preprocessing import StandardScaler
