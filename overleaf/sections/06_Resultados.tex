@@ -10,7 +10,7 @@ La Tabla~\ref{tab:cluster_sizes} resume los cinco segmentos resultantes, ordenad
 
 \begin{table}[H]
 \centering
-\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta y el perfil descriptivo son denominaciones asignadas \emph{a posteriori} sobre los grupos ya formados: la primera resume el rasgo que mejor distingue a cada segmento (canal o composición del grupo) y el segundo, su actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0,9\%) es típico en el turismo urbano.}
+\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta y el perfil descriptivo son denominaciones asignadas \emph{a posteriori} sobre los grupos ya formados: la primera resume el rasgo que mejor distingue a cada segmento (canal o composición del grupo) y el segundo, su actividad inferida dominante. El desbalance observado (C1 = 55\%, C3 = 0,9\%) refleja la composición real de la base de clientes y se analiza al final de esta sección.}
 \label{tab:cluster_sizes}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -52,6 +52,10 @@ Las denominaciones de la Tabla~\ref{tab:cluster_sizes} se asignan \emph{a poster
     \label{fig:distribution_k5}
 \end{figure}
 
+Este reparto tan desigual merece una lectura explícita, pues a primera vista podría parecer un mal síntoma de la partición. No es, sin embargo, un artefacto del algoritmo, sino el reflejo de la composición real de la base de clientes: el 64,1\,\% de los titulares viaja en pareja, el 21,8\,\% viaja solo, el 14,0\,\% lo hace en grupo y únicamente el 0,9\,\% solicita cuna. Los tamaños de los segmentos siguen de cerca esas tasas de base: C1 concentra el 85\,\% de las parejas (el resto se reparte, sobre todo, hacia el canal directo de C0) y C3 recoge exactamente a los 598 clientes con cuna. La señal apunta, de hecho, en la dirección contraria a la degeneración: K-means tiende por construcción a producir grupos de tamaño comparable incluso cuando los grupos reales son desiguales, el llamado efecto uniforme \cite{xiong2009}, de modo que obtener una partición tan desequilibrada pese a ese sesgo indica que la estructura de composición de los datos es lo bastante nítida como para imponerse.
+
+Cabe entonces preguntarse si otra asignación mejoraría el equilibrio sin perder interpretabilidad ni aplicabilidad práctica. La evidencia recogida en el Capítulo~\ref{cap:metodologia} sugiere que no: con $k=4$ el segmento dominante conserva su tamaño (55,1\,\%) y lo que desaparece es precisamente el nicho de familias, el grupo mejor definido de la solución; con $k \geq 6$ el Silhouette cae de 0,181 a valores entre 0,108 y 0,143, ya superado el codo de la inercia (Tabla~\ref{tab:kmeans_metricas}); y los algoritmos alternativos no ofrecen mejor compromiso, pues GMM pierde cohesión y separación y HDBSCAN fragmenta la base en 46 microgrupos con un 16,6\,\% de clientes sin asignar (\S\ref{sec:soporte-empirico-kmeans}). Forzar tamaños homogéneos exigiría trocear un grupo real y casi puro (el 99,2\,\% de C1 son parejas) por fronteras sin significado, ganando simetría a costa de interpretabilidad. Las dos consecuencias reales del desbalance se tratan de forma explícita más adelante: penaliza el Silhouette global, que infrapondera a los segmentos pequeños y bien formados (\S\ref{el-silhouette-moderado-problema-o-realidad}), y obliga a manejar C3 como segmento de nicho, con las cautelas estadísticas que se detallan como limitación (\S\ref{l4-desbalanceo}). La vía natural de refinamiento no pasa por reequilibrar la partición global, sino por un segundo nivel de segmentación dentro de los segmentos grandes, apuntado en las líneas de trabajo futuro (\S\ref{lineas-de-trabajo-futuro}).
+
 \section{Caracterización de los segmentos}\label{perfiles-detallados-por-cluster}
 
 El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados, con tamaños entre 598 clientes (0,9\%) y 35.038 clientes (55,1\%). Cada uno queda definido por un rasgo dominante, que se resume a continuación. Esta sección los caracteriza en sus dos capas, la estructural (composición del grupo) y la motivacional (los \emph{scores} de actividad inferidos); el resto de dimensiones (perfil cuantitativo, \emph{special requests}, canal y procedencia) se desarrolla en las secciones siguientes.
@@ -84,7 +88,7 @@ Las variables binarias de composición (\texttt{is\_solo}, \texttt{is\_couple}, 
 
 \begin{itemize}
 \item
-  \texttt{is\_group} alcanza 1,0 en C4: ningún cliente que viaja en grupo queda fuera de su \emph{cluster}.
+  \texttt{is\_group} alcanza 1,0 en C4: todos sus clientes viajan en grupo, aunque C4 no agota esa población (en torno a un 18\,\% de quienes viajan en grupo se asigna a C0 o C3, donde pesan más el canal directo o la cuna).
 \item
   \texttt{has\_children} alcanza 1,0 en C3: ningún cliente con solicitud de cuna queda fuera.
 \item
