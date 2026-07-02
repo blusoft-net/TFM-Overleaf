@@ -404,9 +404,11 @@ La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.
 
 \section{Resumen final}
 
+Esta sección cierra el capítulo con dos tablas: la Tabla~\ref{tab:resumen_pipeline_datos} resume el proceso de limpieza y preparación de las variables para el agrupamiento, y la Tabla~\ref{tab:feature_blocks} especifica la composición, por bloques temáticos, de las 47 características que entran en él.
+
 \begin{table}[H]
 \centering
-\caption[Resumen del flujo de datos]{Resumen del flujo de datos: de la limpieza inicial al conjunto de \emph{features} escaladas listas para el \emph{clustering}.}
+\caption[Resumen del flujo de datos]{Resumen del flujo de datos: de la limpieza inicial al conjunto de características escaladas listas para el \emph{clustering}.}
 \label{tab:resumen_pipeline_datos}
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -430,16 +432,16 @@ La salida de este paso, \texttt{data/processed/hotel\_features\_scaled.csv} (63.
 \end{tabular}
 \end{table}
 
-El conjunto final de 47 \emph{features} se reparte en ocho bloques temáticos, tal como queda registrado en \texttt{features\_metadata.json} (Tabla~\ref{tab:feature_blocks}).
+El conjunto final de 47 características se reparte en ocho bloques temáticos, tal como queda registrado en \texttt{features\_metadata.json} (Tabla~\ref{tab:feature_blocks}).
 
 \begin{table}[H]
 \centering
-\caption[Desglose de las 47 \emph{features} por bloque]{Composición de las 47 \emph{features} del \emph{clustering} por bloque temático.}
+\caption[Desglose de las 47 características por bloque]{Composición de las 47 características del \emph{clustering} por bloque temático.}
 \label{tab:feature_blocks}
 \small
 \begin{tabular}{@{}lr@{}}
 \toprule
-\textbf{Bloque} & \textbf{N.º de \emph{features}} \\
+\textbf{Bloque} & \textbf{N.º de características} \\
 \midrule
 RFM (recencia, frecuencia, valor monetario) & 3 \\
 Temporal (\emph{lead time}, \emph{length of stay}) & 2 \\
