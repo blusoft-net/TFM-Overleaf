@@ -343,12 +343,12 @@ Interpretación: familias con niños o grupos en estancias largas, perfil orient
 
 \textbf{Distribución de la categoría dominante} (post-cómputo, $k=5$): GASTRO 34.727 clientes (54,6\%), NS 23.293 (36,7\%), CR 3.223 (5,1\%), OUT 2.308 (3,6\%).
 
-La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro scores proxy sobre el conjunto completo de 63.551 clientes. Se observa que GASTRO tiene la mediana más alta (concentración en el rango 0,4--0,6), seguido de NS, mientras que CR y especialmente OUT presentan distribuciones muy sesgadas hacia cero, coherentes con la baja prevalencia de los perfiles cultural/relax y \emph{outdoor} en el contexto de un hotel urbano.
+La Figura~\ref{fig:proxy_scores} muestra la distribución de los cuatro \emph{scores} proxy sobre el conjunto completo de 63.551 clientes. Se observa que GASTRO tiene la mediana más alta (concentración en el rango 0,4--0,6), seguido de NS, mientras que CR y especialmente OUT presentan distribuciones muy sesgadas hacia cero, coherentes con la baja prevalencia de los perfiles cultural/relax y \emph{outdoor} en el contexto de un hotel urbano.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{02_proxy_scores_distribution}
-    \caption[Distribución de las puntuaciones proxy]{Distribución de los cuatro scores del sistema proxy-actividad sobre los 63.551 clientes. Cada panel es un histograma con la mediana marcada en rojo: \emph{score\_CR} (Cultura/Relax), \emph{score\_NS} (Nightlife/Social), \emph{score\_GASTRO} (Gastronomía) y \emph{score\_OUT} (Outdoor/Aventura).}
+    \caption[Distribución de las puntuaciones proxy]{Distribución de los cuatro \emph{scores} del sistema proxy-actividad sobre los 63.551 clientes. Cada panel es un histograma con la mediana marcada en rojo: \emph{score\_CR} (Cultura/Relax), \emph{score\_NS} (Nightlife/Social), \emph{score\_GASTRO} (Gastronomía) y \emph{score\_OUT} (Outdoor/Aventura).}
     \label{fig:proxy_scores}
 \end{figure}
 
@@ -393,17 +393,17 @@ Conviene, por último, acotar el alcance de estos índices: miden separación ge
     \label{fig:weight_quality}
 \end{figure}
 
-\textbf{Limitaciones de la construcción.} El sistema proxy es una capa interpretativa heurística y, leído junto con la discusión de resultados (\S{}\ref{perfiles-detallados-por-cluster}), permite delimitar con transparencia sus puntos débiles. Conviene anticipar, además, que la \textbf{validez de cada score no es uniforme}: su rendimiento empírico se evalúa en \S{}\ref{perfiles-detallados-por-cluster}, donde algunos discriminan con claridad entre segmentos mientras que otros, en particular CR y NS, muestran un poder discriminante más limitado sobre este conjunto de datos.
+\textbf{Limitaciones de la construcción.} El sistema proxy es una capa interpretativa heurística y, leído junto con la discusión de resultados (\S{}\ref{perfiles-detallados-por-cluster}), permite delimitar con transparencia sus puntos débiles. Conviene anticipar, además, que la \textbf{validez de cada \emph{score} no es uniforme}: su rendimiento empírico se evalúa en \S{}\ref{perfiles-detallados-por-cluster}, donde algunos discriminan con claridad entre segmentos mientras que otros, en particular CR y NS, muestran un poder discriminante más limitado sobre este conjunto de datos.
 
-Primero, los cuatro scores \textbf{no son dimensiones estadísticamente independientes}: algunas variables intervienen en más de un constructo (por ejemplo is\_couple, los\_medium y lead\_time\_score contribuyen a la vez a los scores CR y GASTRO), lo que introduce cierta correlación entre ellos. Esa superposición no equivale a redundancia: CR y GASTRO describen dos dominios de cliente distintos (turismo cultural pausado frente a consumo gastronómico) que, aun compartiendo un subconjunto de clientes, aportan indicaciones separadas y relevantes sobre dos tipos de elección autónomos, por lo que se mantienen como scores diferenciados, con lecturas de gestión propias, en lugar de fundirse en una sola dimensión.
+Primero, los cuatro \emph{scores} \textbf{no son dimensiones estadísticamente independientes}: algunas variables intervienen en más de un constructo (por ejemplo \texttt{is\_couple}, \texttt{los\_medium} y \texttt{lead\_time\_score} contribuyen a la vez a los \emph{scores} CR y GASTRO), lo que introduce cierta correlación entre ellos. Esa superposición no equivale a redundancia: CR y GASTRO describen dos dominios de cliente distintos (turismo cultural pausado frente a consumo gastronómico) que, aun compartiendo un subconjunto de clientes, aportan indicaciones separadas y relevantes sobre dos tipos de elección autónomos, por lo que se mantienen como \emph{scores} diferenciados, con lecturas de gestión propias, en lugar de fundirse en una sola dimensión.
 
-La construcción prioriza, en este sentido, la \textbf{interpretabilidad por actividad} sobre la ortogonalidad estadística: haber derivado las dimensiones de actividad de una reducción de las variables observables (análisis factorial o de componentes principales) habría producido factores abstractos en lugar de las categorías de actividad nombradas que persigue el sistema proxy, un procedimiento que además la literatura desaconseja cuando el objetivo es segmentar \cite{dolnicarGrun2008}. Esto es un plano distinto del PCA que sí se aplica más adelante, ya como paso numérico previo al \emph{clustering} (\S{}\ref{sec:pca-aed}): este opera sobre el conjunto completo de \emph{features} una vez construidas, retiene la mayor parte de la varianza (en torno al 91\,\%) y se limita a decorrelacionar y comprimir el espacio de entrada de K-means, sin redefinir ni sustituir los \emph{scores} interpretables.
+La construcción prioriza, en este sentido, la \textbf{interpretabilidad por actividad} sobre la ortogonalidad estadística: haber derivado las dimensiones de actividad de una reducción de las variables observables (análisis factorial o de componentes principales) habría producido factores abstractos en lugar de las categorías de actividad nombradas que persigue el sistema proxy, un procedimiento que además la literatura desaconseja cuando el objetivo es segmentar \cite{dolnicarGrun2008}. Esto es un plano distinto del PCA que sí se aplica más adelante, ya como paso numérico previo al \emph{clustering} (\S{}\ref{sec:pca-aed}): este opera sobre el conjunto completo de características una vez construidas, retiene la mayor parte de la varianza (en torno al 91\,\%) y se limita a decorrelacionar y comprimir el espacio de entrada de K-means, sin redefinir ni sustituir los \emph{scores} interpretables.
 
-Segundo, el \textbf{ADR interviene en dos scores con signo opuesto}: positivo en GASTRO (mayor capacidad de gasto) y negativo en NS (perfil de menor gasto), lo que es coherente con dos perfiles de gasto distintos. Conviene recordar que el ADR se define como ingreso de alojamiento por noche (\S{}\ref{proceso-pipeline-de-limpieza}): aproxima la \textbf{capacidad de gasto} del cliente, no su consumo gastronómico directo, matiz que se retoma en el Cap.~\ref{cap:conclusiones}.
+Segundo, el \textbf{ADR interviene en dos \emph{scores} con signo opuesto}: positivo en GASTRO (mayor capacidad de gasto) y negativo en NS (perfil de menor gasto), lo que es coherente con dos perfiles de gasto distintos. Conviene recordar que el ADR se define como ingreso de alojamiento por noche (\S{}\ref{proceso-pipeline-de-limpieza}): aproxima la \textbf{capacidad de gasto} del cliente, no su consumo gastronómico directo, matiz que se retoma en el Cap.~\ref{cap:conclusiones}.
 
-Tercero, la variable de frecuencia (frequency\_score) es \textbf{casi constante} en este conjunto de datos, donde el 97,8\% de los clientes registra una única estancia: su aportación se limita a una pequeña varianza adicional asociada al reducido grupo de clientes recurrentes. Se mantiene en la formulación porque esa varianza, aunque menor, constituye una señal de comportamiento legítima que no perjudica al sistema, si bien conviene tener presente que su influencia en el análisis de sensibilidad procede de distinguir a ese subgrupo más que de una señal de actividad propiamente dicha.
+Tercero, la variable de frecuencia (\texttt{frequency\_score}) es \textbf{casi constante} en este conjunto de datos, donde el 97,8\% de los clientes registra una única estancia: su aportación se limita a una pequeña varianza adicional asociada al reducido grupo de clientes recurrentes. Se mantiene en la formulación porque esa varianza, aunque menor, constituye una señal de comportamiento legítima que no perjudica al sistema, si bien conviene tener presente que su influencia en el análisis de sensibilidad procede de distinguir a ese subgrupo más que de una señal de actividad propiamente dicha.
 
-Estas limitaciones \textbf{no invalidan el sistema} como herramienta interpretativa y de gestión, pero acotan el alcance de los scores y refuerzan que su lectura debe ser \textbf{cualitativa} y contrastada con la coherencia de los segmentos, no tomada como una medición directa de la actividad.
+Estas limitaciones \textbf{no invalidan el sistema} como herramienta interpretativa y de gestión, pero acotan el alcance de los \emph{scores} y refuerzan que su lectura debe ser \textbf{cualitativa} y contrastada con la coherencia de los segmentos, no tomada como una medición directa de la actividad.
 
 \section{Normalización y \emph{scaling}}\label{sec:normalizacion-scaling}
 
@@ -415,7 +415,7 @@ z = \frac{x - \mu}{\sigma},
 \end{equation*}
 de modo que el valor transformado se lee como ``a cuántas desviaciones típicas de la media se encuentra el cliente''. Tras la transformación, todas las características quedan con media 0 y desviación típica 1, y contribuyen así en igualdad de condiciones a las distancias y a la varianza. En el código se materializa con la clase \texttt{StandardScaler} de la biblioteca scikit-learn:
 
-\begin{lstlisting}[language=Python,caption={\emph{Scaling} de las 47 características con StandardScaler (z-score).},label={lst:scaler}]
+\begin{lstlisting}[language=Python,caption={\emph{Scaling} de las 47 características con StandardScaler (\emph{z-score}).},label={lst:scaler}]
 from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X_raw)
@@ -448,7 +448,7 @@ Esta sección cierra el capítulo con dos tablas: la Tabla~\ref{tab:resumen_pipe
 \textbf{Input} & Dataset agregado por cliente (Antonio, Kaggle) & 83.590 registros \\
 \textbf{Limpieza} & Exclusión de cancelaciones, cero noches, cap P99 & 63.551 registros (76\% retención) \\
 \textbf{Feature engineering} & RFM, Temporal, Composición, Solicitudes, Canal, Segmento, Región y Proxy & 47 características \\
-\textbf{Normalización} & StandardScaler (z-score) & 63.551 $\times$ 47 matriz \\
+\textbf{Normalización} & StandardScaler (\emph{z-score}) & 63.551 $\times$ 47 matriz \\
 \textbf{Reducción dimensional} & PCA & 91,1\% varianza con 30 componentes \\
 \bottomrule
 \end{tabular}
