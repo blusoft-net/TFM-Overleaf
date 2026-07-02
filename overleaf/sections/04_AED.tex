@@ -191,7 +191,9 @@ Se valoran tres condiciones previas al \emph{clustering} particional: la esferic
 
 K-means asume grupos aproximadamente esféricos y de tamaño comparable. Los datos reales rara vez satisfacen este supuesto de forma estricta, por lo que conviene valorar el grado de desviación y sus consecuencias.
 
-En lugar de una prueba formal de esfericidad, este supuesto se pone a prueba de forma empírica en \S{}\ref{algoritmo-de-clustering-seleccionado-k-means}, donde la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar grupos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Allí se determina, a la vista de los datos, si la geometría convexa que asume K-means resulta adecuada para este conjunto.
+La aportación del AED en este punto es una indicación visual: las proyecciones de la Figura~\ref{fig:pre_clustering_projection} muestran densidades diferenciadas, pero no masas esféricas nítidamente separadas. La vista PCA presenta formaciones alargadas y estratificadas en bandas (reflejo, en parte, de las numerosas variables binarias del conjunto, cuyas combinaciones discretas producen estratos), y la vista UMAP, multitud de pequeñas concentraciones densas en lugar de unos pocos bloques compactos. Ambas anticipan que el supuesto se cumplirá solo de forma aproximada.
+
+La comprobación propiamente dicha no se realiza aquí ni mediante un test formal de esfericidad, sino de forma empírica en \S{}\ref{sec:soporte-empirico-kmeans}: la partición de K-means se contrasta con un modelo de mezcla gaussiana (GMM), capaz de capturar grupos elípticos, y con HDBSCAN, basado en densidad y sin supuesto de forma. Este apartado deja planteada la condición; el veredicto, a la vista de los resultados, corresponde al Capítulo~\ref{cap:metodologia}.
 
 \subsection{Número de dimensiones efectivas}
 
