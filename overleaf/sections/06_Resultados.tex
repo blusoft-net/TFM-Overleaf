@@ -82,7 +82,7 @@ Para visualizar los perfiles diferenciados de cada segmento, se construyó un ma
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{04_cluster_profiles_heatmap}
-    \caption[Mapa de calor de perfiles por segmento (z-scores)]{Mapa de calor de perfiles normalizados por cluster. Los valores representan desviaciones estándar de la media (z-scores). Rojo indica valores por encima de la media, azul por debajo sobre medias agregadas por cluster. Se observa clara separación por tipo de viajero y diferenciación moderada en scores de actividades. Cada columna (\emph{Cluster ID}) corresponde a un segmento: 0, \emph{Direct Bookers}; 1, \emph{Romantic Couples}; 2, \emph{Solo Travelers}; 3, \emph{Families with Kids}; 4, \emph{Large Groups}.}
+    \caption[Mapa de calor de perfiles por segmento (z-scores)]{Mapa de calor de perfiles normalizados por cluster. Los valores representan desviaciones estándar de la media (z-scores). Rojo indica valores por encima de la media, azul por debajo, sobre medias agregadas por cluster. Se observa clara separación por tipo de viajero y diferenciación moderada en scores de actividades. Cada columna (\emph{Cluster ID}) corresponde a un segmento: 0, \emph{Direct Bookers}; 1, \emph{Romantic Couples}; 2, \emph{Solo Travelers}; 3, \emph{Families with Kids}; 4, \emph{Large Groups}.}
     \label{fig:cluster_profiles_heatmap}
 \end{figure}
 
@@ -216,7 +216,7 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
 \item
   \textbf{\texttt{SRCrib} actúa como patrón de referencia}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta: una regla directamente accionable sin necesidad de modelo.
 \item
-  \textbf{\texttt{SRQuietRoom} indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10,8\%, C4: 10,4\%) versus \emph{direct bookers} (C0: 3,9\%). Esto sugiere que podría deberse a diferencias en cómo se registran o comunican las solicitudes a través de agencias sobre opciones disponibles y priorizan comodidad.
+  \textbf{\texttt{SRQuietRoom} indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10,8\%, C4: 10,4\%) versus \emph{direct bookers} (C0: 3,9\%). Esta diferencia podría deberse a cómo se registran o comunican las solicitudes a través de las agencias, más que a una preferencia distinta del cliente.
 \item
   \textbf{Requests raros} (\texttt{SRBathtub} \textless2\%, \texttt{SRAccessibleRoom} 0\%) no aportan mucho a una segmentación de mercado, pero pueden ser críticos para personalización individual, destacando la diferencia entre segmentación de mercado y personalización uno-a-uno.
 \end{itemize}
