@@ -20,7 +20,7 @@ Segmento de mercado: Agencia de Viaje \emph{(Travel Agent/Operator)}, Directo \e
 
 Tiempo de anticipación de la reserva (Lead time): días entre reserva y llegada.
 
-Número de cancelaciones y ausencias de los clientes (\emph{no-show)} históricos.
+Número de cancelaciones y ausencias de los clientes (\emph{no-show}) históricos.
 
 Número de estancias completadas (\texttt{BookingsCheckedIn}): frecuencia del cliente.
 
@@ -28,7 +28,7 @@ Días desde la última estancia (\texttt{DaysSinceLastStay}): recencia.
 
 Días desde la primera estancia (\texttt{DaysSinceFirstStay}).
 
-Antigüedad del cliente (\texttt{DaysSinceCreation}): días desde el alta del registro, indicador de la duración de la relación con el hotel. En este conjunto está perfectamente correlacionada con la anterior ($r = 1{,}0$: el registro se crea con la primera estancia), de modo que ambas aportan la misma información; por ello ninguna de las dos entra en el modelo, cuyo bloque RFM emplea la recencia (\texttt{DaysSinceLastStay}).
+Antigüedad del cliente (\texttt{DaysSinceCreation}): días desde el alta del registro, indicador de la duración de la relación con el hotel. En este conjunto está perfectamente correlacionada con la anterior ($r = 1{,}0$: el registro se crea con la primera estancia), de modo que ambas aportan la misma información; por ello ninguna de las dos entra en las 47 características usadas para el clustering, cuyo bloque RFM emplea la recencia (\texttt{DaysSinceLastStay}).
 
 \textbf{Composición de estancia (17).} Personas-noche y noches-habitación (\texttt{PersonsNights}, \texttt{RoomNights}), ingresos por alojamiento, ingresos adicionales (extras, parking, etc.) y 13 solicitudes especiales binarias, desglosadas en la Tabla~\ref{tab:sr_catalogo}.
 
@@ -90,13 +90,13 @@ El conjunto de datos original presenta varios problemas comunes de datos operati
 
 \textbf{Estancias con cero noches.} 19.921 registros (23,9\,\%) tienen \texttt{PersonsNights} == 0 o \texttt{RoomNights} == 0; se eliminan por ser físicamente imposibles.
 
-\textbf{Datos faltantes limitados.} La cobertura es prácticamente completa en las variables del modelo: 0 valores faltantes en las variables que alimentan el \emph{clustering} (RFM, solicitudes especiales, canal). La variable \texttt{Age} conserva 2.910 valores faltantes (4,6\,\%). Las categóricas \texttt{Nationality}, \texttt{DocIDHash} y \texttt{NameHash} con NaN se imputan con la etiqueta `Unknown'.
+\textbf{Datos faltantes limitados.} La cobertura es prácticamente completa en las variables del modelo: 0 valores faltantes en las variables que alimentan el \emph{clustering} (RFM, solicitudes especiales, canal). La variable \texttt{Age} conserva 2.910 valores faltantes (4,6\,\%). Las categóricas \texttt{Nationality}, \texttt{DocIDHash} y \texttt{NameHash} con NaN se imputan con la etiqueta \texttt{Unknown}.
 
 \textbf{Exclusión de la edad del \emph{clustering}.} La variable \texttt{Age} no se incorpora a las 47 características del modelo por tres razones convergentes.
 
-\textbf{Conceptual}: el enfoque infiere preferencias del comportamiento, no de atributos sociodemográficos individuales como la edad, predictores débiles del beneficio buscado (\S{}\ref{sec:bases-clasicas-segmentacion}, \cite{dolnicar2008}). La nacionalidad, en cambio, no entra como rasgo individual sino agregada en nueve macro-regiones (no la nacionalidad detallada), en calidad de contexto sociocultural de origen: una dimensión de segmentación habitual en turismo, dado que la procedencia estructura el comportamiento de reserva (anticipación, duración, canal). Es el único atributo demográfico que conserva el modelo, y de forma deliberadamente gruesa: en consonancia con la escasa relevancia atribuida a la demografía individual, su huella se reduce a esa sola variable agregada, como descriptor del mercado de cada segmento y no como predictor psicológico individual.
+\textbf{Conceptual}: el enfoque infiere preferencias del comportamiento, no de atributos sociodemográficos individuales como la edad, predictores débiles del beneficio buscado (\S{}\ref{sec:bases-clasicas-segmentacion}, \cite{dolnicar2008}). La nacionalidad es una variable de procedencia, pero se agrega en nueve macro-regiones (no la nacionalidad detallada), en calidad de contexto sociocultural de origen: una dimensión de segmentación habitual en turismo, dado que la procedencia estructura el comportamiento de reserva (anticipación, duración, canal). Es el único atributo demográfico que conserva el modelo, y de forma deliberadamente gruesa: en consonancia con la escasa relevancia atribuida a la demografía individual, su huella se reduce a esa sola variable agregada, como descriptor del mercado de cada segmento y no como predictor psicológico individual.
 
-\textbf{Empírica}: la edad apenas difiere entre segmentos (media de 45 a 48 años en cuatro de los cinco \emph{clusters}, y su única excepción, las familias más jóvenes, ya queda identificada por \texttt{SRCrib}), y un \emph{clustering} de prueba que la incorpora empeora la calidad interna en los tres índices estándar (Silhouette, Davies-Bouldin y Calinski-Harabasz), sin mejora en ningún espacio de evaluación.\footnote{Silhouette de 0,181 a 0,165; Davies-Bouldin de 1,82 a 1,96; Calinski-Harabasz de 4862 a 4455.}
+\textbf{Empírica}: la edad apenas difiere entre segmentos (media de 45 a 48 años en cuatro de los cinco \emph{clusters}, y su única excepción, las familias más jóvenes, ya queda identificada por \texttt{SRCrib}), y un \emph{clustering} de prueba que la incorpora empeora la calidad interna en los tres índices estándar (Silhouette, Davies-Bouldin y Calinski-Harabasz), sin mejora en ninguna de las métricas evaluadas.\footnote{Silhouette de 0,181 a 0,165; Davies-Bouldin de 1,82 a 1,96; Calinski-Harabasz de 4862 a 4455.}
 
 \textbf{Práctica}: ese 4,6\,\% de valores faltantes obligaría a imputar datos demográficos artificiales o a descartar esas instancias; excluirla conserva la muestra completa. La variable se mantiene en el conjunto de datos como atributo demográfico disponible, fuera del modelo.
 
@@ -127,7 +127,7 @@ Se filtran los registros con \texttt{LodgingRevenue} \textless{} 0 u \texttt{Oth
 
 \textbf{4. Recorte de valores extremos (\emph{winsorizado}).}
 
-Se distinguen dos tratamientos: un recorte al percentil 99 (\emph{winsorizado}: los valores que superan ese umbral se sustituyen por el valor del umbral, sin eliminar ningún registro; se emplea el percentil 99 por ser un recorte conservador, que solo afecta al 1\,\% superior de cada variable) para las variables con distribuciones muy sesgadas, y un límite duro fijo para \texttt{AverageLeadTime}, acotado por criterio de negocio (365 días).
+Se distinguen dos tratamientos: un recorte al percentil 99 calculado sobre el conjunto ya filtrado (\emph{winsorizado}: los valores que superan ese umbral se sustituyen por el valor del umbral, sin eliminar ningún registro; se emplea el percentil 99 por ser un recorte conservador, que solo afecta al 1\,\% superior de cada variable) para las variables con distribuciones muy sesgadas, y un límite duro fijo para \texttt{AverageLeadTime}, acotado por criterio de negocio (365 días).
 
 \begin{itemize}
 \tightlist
@@ -140,7 +140,7 @@ Se distinguen dos tratamientos: un recorte al percentil 99 (\emph{winsorizado}: 
 \item
   \texttt{RoomNights} con recorte al percentil 99 (8 noches): evita que estancias extraordinariamente largas dominen el bloque temporal.
 \item
-  adr (tarifa media diaria, derivada de \texttt{LodgingRevenue} / \texttt{RoomNights}) con recorte al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} de gastronomía y de vida nocturna (GASTRO y NS, \S{}\ref{sec:proxy-actividad}) que dependen de esta variable.
+  \texttt{adr} (tarifa media diaria, derivada de \texttt{LodgingRevenue} / \texttt{RoomNights}) con recorte al percentil 99 (€459,45) cuando su máximo supera €1.000, para que los cocientes extremos no distorsionen los \emph{scores} de gastronomía y de vida nocturna (GASTRO y NS, \S{}\ref{sec:proxy-actividad}) que dependen de esta variable.
 \item
   \texttt{avg\_persons\_per\_room} \emph{no} se acota: el cociente \texttt{PersonsNights} / \texttt{RoomNights} produce ocasionalmente valores altos (hasta 14,5) en reservas con ocupación por habitación elevada, acentuados por el \emph{winsorizado} de \texttt{RoomNights} del punto anterior, que recorta el denominador pero no el numerador. Se valoró un techo de 4 personas/habitación, pero afecta solo al 0,26\% de los clientes (167, en su mayoría reservas directas con ocupación alta, plausiblemente grupos o familias) y corresponde a reservas legítimas, por lo que la variable se conserva sin recortar y su cola se documenta de forma explícita.
 \end{itemize}
@@ -205,7 +205,7 @@ La Tabla~\ref{tab:limpieza_pasos} recapitula el proceso de limpieza completo.
 \textbf{2. Cero noches} & PersonsNights == 0 o RoomNights == 0 & 19.921 (23,9\%) & 63.551 \\
 \textbf{3. Revenues negativos} & LodgingRevenue \textless{} 0 o OtherRevenue \textless{} 0 & 0 & 63.551 \\
 \textbf{4. Recorte P99 y límites duros} & LodgingRevenue, OtherRevenue, AverageLeadTime, RoomNights, adr & 0 (winsorizado, no eliminación) & 63.551 \\
-\textbf{5. Imputaciones} & Nationality, DocIDHash, NameHash \textgreater{} `Unknown' & 0 & 63.551 \\
+\textbf{5. Imputaciones} & Nationality, DocIDHash, NameHash $\rightarrow$ `Unknown' & 0 & 63.551 \\
 \textbf{6. Variables derivadas} & TotalRevenue, adr, avg\_persons\_per\_room & 0 & \textbf{63.551} \\
 \bottomrule
 \end{tabular}
@@ -224,7 +224,7 @@ La Figura~\ref{fig:dist_post_cleaning} muestra las distribuciones univariadas de
 
 \section{\emph{Feature Engineering}: construcción de bloques interpretativos}
 
-Se transforman las 34 variables del conjunto de datos limpio en \textbf{47 características} específicamente diseñadas para el clustering de clientes. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal) que facilitan la interpretación. En el título de cada bloque se indica entre paréntesis el número de características resultantes que el bloque aporta a las 47 del modelo; las variables de partida implicadas pueden ser más, porque algunas actúan solo como insumos intermedios o auxiliares del proceso descrito.
+Se transforman las 34 variables del conjunto de datos limpio en \textbf{47 características} específicamente diseñadas para el clustering de clientes. La arquitectura sigue bloques temáticos (RFM, temporal, composición, solicitudes, canal\ldots) que facilitan la interpretación. En el título de cada bloque se indica entre paréntesis el número de características resultantes que el bloque aporta a las 47 del modelo; las variables de partida implicadas pueden ser más, porque algunas actúan solo como insumos intermedios o auxiliares del proceso descrito.
 
 El conjunto se arma por selección positiva: solo las columnas asignadas a alguno de los bloques entran en la matriz de \emph{clustering}. Las variables originales que no se mapean a ningún bloque, señaladamente la edad (\texttt{Age}), permanecen en el conjunto de datos como información disponible, pero quedan fuera del modelo, según se justificó en \S{}\ref{sec:problemas-calidad}.
 
@@ -251,7 +251,7 @@ donde $x_{\min}$ y $x_{\max}$ son el mínimo y el máximo observados de la varia
 
 Sigue la misma convención: normalización \emph{min-max} (Ecuación~\ref{eq:minmax}) para las variables continuas, con categorización en tramos cuando alimentan el sistema proxy (\S{}\ref{sec:proxy-actividad}).
 
-\textbf{Tiempo de anticipación \emph{(lead time)}.} Mide con cuánta antelación reserva el cliente, reescalada a {[}0, 1{]}: \texttt{lead\_time\_score = normalize\_minmax(AverageLeadTime)} (ya acotado a 365 días, \S{}\ref{sec:limpieza-validacion}), con 0 = última hora y 1 = planificador máximo. Se categoriza además en cuatro tramos (cortes en 7, 30 y 90 días: LastMinute/ShortTerm/MediumTerm/LongTerm), entradas del proxy: el último momento apunta a vida nocturna y eventos; la planificación larga, a familias o turismo cultural.
+\textbf{Tiempo de anticipación \emph{(lead time)}.} Mide con cuánta antelación reserva el cliente, reescalada a {[}0, 1{]}: \texttt{lead\_time\_score = normalize\_minmax(AverageLeadTime)} (ya acotado a 365 días, \S{}\ref{sec:limpieza-validacion}), con 0 = última hora y 1 = planificador máximo. Se categoriza además en cuatro tramos (cortes en 7, 30 y 90 días: LastMinute/ShortTerm/MediumTerm/LongTerm), entradas del proxy: el último momento puede ser compatible con vida nocturna y eventos; la planificación larga, a familias o turismo cultural.
 
 \textbf{Duración de la estancia (LOS).} Recoge cuántas noches dura la estancia, reescaladas a {[}0, 1{]}: \texttt{los\_score = normalize\_minmax(RoomNights)} (ya winsorizado al P99, \S{}\ref{sec:limpieza-validacion}); la mediana es de 3 noches. Su categorización paralela (cortes en 2, 5 y 10 noches: Short/Medium/Long/Extended) genera \texttt{los\_short}, \texttt{los\_medium}, \texttt{los\_long}, entradas del proxy.
 
@@ -281,7 +281,7 @@ Las 13 solicitudes especiales (\texttt{SRQuietRoom}, \texttt{SRHighFloor}, \text
 
 El canal (\texttt{DistributionChannel}) y el segmento de mercado (\texttt{MarketSegment}) se codifican con \emph{one-hot} (una variable binaria por categoría, sin orden artificial): 4 indicadores \texttt{channel\_*} y 7 \texttt{segment\_*}. Se conservan todas las categorías en lugar de descartar una por variable (la codificación en $n-1$ \emph{dummies}): la colinealidad que introduce el indicador redundante es problemática en los modelos de regresión, pero no impide el cálculo de las distancias que emplea K-means, y el solape queda en todo caso absorbido por la decorrelación del PCA (\S{}\ref{sec:pca-aed}); mantener las $n$ categorías preserva además la lectura directa de los centroides. Distribución de canales: Agencia 82\,\%, Directo 13\,\%, Corporativo 4\,\%, Electrónico 1\,\%. Distribución de segmentos: Otros 56\,\%, Agencia de Viaje 15\,\%, Directo 13\,\%, Grupos 12\,\%, Corporativo 3\,\%, Cortesía 0,6\,\% y Aviación 0,4\,\%.
 
-\textbf{Mapeo de \texttt{Nationality} a regiones agregadas.} La nacionalidad (códigos ISO-3) tiene una cola muy larga: cientos de países con pocos clientes cada uno. Para que el bloque sea informativo sin generar ruido por \emph{one-hot} extremo, los países se agregan en nueve macro-regiones (mapeo fijado en el notebook 02):
+\textbf{Mapeo de \texttt{Nationality} a regiones agregadas.} La nacionalidad (códigos ISO-3) tiene una cola muy larga: muchos países con pocos clientes cada uno. Para que el bloque sea informativo sin generar ruido por \emph{one-hot} extremo, los países se agregan en nueve macro-regiones (mapeo fijado en el notebook 02):
 
 \begin{itemize}
 \tightlist
