@@ -62,7 +62,7 @@ Cabe entonces preguntarse si otra asignación mejoraría el equilibrio sin perde
 
 \section{Caracterización de los segmentos}\label{perfiles-detallados-por-cluster}
 
-El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados, con tamaños entre 598 clientes (0,9\%) y 35.038 clientes (55,1\%). Cada uno queda definido por un rasgo dominante, que se resume a continuación. Esta sección los caracteriza en sus dos capas, la estructural (composición del grupo) y la motivacional (los \emph{scores} de actividad inferidos); el resto de dimensiones (perfil cuantitativo, \emph{special requests}, canal y procedencia) se desarrolla en las secciones siguientes.
+El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados, aunque con un solapamiento parcial entre ellos (visible en las proyecciones de \S\ref{sec:proyeccion-segmentos-2d} y coherente con el Silhouette moderado, \S\ref{el-silhouette-moderado-problema-o-realidad}), con tamaños entre 598 clientes (0,9\%) y 35.038 clientes (55,1\%). Cada uno queda definido por un rasgo dominante, que se resume a continuación. Esta sección los caracteriza en sus dos capas, la estructural (composición del grupo) y la motivacional (los \emph{scores} de actividad inferidos); el resto de dimensiones (perfil cuantitativo, \emph{special requests}, canal y procedencia) se desarrolla en las secciones siguientes.
 
 \begin{itemize}
 \item
@@ -142,7 +142,7 @@ C4 - Large Groups & 0,165 & \textbf{0,428} & 0,311 & 0,333 & Group Social \\
 \end{tabular}
 \end{table}
 
-La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~\ref{tab:cluster_scores} como gráficos radar, una vista que facilita identificar visualmente la actividad dominante y la diferenciación entre segmentos. Cada eje corresponde a una de las cuatro categorías proxy (CR, NS, GASTRO, OUT), y el área del polígono refleja el balance multidimensional del perfil.
+La Figura~\ref{fig:profiles_radar_k5} representa los mismos valores de la Tabla~\ref{tab:cluster_scores} como gráficos radar, una vista que facilita identificar visualmente la actividad dominante y la diferenciación entre segmentos. Cada eje corresponde a una de las cuatro categorías proxy (CR, NS, GASTRO, OUT); lo que caracteriza a cada segmento no es tanto el área del polígono como su forma, es decir, hacia qué ejes se estira y en cuáles se contrae: dos polígonos de área similar pueden describir perfiles muy distintos.
 
 \begin{figure}[H]
     \centering
@@ -304,7 +304,7 @@ El análisis de procedencia geográfica muestra que Southern Europe es el mercad
 
 La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}: pese a que la región figura entre las \emph{features} del \emph{clustering}, la procedencia por sí sola no define los segmentos, que quedan determinados sobre todo por la composición del grupo y el canal de reserva.
 
-\section{Proyección de los segmentos en dos dimensiones}
+\section{Proyección de los segmentos en dos dimensiones}\label{sec:proyeccion-segmentos-2d}
 
 Para inspeccionar visualmente la separación de los segmentos, se proyecta la asignación de \emph{cluster} de los 63.551 clientes a un espacio bidimensional mediante dos técnicas complementarias: PCA, una proyección lineal sobre las dos primeras componentes principales, y UMAP, una proyección no lineal sobre el \emph{manifold} de los datos \cite{mcinnes2018}. Ambas se interpretan en conjunto: si un grupo aparece coherente en las dos, la estructura es robusta; si solo se separa en UMAP, puede estar sostenida por relaciones no lineales que la proyección lineal no captura.
 
