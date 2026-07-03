@@ -103,7 +103,7 @@ La separación pura en C3 y C4 es esperable: el algoritmo agrupa los binarios ex
 
 \textbf{Perfil de actividad inferido.}
 
-Los scores proxy de actividades (CR, NS, GASTRO, OUT) construidos en el Capítulo~\ref{cap:datos} (\S{}\ref{sec:proxy-actividad}) permiten inferir preferencias latentes. La Tabla~\ref{tab:cluster_scores} resume los scores medios por \emph{cluster}. Datos canónicos en \texttt{reports/tables/segment\_profiles\_k5.csv}.
+Los scores proxy de actividades (CR, NS, GASTRO, OUT) construidos en el Capítulo~\ref{cap:datos} (\S{}\ref{sec:proxy-actividad}) permiten inferir preferencias latentes. La Tabla~\ref{tab:cluster_scores} resume los scores medios por \emph{cluster}; los datos canónicos que la sustentan se conservan en el fichero \texttt{reports/tables/segment\_profiles\_k5.csv} del repositorio del proyecto.
 
 \begin{table}[H]
 \centering
@@ -223,7 +223,7 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
 
 \section{Patrones de canal de reserva}\label{patrones-de-canal-de-reserva}
 
-El canal de reserva es una de las variables de entrada del \emph{clustering} (las \emph{features} \texttt{channel\_*}); por ello, igual que ocurre con la composición del grupo (\S{}\ref{perfiles-detallados-por-cluster}), su correspondencia con los segmentos es en parte un efecto esperado por construcción. Aun así, su forma es informativa: el canal es casi puro en varios segmentos y, en particular, aísla un segmento (C0) sin demografía distintiva (Tabla~\ref{tab:canales_por_cluster}). Datos completos en \texttt{reports/tables/04\_channels\_by\_cluster.csv}.
+El canal de reserva es una de las variables de entrada del \emph{clustering} (las \emph{features} \texttt{channel\_*}); por ello, igual que ocurre con la composición del grupo (\S{}\ref{perfiles-detallados-por-cluster}), su correspondencia con los segmentos es en parte un efecto esperado por construcción. Aun así, su forma es informativa: el canal es casi puro en varios segmentos y, en particular, aísla un segmento (C0) sin demografía distintiva (Tabla~\ref{tab:canales_por_cluster}). El desglose completo por canal se recoge en el fichero \texttt{reports/tables/04\_channels\_by\_cluster.csv} del repositorio del proyecto.
 
 \begin{table}[H]
 \centering
@@ -265,6 +265,8 @@ C4 - Large Groups & 1,5\% & \textbf{97,8\%} & 0,6\% & 0,1\% \\
 \item
   \textbf{El canal aísla con nitidez a C0 (99,8\% Direct).} En cambio, C1 (99,7\% agencia) comparte el canal de agencia con C4 (97,8\%) y, en menor medida, con C2 (78,2\%) y C3 (68,6\%), de modo que el canal por sí solo identifica a C0 pero no separa a C1 del resto de segmentos de agencia. La lectura cualitativa de cada canal apunta a comportamientos distintos: el cliente de canal directo (C0) es más independiente, con posible mayor conocimiento del destino o fidelización, mientras que el de agencia valora el asesoramiento y los paquetes organizados.
 \item
+  \textbf{El 0,0\% de canal directo en C1 no indica que no existan parejas que reserven por su cuenta.} En la base hay 5.190 parejas con reserva directa (el 12,7\% de todas las parejas), pero la partición las asigna casi íntegramente a C0 (5.075; otro centenar cae en C3 por la solicitud de cuna), porque, como se anticipó al inicio de esta sección, el canal forma parte de las \emph{features} y el algoritmo separa primero por él. En rigor, la etiqueta \emph{Romantic Couples} describe a la mayoría intermediada de las parejas, y una denominación más literal sería ``parejas vía agencia'' (\S\ref{l9-nombres-posthoc}); la interpretación de este reparto y de sus posibles sesgos se desarrolla en \S\ref{cluster-1-romantic-couples-55.1-el-segmento-dominante}.
+\item
   \textbf{C2 (Solo Travelers) es el único con presencia \emph{Corporate} significativa (17,4\%)}, lo que sugiere que este segmento incluye viajeros de negocios, hipótesis reforzada por sus \emph{scores} bajos en todas las categorías de actividades recreativas.
 \item
   \textbf{C3 (Families) combina Direct (30,4\%) y Agent (68,6\%)}, lo que indica dos sub-perfiles: (i) familias que reservan directamente para asegurar necesidades especiales (cuna, habitaciones conectadas), y (ii) familias que confían en agencias especializadas en viajes familiares.
@@ -274,7 +276,7 @@ Este resultado tiene implicaciones para la gestión de ingresos: las estrategias
 
 \section{Patrones geográficos}
 
-El análisis de procedencia geográfica muestra que Southern Europe es el mercado mayoritario en cuatro de los cinco \emph{clusters} (entre el 24,6\% y el 35,0\%), reflejo de la proximidad geográfica a Lisboa y de la integración del mercado europeo. La excepción es C1 (Romantic Couples), el segmento más internacionalizado, donde Western Europe encabeza con el 24,5\% por delante del 19,4\% de Southern Europe. Datos completos en \texttt{reports/tables/04\_geography\_by\_cluster.csv}.
+El análisis de procedencia geográfica muestra que Southern Europe es el mercado mayoritario en cuatro de los cinco \emph{clusters} (entre el 24,6\% y el 35,0\%), reflejo de la proximidad geográfica a Lisboa y de la integración del mercado europeo. La excepción es C1 (Romantic Couples), el segmento más internacionalizado, donde Western Europe encabeza con el 24,5\% por delante del 19,4\% de Southern Europe. Los datos completos de procedencia por segmento están disponibles en el repositorio del proyecto, en el fichero \texttt{reports/tables/04\_geography\_by\_cluster.csv}.
 
 \textbf{Top 3 regiones por \emph{cluster}:}
 
