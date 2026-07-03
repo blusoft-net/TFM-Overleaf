@@ -152,7 +152,7 @@ Rápido computacionalmente, del orden de $O(n \cdot k \cdot d \cdot i)$ (con $n$
 
 \textbf{Desventajas:}\nopagebreak
 
-Asume grupos convexos e isotrópicos (puede llevar a sesgo geométrico). Sensible a la inicialización. Distintas semillas dan distintos resultados. Requiere especificar $k$ a priori.
+Asume grupos convexos e isotrópicos (puede llevar a sesgo geométrico). Sensible a la inicialización: en una única ejecución, distintas semillas pueden converger a distintos óptimos locales; en la práctica se mitiga con \emph{k-means++} y múltiples reinicios (\texttt{n\_init}), y la estabilidad de la partición final ante la semilla se comprueba empíricamente en este trabajo (\S{}\ref{sec:estabilidad-semilla}). Requiere especificar $k$ a priori.
 
 \subsection{Gaussian Mixture Models (GMM)}
 
@@ -170,7 +170,7 @@ En este trabajo, GMM se evalúa como contraste de K-means sobre los mismos datos
 
 \subsection{HDBSCAN}
 
-HDBSCAN (\emph{Hierarchical Density-Based Spatial Clustering of Applications with Noise}) identifica regiones de alta densidad en el espacio de características y las clasifica como grupos. Al no requerir especificar $k$, detecta el número ``natural'' de grupos~\cite{mcinnes2017}.
+HDBSCAN (\emph{Hierarchical Density-Based Spatial Clustering of Applications with Noise}) identifica regiones de alta densidad en el espacio de características y las clasifica como grupos. Al no requerir especificar $k$, estima el número de grupos según sus propios criterios de densidad~\cite{mcinnes2017}.
 
 \textbf{Ventajas:}\nopagebreak
 
@@ -204,12 +204,12 @@ Estándar en literatura turística & Muy alto & Bajo & Muy bajo \\
 Flexibilidad geométrica & Baja & Alta & Muy alta \\
 Manejo de valores fuera de rango & Bajo & Bajo & Muy alto \\
 Especificación de parámetros & Sencilla (solo $k$) & Sencilla (solo $k$) & Compleja (varios hiperparámetros) \\
-Reproducibilidad & Muy alta & Alta & Baja \\
+Estabilidad del resultado ante inicialización e hiperparámetros & Muy alta & Alta & Baja \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Según estas apreciaciones preliminares, K-means parte como candidato preferente por su equilibrio entre velocidad, interpretabilidad, estándar en el sector y reproducibilidad. La decisión, sin embargo, no se cierra aquí: se resuelve empíricamente ejecutando los tres algoritmos sobre los datos en el Cap.~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}), donde además GMM sirve como contraste (detectar solapamiento) y HDBSCAN como exploración alternativa.
+Según estas apreciaciones preliminares, K-means parte como candidato preferente por su equilibrio entre velocidad, interpretabilidad, estándar en el sector y estabilidad del resultado. La decisión, sin embargo, no se cierra aquí: se resuelve empíricamente ejecutando los tres algoritmos sobre los datos en el Cap.~\ref{cap:metodologia} (\S\ref{sec:soporte-empirico-kmeans}), donde además GMM sirve como contraste (detectar solapamiento) y HDBSCAN como exploración alternativa.
 
 \section{Métricas internas de validación utilizadas}
 
