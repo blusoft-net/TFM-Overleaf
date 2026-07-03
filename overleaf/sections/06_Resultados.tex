@@ -2,7 +2,7 @@
 
 A continuación se presentan los resultados del ejercicio de segmentación y los principales hallazgos derivados del mismo. El resultado central es que los cinco segmentos quedan definidos fundamentalmente por la composición del grupo de viaje (parejas, viajeros individuales, familias y grupos), inferida de la densidad de ocupación por habitación y de la solicitud de cuna, y por el canal de reserva (directo frente a intermediado o corporativo): la composición del grupo discrimina los segmentos con gran claridad, mientras que el canal de reserva actúa como un \emph{proxy} casi perfecto en varios de ellos. 
 
-Por el contrario, los intereses de actividad inferidos por el sistema \emph{proxy} (CR, NS, GASTRO, OUT) configuran una capa motivacional complementaria y menos determinante: solo permiten diferenciar los segmentos de forma moderada y tres de los cinco comparten el mismo interés predominante. En consecuencia, la partición se estructura principalmente en torno a rasgos estructurales y patrones de comportamiento de compra, mientras que las preferencias de actividad introducen una dimensión ortogonal que matiza el perfil de cada segmento sin llegar a constituir su criterio definitorio. La procedencia geográfica, por su parte, se revela como un discriminante de baja capacidad explicativa.
+Por el contrario, los intereses de actividad inferidos por el sistema \emph{proxy} (CR, NS, GASTRO, OUT) configuran una capa motivacional complementaria y menos determinante: solo permiten diferenciar los segmentos de forma moderada y tres de los cinco comparten el mismo interés predominante. En consecuencia, la partición se estructura principalmente en torno a rasgos estructurales y patrones de comportamiento de compra, mientras que las preferencias de actividad introducen una dimensión complementaria que matiza el perfil de cada segmento sin llegar a constituir su criterio definitorio. La procedencia geográfica, por su parte, se revela como un discriminante de baja capacidad explicativa.
 
 \section{Distribución de clientes por \emph{cluster}}
 
@@ -10,7 +10,7 @@ La Tabla~\ref{tab:cluster_sizes} resume los cinco segmentos resultantes, ordenad
 
 \begin{table}[H]
 \centering
-\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta y el perfil descriptivo son denominaciones asignadas \emph{a posteriori} sobre los grupos ya formados: la primera nombra a cada segmento por el rasgo estructural de su perfil (canal o composición del grupo) y el segundo, por su actividad inferida dominante (véase el texto). El desbalance observado (C1 = 55\%, C3 = 0,9\%) refleja la composición real de la base de clientes y se analiza al final de esta sección.}
+\caption[Distribución de clientes por segmento]{Distribución de clientes por segmento. La etiqueta corta y el perfil descriptivo son denominaciones asignadas \emph{a posteriori} sobre los grupos ya formados: la primera nombra a cada segmento por el rasgo estructural de su perfil (canal o composición del grupo) y el segundo, por su score proxy más alto (véase el texto). El desbalance observado (C1 = 55\%, C3 = 0,9\%) refleja la composición real de la base de clientes y se analiza al final de esta sección.}
 \label{tab:cluster_sizes}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -68,7 +68,7 @@ El algoritmo de \emph{clustering} identificó cinco segmentos diferenciados, con
 \item
   \textbf{C0: Direct Bookers (12,8\%).} Definido sobre todo por el canal directo, con una composición de grupo mixta y un perfil de actividad intermedio.
 \item
-  \textbf{C1: Romantic Couples (55,1\%).} Segmento dominante; parejas que reservan casi en exclusiva a través de agencia, con la actividad inferida más orientada a la gastronomía.
+  \textbf{C1: Romantic Couples (55,1\%).} Segmento dominante; en este conjunto, parejas que reservan casi en exclusiva a través de agencia, con la actividad inferida más orientada a la gastronomía.
 \item
   \textbf{C2: Solo Travelers (19,6\%).} Viajeros que se desplazan solos y único segmento con presencia corporativa apreciable; \emph{scores} de actividad bajos en todas las categorías.
 \item
@@ -82,7 +82,7 @@ Para visualizar los perfiles diferenciados de cada segmento, se construyó un ma
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{04_cluster_profiles_heatmap}
-    \caption[Mapa de calor de perfiles por segmento (z-scores)]{Mapa de calor de perfiles normalizados por cluster. Los valores representan desviaciones estándar de la media (z-scores). Rojo indica valores por encima de la media, azul por debajo. Se observa clara separación por tipo de viajero y diferenciación moderada en scores de actividades. Cada columna (\emph{Cluster ID}) corresponde a un segmento: 0, \emph{Direct Bookers}; 1, \emph{Romantic Couples}; 2, \emph{Solo Travelers}; 3, \emph{Families with Kids}; 4, \emph{Large Groups}.}
+    \caption[Mapa de calor de perfiles por segmento (z-scores)]{Mapa de calor de perfiles normalizados por cluster. Los valores representan desviaciones estándar de la media (z-scores). Rojo indica valores por encima de la media, azul por debajo sobre medias agregadas por cluster. Se observa clara separación por tipo de viajero y diferenciación moderada en scores de actividades. Cada columna (\emph{Cluster ID}) corresponde a un segmento: 0, \emph{Direct Bookers}; 1, \emph{Romantic Couples}; 2, \emph{Solo Travelers}; 3, \emph{Families with Kids}; 4, \emph{Large Groups}.}
     \label{fig:cluster_profiles_heatmap}
 \end{figure}
 
@@ -99,7 +99,7 @@ Las variables binarias de composición (\texttt{is\_solo}, \texttt{is\_couple}, 
   \texttt{is\_solo} alcanza 0,953 en C2 e \texttt{is\_couple} 0,992 en C1: separación casi pura, pero no completa.
 \end{itemize}
 
-La separación pura en C3 y C4 es trivial: el algoritmo agrupa los binarios extremos por geometría del espacio. La separación incompleta en C1 y C2 sí es informativa, porque indica que K-means decide mezclar aproximadamente un 5\,\% de no-solos en C2 y un 1\,\% de no-parejas en C1 cuando su perfil global (canal, \emph{lead time}, ADR) los acerca a esos segmentos. Las \emph{features} de canal y de comportamiento de reserva también pesan en la partición.
+La separación pura en C3 y C4 es esperable: el algoritmo agrupa los binarios extremos por geometría del espacio. La separación incompleta en C1 y C2 sí es informativa, porque indica que K-means asigna aproximadamente un 5\,\% de no-solos en C2 y un 1\,\% de no-parejas en C1 cuando su perfil global (canal, \emph{lead time}, ADR) los acerca a esos segmentos. Las \emph{features} de canal y de comportamiento de reserva también pesan en la partición.
 
 \textbf{Perfil de actividad inferido.}
 
@@ -216,9 +216,9 @@ El análisis de prevalencia de \emph{special requests} (Figura~\ref{fig:special_
 \item
   \textbf{\texttt{SRCrib} actúa como patrón de referencia}: es la única característica con discriminación perfecta (100\,\% en C3, 0\,\% en el resto). Esta característica permite asignar clientes al segmento familiar con certeza absoluta: una regla directamente accionable sin necesidad de modelo.
 \item
-  \textbf{\texttt{SRQuietRoom} indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10,8\%, C4: 10,4\%) versus \emph{direct bookers} (C0: 3,9\%). Esto sugiere que clientes que usan agencias están mejor informados sobre opciones disponibles y priorizan comodidad.
+  \textbf{\texttt{SRQuietRoom} indica preferencias premium}, con prevalencia consistente en \emph{clusters} que reservan vía agencia (C1: 10,8\%, C4: 10,4\%) versus \emph{direct bookers} (C0: 3,9\%). Esto sugiere que podría deberse a diferencias en cómo se registran o comunican las solicitudes a través de agencias sobre opciones disponibles y priorizan comodidad.
 \item
-  \textbf{Requests raros} (\texttt{SRBathtub} \textless2\%, \texttt{SRAccessibleRoom} 0\%) no son útiles para segmentación, pero son críticos para personalización individual, destacando la diferencia entre segmentación de mercado y personalización uno-a-uno.
+  \textbf{Requests raros} (\texttt{SRBathtub} \textless2\%, \texttt{SRAccessibleRoom} 0\%) no aportan mucho a una segmentación de mercado, pero pueden ser críticos para personalización individual, destacando la diferencia entre segmentación de mercado y personalización uno-a-uno.
 \end{itemize}
 
 \section{Patrones de canal de reserva}\label{patrones-de-canal-de-reserva}
@@ -270,7 +270,7 @@ C4 - Large Groups & 1,5\% & \textbf{97,8\%} & 0,6\% & 0,1\% \\
   \textbf{C3 (Families) combina Direct (30,4\%) y Agent (68,6\%)}, lo que indica dos sub-perfiles: (i) familias que reservan directamente para asegurar necesidades especiales (cuna, habitaciones conectadas), y (ii) familias que confían en agencias especializadas en viajes familiares.
 \end{itemize}
 
-Este resultado tiene implicaciones para la gestión de ingresos: las estrategias de precio y promoción deberían diferenciarse no solo por segmento sino también por canal, dado que capturan poblaciones distintas.
+Este resultado tiene implicaciones para la gestión de ingresos: las estrategias de precio y promoción podrían diferenciarse no solo por segmento sino también por canal, dado que capturan poblaciones distintas.
 
 \section{Patrones geográficos}
 
@@ -299,7 +299,7 @@ El análisis de procedencia geográfica muestra que Southern Europe es el mercad
 \item
   \textbf{C0 y C2 son más ``locales''}: con $>$34\,\% procedente de Southern Europe, sugiriendo mayor penetración regional en canales directos y viajeros individuales.
 \item
-  \textbf{Mercado asiático subrepresentado} (no supera el 2,3\% en ningún \emph{cluster}), lo que apunta a un margen de desarrollo hacia mercados emergentes.
+  \textbf{Mercado asiático subrepresentado} (no supera el 2,3\% en ningún \emph{cluster}), lo que podría sugerir una oportunidad comercial hacia mercados emergentes.
 \end{itemize}
 
 La geografía, sin embargo, no es un discriminante fuerte entre \emph{clusters}: pese a que la región figura entre las \emph{features} del \emph{clustering}, la procedencia por sí sola no define los segmentos, que quedan determinados sobre todo por la composición del grupo y el canal de reserva.
